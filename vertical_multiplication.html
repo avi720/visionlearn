@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>כפל במאונך - מדריך אינטראקטיבי שלב אחר שלב</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Heebo for crisp Hebrew typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+
+        /* Enforce strict LTR for math expressions and vertical grid */
+        .math-ltr {
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        /* Animations for newly revealed digits and active highlights */
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.15); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes pulseHighlight {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.45); }
+            50% { box-shadow: 0 0 0 6px rgba(99, 102, 241, 0); }
+        }
+
+        @keyframes pulseAmber {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+            50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+        }
+
+        @keyframes pulseEmerald {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+            50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-5px); }
+            40% { transform: translateX(5px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+
+        .animate-pop {
+            animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .pulse-indigo {
+            animation: pulseHighlight 1.6s infinite;
+        }
+
+        .pulse-amber {
+            animation: pulseAmber 1.6s infinite;
+        }
+
+        .pulse-emerald {
+            animation: pulseEmerald 1.6s infinite;
+        }
+
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col items-center">
+
+    <!-- Main Mobile-First Container -->
+    <div class="w-full max-w-md min-h-screen flex flex-col bg-slate-50 px-3 py-2.5 sm:py-4">
+
+        <!-- Top Header & Settings Toggle -->
+        <header class="flex items-center justify-between gap-2 mb-2">
+            <div>
+                <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
+                    כפל במאונך
+                </h1>
+                <p class="text-xs text-slate-500 font-medium">לומדים צעד אחר צעד</p>
+            </div>
+            <button id="toggleSettingsBtn"
+                class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-200 shadow-sm text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 active:scale-95 transition">
+                <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                </svg>
+                <span>שנה תרגיל</span>
+            </button>
+        </header>
+
+        <!-- Collapsible Custom Exercise Bar -->
+        <section id="settingsPanel" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-3 mb-2.5">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-600">בחר מספרים (2-3 ספרות × 2 ספרות):</span>
+                <button id="randomExerciseBtn"
+                    class="text-xs font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1.5 rounded-lg active:scale-95 transition">
+                    🎲 תרגיל אקראי
+                </button>
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="flex items-center gap-1.5 flex-1 math-ltr justify-center bg-slate-50 p-1.5 rounded-xl border border-slate-200">
+                    <input id="inputA" type="number" min="10" max="999" value="58" inputmode="numeric"
+                        class="w-16 text-center font-extrabold text-base bg-white border border-slate-300 rounded-lg py-1 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <span class="font-extrabold text-slate-500 text-lg">×</span>
+                    <input id="inputB" type="number" min="10" max="99" value="47" inputmode="numeric"
+                        class="w-14 text-center font-extrabold text-base bg-white border border-slate-300 rounded-lg py-1 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <button id="applyExerciseBtn"
+                    class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold shadow-sm hover:bg-indigo-700 active:scale-95 transition">
+                    התחל
+                </button>
+            </div>
+            <p id="settingsError" class="hidden text-xs text-rose-600 font-semibold mt-1.5"></p>
+        </section>
+
+        <!-- Mode Switcher Tabs -->
+        <nav class="grid grid-cols-2 gap-1.5 bg-slate-200/75 p-1 rounded-2xl mb-2.5">
+            <button id="tabDemo"
+                class="py-2 rounded-xl text-sm font-bold transition shadow-sm bg-white text-indigo-700">
+                📖 הסבר שלב-שלב
+            </button>
+            <button id="tabPractice"
+                class="py-2 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900">
+                ✏️ תרגול עצמי
+            </button>
+        </nav>
+
+        <!-- Progress Bar & Step Counter -->
+        <div class="mb-2.5">
+            <div class="flex items-center justify-between text-xs font-bold mb-1 px-0.5">
+                <span id="phaseBadge" class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">סידור התרגיל</span>
+                <span id="stepCounter" class="text-slate-500">שלב 1 מתוך 11</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div id="progressBar" class="h-full bg-indigo-500 rounded-full transition-all duration-300" style="width: 10%"></div>
+            </div>
+        </div>
+
+        <!-- Vertical Multiplication Grid Card -->
+        <main class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3 sm:p-4 mb-2.5 flex flex-col items-center">
+            <!-- Strictly LTR Grid Container -->
+            <div id="gridContainer" class="math-ltr w-full flex flex-col items-center select-none">
+                <!-- Dynamically rendered by JS -->
+            </div>
+        </main>
+
+        <!-- Explanation & Mini-Calculation Card -->
+        <section id="explanationCard" class="bg-white rounded-2xl border-2 border-indigo-100 shadow-sm p-3 mb-2.5 transition-colors duration-300">
+            <div class="flex items-start justify-between gap-2 mb-1">
+                <h2 id="stepTitle" class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug"></h2>
+                <div id="mathBox" class="hidden math-ltr shrink-0 px-2.5 py-1 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 font-extrabold text-sm sm:text-base"></div>
+            </div>
+            <p id="stepDescription" class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium"></p>
+
+            <!-- Practice Mode Feedback / Hint Box -->
+            <div id="practiceFeedback" class="hidden mt-2 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold"></div>
+        </section>
+
+        <!-- Bottom Controls Area (Switches between Demo Navigation and Practice Keypad) -->
+        <div class="mt-auto pt-1 pb-2">
+            <!-- DEMO MODE CONTROLS -->
+            <div id="demoControls" class="flex flex-col gap-2">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button id="prevBtn"
+                        class="py-3.5 rounded-2xl bg-white border-2 border-slate-200 text-slate-700 font-extrabold text-base shadow-sm hover:bg-slate-50 active:scale-95 disabled:opacity-40 disabled:active:scale-100 transition flex items-center justify-center gap-1.5">
+                        <span>→</span>
+                        <span>הקודם</span>
+                    </button>
+                    <button id="nextBtn"
+                        class="py-3.5 rounded-2xl bg-indigo-600 text-white font-extrabold text-base shadow-md shadow-indigo-200 hover:bg-indigo-700 active:scale-95 transition flex items-center justify-center gap-1.5">
+                        <span>הבא</span>
+                        <span>←</span>
+                    </button>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                    <button id="restartBtn"
+                        class="flex-1 py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-slate-800 hover:bg-slate-200/60 transition">
+                        ↺ התחל מחדש
+                    </button>
+                    <button id="quickNewBtn"
+                        class="hidden flex-1 py-2 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition">
+                        🎲 נסה תרגיל חדש
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRACTICE MODE CONTROLS & KEYPAD -->
+            <div id="practiceControls" class="hidden flex flex-col gap-2">
+                <!-- Input Display Bar + Hint Button -->
+                <div class="flex items-center gap-2">
+                    <div id="practiceInputBox"
+                        class="flex-1 math-ltr bg-white border-2 border-indigo-300 rounded-2xl px-3 py-2 flex items-center justify-between shadow-inner">
+                        <span class="text-xs font-bold text-slate-400" dir="rtl">התשובה שלך:</span>
+                        <span id="practiceInputValue" class="text-xl font-black text-indigo-700 min-w-[2.5rem] text-center tracking-wider">?</span>
+                    </div>
+                    <button id="hintBtn"
+                        class="px-3.5 py-2.5 rounded-2xl bg-amber-100 text-amber-800 border border-amber-200 font-extrabold text-sm hover:bg-amber-200 active:scale-95 transition">
+                        💡 רמז
+                    </button>
+                </div>
+
+                <!-- Built-in Mobile-Friendly Numeric Keypad -->
+                <div class="grid grid-cols-6 gap-1.5 math-ltr">
+                    <button data-key="1" class="keypad-btn py-2.5 rounded-xl bg-white border border-slate-200 shadow-sm text-lg font-extrabold text-slate-800 active:bg-indigo-50 active:scale-95 transition">1</button>
+                    <button data-key="2" class="keypad-btn py-2.5 rounded-xl bg-white border border-slate-200 shadow-sm text-lg font-extrabold text-slate-800 active:bg-indigo-50 active:scale-95 transition">2</button>
+                    <button data-key="3" class="keypad-btn py-2.5 rounded-xl bg-white border border-slate-200 shadow-sm text-lg font-extrabold text-slate-800 active:bg-indigo-50 active:scale-95 transition">3</button>
+                    <button data-key="4" class="keypad-btn py-2.5 rounded-xl bg-white border border-slate-200 shadow-sm text-lg font-extrabold text-slate-800 active:bg-indigo-50 active:scale-95 transition">4</button>
+                    <button data-key="5" class="keypad-btn py-2.5 rounded-xl bg-white border border-slate-200 shadow-sm text-lg font-extrabold text-slate-800 active:bg-indigo-50 active:scale-95 transition">5</button>
+                    <button id="keypadBackspace" class="py-2.5 rounded-xl bg-slate-200 text-slate-700 font-extrabold text-base active:bg-slate-300 active:scale-95 transition">⌫</button>
+
+                    <button data-key="6" class="keypad-btn py-2.5 rounded-xl bg-white border border-slate-200 shadow-sm text-lg font-extrabold text-slate-800 active:bg-indigo-50 active:scale-95 transition">6</button>
+                    <button data-key="7" class="keypad-btn py-2.5 rounded-xl bg-white border border-slate-200 shadow-sm text-lg font-extrabold text-slate-800 active:bg-indigo-50 active:scale-95 transition">7</button>
+                    <button data-key="8" class="keypad-btn py-2.5 rounded-xl bg-white border border-slate-200 shadow-sm text-lg font-extrabold text-slate-800 active:bg-indigo-50 active:scale-95 transition">8</button>
+                    <button data-key="9" class="keypad-btn py-2.5 rounded-xl bg-white border border-slate-200 shadow-sm text-lg font-extrabold text-slate-800 active:bg-indigo-50 active:scale-95 transition">9</button>
+                    <button data-key="0" class="keypad-btn py-2.5 rounded-xl bg-white border border-slate-200 shadow-sm text-lg font-extrabold text-slate-800 active:bg-indigo-50 active:scale-95 transition">0</button>
+                    <button id="keypadSubmit" class="py-2.5 rounded-xl bg-indigo-600 text-white font-extrabold text-sm shadow-sm active:bg-indigo-700 active:scale-95 transition">אישור</button>
+                </div>
+
+                <!-- Practice Step Navigation (for Setup / Done states) -->
+                <button id="practiceContinueBtn"
+                    class="hidden w-full py-3.5 rounded-2xl bg-indigo-600 text-white font-extrabold text-base shadow-md hover:bg-indigo-700 active:scale-95 transition">
+                    התחל לתרגל ←
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Vertical Multiplication Interactive App
+         * Supports any 2-digit or 3-digit × 2-digit numbers, defaulting to 58 × 47.
+         */
+
+        // ==========================================
+        // 1. APP STATE
+        // ==========================================
+        const state = {
+            numA: 58,
+            numB: 47,
+            mode: 'demo', // 'demo' | 'practice'
+            steps: [],
+            currentStepIndex: 0,
+            practiceInput: '',
+            practiceSolvedStep: false
+        };
+
+        // Column names from right (0) to left (4)
+        const COL_NAMES = ['יחידות', 'עשרות', 'מאות', 'אלפים', "ע' אלפים"];
+
+        // ==========================================
+        // 2. GRANULAR MICRO-STEPS ENGINE
+        // ==========================================
+        function generateSteps(a, b) {
+            const digitsA = String(a).split('').map(Number).reverse(); // index 0 = units
+            const digitsB = String(b).split('').map(Number).reverse(); // index 0 = units, 1 = tens
+            const totalProduct = a * b;
+            const numCols = Math.max(4, String(totalProduct).length);
+
+            const steps = [];
+
+            // Helper to deep-clone grid state snapshots
+            const makeSnapshot = (snap) => ({
+                carriesUnits: { ...snap.carriesUnits },
+                carriesTens: { ...snap.carriesTens },
+                carriesAdd: { ...snap.carriesAdd },
+                p1: { ...snap.p1 },
+                p2: { ...snap.p2 },
+                sum: { ...snap.sum },
+                dimUnitsCarries: snap.dimUnitsCarries,
+                showAddLine: snap.showAddLine
+            });
+
+            let currentGrid = {
+                carriesUnits: {},
+                carriesTens: {},
+                carriesAdd: {},
+                p1: {},
+                p2: {},
+                sum: {},
+                dimUnitsCarries: false,
+                showAddLine: false
+            };
+
+            // --- STEP 0: Setup & Alignment ---
+            steps.push({
+                phase: 'setup',
+                phaseLabel: 'שלב ההכנה',
+                title: 'מסדרים את המספרים במאונך',
+                description: `כותבים ${a} מעל ${b}, כך שספרת היחידות נמצאת בדיוק מעל היחידות והעשרות מעל העשרות. בכל שלב נכפול רק ספרה אחת בספרה אחת לפי לוח הכפל!`,
+                mathBox: `${a} × ${b}`,
+                highlights: {},
+                newCells: [],
+                beforeGrid: makeSnapshot(currentGrid),
+                afterGrid: makeSnapshot(currentGrid),
+                practice: null // Auto-continue step
+            });
+
+            // --- PHASE 1: Multiply by Units Digit of B (digitsB[0]) ---
+            const bUnits = digitsB[0];
+            let carry = 0;
+
+            for (let i = 0; i < digitsA.length; i++) {
+                const aDigit = digitsA[i];
+                const isLast = (i === digitsA.length - 1);
+                const rawProd = aDigit * bUnits;
+                const total = rawProd + carry;
+                const writtenDigit = total % 10;
+                const nextCarry = Math.floor(total / 10);
+
+                const beforeSnap = makeSnapshot(currentGrid);
+                const newCells = [];
+
+                if (isLast && total >= 10) {
+                    currentGrid.p1[i] = writtenDigit;
+                    currentGrid.p1[i + 1] = nextCarry;
+                    newCells.push(`p1-${i}`, `p1-${i + 1}`);
+                } else {
+                    currentGrid.p1[i] = writtenDigit;
+                    newCells.push(`p1-${i}`);
+                    if (nextCarry > 0) {
+                        currentGrid.carriesUnits[i + 1] = nextCarry;
+                        newCells.push(`cu-${i + 1}`);
+                    }
+                }
+
+                const afterSnap = makeSnapshot(currentGrid);
+
+                let mathText = `${aDigit} × ${bUnits} = ${rawProd}`;
+                if (carry > 0) {
+                    mathText = `${aDigit} × ${bUnits} + ${carry} = ${total}`;
+                }
+
+                let desc = '';
+                if (carry === 0) {
+                    if (isLast && total >= 10) {
+                        desc = `מכפילים ${aDigit} כפול ${bUnits} ומקבלים ${total}. מכיוון שאין עוד ספרות משמאל, רושמים את כל המספר ${total} בשורה הראשונה.`;
+                    } else if (nextCarry > 0) {
+                        desc = `מכפילים ${aDigit} כפול ${bUnits} ומקבלים ${total}. רושמים את ${writtenDigit} בעמודת ה${COL_NAMES[i]}, ואת ${nextCarry} שומרים "זכור" מעל עמודת ה${COL_NAMES[i + 1]}.`;
+                    } else {
+                        desc = `מכפילים ${aDigit} כפול ${bUnits} ומקבלים ${total}. רושמים ${writtenDigit} בעמודת ה${COL_NAMES[i]}.`;
+                    }
+                } else {
+                    if (isLast && total >= 10) {
+                        desc = `מכפילים ${aDigit} כפול ${bUnits} (= ${rawProd}) ומוסיפים את ה-${carry} שזכרנו (= ${total}). רושמים את כל ה-${total} בשורה הראשונה!`;
+                    } else if (nextCarry > 0) {
+                        desc = `מכפילים ${aDigit} כפול ${bUnits} (= ${rawProd}) ומוסיפים את ה-${carry} שזכרנו (= ${total}). רושמים ${writtenDigit} ושומרים ${nextCarry} "זכור" למעלה.`;
+                    } else {
+                        desc = `מכפילים ${aDigit} כפול ${bUnits} (= ${rawProd}) ומוסיפים את ה-${carry} שזכרנו (= ${total}). רושמים ${writtenDigit} בעמודת ה${COL_NAMES[i]}.`;
+                    }
+                }
+
+                const practicePrompt = carry > 0
+                    ? `כמה זה ${aDigit} × ${bUnits} ועוד ה-${carry} שזכרנו?`
+                    : `כמה זה ${aDigit} × ${bUnits}?`;
+
+                const practiceHint = carry > 0
+                    ? `קודם מחשבים ${aDigit} × ${bUnits} = ${rawProd}, ואז מוסיפים ${carry}. התשובה היא ${total}.`
+                    : `לפי לוח הכפל: ${aDigit} × ${bUnits} = ${total}.`;
+
+                steps.push({
+                    phase: 'units',
+                    phaseLabel: `כפל בספרת היחידות (${bUnits})`,
+                    title: `מכפילים ${aDigit} × ${bUnits}${carry > 0 ? ` + ${carry} זכור` : ''}`,
+                    description: desc,
+                    mathBox: mathText,
+                    highlights: { topCol: i, botCol: 0, carryUnitsCol: carry > 0 ? i : null },
+                    newCells,
+                    beforeGrid: beforeSnap,
+                    afterGrid: afterSnap,
+                    practice: {
+                        prompt: practicePrompt,
+                        expected: String(total),
+                        hint: practiceHint,
+                        targetRow: 'p1',
+                        targetCol: i
+                    }
+                });
+
+                carry = nextCarry;
+            }
+
+            // --- PHASE 2A: Placeholder Zero for Tens Digit ---
+            const bTens = digitsB[1];
+            const beforeZeroSnap = makeSnapshot(currentGrid);
+            currentGrid.dimUnitsCarries = true;
+            currentGrid.p2[0] = 0;
+            const afterZeroSnap = makeSnapshot(currentGrid);
+
+            steps.push({
+                phase: 'tens-zero',
+                phaseLabel: `כפל בספרת העשרות (${bTens})`,
+                title: 'שמים 0 שומר מקום!',
+                description: `עכשיו עוברים להכפיל בספרת העשרות (${bTens}), שבעצם שווה ${bTens * 10}! לכן יורדים שורה ושמים 0 בעמודת היחידות כ"שומר מקום". (הזכורים הקודמים כבר לא בשימוש).`,
+                mathBox: `0 שומר מקום`,
+                highlights: { botCol: 1 },
+                newCells: ['p2-0'],
+                beforeGrid: beforeZeroSnap,
+                afterGrid: afterZeroSnap,
+                practice: {
+                    prompt: `עוברים לספרת העשרות (${bTens}). איזו ספרה שמים קודם בעמודת היחידות כ"שומר מקום"?`,
+                    expected: '0',
+                    hint: 'תמיד כשעוברים לכפול בספרת העשרות, שמים 0 שומר מקום בעמודת היחידות.',
+                    targetRow: 'p2',
+                    targetCol: 0
+                }
+            });
+
+            // --- PHASE 2B: Multiply by Tens Digit of B (digitsB[1]) ---
+            carry = 0;
+            for (let i = 0; i < digitsA.length; i++) {
+                const aDigit = digitsA[i];
+                const isLast = (i === digitsA.length - 1);
+                const rawProd = aDigit * bTens;
+                const total = rawProd + carry;
+                const writtenDigit = total % 10;
+                const nextCarry = Math.floor(total / 10);
+
+                const beforeSnap = makeSnapshot(currentGrid);
+                const newCells = [];
+                const writeCol = i + 1; // shifted left by 1 due to placeholder 0
+
+                if (isLast && total >= 10) {
+                    currentGrid.p2[writeCol] = writtenDigit;
+                    currentGrid.p2[writeCol + 1] = nextCarry;
+                    newCells.push(`p2-${writeCol}`, `p2-${writeCol + 1}`);
+                } else {
+                    currentGrid.p2[writeCol] = writtenDigit;
+                    newCells.push(`p2-${writeCol}`);
+                    if (nextCarry > 0) {
+                        currentGrid.carriesTens[i + 1] = nextCarry;
+                        newCells.push(`ct-${i + 1}`);
+                    }
+                }
+
+                const afterSnap = makeSnapshot(currentGrid);
+
+                let mathText = `${aDigit} × ${bTens} = ${rawProd}`;
+                if (carry > 0) {
+                    mathText = `${aDigit} × ${bTens} + ${carry} = ${total}`;
+                }
+
+                let desc = '';
+                if (carry === 0) {
+                    if (isLast && total >= 10) {
+                        desc = `מכפילים ${aDigit} כפול ${bTens} ומקבלים ${total}. רושמים את כל ה-${total} משמאל בשורה השנייה.`;
+                    } else if (nextCarry > 0) {
+                        desc = `מכפילים ${aDigit} כפול ${bTens} ומקבלים ${total}. רושמים ${writtenDigit} בעמודת ה${COL_NAMES[writeCol]}, ושומרים ${nextCarry} "זכור" בכתום מעל ה-${digitsA[i + 1]}.`;
+                    } else {
+                        desc = `מכפילים ${aDigit} כפול ${bTens} ומקבלים ${total}. רושמים ${writtenDigit} בעמודת ה${COL_NAMES[writeCol]}.`;
+                    }
+                } else {
+                    if (isLast && total >= 10) {
+                        desc = `מכפילים ${aDigit} כפול ${bTens} (= ${rawProd}) ומוסיפים את ה-${carry} שזכרנו (= ${total}). רושמים את כל ה-${total} משמאל!`;
+                    } else if (nextCarry > 0) {
+                        desc = `מכפילים ${aDigit} כפול ${bTens} (= ${rawProd}) ומוסיפים את ה-${carry} שזכרנו (= ${total}). רושמים ${writtenDigit} ושומרים ${nextCarry} "זכור" בכתום.`;
+                    } else {
+                        desc = `מכפילים ${aDigit} כפול ${bTens} (= ${rawProd}) ומוסיפים את ה-${carry} שזכרנו (= ${total}). רושמים ${writtenDigit} בעמודת ה${COL_NAMES[writeCol]}.`;
+                    }
+                }
+
+                const practicePrompt = carry > 0
+                    ? `כמה זה ${aDigit} × ${bTens} ועוד ה-${carry} שזכרנו?`
+                    : `כמה זה ${aDigit} × ${bTens}?`;
+
+                const practiceHint = carry > 0
+                    ? `קודם ${aDigit} × ${bTens} = ${rawProd}, ואז מוסיפים ${carry} ומקבלים ${total}.`
+                    : `לפי לוח הכפל: ${aDigit} × ${bTens} = ${total}.`;
+
+                steps.push({
+                    phase: 'tens',
+                    phaseLabel: `כפל בספרת העשרות (${bTens})`,
+                    title: `מכפילים ${aDigit} × ${bTens}${carry > 0 ? ` + ${carry} זכור` : ''}`,
+                    description: desc,
+                    mathBox: mathText,
+                    highlights: { topCol: i, botCol: 1, carryTensCol: carry > 0 ? i : null },
+                    newCells,
+                    beforeGrid: beforeSnap,
+                    afterGrid: afterSnap,
+                    practice: {
+                        prompt: practicePrompt,
+                        expected: String(total),
+                        hint: practiceHint,
+                        targetRow: 'p2',
+                        targetCol: writeCol
+                    }
+                });
+
+                carry = nextCarry;
+            }
+
+            // --- PHASE 3: Vertical Addition of Partial Products ---
+            let addCarry = 0;
+            currentGrid.showAddLine = true;
+
+            for (let c = 0; c < numCols; c++) {
+                const d1 = currentGrid.p1[c] !== undefined ? currentGrid.p1[c] : 0;
+                const d2 = currentGrid.p2[c] !== undefined ? currentGrid.p2[c] : 0;
+                const colSum = d1 + d2 + addCarry;
+                const writtenDigit = colSum % 10;
+                const nextAddCarry = Math.floor(colSum / 10);
+
+                const beforeSnap = makeSnapshot(currentGrid);
+                currentGrid.sum[c] = writtenDigit;
+                const newCells = [`sum-${c}`];
+
+                if (nextAddCarry > 0 && c < numCols - 1) {
+                    currentGrid.carriesAdd[c + 1] = nextAddCarry;
+                    newCells.push(`ca-${c + 1}`);
+                }
+                const afterSnap = makeSnapshot(currentGrid);
+
+                const parts = [];
+                if (addCarry > 0) parts.push(addCarry);
+                if (currentGrid.p1[c] !== undefined || currentGrid.p2[c] === undefined) parts.push(d1);
+                if (currentGrid.p2[c] !== undefined) parts.push(d2);
+                const expr = parts.length > 1 ? `${parts.join(' + ')} = ${colSum}` : `${colSum}`;
+
+                let desc = `מחברים את עמודת ה${COL_NAMES[c]}: ${expr}.`;
+                if (nextAddCarry > 0) {
+                    desc += ` רושמים ${writtenDigit} למטה ומעבירים ${nextAddCarry} "זכור" לעמודה הבאה.`;
+                } else {
+                    desc += ` רושמים ${writtenDigit} בתוצאה הסופית.`;
+                }
+
+                steps.push({
+                    phase: 'add',
+                    phaseLabel: 'חיבור התוצאות',
+                    title: `מחברים את עמודת ה${COL_NAMES[c]}`,
+                    description: desc,
+                    mathBox: expr,
+                    highlights: { p1Col: c, p2Col: c, carryAddCol: addCarry > 0 ? c : null },
+                    newCells,
+                    beforeGrid: beforeSnap,
+                    afterGrid: afterSnap,
+                    practice: {
+                        prompt: `מחברים את עמודת ה${COL_NAMES[c]}: כמה זה ${parts.join(' + ')}?`,
+                        expected: String(colSum),
+                        hint: `הסכום של עמודת ה${COL_NAMES[c]} הוא ${colSum}.`,
+                        targetRow: 'sum',
+                        targetCol: c
+                    }
+                });
+
+                addCarry = nextAddCarry;
+            }
+
+            // --- FINAL STEP: Completion ---
+            steps.push({
+                phase: 'done',
+                phaseLabel: 'סיום! 🎉',
+                title: 'כל הכבוד! סיימנו את התרגיל',
+                description: `התוצאה הסופית של ${a} כפול ${b} היא ${totalProduct.toLocaleString('en-US')}. אפשר לנסות עכשיו תרגיל חדש או לעבור למצב "תרגול עצמי"!`,
+                mathBox: `${a} × ${b} = ${totalProduct.toLocaleString('en-US')}`,
+                highlights: {},
+                newCells: [],
+                beforeGrid: makeSnapshot(currentGrid),
+                afterGrid: makeSnapshot(currentGrid),
+                practice: null
+            });
+
+            return { steps, numCols, digitsA, digitsB };
+        }
+
+        // ==========================================
+        // 3. RENDERING THE VERTICAL GRID
+        // ==========================================
+        function renderGrid() {
+            const container = document.getElementById('gridContainer');
+            const step = state.steps[state.currentStepIndex];
+            const digitsA = String(state.numA).split('').map(Number).reverse();
+            const digitsB = String(state.numB).split('').map(Number).reverse();
+            const numCols = Math.max(4, String(state.numA * state.numB).length);
+
+            // In Demo mode (or once solved in Practice mode), show afterGrid.
+            // In Practice mode before solving, show beforeGrid with '?' target.
+            const showAfter = state.mode === 'demo' || !step.practice || state.practiceSolvedStep;
+            const grid = showAfter ? step.afterGrid : step.beforeGrid;
+            const hl = step.highlights || {};
+            const newSet = new Set(showAfter ? step.newCells : []);
+
+            // Grid template: 1 operator col + numCols digit cols
+            const colWidthClass = numCols >= 5 ? 'w-11 sm:w-12' : 'w-12 sm:w-14';
+            const cellHeight = 'h-9 sm:h-10';
+
+            let html = '';
+
+            // 1. Column Headers Row
+            html += `<div class="flex items-center justify-center gap-1 mb-1">`;
+            html += `<div class="w-7"></div>`; // operator spacer
+            for (let c = numCols - 1; c >= 0; c--) {
+                const headerColors = [
+                    'bg-purple-100 text-purple-800', // 0: Units
+                    'bg-blue-100 text-blue-800',     // 1: Tens
+                    'bg-teal-100 text-teal-800',     // 2: Hundreds
+                    'bg-emerald-100 text-emerald-800', // 3: Thousands
+                    'bg-slate-200 text-slate-700'    // 4: Ten-Thousands
+                ];
+                html += `<div class="${colWidthClass} text-center text-[10px] sm:text-xs font-bold py-0.5 rounded-md ${headerColors[c] || 'bg-slate-100 text-slate-700'}">${COL_NAMES[c]}</div>`;
+            }
+            html += `</div>`;
+
+            // 2. Carries Row (Units Carry in Indigo, Tens Carry in Amber)
+            html += `<div class="flex items-center justify-center gap-1 h-6 mb-0.5">`;
+            html += `<div class="w-7"></div>`;
+            for (let c = numCols - 1; c >= 0; c--) {
+                const cu = grid.carriesUnits[c];
+                const ct = grid.carriesTens[c];
+                html += `<div class="${colWidthClass} flex items-center justify-center gap-0.5">`;
+                if (cu !== undefined) {
+                    const isNew = newSet.has(`cu-${c}`) ? 'animate-pop' : '';
+                    const isHL = hl.carryUnitsCol === c ? 'ring-2 ring-indigo-500 scale-110' : '';
+                    const dim = grid.dimUnitsCarries ? 'opacity-30 line-through' : '';
+                    html += `<span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-extrabold flex items-center justify-center ${isNew} ${isHL} ${dim} transition">+${cu}</span>`;
+                }
+                if (ct !== undefined) {
+                    const isNew = newSet.has(`ct-${c}`) ? 'animate-pop' : '';
+                    const isHL = hl.carryTensCol === c ? 'ring-2 ring-amber-500 scale-110' : '';
+                    html += `<span class="w-5 h-5 rounded-full bg-amber-500 text-white text-[11px] font-extrabold flex items-center justify-center ${isNew} ${isHL} transition">+${ct}</span>`;
+                }
+                html += `</div>`;
+            }
+            html += `</div>`;
+
+            // 3. Top Number (numA) Row
+            html += `<div class="flex items-center justify-center gap-1">`;
+            html += `<div class="w-7"></div>`;
+            for (let c = numCols - 1; c >= 0; c--) {
+                const digit = digitsA[c];
+                const isHL = hl.topCol === c;
+                let hlClass = '';
+                if (isHL) {
+                    hlClass = step.phase === 'units'
+                        ? 'bg-indigo-100 text-indigo-800 border-2 border-indigo-500 pulse-indigo'
+                        : 'bg-amber-100 text-amber-800 border-2 border-amber-500 pulse-amber';
+                }
+                html += `<div class="${colWidthClass} ${cellHeight} rounded-xl flex items-center justify-center text-2xl font-black text-slate-800 transition ${hlClass}">${digit !== undefined ? digit : ''}</div>`;
+            }
+            html += `</div>`;
+
+            // 4. Bottom Number (numB) Row with ×
+            html += `<div class="flex items-center justify-center gap-1 pb-1.5 border-b-2 border-slate-800">`;
+            html += `<div class="w-7 text-center text-xl font-black text-slate-600">×</div>`;
+            for (let c = numCols - 1; c >= 0; c--) {
+                const digit = digitsB[c];
+                const isHL = hl.botCol === c;
+                let hlClass = '';
+                if (isHL) {
+                    hlClass = step.phase === 'units'
+                        ? 'bg-indigo-100 text-indigo-800 border-2 border-indigo-500 pulse-indigo'
+                        : 'bg-amber-100 text-amber-800 border-2 border-amber-500 pulse-amber';
+                }
+                html += `<div class="${colWidthClass} ${cellHeight} rounded-xl flex items-center justify-center text-2xl font-black text-slate-800 transition ${hlClass}">${digit !== undefined ? digit : ''}</div>`;
+            }
+            html += `</div>`;
+
+            // 5. Partial Product 1 Row (Units multiplication - Indigo)
+            html += `<div class="flex items-center justify-center gap-1 pt-1.5">`;
+            html += `<div class="w-7"></div>`;
+            for (let c = numCols - 1; c >= 0; c--) {
+                const val = grid.p1[c];
+                const isNew = newSet.has(`p1-${c}`) ? 'animate-pop bg-indigo-50' : '';
+                const isHL = hl.p1Col === c ? 'bg-emerald-100 border-2 border-emerald-500 pulse-emerald' : '';
+                const isTarget = !showAfter && step.practice && step.practice.targetRow === 'p1' && step.practice.targetCol === c;
+
+                // Optional Addition Carry badge tucked above P1 if in add phase
+                const ca = grid.carriesAdd[c];
+                const caBadge = ca !== undefined
+                    ? `<span class="absolute -top-2.5 -right-1 w-4 h-4 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold flex items-center justify-center ${newSet.has(`ca-${c}`) ? 'animate-pop' : ''}">+${ca}</span>`
+                    : '';
+
+                if (isTarget) {
+                    html += `<div class="relative ${colWidthClass} ${cellHeight} rounded-xl border-2 border-dashed border-indigo-400 bg-indigo-50/70 flex items-center justify-center text-xl font-black text-indigo-500">?</div>`;
+                } else {
+                    html += `<div class="relative ${colWidthClass} ${cellHeight} rounded-xl flex items-center justify-center text-2xl font-black text-indigo-700 transition ${isNew} ${isHL}">${caBadge}${val !== undefined ? val : ''}</div>`;
+                }
+            }
+            html += `</div>`;
+
+            // 6. Partial Product 2 Row (Tens multiplication - Amber) with +
+            const showPlus = Object.keys(grid.p2).length > 0 || (!showAfter && step.practice && step.practice.targetRow === 'p2');
+            html += `<div class="flex items-center justify-center gap-1 pb-1.5 ${grid.showAddLine ? 'border-b-2 border-slate-800' : ''}">`;
+            html += `<div class="w-7 text-center text-xl font-black ${showPlus ? 'text-amber-600' : 'text-transparent'}">+</div>`;
+            for (let c = numCols - 1; c >= 0; c--) {
+                const val = grid.p2[c];
+                const isNew = newSet.has(`p2-${c}`) ? 'animate-pop bg-amber-50' : '';
+                const isHL = hl.p2Col === c ? 'bg-emerald-100 border-2 border-emerald-500 pulse-emerald' : '';
+                const isTarget = !showAfter && step.practice && step.practice.targetRow === 'p2' && step.practice.targetCol === c;
+                const isPlaceholderZero = c === 0 && val === 0;
+
+                if (isTarget) {
+                    html += `<div class="${colWidthClass} ${cellHeight} rounded-xl border-2 border-dashed border-amber-400 bg-amber-50/70 flex items-center justify-center text-xl font-black text-amber-500">?</div>`;
+                } else {
+                    const zeroRing = isPlaceholderZero ? 'bg-amber-100/80 text-amber-700' : 'text-amber-600';
+                    html += `<div class="${colWidthClass} ${cellHeight} rounded-xl flex items-center justify-center text-2xl font-black transition ${zeroRing} ${isNew} ${isHL}">${val !== undefined ? val : ''}</div>`;
+                }
+            }
+            html += `</div>`;
+
+            // 7. Final Sum Row (Emerald)
+            const hasSum = Object.keys(grid.sum).length > 0 || (!showAfter && step.practice && step.practice.targetRow === 'sum');
+            if (grid.showAddLine || hasSum) {
+                html += `<div class="flex items-center justify-center gap-1 pt-1.5">`;
+                html += `<div class="w-7"></div>`;
+                for (let c = numCols - 1; c >= 0; c--) {
+                    const val = grid.sum[c];
+                    const isNew = newSet.has(`sum-${c}`) ? 'animate-pop bg-emerald-50' : '';
+                    const isTarget = !showAfter && step.practice && step.practice.targetRow === 'sum' && step.practice.targetCol === c;
+                    const doneGlow = step.phase === 'done' ? 'bg-emerald-100 text-emerald-800' : 'text-emerald-700';
+
+                    if (isTarget) {
+                        html += `<div class="${colWidthClass} ${cellHeight} rounded-xl border-2 border-dashed border-emerald-400 bg-emerald-50/70 flex items-center justify-center text-xl font-black text-emerald-500">?</div>`;
+                    } else {
+                        html += `<div class="${colWidthClass} ${cellHeight} rounded-xl flex items-center justify-center text-2xl font-black transition ${doneGlow} ${isNew}">${val !== undefined ? val : ''}</div>`;
+                    }
+                }
+                html += `</div>`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        // ==========================================
+        // 4. UPDATE FULL UI
+        // ==========================================
+        function updateUI() {
+            const step = state.steps[state.currentStepIndex];
+            const totalSteps = state.steps.length;
+            const isFirst = state.currentStepIndex === 0;
+            const isLast = state.currentStepIndex === totalSteps - 1;
+
+            // Render Vertical Grid
+            renderGrid();
+
+            // Progress Bar & Phase Badge
+            const pct = Math.round(((state.currentStepIndex + 1) / totalSteps) * 100);
+            const progressBar = document.getElementById('progressBar');
+            const phaseBadge = document.getElementById('phaseBadge');
+            const explanationCard = document.getElementById('explanationCard');
+            const mathBox = document.getElementById('mathBox');
+
+            document.getElementById('stepCounter').textContent = `שלב ${state.currentStepIndex + 1} מתוך ${totalSteps}`;
+            progressBar.style.width = `${pct}%`;
+            phaseBadge.textContent = step.phaseLabel;
+
+            // Phase color theming
+            const themeMap = {
+                setup: { bar: 'bg-slate-500', badge: 'bg-slate-200 text-slate-700', border: 'border-slate-200', math: 'bg-slate-100 border-slate-200 text-slate-800' },
+                units: { bar: 'bg-indigo-500', badge: 'bg-indigo-100 text-indigo-700', border: 'border-indigo-200', math: 'bg-indigo-50 border-indigo-200 text-indigo-800' },
+                'tens-zero': { bar: 'bg-amber-500', badge: 'bg-amber-100 text-amber-800', border: 'border-amber-200', math: 'bg-amber-50 border-amber-200 text-amber-800' },
+                tens: { bar: 'bg-amber-500', badge: 'bg-amber-100 text-amber-800', border: 'border-amber-200', math: 'bg-amber-50 border-amber-200 text-amber-800' },
+                add: { bar: 'bg-emerald-500', badge: 'bg-emerald-100 text-emerald-800', border: 'border-emerald-200', math: 'bg-emerald-50 border-emerald-200 text-emerald-800' },
+                done: { bar: 'bg-emerald-500', badge: 'bg-emerald-100 text-emerald-800', border: 'border-emerald-300', math: 'bg-emerald-100 border-emerald-300 text-emerald-900' }
+            };
+            const theme = themeMap[step.phase] || themeMap.units;
+            progressBar.className = `h-full rounded-full transition-all duration-300 ${theme.bar}`;
+            phaseBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${theme.badge}`;
+            explanationCard.className = `bg-white rounded-2xl border-2 shadow-sm p-3 mb-2.5 transition-colors duration-300 ${theme.border}`;
+
+            // Explanation & Math Box
+            const stepTitle = document.getElementById('stepTitle');
+            const stepDescription = document.getElementById('stepDescription');
+            const practiceFeedback = document.getElementById('practiceFeedback');
+
+            if (state.mode === 'demo' || !step.practice || state.practiceSolvedStep) {
+                stepTitle.textContent = step.title;
+                stepDescription.textContent = step.description;
+                if (step.mathBox) {
+                    mathBox.textContent = step.mathBox;
+                    mathBox.className = `math-ltr shrink-0 px-2.5 py-1 rounded-xl border font-extrabold text-sm sm:text-base ${theme.math}`;
+                } else {
+                    mathBox.classList.add('hidden');
+                }
+            } else {
+                // Practice mode asking question
+                stepTitle.textContent = step.practice.prompt;
+                stepDescription.textContent = 'הקלד את התשובה במקלדת למטה ולחץ "אישור".';
+                mathBox.classList.add('hidden');
+            }
+
+            // Controls visibility
+            const demoControls = document.getElementById('demoControls');
+            const practiceControls = document.getElementById('practiceControls');
+            const quickNewBtn = document.getElementById('quickNewBtn');
+
+            if (state.mode === 'demo') {
+                demoControls.classList.remove('hidden');
+                practiceControls.classList.add('hidden');
+                practiceFeedback.classList.add('hidden');
+
+                const prevBtn = document.getElementById('prevBtn');
+                const nextBtn = document.getElementById('nextBtn');
+                prevBtn.disabled = isFirst;
+
+                if (isLast) {
+                    nextBtn.innerHTML = '<span>תרגיל חדש 🎲</span>';
+                    nextBtn.className = 'py-3.5 rounded-2xl bg-emerald-600 text-white font-extrabold text-base shadow-md shadow-emerald-200 hover:bg-emerald-700 active:scale-95 transition flex items-center justify-center gap-1.5';
+                    quickNewBtn.classList.add('hidden');
+                } else {
+                    nextBtn.innerHTML = '<span>הבא</span><span>←</span>';
+                    nextBtn.className = 'py-3.5 rounded-2xl bg-indigo-600 text-white font-extrabold text-base shadow-md shadow-indigo-200 hover:bg-indigo-700 active:scale-95 transition flex items-center justify-center gap-1.5';
+                    quickNewBtn.classList.add('hidden');
+                }
+            } else {
+                demoControls.classList.add('hidden');
+                practiceControls.classList.remove('hidden');
+
+                const keypadGrid = practiceControls.querySelector('.grid');
+                const inputRow = document.getElementById('practiceInputBox').parentElement;
+                const continueBtn = document.getElementById('practiceContinueBtn');
+
+                if (!step.practice || state.practiceSolvedStep) {
+                    keypadGrid.classList.add('hidden');
+                    inputRow.classList.add('hidden');
+                    continueBtn.classList.remove('hidden');
+                    if (isFirst) {
+                        continueBtn.textContent = 'יאללה, בוא נתחיל לתרגל! ←';
+                    } else if (isLast) {
+                        continueBtn.textContent = '🎲 תרגיל חדש';
+                    } else {
+                        continueBtn.textContent = 'מעולה! לשלב הבא ←';
+                    }
+                } else {
+                    keypadGrid.classList.remove('hidden');
+                    inputRow.classList.remove('hidden');
+                    continueBtn.classList.add('hidden');
+                    document.getElementById('practiceInputValue').textContent = state.practiceInput || '?';
+                }
+            }
+        }
+
+        // ==========================================
+        // 5. EXERCISE MANAGEMENT & NAVIGATION
+        // ==========================================
+        function loadExercise(a, b) {
+            state.numA = a;
+            state.numB = b;
+            const generated = generateSteps(a, b);
+            state.steps = generated.steps;
+            state.currentStepIndex = 0;
+            state.practiceInput = '';
+            state.practiceSolvedStep = false;
+            document.getElementById('inputA').value = a;
+            document.getElementById('inputB').value = b;
+            document.getElementById('practiceFeedback').classList.add('hidden');
+            updateUI();
+        }
+
+        function generateRandomExercise() {
+            const a = Math.floor(Math.random() * 85) + 14; // 14..98
+            const b = Math.floor(Math.random() * 85) + 14; // 14..98
+            loadExercise(a, b);
+            document.getElementById('settingsPanel').classList.add('hidden');
+        }
+
+        function goNext() {
+            if (state.currentStepIndex < state.steps.length - 1) {
+                state.currentStepIndex++;
+                state.practiceInput = '';
+                state.practiceSolvedStep = false;
+                document.getElementById('practiceFeedback').classList.add('hidden');
+                updateUI();
+            } else {
+                generateRandomExercise();
+            }
+        }
+
+        function goPrev() {
+            if (state.currentStepIndex > 0) {
+                state.currentStepIndex--;
+                state.practiceInput = '';
+                state.practiceSolvedStep = false;
+                document.getElementById('practiceFeedback').classList.add('hidden');
+                updateUI();
+            }
+        }
+
+        function setMode(newMode) {
+            state.mode = newMode;
+            state.practiceInput = '';
+            state.practiceSolvedStep = false;
+            document.getElementById('practiceFeedback').classList.add('hidden');
+
+            const tabDemo = document.getElementById('tabDemo');
+            const tabPractice = document.getElementById('tabPractice');
+
+            if (newMode === 'demo') {
+                tabDemo.className = 'py-2 rounded-xl text-sm font-bold transition shadow-sm bg-white text-indigo-700';
+                tabPractice.className = 'py-2 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900';
+            } else {
+                tabPractice.className = 'py-2 rounded-xl text-sm font-bold transition shadow-sm bg-white text-indigo-700';
+                tabDemo.className = 'py-2 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900';
+            }
+            updateUI();
+        }
+
+        // ==========================================
+        // 6. PRACTICE MODE VALIDATION
+        // ==========================================
+        function showFeedback(text, type) {
+            const fb = document.getElementById('practiceFeedback');
+            fb.textContent = text;
+            fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-700', 'bg-amber-100', 'text-amber-800');
+            if (type === 'success') {
+                fb.classList.add('bg-emerald-100', 'text-emerald-800');
+            } else if (type === 'error') {
+                fb.classList.add('bg-rose-100', 'text-rose-700');
+            } else {
+                fb.classList.add('bg-amber-100', 'text-amber-800');
+            }
+        }
+
+        function checkPracticeAnswer() {
+            const step = state.steps[state.currentStepIndex];
+            if (!step.practice || !state.practiceInput) return;
+
+            if (state.practiceInput === step.practice.expected) {
+                state.practiceSolvedStep = true;
+                showFeedback('✅ נכון מאוד! כל הכבוד!', 'success');
+                updateUI();
+            } else {
+                const box = document.getElementById('practiceInputBox');
+                box.classList.remove('animate-shake');
+                void box.offsetWidth; // trigger reflow
+                box.classList.add('animate-shake');
+                showFeedback('לא בדיוק, נסה שוב או לחץ על "רמז" 💡', 'error');
+                state.practiceInput = '';
+                document.getElementById('practiceInputValue').textContent = '?';
+            }
+        }
+
+        // ==========================================
+        // 7. EVENT LISTENERS
+        // ==========================================
+        document.getElementById('toggleSettingsBtn').addEventListener('click', () => {
+            document.getElementById('settingsPanel').classList.toggle('hidden');
+        });
+
+        document.getElementById('randomExerciseBtn').addEventListener('click', generateRandomExercise);
+
+        document.getElementById('applyExerciseBtn').addEventListener('click', () => {
+            const a = parseInt(document.getElementById('inputA').value, 10);
+            const b = parseInt(document.getElementById('inputB').value, 10);
+            const err = document.getElementById('settingsError');
+
+            if (isNaN(a) || isNaN(b) || a < 10 || a > 999 || b < 10 || b > 99) {
+                err.textContent = 'נא להזין מספר עליון בין 10 ל-999 ומספר תחתון בין 10 ל-99.';
+                err.classList.remove('hidden');
+                return;
+            }
+            err.classList.add('hidden');
+            loadExercise(a, b);
+            document.getElementById('settingsPanel').classList.add('hidden');
+        });
+
+        document.getElementById('tabDemo').addEventListener('click', () => setMode('demo'));
+        document.getElementById('tabPractice').addEventListener('click', () => setMode('practice'));
+
+        document.getElementById('nextBtn').addEventListener('click', goNext);
+        document.getElementById('prevBtn').addEventListener('click', goPrev);
+        document.getElementById('restartBtn').addEventListener('click', () => {
+            state.currentStepIndex = 0;
+            state.practiceInput = '';
+            state.practiceSolvedStep = false;
+            updateUI();
+        });
+
+        document.getElementById('practiceContinueBtn').addEventListener('click', goNext);
+
+        document.getElementById('hintBtn').addEventListener('click', () => {
+            const step = state.steps[state.currentStepIndex];
+            if (step.practice) {
+                showFeedback(`💡 רמז: ${step.practice.hint}`, 'hint');
+            }
+        });
+
+        // Keypad buttons
+        document.querySelectorAll('.keypad-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (state.practiceInput.length < 2) {
+                    state.practiceInput += btn.dataset.key;
+                    document.getElementById('practiceInputValue').textContent = state.practiceInput;
+                }
+            });
+        });
+
+        document.getElementById('keypadBackspace').addEventListener('click', () => {
+            state.practiceInput = state.practiceInput.slice(0, -1);
+            document.getElementById('practiceInputValue').textContent = state.practiceInput || '?';
+        });
+
+        document.getElementById('keypadSubmit').addEventListener('click', checkPracticeAnswer);
+
+        // Keyboard support for desktop users
+        document.addEventListener('keydown', (e) => {
+            if (document.activeElement.tagName === 'INPUT') return;
+            if (state.mode === 'demo') {
+                if (e.key === 'ArrowLeft' || e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    goNext();
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    goPrev();
+                }
+            } else {
+                const step = state.steps[state.currentStepIndex];
+                if (!step.practice || state.practiceSolvedStep) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        goNext();
+                    }
+                    return;
+                }
+                if (/^[0-9]$/.test(e.key) && state.practiceInput.length < 2) {
+                    state.practiceInput += e.key;
+                    document.getElementById('practiceInputValue').textContent = state.practiceInput;
+                } else if (e.key === 'Backspace') {
+                    state.practiceInput = state.practiceInput.slice(0, -1);
+                    document.getElementById('practiceInputValue').textContent = state.practiceInput || '?';
+                } else if (e.key === 'Enter') {
+                    checkPracticeAnswer();
+                }
+            }
+        });
+
+        // Initialize with default 58 × 47
+        loadExercise(58, 47);
+    </script>
+</body>
+</html>
