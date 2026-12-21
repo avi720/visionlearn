@@ -1,0 +1,29 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { HomePage } from './pages/HomePage';
+import { GradePage } from './pages/GradePage';
+import { AppViewerPage } from './pages/AppViewerPage';
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/grade/:pageId" element={<GradePage />} />
+        <Route path="/app/:appId" element={<AppViewerPage />} />
+
+        {/* Legacy static HTML redirects so previously shared links keep working */}
+        <Route path="/grade-5.html" element={<Navigate to="/grade/grade-5" replace />} />
+        <Route path="/grade-6.html" element={<Navigate to="/grade/grade-6" replace />} />
+        <Route path="/grade-7.html" element={<Navigate to="/grade/grade-7" replace />} />
+        <Route path="/grade-8.html" element={<Navigate to="/grade/grade-8" replace />} />
+        <Route path="/exam-372.html" element={<Navigate to="/grade/exam-372" replace />} />
+        <Route path="/exam-572.html" element={<Navigate to="/grade/exam-572" replace />} />
+        <Route path="/english-grade-3.html" element={<Navigate to="/grade/english-3" replace />} />
+        <Route path="/english-grade-4.html" element={<Navigate to="/grade/english-4" replace />} />
+        <Route path="/english-grade-5.html" element={<Navigate to="/grade/english-5" replace />} />
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
