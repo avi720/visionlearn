@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>דמיון משולשים – מדריך אינטראקטיבי ברור</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Clean, dyslexia-friendly Hebrew & Latin fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Heebo', 'Rubik', 'sans-serif'],
+            display: ['Rubik', 'Heebo', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FCFBF8',
+              100: '#F6F3EC',
+              200: '#ECE6DA',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Soft, calm background and readable typography */
+    body {
+      background-color: #F6F3EC;
+      color: #1E293B;
+      line-height: 1.75;
+      letter-spacing: 0.01em;
+      transition: font-size 0.2s ease;
+    }
+
+    body.large-text {
+      font-size: 1.15rem;
+      line-height: 1.9;
+      letter-spacing: 0.025em;
+    }
+
+    /* Smooth custom range sliders with big touch targets */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #2563EB;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #2563EB;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Rubik', sans-serif;
+    }
+
+    /* Gentle fade transition for tab switching */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.25s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-14">
+
+  <!-- Top Header -->
+  <header class="bg-white/90 backdrop-blur border-b border-stone-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <!-- Triangle icon -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3L2 20h20L12 3z" />
+            <path d="M12 9L6.5 18.5h11L12 9z" opacity="0.6" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-xl sm:text-2xl text-slate-900 leading-tight">דמיון משולשים – בקלות ובעיניים</h1>
+          <p class="text-sm text-slate-500">אותו צבע = אותו תפקיד • שחקי עם המשולשים וראי איך זה עובד</p>
+        </div>
+      </div>
+
+      <!-- Comfort / Readability Toggle -->
+      <button
+        id="toggleFontBtn"
+        type="button"
+        class="px-4 py-2.5 rounded-xl border border-stone-300 bg-cream-50 hover:bg-stone-100 text-slate-700 font-semibold text-sm flex items-center gap-2 transition cursor-pointer"
+        aria-pressed="false"
+      >
+        <span class="text-base font-bold">א+</span>
+        <span>הגדלת כתב</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 pt-6 space-y-6">
+
+    <!-- Quick Intuition Banner -->
+    <section class="bg-white rounded-3xl border border-stone-200 p-5 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
+            <span>💡 הרעיון הגדול</span>
+          </div>
+          <h2 class="font-display font-bold text-lg text-slate-900">מה זה בכלל "משולשים דומים"?</h2>
+          <p class="text-slate-700">
+            דמייני שעשית <strong>זום (הגדלה או הקטנה)</strong> למשולש בטלפון.
+            <span class="text-emerald-700 font-bold">הזוויות נשארות בדיוק אותו הדבר</span>,
+            וכל הצלעות גדלות או קטנות <span class="text-blue-700 font-bold">באותו יחס (פי <span class="math-ltr">k</span>)</span>.
+          </p>
+        </div>
+        <!-- Color legend pills -->
+        <div class="flex flex-wrap gap-2 shrink-0 text-xs font-bold">
+          <span class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200">צלע ראשונה</span>
+          <span class="px-3 py-1.5 rounded-xl bg-purple-50 text-purple-700 border border-purple-200">צלע שנייה</span>
+          <span class="px-3 py-1.5 rounded-xl bg-orange-50 text-orange-700 border border-orange-200">צלע שלישית</span>
+          <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">זווית שווה</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Tab Navigation -->
+    <nav class="grid grid-cols-2 lg:grid-cols-4 gap-3" role="tablist" aria-label="בחירת משפט דמיון">
+      <button
+        type="button"
+        data-tab="aa"
+        class="tab-btn p-4 rounded-2xl border-2 text-right transition cursor-pointer flex flex-col gap-1"
+      >
+        <span class="text-xs font-bold uppercase tracking-wide opacity-80">משפט 1</span>
+        <span class="font-display font-bold text-lg">ז.ז (זווית-זווית)</span>
+        <span class="text-xs opacity-80">שתי זוויות שוות</span>
+      </button>
+
+      <button
+        type="button"
+        data-tab="sas"
+        class="tab-btn p-4 rounded-2xl border-2 text-right transition cursor-pointer flex flex-col gap-1"
+      >
+        <span class="text-xs font-bold uppercase tracking-wide opacity-80">משפט 2</span>
+        <span class="font-display font-bold text-lg">צ.ז.צ</span>
+        <span class="text-xs opacity-80">2 צלעות ביחס שווה + זווית ביניהן</span>
+      </button>
+
+      <button
+        type="button"
+        data-tab="sss"
+        class="tab-btn p-4 rounded-2xl border-2 text-right transition cursor-pointer flex flex-col gap-1"
+      >
+        <span class="text-xs font-bold uppercase tracking-wide opacity-80">משפט 3</span>
+        <span class="font-display font-bold text-lg">צ.צ.צ</span>
+        <span class="text-xs opacity-80">כל 3 הצלעות באותו יחס</span>
+      </button>
+
+      <button
+        type="button"
+        data-tab="practice"
+        class="tab-btn p-4 rounded-2xl border-2 text-right transition cursor-pointer flex flex-col gap-1"
+      >
+        <span class="text-xs font-bold uppercase tracking-wide opacity-80">סיכום + אימון</span>
+        <span class="font-display font-bold text-lg">מאיפה מתחילים?</span>
+        <span class="text-xs opacity-80">3 צעדים + בדיקה עצמית</span>
+      </button>
+    </nav>
+
+    <!-- LAB VIEW (Tabs 1, 2, 3) -->
+    <section id="labSection" class="space-y-6 animate-fade">
+
+      <!-- Theorem Clear Rule Card -->
+      <div id="theoremHeaderCard" class="bg-white rounded-3xl border border-stone-200 p-5 sm:p-6 shadow-sm space-y-3">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Visual Canvas + Controls Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Interactive SVG Stage -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-stone-200 p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-bold text-slate-600">מצב המשולשים:</span>
+              <span id="statusBadge" class="px-3.5 py-1 rounded-full text-sm font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                ✓ המשולשים דומים!
+              </span>
+            </div>
+            <div class="text-xs font-semibold text-slate-500 bg-stone-100 px-3 py-1 rounded-full">
+              יחס הדמיון: <span id="kDisplayBadge" class="math-ltr font-bold text-blue-700">k = 1.4</span>
+            </div>
+          </div>
+
+          <!-- Responsive SVG Geometry Canvas -->
+          <div class="w-full rounded-2xl bg-cream-50 border border-stone-200 overflow-hidden">
+            <svg id="geoSvg" viewBox="0 0 760 370" class="w-full h-auto block select-none" role="img" aria-label="שרטוט אינטראקטיבי של שני משולשים">
+              <!-- Subtle grid pattern -->
+              <defs>
+                <pattern id="softGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                  <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#E7E2D8" stroke-width="1" />
+                </pattern>
+              </defs>
+              <rect width="760" height="370" fill="url(#softGrid)" />
+              <!-- Divider line between triangles -->
+              <line x1="390" y1="24" x2="390" y2="346" stroke="#D6CFC2" stroke-width="2" stroke-dasharray="6 6" />
+
+              <!-- Triangle labels at top -->
+              <g font-family="Rubik, Heebo, sans-serif" font-weight="700" font-size="16">
+                <rect x="510" y="14" width="130" height="30" rx="10" fill="#FFFFFF" stroke="#E2E8F0" />
+                <text x="575" y="34" text-anchor="middle" fill="#334155">משולש מקורי ABC</text>
+
+                <rect x="125" y="14" width="150" height="30" rx="10" fill="#FFFFFF" stroke="#E2E8F0" />
+                <text x="200" y="34" text-anchor="middle" fill="#2563EB">משולש שני DEF</text>
+              </g>
+
+              <!-- Dynamic Geometry Group -->
+              <g id="triOriginal"></g>
+              <g id="triSecond"></g>
+            </svg>
+          </div>
+
+          <!-- Orientation Helper Bar (Rotation + Mirror) -->
+          <div class="bg-cream-50 rounded-2xl p-4 border border-stone-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-bold text-slate-700">🔄 בדקי בעצמך: גם אם מסובבים או הופכים – הדמיון נשמר!</span>
+              <div class="flex items-center gap-2">
+                <button id="flipBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-stone-300 bg-white hover:bg-blue-50 hover:border-blue-300 text-slate-700 transition cursor-pointer">
+                  הפכי מראה ⇄
+                </button>
+                <button id="resetOrientBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-stone-300 bg-white hover:bg-stone-100 text-slate-600 transition cursor-pointer">
+                  איפוס כיוון
+                </button>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <label for="rotSlider" class="text-xs font-bold text-slate-600 whitespace-nowrap">סיבוב DEF:</label>
+              <input id="rotSlider" type="range" min="0" max="360" step="5" value="0" class="w-full" />
+              <span id="rotVal" class="math-ltr text-xs font-bold text-slate-700 w-10 text-center">0°</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right/Left Control Panel + Live Ratios -->
+        <div class="lg:col-span-5 space-y-5">
+
+          <!-- Controls Card -->
+          <div class="bg-white rounded-3xl border border-stone-200 p-5 shadow-sm space-y-4">
+            <h3 class="font-display font-bold text-base text-slate-900 flex items-center gap-2">
+              <span>🎛️</span>
+              <span>שחקי עם המספרים</span>
+            </h3>
+
+            <!-- Scale k Control (always present) -->
+            <div class="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="kSlider" class="text-sm font-bold text-blue-900">זום – יחס הדמיון (<span class="math-ltr">k</span>)</label>
+                <span id="kSliderVal" class="math-ltr text-sm font-extrabold text-blue-700 bg-white px-2.5 py-0.5 rounded-lg border border-blue-200">×1.4</span>
+              </div>
+              <input id="kSlider" type="range" min="0.7" max="1.6" step="0.1" value="1.4" class="w-full" />
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <button type="button" data-k="0.8" class="k-preset px-2.5 py-1 rounded-lg text-xs font-bold bg-white border border-blue-200 text-blue-800 hover:bg-blue-100 cursor-pointer">הקטנה ×0.8</button>
+                <button type="button" data-k="1" class="k-preset px-2.5 py-1 rounded-lg text-xs font-bold bg-white border border-blue-200 text-blue-800 hover:bg-blue-100 cursor-pointer">זהה ×1</button>
+                <button type="button" data-k="1.5" class="k-preset px-2.5 py-1 rounded-lg text-xs font-bold bg-white border border-blue-200 text-blue-800 hover:bg-blue-100 cursor-pointer">הגדלה ×1.5</button>
+              </div>
+            </div>
+
+            <!-- Theorem-specific Sliders Container -->
+            <div id="theoremControls" class="space-y-3">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Break Similarity Experiment Button -->
+            <div class="pt-2 border-t border-stone-200">
+              <button id="breakBtn" type="button" class="w-full py-3 px-4 rounded-2xl font-bold text-sm border-2 transition cursor-pointer flex items-center justify-center gap-2">
+                <!-- Populated dynamically -->
+              </button>
+              <p id="breakNote" class="text-xs text-slate-600 mt-2 hidden"></p>
+            </div>
+          </div>
+
+          <!-- Live Calculation / Ratio Cards -->
+          <div class="bg-white rounded-3xl border border-stone-200 p-5 shadow-sm space-y-3">
+            <h3 class="font-display font-bold text-base text-slate-900 flex items-center gap-2">
+              <span>🔍</span>
+              <span>מה רואים במספרים?</span>
+            </h3>
+            <div id="liveCheckCards" class="space-y-2.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Live "How to write the Proof" Box -->
+      <div class="bg-white rounded-3xl border border-stone-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
+            <span>✍️</span>
+            <span>ככה כותבים את ההוכחה במחברת (טענה ונימוק)</span>
+          </h3>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 text-slate-600">מתעדכן אוטומטית לפי השרטוט</span>
+        </div>
+
+        <div id="liveProofTable" class="overflow-x-auto">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TAB 4: STARTER GUIDE + INTERACTIVE MICRO-QUIZ -->
+    <section id="practiceSection" class="hidden space-y-6 animate-fade">
+
+      <!-- Anti-Blank-Page 3-Step Recipe -->
+      <div class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm space-y-5">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold mb-2">מתכון קבוע נגד "דף ריק"</span>
+          <h2 class="font-display font-bold text-2xl text-slate-900">מאיפה מתחילים כשרואים תרגיל דמיון?</h2>
+          <p class="text-slate-600">לא צריך לנחש! פשוט עוברים על 3 השלבים האלה לפי הסדר:</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-display font-bold flex items-center justify-center">1</div>
+            <h3 class="font-display font-bold text-lg text-emerald-950">בודקים קודם זוויות</h3>
+            <p class="text-sm text-slate-700">
+              האם יש <strong>2 זוויות שוות</strong>? (כולל זווית משותפת או זוויות קודקודיות).
+              <br />
+              <span class="font-bold text-emerald-800">אם כן → סיימת! משפט ז.ז.</span>
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-purple-50/70 border border-purple-200 space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-purple-600 text-white font-display font-bold flex items-center justify-center">2</div>
+            <h3 class="font-display font-bold text-lg text-purple-950">יש זווית אחת + 2 צלעות?</h3>
+            <p class="text-sm text-slate-700">
+              בודקים שהזווית נמצאת <strong>בדיוק בין שתי הצלעות</strong>, ומחלקים צלע גדולה בקטנה.
+              <br />
+              <span class="font-bold text-purple-800">אותו יחס → משפט צ.ז.צ.</span>
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-orange-50/70 border border-orange-200 space-y-2">
+            <div class="w-9 h-9 rounded-xl bg-orange-600 text-white font-display font-bold flex items-center justify-center">3</div>
+            <h3 class="font-display font-bold text-lg text-orange-950">יש רק צלעות (בלי זוויות)?</h3>
+            <p class="text-sm text-slate-700">
+              מסדרים את 3 הצלעות בכל משולש <strong>מהקטנה לגדולה</strong> ובודקים את 3 היחסים.
+              <br />
+              <span class="font-bold text-orange-800">כולם שווים → משפט צ.צ.צ.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Interactive Visual Mini-Challenges -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display font-bold text-xl text-slate-900">בדיקה עצמית קצרה 🎯</h2>
+            <p class="text-sm text-slate-600">הסתכלי על השרטוט ובחרי לפי איזה משפט המשולשים דומים.</p>
+          </div>
+          <div id="quizScoreBadge" class="px-4 py-1.5 rounded-full bg-white border border-stone-200 text-sm font-bold text-slate-700 shadow-sm">
+            נכונות: 0 מתוך 3
+          </div>
+        </div>
+
+        <div id="quizContainer" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & CONSTANTS
+    // =========================================================================
+    const COLORS = {
+      side1: { stroke: '#2563EB', bg: '#EFF6FF', border: '#93C5FD', text: '#1D4ED8', name: 'כחולה' }, // AB / DE
+      side2: { stroke: '#7C3AED', bg: '#F5F3FF', border: '#C4B5FD', text: '#6D28D9', name: 'סגולה' }, // AC / DF
+      side3: { stroke: '#EA580C', bg: '#FFF7ED', border: '#FDBA74', text: '#C2410C', name: 'כתומה' }, // BC / EF
+      angA:  { stroke: '#059669', fill: 'rgba(16, 185, 129, 0.22)', text: '#047857' },
+      angB:  { stroke: '#DB2777', fill: 'rgba(219, 39, 119, 0.20)', text: '#BE185D' },
+      angC:  { stroke: '#D97706', fill: 'rgba(217, 119, 6, 0.18)',  text: '#B45309' },
+      muted: { stroke: '#94A3B8', bg: '#F8FAFC', border: '#CBD5E1', text: '#64748B' }
+    };
+
+    const state = {
+      activeTab: 'aa', // 'aa' | 'sas' | 'sss' | 'practice'
+      k: 1.4,
+      rotation: 0,
+      flipped: false,
+      broken: false,
+
+      // AA parameters (degrees)
+      aaAlpha: 55,
+      aaBeta: 65,
+
+      // SAS parameters
+      sasSide1: 4,    // AB
+      sasSide2: 6,    // AC
+      sasAngle: 55,   // Angle A
+
+      // SSS parameters
+      sssSide1: 4,    // AB
+      sssSide2: 5,    // AC
+      sssSide3: 6,    // BC
+
+      // Quiz progress
+      quizAnswered: {}
+    };
+
+    // =========================================================================
+    // 2. MATH & GEOMETRY HELPERS
+    // =========================================================================
+    function degToRad(deg) {
+      return (deg * Math.PI) / 180;
+    }
+
+    function radToDeg(rad) {
+      return (rad * 180) / Math.PI;
+    }
+
+    function fmtNum(n) {
+      const rounded = Math.round(n * 100) / 100;
+      return Number.isInteger(rounded) ? String(rounded) : String(Number(rounded.toFixed(1)));
+    }
+
+    /**
+     * Build triangle vertices in local coordinates from 3 side lengths (c=AB, b=AC, a=BC).
+     * A at origin, B along +x, C above (-y in SVG).
+     */
+    function buildFromSides(c, b, a) {
+      const cosA = Math.max(-0.99, Math.min(0.99, (b * b + c * c - a * a) / (2 * b * c)));
+      const angA = Math.acos(cosA);
+      const cosB = Math.max(-0.99, Math.min(0.99, (a * a + c * c - b * b) / (2 * a * c)));
+      const angB = Math.acos(cosB);
+      const angC = Math.PI - angA - angB;
+
+      const A = { x: 0, y: 0 };
+      const B = { x: c, y: 0 };
+      const C = { x: b * Math.cos(angA), y: -b * Math.sin(angA) };
+
+      return {
+        pts: { A, B, C },
+        sides: { AB: c, AC: b, BC: a },
+        angles: {
+          A: radToDeg(angA),
+          B: radToDeg(angB),
+          C: radToDeg(angC)
+        }
+      };
+    }
+
+    /**
+     * Build triangle from two angles (alpha=A, beta=B) and a fixed base length c=AB.
+     */
+    function buildFromAngles(alphaDeg, betaDeg, baseLen = 5) {
+      const gammaDeg = 180 - alphaDeg - betaDeg;
+      const aRad = degToRad(alphaDeg);
+      const bRad = degToRad(betaDeg);
+      const gRad = degToRad(gammaDeg);
+
+      const c = baseLen;
+      const b = (c * Math.sin(bRad)) / Math.sin(gRad); // AC
+      const a = (c * Math.sin(aRad)) / Math.sin(gRad); // BC
+      return buildFromSides(c, b, a);
+    }
+
+    /**
+     * Build triangle from two sides (c=AB, b=AC) and included angle A (deg).
+     */
+    function buildFromSAS(c, b, angleADeg) {
+      const aRad = degToRad(angleADeg);
+      const a = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(aRad));
+      return buildFromSides(c, b, a);
+    }
+
+    /**
+     * Transform triangle points: center at centroid, scale by pxScale,
+     * optionally flip horizontally, rotate by rotDeg, and translate to (cx, cy).
+     */
+    function transformTriangle(pts, pxScale, cx, cy, rotDeg = 0, flipped = false) {
+      const centroid = {
+        x: (pts.A.x + pts.B.x + pts.C.x) / 3,
+        y: (pts.A.y + pts.B.y + pts.C.y) / 3
+      };
+      const rad = degToRad(rotDeg);
+      const cosR = Math.cos(rad);
+      const sinR = Math.sin(rad);
+
+      const out = {};
+      for (const key of ['A', 'B', 'C']) {
+        let dx = (pts[key].x - centroid.x) * pxScale;
+        let dy = (pts[key].y - centroid.y) * pxScale;
+        if (flipped) dx = -dx;
+        const rx = dx * cosR - dy * sinR;
+        const ry = dx * sinR + dy * cosR;
+        out[key] = { x: cx + rx, y: cy + ry };
+      }
+      return out;
+    }
+
+    /**
+     * Compute maximum vertex radius from centroid so we can keep triangles cleanly inside the canvas.
+     */
+    function getMaxRadius(pts) {
+      const gx = (pts.A.x + pts.B.x + pts.C.x) / 3;
+      const gy = (pts.A.y + pts.B.y + pts.C.y) / 3;
+      let maxR = 0.001;
+      for (const k of ['A', 'B', 'C']) {
+        const d = Math.hypot(pts[k].x - gx, pts[k].y - gy);
+        if (d > maxR) maxR = d;
+      }
+      return maxR;
+    }
+
+    /**
+     * Build SVG path for an interior angle wedge & arc at vertex P between Q and R.
+     */
+    function createAngleArcSVG(P, Q, R, radius, colorObj, labelText, arcCount = 1, showLabel = true) {
+      const v1 = { x: Q.x - P.x, y: Q.y - P.y };
+      const v2 = { x: R.x - P.x, y: R.y - P.y };
+      const len1 = Math.hypot(v1.x, v1.y) || 1;
+      const len2 = Math.hypot(v2.x, v2.y) || 1;
+      const u1 = { x: v1.x / len1, y: v1.y / len1 };
+      const u2 = { x: v2.x / len2, y: v2.y / len2 };
+
+      const ang1 = Math.atan2(u1.y, u1.x);
+      const ang2 = Math.atan2(u2.y, u2.x);
+      // Shortest signed angle difference from ang1 to ang2
+      let diff = ((ang2 - ang1 + 3 * Math.PI) % (2 * Math.PI)) - Math.PI;
+      const sweep = diff >= 0 ? 1 : 0;
+
+      // Adapt radius to avoid overflowing very small triangles
+      const safeR = Math.min(radius, len1 * 0.34, len2 * 0.34);
+
+      const p1 = { x: P.x + u1.x * safeR, y: P.y + u1.y * safeR };
+      const p2 = { x: P.x + u2.x * safeR, y: P.y + u2.y * safeR };
+
+      let svg = '';
+      // Filled wedge
+      svg += `<path d="M ${P.x.toFixed(1)} ${P.y.toFixed(1)} L ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} A ${safeR.toFixed(1)} ${safeR.toFixed(1)} 0 0 ${sweep} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)} Z" fill="${colorObj.fill}" />`;
+
+      // 1 or 2 crisp arcs
+      for (let i = 0; i < arcCount; i++) {
+        const r = Math.max(8, safeR - i * 4.5);
+        const a1 = { x: P.x + u1.x * r, y: P.y + u1.y * r };
+        const a2 = { x: P.x + u2.x * r, y: P.y + u2.y * r };
+        svg += `<path d="M ${a1.x.toFixed(1)} ${a1.y.toFixed(1)} A ${r.toFixed(1)} ${r.toFixed(1)} 0 0 ${sweep} ${a2.x.toFixed(1)} ${a2.y.toFixed(1)}" fill="none" stroke="${colorObj.stroke}" stroke-width="2.4" stroke-linecap="round" />`;
+      }
+
+      if (showLabel && labelText) {
+        // Angle bisector vector
+        let bx = u1.x + u2.x;
+        let by = u1.y + u2.y;
+        const bLen = Math.hypot(bx, by) || 1;
+        bx /= bLen;
+        by /= bLen;
+        const labelDist = safeR + 16;
+        const lx = P.x + bx * labelDist;
+        const ly = P.y + by * labelDist;
+
+        svg += `
+          <g>
+            <rect x="${(lx - 18).toFixed(1)}" y="${(ly - 10).toFixed(1)}" width="36" height="20" rx="6" fill="rgba(255,255,255,0.9)" stroke="${colorObj.stroke}" stroke-width="1" />
+            <text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-family="Rubik, sans-serif" font-size="11.5" font-weight="700" fill="${colorObj.text}">${labelText}</text>
+          </g>
+        `;
+      }
+      return svg;
+    }
+
+    /**
+     * Render a full labeled triangle into an SVG group string.
+     */
+    function renderTriangleSVG(screenPts, vertexNames, sidesData, anglesData, options) {
+      const { A, B, C } = screenPts;
+      const G = { x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 };
+      let html = '';
+
+      // Subtle triangle fill
+      html += `<polygon points="${A.x.toFixed(1)},${A.y.toFixed(1)} ${B.x.toFixed(1)},${B.y.toFixed(1)} ${C.x.toFixed(1)},${C.y.toFixed(1)}" fill="rgba(255,255,255,0.78)" />`;
+
+      // Angle arcs (drawn before edges so edges stay crisp)
+      if (options.showAngA) {
+        html += createAngleArcSVG(A, B, C, 28, options.angAColor || COLORS.angA, `${Math.round(anglesData.A)}°`, 1, true);
+      }
+      if (options.showAngB) {
+        html += createAngleArcSVG(B, A, C, 28, options.angBColor || COLORS.angB, `${Math.round(anglesData.B)}°`, 2, true);
+      }
+      if (options.showAngC) {
+        html += createAngleArcSVG(C, A, B, 26, options.angCColor || COLORS.angC, `${Math.round(anglesData.C)}°`, 1, true);
+      }
+
+      // Edges definition
+      const edges = [
+        { p1: A, p2: B, len: sidesData.AB, active: options.highlightSide1, color: options.side1Color || COLORS.side1, showLen: options.showLen1 },
+        { p1: A, p2: C, len: sidesData.AC, active: options.highlightSide2, color: options.side2Color || COLORS.side2, showLen: options.showLen2 },
+        { p1: B, p2: C, len: sidesData.BC, active: options.highlightSide3, color: options.side3Color || COLORS.side3, showLen: options.showLen3 },
+      ];
+
+      edges.forEach((e) => {
+        const strokeColor = e.active ? e.color.stroke : '#94A3B8';
+        const strokeWidth = e.active ? 4.2 : 2.5;
+        html += `<line x1="${e.p1.x.toFixed(1)}" y1="${e.p1.y.toFixed(1)}" x2="${e.p2.x.toFixed(1)}" y2="${e.p2.y.toFixed(1)}" stroke="${strokeColor}" stroke-width="${strokeWidth}" stroke-linecap="round" />`;
+
+        if (e.showLen) {
+          const mx = (e.p1.x + e.p2.x) / 2;
+          const my = (e.p1.y + e.p2.y) / 2;
+          const dx = e.p2.x - e.p1.x;
+          const dy = e.p2.y - e.p1.y;
+          const elen = Math.hypot(dx, dy) || 1;
+          // Perpendicular normal pointing away from centroid G
+          let nx = -dy / elen;
+          let ny = dx / elen;
+          if (nx * (mx - G.x) + ny * (my - G.y) < 0) {
+            nx = -nx;
+            ny = -ny;
+          }
+          const lx = mx + nx * 21;
+          const ly = my + ny * 21;
+          const txt = fmtNum(e.len);
+          const pillW = txt.length > 3 ? 42 : 34;
+
+          html += `
+            <g>
+              <rect x="${(lx - pillW / 2).toFixed(1)}" y="${(ly - 11).toFixed(1)}" width="${pillW}" height="22" rx="8" fill="${e.color.bg}" stroke="${e.color.border}" stroke-width="1.5" />
+              <text x="${lx.toFixed(1)}" y="${(ly + 4.5).toFixed(1)}" text-anchor="middle" font-family="Rubik, sans-serif" font-size="12.5" font-weight="700" fill="${e.color.text}">${txt}</text>
+            </g>
+          `;
+        }
+      });
+
+      // Vertex dots + outward vertex letters
+      const verts = [
+        { p: A, name: vertexNames[0] },
+        { p: B, name: vertexNames[1] },
+        { p: C, name: vertexNames[2] }
+      ];
+      verts.forEach((v) => {
+        const vx = v.p.x - G.x;
+        const vy = v.p.y - G.y;
+        const vLen = Math.hypot(vx, vy) || 1;
+        const tx = v.p.x + (vx / vLen) * 20;
+        const ty = v.p.y + (vy / vLen) * 20;
+
+        html += `<circle cx="${v.p.x.toFixed(1)}" cy="${v.p.y.toFixed(1)}" r="4.5" fill="#1E293B" stroke="#FFFFFF" stroke-width="2" />`;
+        html += `<text x="${tx.toFixed(1)}" y="${(ty + 5).toFixed(1)}" text-anchor="middle" font-family="Rubik, sans-serif" font-size="15" font-weight="800" fill="#0F172A">${v.name}</text>`;
+      });
+
+      return html;
+    }
+
+    // =========================================================================
+    // 3. RENDER ACTIVE TAB CONTENT
+    // =========================================================================
+    function updateTabButtons() {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const isActive = btn.dataset.tab === state.activeTab;
+        if (isActive) {
+          btn.className = 'tab-btn p-4 rounded-2xl border-2 border-blue-600 bg-blue-600 text-white text-right shadow-md transition cursor-pointer flex flex-col gap-1';
+        } else {
+          btn.className = 'tab-btn p-4 rounded-2xl border-2 border-stone-200 bg-white hover:border-blue-300 hover:bg-blue-50/40 text-slate-800 text-right transition cursor-pointer flex flex-col gap-1';
+        }
+      });
+
+      const labSection = document.getElementById('labSection');
+      const practiceSection = document.getElementById('practiceSection');
+      if (state.activeTab === 'practice') {
+        labSection.classList.add('hidden');
+        practiceSection.classList.remove('hidden');
+        renderQuiz();
+      } else {
+        practiceSection.classList.add('hidden');
+        labSection.classList.remove('hidden');
+        renderTheoremHeader();
+        renderTheoremControls();
+        renderLabVisualization();
+      }
+    }
+
+    function renderTheoremHeader() {
+      const container = document.getElementById('theoremHeaderCard');
+      if (state.activeTab === 'aa') {
+        container.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">המשפט הכי נפוץ במבחנים</span>
+            <span class="px-3 py-1 rounded-full bg-stone-100 text-slate-600 text-xs font-bold">לא צריך לדעת שום צלע!</span>
+          </div>
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-900">משפט 1: ז.ז (זווית – זווית)</h2>
+          <p class="text-slate-700">
+            אם <strong>שתי זוויות</strong> במשולש אחד שוות ל<strong>שתי זוויות</strong> במשולש השני — המשולשים דומים!
+            <br />
+            <span class="text-sm text-slate-500">(למה מספיקות רק שתיים? כי סכום הזוויות במשולש הוא תמיד <span class="math-ltr">180°</span>, אז הזווית השלישית שווה אוטומטית!)</span>
+          </p>
+        `;
+      } else if (state.activeTab === 'sas') {
+        container.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold">שימי לב למיקום הזווית!</span>
+          </div>
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-900">משפט 2: צ.ז.צ (צלע – זווית – צלע)</h2>
+          <p class="text-slate-700">
+            אם <strong>שני זוגות של צלעות</strong> נמצאים באותו יחס (<span class="text-blue-700 font-bold">כחול</span> ו<span class="text-purple-700 font-bold">סגול</span>),
+            ו<strong>הזווית שנמצאת בדיוק ביניהן</strong> (<span class="text-emerald-700 font-bold">ירוקה</span>) שווה בשני המשולשים — המשולשים דומים!
+          </p>
+        `;
+      } else if (state.activeTab === 'sss') {
+        container.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold">בלי שום זווית נתונה</span>
+          </div>
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-900">משפט 3: צ.צ.צ (צלע – צלע – צלע)</h2>
+          <p class="text-slate-700">
+            אם <strong>כל שלוש הצלעות</strong> במשולש אחד גדולות/קטנות בדיוק באותו יחס (<span class="math-ltr font-bold">k</span>) משלוש הצלעות במשולש השני — המשולשים דומים!
+            <br />
+            <span class="text-sm text-slate-500">טיפ זהב: תמיד מסדרים את הצלעות בכל משולש מהקטנה לגדולה כדי לא להתבלבל.</span>
+          </p>
+        `;
+      }
+    }
+
+    function renderTheoremControls() {
+      const box = document.getElementById('theoremControls');
+      const breakBtn = document.getElementById('breakBtn');
+      const breakNote = document.getElementById('breakNote');
+
+      if (state.activeTab === 'aa') {
+        box.innerHTML = `
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-sm font-bold">
+              <label for="aaAlphaSlider" class="text-emerald-700">זווית ירוקה (<span class="math-ltr">∠A = ∠D</span>)</label>
+              <span id="aaAlphaVal" class="math-ltr text-emerald-800">${state.aaAlpha}°</span>
+            </div>
+            <input id="aaAlphaSlider" type="range" min="35" max="80" step="5" value="${state.aaAlpha}" class="w-full" />
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-sm font-bold">
+              <label for="aaBetaSlider" class="text-pink-700">זווית ורודה (<span class="math-ltr">∠B = ∠E</span>)</label>
+              <span id="aaBetaVal" class="math-ltr text-pink-800">${state.aaBeta}°</span>
+            </div>
+            <input id="aaBetaSlider" type="range" min="35" max="80" step="5" value="${state.aaBeta}" class="w-full" />
+          </div>
+        `;
+        document.getElementById('aaAlphaSlider').addEventListener('input', (e) => {
+          state.aaAlpha = Number(e.target.value);
+          document.getElementById('aaAlphaVal').textContent = state.aaAlpha + '°';
+          renderLabVisualization();
+        });
+        document.getElementById('aaBetaSlider').addEventListener('input', (e) => {
+          state.aaBeta = Number(e.target.value);
+          document.getElementById('aaBetaVal').textContent = state.aaBeta + '°';
+          renderLabVisualization();
+        });
+
+        updateBreakButtonUI(
+          'נסי לשנות זווית אחת ב-DEF (מה קורה?)',
+          'החזירי את הזוויות להיות שוות ✓',
+          'שימי לב: ברגע שזווית אחת כבר לא שווה, הצורה של המשולש משתנה והם כבר לא דומים!'
+        );
+      } else if (state.activeTab === 'sas') {
+        box.innerHTML = `
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-sm font-bold">
+              <label for="sasSide1Slider" class="text-blue-700">צלע כחולה (<span class="math-ltr">AB</span>)</label>
+              <span id="sasSide1Val" class="math-ltr text-blue-800">${state.sasSide1}</span>
+            </div>
+            <input id="sasSide1Slider" type="range" min="3" max="8" step="1" value="${state.sasSide1}" class="w-full" />
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-sm font-bold">
+              <label for="sasSide2Slider" class="text-purple-700">צלע סגולה (<span class="math-ltr">AC</span>)</label>
+              <span id="sasSide2Val" class="math-ltr text-purple-800">${state.sasSide2}</span>
+            </div>
+            <input id="sasSide2Slider" type="range" min="3" max="8" step="1" value="${state.sasSide2}" class="w-full" />
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-sm font-bold">
+              <label for="sasAngleSlider" class="text-emerald-700">הזווית שביניהן (<span class="math-ltr">∠A</span>)</label>
+              <span id="sasAngleVal" class="math-ltr text-emerald-800">${state.sasAngle}°</span>
+            </div>
+            <input id="sasAngleSlider" type="range" min="35" max="115" step="5" value="${state.sasAngle}" class="w-full" />
+          </div>
+        `;
+        document.getElementById('sasSide1Slider').addEventListener('input', (e) => {
+          state.sasSide1 = Number(e.target.value);
+          document.getElementById('sasSide1Val').textContent = state.sasSide1;
+          renderLabVisualization();
+        });
+        document.getElementById('sasSide2Slider').addEventListener('input', (e) => {
+          state.sasSide2 = Number(e.target.value);
+          document.getElementById('sasSide2Val').textContent = state.sasSide2;
+          renderLabVisualization();
+        });
+        document.getElementById('sasAngleSlider').addEventListener('input', (e) => {
+          state.sasAngle = Number(e.target.value);
+          document.getElementById('sasAngleVal').textContent = state.sasAngle + '°';
+          renderLabVisualization();
+        });
+
+        updateBreakButtonUI(
+          'בדקי מה קורה אם היחס של הצלע הסגולה שונה',
+          'החזירי את שני היחסים להיות שווים ✓',
+          'רואה? הזווית הירוקה עדיין שווה, אבל הצלע הסגולה לא גדלה באותו יחס — לכן המשולשים לא דומים!'
+        );
+      } else if (state.activeTab === 'sss') {
+        box.innerHTML = `
+          <div class="flex flex-wrap gap-1.5 pb-1">
+            <span class="text-xs font-bold text-slate-500 self-center">דוגמאות נוחות:</span>
+            <button type="button" data-sss="3,4,5" class="sss-preset px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-100 hover:bg-orange-100 text-slate-700 cursor-pointer">3, 4, 5</button>
+            <button type="button" data-sss="4,5,6" class="sss-preset px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-100 hover:bg-orange-100 text-slate-700 cursor-pointer">4, 5, 6</button>
+            <button type="button" data-sss="4,6,8" class="sss-preset px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-100 hover:bg-orange-100 text-slate-700 cursor-pointer">4, 6, 8</button>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-sm font-bold">
+              <label for="sss1" class="text-blue-700">צלע כחולה (<span class="math-ltr">AB</span>)</label>
+              <span id="sss1Val" class="math-ltr text-blue-800">${state.sssSide1}</span>
+            </div>
+            <input id="sss1" type="range" min="3" max="8" step="1" value="${state.sssSide1}" class="w-full" />
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-sm font-bold">
+              <label for="sss2" class="text-purple-700">צלע סגולה (<span class="math-ltr">AC</span>)</label>
+              <span id="sss2Val" class="math-ltr text-purple-800">${state.sssSide2}</span>
+            </div>
+            <input id="sss2" type="range" min="3" max="8" step="1" value="${state.sssSide2}" class="w-full" />
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-sm font-bold">
+              <label for="sss3" class="text-orange-700">צלע כתומה (<span class="math-ltr">BC</span>)</label>
+              <span id="sss3Val" class="math-ltr text-orange-800">${state.sssSide3}</span>
+            </div>
+            <input id="sss3" type="range" min="3" max="9" step="1" value="${state.sssSide3}" class="w-full" />
+          </div>
+        `;
+
+        const clampTriangle = (changedKey, newVal) => {
+          let s1 = state.sssSide1, s2 = state.sssSide2, s3 = state.sssSide3;
+          if (changedKey === 1) s1 = newVal;
+          if (changedKey === 2) s2 = newVal;
+          if (changedKey === 3) s3 = newVal;
+          // Ensure strict triangle inequality so triangle never collapses
+          if (s1 + s2 <= s3 + 0.5) s3 = Math.max(3, s1 + s2 - 1);
+          if (s1 + s3 <= s2 + 0.5) s2 = Math.max(3, s1 + s3 - 1);
+          if (s2 + s3 <= s1 + 0.5) s1 = Math.max(3, s2 + s3 - 1);
+          state.sssSide1 = s1;
+          state.sssSide2 = s2;
+          state.sssSide3 = s3;
+          document.getElementById('sss1').value = s1;
+          document.getElementById('sss2').value = s2;
+          document.getElementById('sss3').value = s3;
+          document.getElementById('sss1Val').textContent = s1;
+          document.getElementById('sss2Val').textContent = s2;
+          document.getElementById('sss3Val').textContent = s3;
+          renderLabVisualization();
+        };
+
+        document.getElementById('sss1').addEventListener('input', (e) => clampTriangle(1, Number(e.target.value)));
+        document.getElementById('sss2').addEventListener('input', (e) => clampTriangle(2, Number(e.target.value)));
+        document.getElementById('sss3').addEventListener('input', (e) => clampTriangle(3, Number(e.target.value)));
+
+        document.querySelectorAll('.sss-preset').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const [a, b, c] = btn.dataset.sss.split(',').map(Number);
+            state.sssSide1 = a;
+            state.sssSide2 = b;
+            state.sssSide3 = c;
+            document.getElementById('sss1').value = a;
+            document.getElementById('sss2').value = b;
+            document.getElementById('sss3').value = c;
+            document.getElementById('sss1Val').textContent = a;
+            document.getElementById('sss2Val').textContent = b;
+            document.getElementById('sss3Val').textContent = c;
+            renderLabVisualization();
+          });
+        });
+
+        updateBreakButtonUI(
+          'בדקי מה קורה אם רק הצלע הכתומה לא באותו יחס',
+          'החזירי את כל 3 היחסים להיות שווים ✓',
+          'אפילו ש-2 צלעות באותו יחס, הצלע השלישית שינתה את כל הזוויות — לכן חייבים לבדוק את כל 3 הצלעות!'
+        );
+      }
+
+      function updateBreakButtonUI(normalLabel, brokenLabel, noteText) {
+        if (state.broken) {
+          breakBtn.className = 'w-full py-3 px-4 rounded-2xl font-bold text-sm border-2 border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer flex items-center justify-center gap-2';
+          breakBtn.textContent = brokenLabel;
+          breakNote.textContent = noteText;
+          breakNote.classList.remove('hidden');
+        } else {
+          breakBtn.className = 'w-full py-3 px-4 rounded-2xl font-bold text-sm border-2 border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 transition cursor-pointer flex items-center justify-center gap-2';
+          breakBtn.textContent = '🧪 ' + normalLabel;
+          breakNote.classList.add('hidden');
+        }
+      }
+    }
+
+    /**
+     * Core visualization renderer: computes both triangles, updates SVG, live checks, and live proof table.
+     */
+    function renderLabVisualization() {
+      const k = state.k;
+      document.getElementById('kDisplayBadge').textContent = state.broken ? 'לא אחיד!' : `k = ${fmtNum(k)}`;
+      document.getElementById('kSliderVal').textContent = `×${fmtNum(k)}`;
+
+      let tri1, tri2;
+      let opts1 = {}, opts2 = {};
+
+      if (state.activeTab === 'aa') {
+        tri1 = buildFromAngles(state.aaAlpha, state.aaBeta, 5);
+        const beta2 = state.broken ? Math.min(85, state.aaBeta + 18) : state.aaBeta;
+        tri2 = buildFromAngles(state.aaAlpha, beta2, 5 * k);
+
+        opts1 = { showAngA: true, showAngB: true, showAngC: true, highlightSide1: false, highlightSide2: false, highlightSide3: false };
+        opts2 = {
+          showAngA: true,
+          showAngB: true,
+          showAngC: true,
+          angBColor: state.broken ? { stroke: '#DC2626', fill: 'rgba(220,38,38,0.2)', text: '#B91C1C' } : COLORS.angB
+        };
+      } else if (state.activeTab === 'sas') {
+        tri1 = buildFromSAS(state.sasSide1, state.sasSide2, state.sasAngle);
+        const side2Mult = state.broken ? k + 0.45 : k;
+        tri2 = buildFromSAS(state.sasSide1 * k, state.sasSide2 * side2Mult, state.sasAngle);
+
+        opts1 = {
+          showAngA: true,
+          highlightSide1: true, showLen1: true,
+          highlightSide2: true, showLen2: true,
+          highlightSide3: false, showLen3: false
+        };
+        opts2 = {
+          showAngA: true,
+          highlightSide1: true, showLen1: true,
+          highlightSide2: true, showLen2: true,
+          side2Color: state.broken ? { stroke: '#DC2626', bg: '#FEF2F2', border: '#FCA5A5', text: '#B91C1C' } : COLORS.side2,
+          highlightSide3: false, showLen3: false
+        };
+      } else {
+        tri1 = buildFromSides(state.sssSide1, state.sssSide2, state.sssSide3);
+        let d1 = state.sssSide1 * k;
+        let d2 = state.sssSide2 * k;
+        let d3 = state.sssSide3 * k;
+        if (state.broken) {
+          // Safely alter 3rd side without violating triangle inequality
+          const maxSafe = (d1 + d2) * 0.88;
+          const minSafe = Math.abs(d1 - d2) * 1.25 + 0.5;
+          d3 = d3 * 1.32 <= maxSafe ? d3 * 1.32 : Math.max(minSafe, d3 * 0.72);
+        }
+        tri2 = buildFromSides(d1, d2, d3);
+
+        opts1 = {
+          highlightSide1: true, showLen1: true,
+          highlightSide2: true, showLen2: true,
+          highlightSide3: true, showLen3: true,
+          showAngA: false, showAngB: false, showAngC: false
+        };
+        opts2 = {
+          highlightSide1: true, showLen1: true,
+          highlightSide2: true, showLen2: true,
+          highlightSide3: true, showLen3: true,
+          side3Color: state.broken ? { stroke: '#DC2626', bg: '#FEF2F2', border: '#FCA5A5', text: '#B91C1C' } : COLORS.side3,
+          showAngA: false, showAngB: false, showAngC: false
+        };
+      }
+
+      // Unified pixel scale based on original triangle so k visually scales DEF cleanly!
+      const r1 = getMaxRadius(tri1.pts);
+      const r2 = getMaxRadius(tri2.pts);
+      // Cap original triangle radius to 78px, and ensure DEF never exceeds 124px radius
+      const pxScale = Math.min(78 / r1, 124 / r2);
+
+      const screen1 = transformTriangle(tri1.pts, pxScale, 575, 200, 0, false);
+      const screen2 = transformTriangle(tri2.pts, pxScale, 200, 200, state.rotation, state.flipped);
+
+      document.getElementById('triOriginal').innerHTML = renderTriangleSVG(
+        screen1, ['A', 'B', 'C'], tri1.sides, tri1.angles, opts1
+      );
+      document.getElementById('triSecond').innerHTML = renderTriangleSVG(
+        screen2, ['D', 'E', 'F'], tri2.sides, tri2.angles, opts2
+      );
+
+      // Update similarity status badge
+      const statusBadge = document.getElementById('statusBadge');
+      if (state.broken) {
+        statusBadge.className = 'px-3.5 py-1 rounded-full text-sm font-bold bg-red-100 text-red-800 border border-red-200';
+        statusBadge.textContent = '✗ המשולשים לא דומים!';
+      } else {
+        statusBadge.className = 'px-3.5 py-1 rounded-full text-sm font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
+        statusBadge.textContent = '✓ המשולשים דומים!';
+      }
+
+      renderLiveChecksAndProof(tri1, tri2);
+    }
+
+    function renderLiveChecksAndProof(tri1, tri2) {
+      const checksEl = document.getElementById('liveCheckCards');
+      const proofEl = document.getElementById('liveProofTable');
+
+      if (state.activeTab === 'aa') {
+        const a1 = Math.round(tri1.angles.A), a2 = Math.round(tri2.angles.A);
+        const b1 = Math.round(tri1.angles.B), b2 = Math.round(tri2.angles.B);
+        const c1 = Math.round(tri1.angles.C), c2 = Math.round(tri2.angles.C);
+        const bMatch = b1 === b2;
+
+        checksEl.innerHTML = `
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
+            <span class="font-bold text-emerald-900 text-sm">זווית ראשונה (ירוקה):</span>
+            <span class="math-ltr font-bold text-emerald-800">∠A = ${a1}° = ∠D</span>
+          </div>
+          <div class="p-3 rounded-2xl ${bMatch ? 'bg-pink-50 border-pink-200' : 'bg-red-50 border-red-300'} border flex items-center justify-between">
+            <span class="font-bold ${bMatch ? 'text-pink-900' : 'text-red-900'} text-sm">זווית שנייה (ורודה):</span>
+            <span class="math-ltr font-bold ${bMatch ? 'text-pink-800' : 'text-red-700'}">∠B = ${b1}° ${bMatch ? '=' : '≠'} ${b2}° = ∠E</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200 flex items-center justify-between text-sm">
+            <span class="font-semibold text-amber-900">זווית שלישית (בונוס):</span>
+            <span class="math-ltr font-bold text-amber-800">∠C = ${c1}° ${c1 === c2 ? '=' : '≠'} ${c2}° = ∠F</span>
+          </div>
+        `;
+
+        proofEl.innerHTML = state.broken
+          ? `<div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 font-semibold text-sm">אי אפשר לכתוב הוכחת דמיון כרגע כי <span class="math-ltr">∠B ≠ ∠E</span>. לחצי על הכפתור הירוק למעלה כדי להחזיר את הדמיון.</div>`
+          : buildProofTableHTML([
+              [`<span class="math-ltr font-bold text-emerald-700">∠A = ∠D = ${a1}°</span>`, 'נתון (זווית ראשונה שווה)'],
+              [`<span class="math-ltr font-bold text-pink-700">∠B = ∠E = ${b1}°</span>`, 'נתון (זווית שנייה שווה)'],
+              [`<span class="math-ltr font-extrabold text-blue-800">△ABC ~ △DEF</span>`, 'לפי משפט דמיון <strong>ז.ז</strong>']
+            ]);
+      } else if (state.activeTab === 'sas') {
+        const r1 = tri2.sides.AB / tri1.sides.AB;
+        const r2 = tri2.sides.AC / tri1.sides.AC;
+        const match = Math.abs(r1 - r2) < 0.05;
+
+        checksEl.innerHTML = `
+          <div class="p-3 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-between">
+            <span class="font-bold text-blue-900 text-sm">יחס צלע כחולה:</span>
+            <span class="math-ltr font-bold text-blue-800">DE / AB = ${fmtNum(tri2.sides.AB)} / ${fmtNum(tri1.sides.AB)} = ${fmtNum(r1)}</span>
+          </div>
+          <div class="p-3 rounded-2xl ${match ? 'bg-purple-50 border-purple-200' : 'bg-red-50 border-red-300'} border flex items-center justify-between">
+            <span class="font-bold ${match ? 'text-purple-900' : 'text-red-900'} text-sm">יחס צלע סגולה:</span>
+            <span class="math-ltr font-bold ${match ? 'text-purple-800' : 'text-red-700'}">DF / AC = ${fmtNum(tri2.sides.AC)} / ${fmtNum(tri1.sides.AC)} = ${fmtNum(r2)}</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
+            <span class="font-bold text-emerald-900 text-sm">הזווית שביניהן:</span>
+            <span class="math-ltr font-bold text-emerald-800">∠A = ∠D = ${Math.round(tri1.angles.A)}°</span>
+          </div>
+        `;
+
+        proofEl.innerHTML = state.broken
+          ? `<div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 font-semibold text-sm">היחסים לא שווים (<span class="math-ltr">${fmtNum(r1)} ≠ ${fmtNum(r2)}</span>), לכן אי אפשר להוכיח דמיון לפי צ.ז.צ.</div>`
+          : buildProofTableHTML([
+              [`<span class="math-ltr font-bold text-blue-700">DE / AB = ${fmtNum(tri2.sides.AB)} / ${fmtNum(tri1.sides.AB)} = ${fmtNum(r1)}</span>`, 'חישוב יחס הצלעות הכחולות'],
+              [`<span class="math-ltr font-bold text-purple-700">DF / AC = ${fmtNum(tri2.sides.AC)} / ${fmtNum(tri1.sides.AC)} = ${fmtNum(r2)}</span>`, 'אותו יחס גם בצלעות הסגולות!'],
+              [`<span class="math-ltr font-bold text-emerald-700">∠A = ∠D = ${Math.round(tri1.angles.A)}°</span>`, 'הזווית הכלואה <strong>בין</strong> שתי הצלעות שווה'],
+              [`<span class="math-ltr font-extrabold text-blue-800">△ABC ~ △DEF</span>`, 'לפי משפט דמיון <strong>צ.ז.צ</strong>']
+            ]);
+      } else {
+        const r1 = tri2.sides.AB / tri1.sides.AB;
+        const r2 = tri2.sides.AC / tri1.sides.AC;
+        const r3 = tri2.sides.BC / tri1.sides.BC;
+        const match = Math.abs(r1 - r3) < 0.05;
+
+        checksEl.innerHTML = `
+          <div class="p-3 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-between">
+            <span class="font-bold text-blue-900 text-sm">יחס צלע כחולה:</span>
+            <span class="math-ltr font-bold text-blue-800">DE / AB = ${fmtNum(tri2.sides.AB)} / ${fmtNum(tri1.sides.AB)} = ${fmtNum(r1)}</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-purple-50 border border-purple-200 flex items-center justify-between">
+            <span class="font-bold text-purple-900 text-sm">יחס צלע סגולה:</span>
+            <span class="math-ltr font-bold text-purple-800">DF / AC = ${fmtNum(tri2.sides.AC)} / ${fmtNum(tri1.sides.AC)} = ${fmtNum(r2)}</span>
+          </div>
+          <div class="p-3 rounded-2xl ${match ? 'bg-orange-50 border-orange-200' : 'bg-red-50 border-red-300'} border flex items-center justify-between">
+            <span class="font-bold ${match ? 'text-orange-900' : 'text-red-900'} text-sm">יחס צלע כתומה:</span>
+            <span class="math-ltr font-bold ${match ? 'text-orange-800' : 'text-red-700'}">EF / BC = ${fmtNum(tri2.sides.BC)} / ${fmtNum(tri1.sides.BC)} = ${fmtNum(r3)}</span>
+          </div>
+        `;
+
+        proofEl.innerHTML = state.broken
+          ? `<div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 font-semibold text-sm">שני יחסים יצאו <span class="math-ltr">${fmtNum(r1)}</span>, אבל הצלע הכתומה נתנה יחס <span class="math-ltr">${fmtNum(r3)}</span> — לכן המשולשים לא דומים!</div>`
+          : buildProofTableHTML([
+              [`<span class="math-ltr font-bold text-blue-700">DE / AB = ${fmtNum(tri2.sides.AB)} / ${fmtNum(tri1.sides.AB)} = ${fmtNum(r1)}</span>`, 'יחס זוג הצלעות הראשון'],
+              [`<span class="math-ltr font-bold text-purple-700">DF / AC = ${fmtNum(tri2.sides.AC)} / ${fmtNum(tri1.sides.AC)} = ${fmtNum(r2)}</span>`, 'יחס זוג הצלעות השני'],
+              [`<span class="math-ltr font-bold text-orange-700">EF / BC = ${fmtNum(tri2.sides.BC)} / ${fmtNum(tri1.sides.BC)} = ${fmtNum(r3)}</span>`, 'יחס זוג הצלעות השלישי'],
+              [`<span class="math-ltr font-extrabold text-blue-800">△ABC ~ △DEF</span>`, 'כל 3 היחסים שווים ← משפט דמיון <strong>צ.צ.צ</strong>']
+            ]);
+      }
+    }
+
+    function buildProofTableHTML(rows) {
+      return `
+        <table class="w-full text-right border-collapse rounded-2xl overflow-hidden border border-stone-200">
+          <thead>
+            <tr class="bg-cream-100 text-slate-700 text-sm">
+              <th class="py-3 px-4 border-b border-stone-200 w-1/2">טענה</th>
+              <th class="py-3 px-4 border-b border-stone-200 w-1/2">נימוק</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-200 text-sm sm:text-base">
+            ${rows.map(([claim, reason], idx) => `
+              <tr class="${idx === rows.length - 1 ? 'bg-blue-50/60' : 'bg-white'}">
+                <td class="py-3 px-4">${claim}</td>
+                <td class="py-3 px-4 text-slate-700">${reason}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE MINI-QUIZ (TAB 4)
+    // =========================================================================
+    const QUIZ_ITEMS = [
+      {
+        id: 'q1',
+        title: 'שאלה 1',
+        prompt: 'נתון: בשני המשולשים יש זווית 40° וזווית 75°.',
+        correct: 'ז.ז',
+        hint: 'ספרי כמה זוויות שוות נתונות לנו — האם בכלל צריך צלעות?',
+        explanation: 'מצוין! יש שתי זוויות שוות (40° ו-75°), וזה מספיק מיד למשפט דמיון ז.ז.',
+        svg: `
+          <svg viewBox="0 0 260 130" class="w-full h-36 bg-cream-50 rounded-2xl border border-stone-200">
+            <polygon points="20,108 105,108 55,34" fill="#fff" stroke="#64748B" stroke-width="2.5" />
+            <text x="36" y="102" font-size="11" font-weight="700" fill="#059669">40°</text>
+            <text x="76" y="102" font-size="11" font-weight="700" fill="#DB2777">75°</text>
+            <polygon points="130,112 245,112 178,16" fill="#fff" stroke="#64748B" stroke-width="2.5" />
+            <text x="150" y="105" font-size="12" font-weight="700" fill="#059669">40°</text>
+            <text x="208" y="105" font-size="12" font-weight="700" fill="#DB2777">75°</text>
+          </svg>
+        `
+      },
+      {
+        id: 'q2',
+        title: 'שאלה 2',
+        prompt: 'נתון: שתי צלעות (4, 6 מול 8, 12) וזווית 50° בדיוק ביניהן.',
+        correct: 'צ.ז.צ',
+        hint: 'בדקי את היחס: 8 חלקי 4 שווה 2, וגם 12 חלקי 6 שווה 2. איפה נמצאת הזווית 50°?',
+        explanation: 'בול! שני זוגות של צלעות ביחס 2, והזווית 50° כלואה בדיוק ביניהן ← צ.ז.צ.',
+        svg: `
+          <svg viewBox="0 0 260 130" class="w-full h-36 bg-cream-50 rounded-2xl border border-stone-200">
+            <polygon points="22,106 98,106 48,38" fill="#fff" stroke="#94A3B8" stroke-width="2" />
+            <line x1="22" y1="106" x2="98" y2="106" stroke="#2563EB" stroke-width="3.5" />
+            <line x1="22" y1="106" x2="48" y2="38" stroke="#7C3AED" stroke-width="3.5" />
+            <text x="58" y="122" font-size="12" font-weight="700" fill="#2563EB">4</text>
+            <text x="20" y="68" font-size="12" font-weight="700" fill="#7C3AED">6</text>
+            <text x="36" y="98" font-size="11" font-weight="700" fill="#059669">50°</text>
+
+            <polygon points="132,110 242,110 170,16" fill="#fff" stroke="#94A3B8" stroke-width="2" />
+            <line x1="132" y1="110" x2="242" y2="110" stroke="#2563EB" stroke-width="3.5" />
+            <line x1="132" y1="110" x2="170" y2="16" stroke="#7C3AED" stroke-width="3.5" />
+            <text x="184" y="125" font-size="12" font-weight="700" fill="#2563EB">8</text>
+            <text x="134" y="60" font-size="12" font-weight="700" fill="#7C3AED">12</text>
+            <text x="150" y="102" font-size="11" font-weight="700" fill="#059669">50°</text>
+          </svg>
+        `
+      },
+      {
+        id: 'q3',
+        title: 'שאלה 3',
+        prompt: 'נתון: צלעות 3, 4, 5 מול צלעות 9, 12, 15 (אין זוויות נתונות).',
+        correct: 'צ.צ.צ',
+        hint: 'אין אף זווית בשרטוט! בדקי פי כמה גדלה כל צלע (9/3, 12/4, 15/5).',
+        explanation: 'אלופה! כל שלוש הצלעות גדלו בדיוק פי 3, ולכן המשולשים דומים לפי צ.צ.צ.',
+        svg: `
+          <svg viewBox="0 0 260 130" class="w-full h-36 bg-cream-50 rounded-2xl border border-stone-200">
+            <polygon points="24,104 94,104 24,52" fill="#fff" stroke="#94A3B8" stroke-width="2" />
+            <line x1="24" y1="104" x2="24" y2="52" stroke="#2563EB" stroke-width="3.5" />
+            <line x1="24" y1="104" x2="94" y2="104" stroke="#7C3AED" stroke-width="3.5" />
+            <line x1="24" y1="52" x2="94" y2="104" stroke="#EA580C" stroke-width="3.5" />
+            <text x="12" y="82" font-size="12" font-weight="700" fill="#2563EB">3</text>
+            <text x="56" y="120" font-size="12" font-weight="700" fill="#7C3AED">4</text>
+            <text x="65" y="72" font-size="12" font-weight="700" fill="#EA580C">5</text>
+
+            <polygon points="136,110 242,110 136,30" fill="#fff" stroke="#94A3B8" stroke-width="2" />
+            <line x1="136" y1="110" x2="136" y2="30" stroke="#2563EB" stroke-width="3.5" />
+            <line x1="136" y1="110" x2="242" y2="110" stroke="#7C3AED" stroke-width="3.5" />
+            <line x1="136" y1="30" x2="242" y2="110" stroke="#EA580C" stroke-width="3.5" />
+            <text x="120" y="74" font-size="12" font-weight="700" fill="#2563EB">9</text>
+            <text x="184" y="125" font-size="12" font-weight="700" fill="#7C3AED">12</text>
+            <text x="195" y="64" font-size="12" font-weight="700" fill="#EA580C">15</text>
+          </svg>
+        `
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      const correctCount = Object.values(state.quizAnswered).filter((v) => v === 'correct').length;
+      document.getElementById('quizScoreBadge').textContent = `נכונות: ${correctCount} מתוך ${QUIZ_ITEMS.length}`;
+
+      container.innerHTML = QUIZ_ITEMS.map((item) => {
+        const status = state.quizAnswered[item.id];
+        return `
+          <div class="bg-white rounded-3xl border border-stone-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-display font-bold text-slate-900">${item.title}</span>
+                <button type="button" data-hint="${item.id}" class="hint-btn text-xs font-bold text-blue-700 hover:underline cursor-pointer">צריכה רמז? 💡</button>
+              </div>
+              ${item.svg}
+              <p class="text-sm text-slate-700 font-medium">${item.prompt}</p>
+              <p id="hint-${item.id}" class="hidden text-xs bg-amber-50 border border-amber-200 text-amber-900 p-2.5 rounded-xl">${item.hint}</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="grid grid-cols-3 gap-2">
+                ${['ז.ז', 'צ.ז.צ', 'צ.צ.צ'].map((opt) => {
+                  const isRight = status === 'correct' && opt === item.correct;
+                  const btnClass = isRight
+                    ? 'bg-emerald-600 text-white border-emerald-600'
+                    : 'bg-cream-50 hover:bg-blue-50 text-slate-800 border-stone-300 hover:border-blue-400';
+                  return `<button type="button" data-qid="${item.id}" data-opt="${opt}" class="quiz-opt py-2.5 rounded-xl border-2 font-display font-bold text-sm transition cursor-pointer ${btnClass}">${opt}</button>`;
+                }).join('')}
+              </div>
+              <div id="fb-${item.id}" class="${status ? '' : 'hidden'} text-xs font-bold p-3 rounded-xl ${status === 'correct' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-900 border border-amber-200'}">
+                ${status === 'correct' ? '🌟 ' + item.explanation : 'כמעט! הסתכלי שוב על הרמז ונסי שוב.'}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Attach listeners
+      container.querySelectorAll('.hint-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const el = document.getElementById('hint-' + btn.dataset.hint);
+          if (el) el.classList.toggle('hidden');
+        });
+      });
+
+      container.querySelectorAll('.quiz-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qid = btn.dataset.qid;
+          const opt = btn.dataset.opt;
+          const item = QUIZ_ITEMS.find((q) => q.id === qid);
+          state.quizAnswered[qid] = opt === item.correct ? 'correct' : 'wrong';
+          renderQuiz();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 5. GLOBAL EVENT LISTENERS & INIT
+    // =========================================================================
+    function init() {
+      // Tab switching
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          state.broken = false;
+          updateTabButtons();
+        });
+      });
+
+      // Scale factor k slider & presets
+      const kSlider = document.getElementById('kSlider');
+      kSlider.addEventListener('input', (e) => {
+        state.k = Number(e.target.value);
+        renderLabVisualization();
+      });
+
+      document.querySelectorAll('.k-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.k = Number(btn.dataset.k);
+          kSlider.value = state.k;
+          renderLabVisualization();
+        });
+      });
+
+      // Rotation & flip controls
+      const rotSlider = document.getElementById('rotSlider');
+      rotSlider.addEventListener('input', (e) => {
+        state.rotation = Number(e.target.value);
+        document.getElementById('rotVal').textContent = state.rotation + '°';
+        renderLabVisualization();
+      });
+
+      document.getElementById('flipBtn').addEventListener('click', () => {
+        state.flipped = !state.flipped;
+        const btn = document.getElementById('flipBtn');
+        btn.classList.toggle('bg-blue-600', state.flipped);
+        btn.classList.toggle('text-white', state.flipped);
+        btn.classList.toggle('border-blue-600', state.flipped);
+        renderLabVisualization();
+      });
+
+      document.getElementById('resetOrientBtn').addEventListener('click', () => {
+        state.rotation = 0;
+        state.flipped = false;
+        rotSlider.value = 0;
+        document.getElementById('rotVal').textContent = '0°';
+        const btn = document.getElementById('flipBtn');
+        btn.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
+        renderLabVisualization();
+      });
+
+      // Break similarity experiment button
+      document.getElementById('breakBtn').addEventListener('click', () => {
+        state.broken = !state.broken;
+        renderTheoremControls();
+        renderLabVisualization();
+      });
+
+      // Font size accessibility toggle
+      const toggleFontBtn = document.getElementById('toggleFontBtn');
+      toggleFontBtn.addEventListener('click', () => {
+        const isLarge = document.body.classList.toggle('large-text');
+        toggleFontBtn.setAttribute('aria-pressed', String(isLarge));
+        toggleFontBtn.classList.toggle('bg-blue-600', isLarge);
+        toggleFontBtn.classList.toggle('text-white', isLarge);
+        toggleFontBtn.classList.toggle('border-blue-600', isLarge);
+      });
+
+      // Initial render
+      updateTabButtons();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
