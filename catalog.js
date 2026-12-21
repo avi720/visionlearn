@@ -16,8 +16,8 @@ window.TUTORING_CATALOG = {
     },
     {
       id: "english",
-      title: "אנגלית",
-      items: ["english-3-5"]
+      title: "אנגלית — לפי כיתות",
+      items: ["english-3", "english-4", "english-5"]
     }
   ],
 
@@ -435,45 +435,149 @@ window.TUTORING_CATALOG = {
       ]
     },
 
-    "english-3-5": {
-      id: "english-3-5",
-      href: "english-3-5.html",
+    "english-3": {
+      id: "english-3",
+      href: "english-grade-3.html",
       theme: "english",
-      badge: "אנגלית · יסודי",
-      title: "אנגלית — כיתות ג'–ה'",
-      shortDesc: "אותיות ופונטיקה, קריאת CVC וצירופים, יסודות דקדוק וזמני הווה, הבנת הנקרא ואוצר מילים.",
-      intro: "מפת רצף ותוכנית עבודה באנגלית (Pre-Foundation ו-Foundation) בחלוקה לשלבי כיתות ג', ד' וה'.",
+      badge: "אנגלית · Pre-A1 (Pre-Band I)",
+      title: "כיתה ג'",
+      shortDesc: "הבנת הנשמע ושיח בסיסי, 26 אותיות ופונטיקה, תנועות קצרות ומילות CVC, צירופי אותיות ראשוניים וכתיבה.",
+      intro: "נושאי הלימוד באנגלית לכיתה ג' לפי תוכנית הלימודים 2020 (Pre-Basic User / Pre-Band I).",
       groups: [
         {
           topics: [
             {
-              title: "שלב א': כיתה ג' — תשתית הקריאה והצלילים",
+              title: "1. הבנת הנשמע ושיח בסיסי (Aural / Oral)",
               subtopics: [
-                "26 אותיות ה-ABC וצלילים (Phonics)",
-                "תנועות קצרות וקריאת מילות CVC",
-                "צירופי אותיות ראשוניים (sh, ch, th, ph, ck, oo)",
-                "כתיבה בשורות, אוצר מילים ותבניות שיח"
+                "הבנת הוראות כיתה, שירים וסיפורים קצרים",
+                "ברכות והיכרות בעל פה",
+                "תבניות משפט קבועות (This is a..., I am..., I have..., I like..., I can...)"
               ],
               apps: []
             },
             {
-              title: "שלב ב': כיתה ד' — שטף קריאה, דקדוק וכתיבת משפטים",
+              title: "2. שליטה ב-26 אותיות ה-ABC ופונטיקה",
               subtopics: [
-                "Silent E, צירופי תנועות ו-Sight Words",
-                "כינויי גוף ופועל To Be",
-                "a / an / the, יחיד ורבים, Have / Has",
-                "There is / are, This / That ומילות יחס",
-                "הבנת הנקרא בסיסית ואוצר מילים מורחב"
+                "זיהוי אותיות גדולות (A–Z) וקטנות (a–z)",
+                "שם האות מול צליל האות (Phonics)",
+                "מוקדי בלבול חזותיים ופונטיים (b/d/p/q, W/V, C/G/J/H)"
               ],
               apps: []
             },
             {
-              title: "שלב ג': כיתה ה' — זמנים, שיח וכתיבה מודרכת",
+              title: "3. תנועות קצרות, קריאת CVC ומילות ראייה",
               subtopics: [
-                "Present Progressive (הווה ממושך)",
-                "Present Simple (הווה פשוט)",
-                "Can / Can't, שייכות ('s) ומילות קישור",
-                "הבנת הנקרא, כתיבה מודרכת ואוצר מילים Band I"
+                "תנועות קצרות (a, e, i, o, u)",
+                "מיזוג צלילים (Blending) ומשפחות מילים",
+                "מילות ראייה ראשוניות (the, a, is, I, you, my)"
+              ],
+              apps: []
+            },
+            {
+              title: "4. צירופי אותיות ראשוניים (Digraphs)",
+              subtopics: [
+                "sh, ch, th, ph, ck, oo"
+              ],
+              apps: []
+            },
+            {
+              title: "5. כתיבה ואוצר מילים (Pre-Band I)",
+              subtopics: [
+                "כתיבה משמאל לימין בשלוש שורות",
+                "מספרים 1–20, צבעים, משפחה, חיות, כיתה, גוף ומזון"
+              ],
+              apps: []
+            }
+          ]
+        }
+      ]
+    },
+
+    "english-4": {
+      id: "english-4",
+      href: "english-grade-4.html",
+      theme: "english",
+      badge: "אנגלית · מעבר ל-A1 (תחילת Band I)",
+      title: "כיתה ד'",
+      shortDesc: "פונטיקה מתקדמת (Silent E וצירופי תנועות), יסודות הדקדוק (To Be, Have/Has, a/an/the), הבנת הנקרא וכתיבה.",
+      intro: "נושאי הלימוד באנגלית לכיתה ד' לפי תוכנית הלימודים 2020: השלמת Pre-Band I ומעבר ל-Basic User I (A1).",
+      groups: [
+        {
+          topics: [
+            {
+              title: "1. כללי קריאה מורחבים ופונטיקה מתקדמת",
+              subtopics: [
+                "Silent E (קסם ה-E)",
+                "צירופי תנועות (ee/ea, ai/ay, oa/ow, ou/ow, oi/oy) ו-R-Controlled",
+                "C ו-G רכות, שילובי עיצורים ואותיות שקטות (kn, wr)",
+                "מילות ראייה (Sight Words)"
+              ],
+              apps: []
+            },
+            {
+              title: "2. יסודות הדקדוק ומבנה המשפט",
+              subtopics: [
+                "כינויי גוף ופועל To Be (חיוב, שלילה, שאלה)",
+                "תוויות ויידוע (a / an / the) ויחיד ורבים (כולל חריגים)",
+                "Have / Has וכינויי שייכות",
+                "There is / There are, This / That / These / Those",
+                "מילות יחס למיקום, פיסוק ואותיות גדולות"
+              ],
+              apps: []
+            },
+            {
+              title: "3. הבנת הנקרא, הבנת הנשמע, דיבור וכתיבה",
+              subtopics: [
+                "קריאת פסקאות קצרות (3–5 משפטים) ושאלות Wh בסיסיות",
+                "הבנת הנשמע ושיח קצר בעל פה",
+                "כתיבת 2–4 משפטים קצרים ותקינים",
+                "אוצר מילים מורחב (מספרים עד 100, ימים, חודשים, שעון, בית, ביגוד, מזג אוויר)"
+              ],
+              apps: []
+            }
+          ]
+        }
+      ]
+    },
+
+    "english-5": {
+      id: "english-5",
+      href: "english-grade-5.html",
+      theme: "english",
+      badge: "אנגלית · A1 (ליבת Band I)",
+      title: "כיתה ה'",
+      shortDesc: "זמני הווה (Present Simple ו-Present Progressive), נושאי דקדוק Band I, הבנת הנקרא וכתיבה מודרכת.",
+      intro: "נושאי הלימוד באנגלית לכיתה ה' לפי תוכנית הלימודים 2020 (Basic User I / A1 – ליבת Band I).",
+      groups: [
+        {
+          topics: [
+            {
+              title: "1. זמני הווה (Present Progressive & Present Simple)",
+              subtopics: [
+                "Present Progressive — חיוב, שלילה, שאלה וכללי איות",
+                "Present Simple — חיוב, שלילה, שאלה וכללי איות",
+                "תארי תדירות (always, usually, often, sometimes, never)",
+                "הבחנה בין שני זמני ההווה לפי הקשר וביטויי זמן"
+              ],
+              apps: []
+            },
+            {
+              title: "2. נושאים דקדוקיים משלימים (Band I)",
+              subtopics: [
+                "פועל המודל Can / Can't ומשפטי ציווי",
+                "שייכות באמצעות 's וכינויי מושא (me, him, her...)",
+                "ספירים ובלתי ספירים (some / any, How many / How much)",
+                "סדר מילים ומילות קישור (and, but, because, or)"
+              ],
+              apps: []
+            },
+            {
+              title: "3. הבנת הנקרא, הבנת הנשמע, דיבור וכתיבה",
+              subtopics: [
+                "טקסטים בני 1–3 פסקאות, שאלות Wh ואזכורים (Reference)",
+                "הבנת הנשמע והצגה קצרה בעל פה (3–5 משפטים)",
+                "כתיבה מודרכת (4–6 משפטים)",
+                "אוצר מילים Band I (סדר יום, מקצועות, רגשות, בריאות, עיר וטבע)"
               ],
               apps: []
             }
