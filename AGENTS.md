@@ -1,10 +1,10 @@
-# AGENTS.md — Tutoring Apps (`avi720/tutoring-apps`)
+# AGENTS.md — VisionLearn (`avi720/visionlearn`)
 
-This file guides AI coding agents working on the `tutoring-apps` repository.
+This file guides AI coding agents working on the `visionlearn` repository.
 
 ## Project Overview
 
-`tutoring-apps` is a Hebrew (RTL) interactive educational web platform built with **Vite + React + TypeScript + React Router**, deployed on **Vercel**. It organizes interactive learning apps by subject, grade level, Bagrut exam module, and curriculum topic.
+`visionlearn` is a Hebrew (RTL) interactive educational web platform built with **Vite + React + TypeScript + React Router**, deployed on **Vercel**. It organizes interactive learning apps by subject, grade level, Bagrut exam module, and curriculum topic.
 
 - **Language & Direction:** Hebrew (`lang="he" dir="rtl"`), mobile-first responsive UI.
 - **Subjects & Structure:**
