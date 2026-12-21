@@ -5,11 +5,12 @@ import { Type } from 'lucide-react';
 
 interface LayoutProps {
   children: ReactNode;
+  wide?: boolean;
 }
 
-const FONT_STORAGE_KEY = 'visionlearn_large_text';
+export const FONT_STORAGE_KEY = 'visionlearn_large_text';
 
-export function Layout({ children }: LayoutProps) {
+export function Layout({ children, wide = false }: LayoutProps) {
   const location = useLocation();
   const [largeText, setLargeText] = useState<boolean>(() => {
     try {
@@ -26,9 +27,22 @@ export function Layout({ children }: LayoutProps) {
     } catch {
       // Ignore storage errors in private browsing
     }
+    // Sync large-text preference with any embedded simulation iframe
+    const iframes = document.querySelectorAll<HTMLIFrameElement>('iframe.lab-embed-frame');
+    iframes.forEach((frame) => {
+      frame.contentWindow?.postMessage(
+        { type: 'visionlearn-font', large: largeText },
+        window.location.origin
+      );
+    });
   }, [largeText]);
 
+  const searchParams = new URLSearchParams(location.search);
+  const currentView = searchParams.get('view');
   const isHome = location.pathname === '/';
+  const isTopicsActive = (isHome && currentView !== 'grades') || location.pathname.startsWith('/app/');
+  const isGradesActive =
+    (isHome && currentView === 'grades') || location.pathname.startsWith('/grade/');
 
   return (
     <div className="app-shell">
@@ -63,26 +77,19 @@ export function Layout({ children }: LayoutProps) {
           </Link>
 
           <nav className="topbar-nav" aria-label="ניווט ראשי">
-            <Link to="/" className={`nav-link ${isHome ? 'active' : ''}`}>
-              כל הכיתות
+            <Link
+              to="/?view=topics"
+              id="nav-by-topic"
+              className={`nav-link ${isTopicsActive ? 'active' : ''}`}
+            >
+              לפי נושא
             </Link>
             <Link
-              to="/grade/grade-5"
-              className={`nav-link ${location.pathname === '/grade/grade-5' ? 'active' : ''}`}
+              to="/?view=grades"
+              id="nav-by-grade"
+              className={`nav-link ${isGradesActive ? 'active' : ''}`}
             >
-              כיתה ה&apos;
-            </Link>
-            <Link
-              to="/grade/grade-8"
-              className={`nav-link ${location.pathname === '/grade/grade-8' ? 'active' : ''}`}
-            >
-              כיתה ח&apos;
-            </Link>
-            <Link
-              to="/grade/exam-372"
-              className={`nav-link ${location.pathname === '/grade/exam-372' ? 'active' : ''}`}
-            >
-              שאלון 372
+              לפי כיתה
             </Link>
           </nav>
 
@@ -100,7 +107,7 @@ export function Layout({ children }: LayoutProps) {
         </div>
       </header>
 
-      <main className="page-main" id="main-content">
+      <main className={`page-main ${wide ? 'page-main-wide' : ''}`} id="main-content">
         {children}
       </main>
 

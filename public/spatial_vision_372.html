@@ -4,25 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>ראייה מרחבית – מבני קוביות ומבטים (שאלון 372)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="/vl-embed.js"></script>
 <style>
   :root {
-    --bg: #f4f6fb;
+    --bg: #f6f3ec;
     --card: #ffffff;
-    --text: #1e293b;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --primary: #4f46e5;
-    --primary-hover: #4338ca;
-    --primary-soft: #eef2ff;
-    --accent: #0ea5e9;
-    --danger: #ef4444;
-    --danger-soft: #fef2f2;
-    --success: #10b981;
-    --success-soft: #ecfdf5;
-    --warning: #f59e0b;
-    --warning-soft: #fffbeb;
-    --radius: 14px;
-    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --tint: #efece4;
+    --text: #16191d;
+    --text-secondary: #434a54;
+    --muted: #666e78;
+    --border: rgba(22, 25, 29, 0.1);
+    --border-strong: rgba(22, 25, 29, 0.18);
+    --primary: #175676;
+    --primary-hover: #12445e;
+    --primary-soft: #eaf1f5;
+    --ink: #16191d;
+    --accent: #2a7497;
+    --danger: #b84d24;
+    --danger-soft: #f9ede7;
+    --success: #236647;
+    --success-soft: #e8f3ed;
+    --warning: #b45309;
+    --warning-soft: #fdf6e7;
+    --radius: 16px;
+    --shadow: 0 1px 2px rgba(22, 25, 29, 0.04), 0 4px 14px rgba(22, 25, 29, 0.035);
   }
 
   * {
@@ -30,24 +38,31 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  html.large-text {
+    font-size: 18px;
+  }
+
   body {
     margin: 0;
     font-family: "Heebo", "Segoe UI", system-ui, -apple-system, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.45;
+    line-height: 1.5;
     overflow-x: hidden;
+  }
+
+  h1, h2, h3, .card-title {
+    font-family: "Rubik", "Heebo", system-ui, sans-serif;
   }
 
   /* Header & Tabs */
   header {
-    background: var(--card);
+    background: rgba(246, 243, 236, 0.94);
     border-bottom: 1px solid var(--border);
     padding: 12px 16px;
     position: sticky;
     top: 0;
     z-index: 30;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   }
 
   .header-inner {
@@ -60,6 +75,28 @@
     gap: 12px;
   }
 
+  /* When embedded inside VisionLearn Layout, remove duplicate header chrome & brand */
+  html.vl-embedded header {
+    position: static;
+    background: transparent;
+    border-bottom: none;
+    padding: 4px 0 8px;
+    box-shadow: none;
+  }
+
+  html.vl-embedded .brand {
+    display: none;
+  }
+
+  html.vl-embedded .header-inner {
+    padding: 0 2px;
+  }
+
+  html.vl-embedded .container {
+    margin-top: 8px;
+    padding: 0 2px 16px;
+  }
+
   .brand {
     display: flex;
     align-items: center;
@@ -70,18 +107,17 @@
     width: 38px;
     height: 38px;
     border-radius: 10px;
-    background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+    background: var(--ink);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
-    font-size: 20px;
-    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.25);
+    color: #f6f3ec;
+    font-size: 18px;
   }
 
   .brand h1 {
     margin: 0;
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     font-weight: 800;
     color: var(--text);
   }
@@ -94,24 +130,25 @@
 
   .tabs {
     display: flex;
-    gap: 6px;
-    background: #f1f5f9;
+    gap: 5px;
+    background: var(--tint);
     padding: 4px;
     border-radius: 12px;
+    border: 1px solid var(--border);
     flex-wrap: wrap;
   }
 
   .tab-btn {
     border: none;
     background: transparent;
-    color: var(--muted);
+    color: var(--text-secondary);
     font-family: inherit;
     font-size: 0.88rem;
     font-weight: 700;
     padding: 8px 14px;
     border-radius: 9px;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.16s ease;
   }
 
   .tab-btn:hover {
@@ -119,9 +156,9 @@
   }
 
   .tab-btn.active {
-    background: var(--card);
-    color: var(--primary);
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    background: var(--ink);
+    color: #ffffff;
+    box-shadow: var(--shadow);
   }
 
   /* Main Layout */
@@ -145,14 +182,14 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px;
+    padding: 18px;
     box-shadow: var(--shadow);
   }
 
   .card-title {
     margin: 0 0 12px;
     font-size: 1rem;
-    font-weight: 800;
+    font-weight: 700;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -167,7 +204,7 @@
     aspect-ratio: 4 / 3;
     min-height: 290px;
     max-height: 480px;
-    background: radial-gradient(circle at 50% 35%, #ffffff 0%, #eef2f9 100%);
+    background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f1ede4 100%);
     border-radius: 12px;
     border: 1px solid var(--border);
     overflow: hidden;
@@ -244,8 +281,8 @@
   }
 
   .btn:hover:not(:disabled) {
-    background: #f8fafc;
-    border-color: #cbd5e1;
+    background: #faf8f3;
+    border-color: var(--border-strong);
   }
 
   .btn:active:not(:disabled) {
@@ -258,24 +295,24 @@
   }
 
   .btn-primary {
-    background: var(--primary);
+    background: var(--ink);
     color: #fff;
-    border-color: var(--primary);
+    border-color: var(--ink);
   }
 
   .btn-primary:hover:not(:disabled) {
-    background: var(--primary-hover);
-    border-color: var(--primary-hover);
+    background: #272c33;
+    border-color: #272c33;
   }
 
   .btn-soft {
     background: var(--primary-soft);
     color: var(--primary);
-    border-color: #c7d2fe;
+    border-color: #c5dbe6;
   }
 
   .btn-soft:hover:not(:disabled) {
-    background: #e0e7ff;
+    background: #dce9f0;
   }
 
   .btn-success {
@@ -287,7 +324,7 @@
   .btn-danger-soft {
     background: var(--danger-soft);
     color: var(--danger);
-    border-color: #fecaca;
+    border-color: #ebc6b6;
   }
 
   .btn-sm {
@@ -296,9 +333,9 @@
   }
 
   .btn.active-cam {
-    background: var(--primary);
+    background: var(--ink);
     color: #fff;
-    border-color: var(--primary);
+    border-color: var(--ink);
   }
 
   /* Number Diagram */
@@ -320,7 +357,7 @@
 
   .pill-group {
     display: inline-flex;
-    background: #f1f5f9;
+    background: var(--tint);
     padding: 3px;
     border-radius: 10px;
     gap: 3px;
@@ -335,18 +372,18 @@
     padding: 6px 11px;
     border-radius: 8px;
     cursor: pointer;
-    color: var(--muted);
+    color: var(--text-secondary);
   }
 
   .pill-btn.active {
-    background: var(--card);
-    color: var(--primary);
-    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    background: var(--ink);
+    color: #ffffff;
+    box-shadow: 0 1px 4px rgba(22, 25, 29, 0.12);
   }
 
   .pill-btn.active-minus {
-    background: var(--danger-soft);
-    color: var(--danger);
+    background: var(--danger);
+    color: #ffffff;
   }
 
   .num-grid-wrap {
@@ -391,47 +428,47 @@
   }
 
   .num-cell[data-val="0"] {
-    background: #f8fafc;
-    color: #94a3b8;
+    background: #faf8f3;
+    color: #9aa0a8;
   }
   .num-cell[data-val="1"] {
-    background: #eef2ff;
-    border-color: #a5b4fc;
-    color: #3730a3;
+    background: #eaf1f5;
+    border-color: #b7cfd9;
+    color: #175676;
   }
   .num-cell[data-val="2"] {
-    background: #e0e7ff;
-    border-color: #818cf8;
-    color: #312e81;
+    background: #d3e3ec;
+    border-color: #84b0c5;
+    color: #12445e;
   }
   .num-cell[data-val="3"] {
-    background: #c7d2fe;
-    border-color: #6366f1;
-    color: #1e1b4b;
+    background: #2a7497;
+    border-color: #175676;
+    color: #ffffff;
   }
   .num-cell[data-val="4"] {
-    background: #818cf8;
-    border-color: #4f46e5;
+    background: #16191d;
+    border-color: #16191d;
     color: #ffffff;
   }
 
   .num-cell.correct {
     border-color: var(--success) !important;
     background: var(--success-soft) !important;
-    color: #065f46 !important;
+    color: #184a33 !important;
   }
 
   .num-cell.wrong {
     border-color: var(--danger) !important;
     background: var(--danger-soft) !important;
-    color: #991b1b !important;
+    color: #8f3918 !important;
   }
 
   .front-indicator {
     display: flex;
     flex-direction: column;
     align-items: center;
-    color: #dc2626;
+    color: #b84d24;
     font-weight: 800;
     font-size: 0.85rem;
     line-height: 1.1;
@@ -456,7 +493,7 @@
   }
 
   .view-box {
-    background: #f8fafc;
+    background: #faf8f3;
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 10px;
@@ -479,7 +516,7 @@
     display: grid;
     gap: 3px;
     direction: ltr; /* Left-to-right column order */
-    background: #e2e8f0;
+    background: #e4dfd4;
     padding: 4px;
     border-radius: 8px;
   }
@@ -493,11 +530,11 @@
   }
 
   .mini-cell.filled {
-    background: #4f46e5;
+    background: #175676;
   }
 
   .mini-cell.top-filled {
-    background: #0ea5e9;
+    background: #2a7497;
   }
 
   /* Interactive Quiz 2D Grid */
@@ -505,7 +542,7 @@
     display: grid;
     gap: 5px;
     direction: ltr;
-    background: #e2e8f0;
+    background: #e4dfd4;
     padding: 8px;
     border-radius: 12px;
     width: fit-content;
@@ -516,7 +553,7 @@
     width: 48px;
     height: 48px;
     background: #ffffff;
-    border: 2px solid #cbd5e1;
+    border: 2px solid #d5cfc3;
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -527,33 +564,33 @@
   }
 
   .quiz-cell.selected {
-    background: #4f46e5;
-    border-color: #3730a3;
+    background: #175676;
+    border-color: #12445e;
   }
 
   .quiz-cell.correct {
     background: var(--success) !important;
-    border-color: #059669 !important;
+    border-color: #184a33 !important;
   }
 
   .quiz-cell.wrong {
     background: var(--danger) !important;
-    border-color: #dc2626 !important;
+    border-color: #8f3918 !important;
   }
 
   .quiz-cell.missed {
     background: #fde68a !important;
-    border: 2px dashed #d97706 !important;
+    border: 2px dashed #b45309 !important;
   }
 
   /* Info / Tip / Feedback Boxes */
   .tip-box {
     background: var(--primary-soft);
-    border: 1px solid #c7d2fe;
+    border: 1px solid #c5dbe6;
     border-radius: 11px;
     padding: 10px 12px;
     font-size: 0.84rem;
-    color: #312e81;
+    color: #12445e;
     margin-top: 12px;
   }
 
@@ -701,9 +738,9 @@
       </div>
 
       <div class="presets-bar">
-        <button class="btn btn-sm" data-preset="bagrut1">תרגיל בגרות 1 (4×4)</button>
-        <button class="btn btn-sm" data-preset="bagrut2">תרגיל בגרות 2 (3×3)</button>
-        <button class="btn btn-sm" data-preset="homework">תרגיל קטן (3×2)</button>
+        <button class="btn btn-sm" data-preset="bagrut1">תרגיל בגרות 1 (<span dir="ltr">4×4</span>)</button>
+        <button class="btn btn-sm" data-preset="bagrut2">תרגיל בגרות 2 (<span dir="ltr">3×3</span>)</button>
+        <button class="btn btn-sm" data-preset="homework">תרגיל קטן (<span dir="ltr">3×2</span>)</button>
         <button class="btn btn-sm btn-soft" data-preset="random">מבנה אקראי</button>
         <button class="btn btn-sm btn-danger-soft" data-preset="clear">נקה הכל</button>
       </div>
@@ -1162,13 +1199,13 @@
 
     cubes.sort((a, b) => a.depth - b.depth);
 
-    // Distinct face shading so heights & edges are crystal clear
+    // Distinct face shading so heights & edges are crystal clear (VisionLearn palette)
     const COLORS = {
-      top:   ['#818cf8', '#6366f1', '#4f46e5', '#4338ca'], // slightly deeper by height
-      front: '#4f46e5',
-      back:  '#3730a3',
-      right: '#6366f1',
-      left:  '#312e81'
+      top:   ['#e7eff3', '#cde0e9', '#9dc2d4', '#6da1ba'], // slightly deeper by height
+      front: '#175676',
+      back:  '#0f3b52',
+      right: '#2a7497',
+      left:  '#12445e'
     };
 
     const EPS = 0.0001;
@@ -1187,7 +1224,7 @@
       const v111 = projectPoint(x1, y1, z1, cx, cy, scale);
       const v011 = projectPoint(x0, y1, z1, cx, cy, scale);
 
-      const stroke = '#1e1b4b';
+      const stroke = '#16191d';
       const lw = 1.1;
 
       // Back-face culling: draw only faces whose normal points toward camera

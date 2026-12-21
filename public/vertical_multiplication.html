@@ -6,15 +6,99 @@
     <title>כפל במאונך - מדריך אינטראקטיבי שלב אחר שלב</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Heebo for crisp Hebrew typography -->
+    <script src="/vl-embed.js"></script>
+    <!-- Google Fonts: Heebo + Rubik matching VisionLearn -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Heebo', 'Rubik', 'system-ui', 'sans-serif'],
+                        display: ['Rubik', 'Heebo', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            50: '#F6F3EC',
+                            100: '#EFECE4',
+                            200: '#E2DDD2',
+                            300: '#CFC9BC',
+                            400: '#8A929C',
+                            500: '#666E78',
+                            600: '#4F5762',
+                            700: '#434A54',
+                            800: '#16191D',
+                            900: '#16191D',
+                        },
+                        indigo: {
+                            50: '#EAF1F5',
+                            100: '#D4E4ED',
+                            200: '#B5D0DF',
+                            300: '#84B0C5',
+                            400: '#4E8CA9',
+                            500: '#175676',
+                            600: '#16191D',
+                            700: '#175676',
+                            800: '#12445E',
+                            900: '#0E3347',
+                        },
+                        blue: {
+                            100: '#EAF1F5',
+                            800: '#175676',
+                        },
+                        amber: {
+                            50: '#FBF2EC',
+                            100: '#F6E2D6',
+                            200: '#EBC6B3',
+                            400: '#D47B52',
+                            500: '#B84D24',
+                            600: '#B84D24',
+                            700: '#9A3F1C',
+                            800: '#7D3215',
+                        },
+                        emerald: {
+                            50: '#E8F3ED',
+                            100: '#D2E8DC',
+                            200: '#AED5BF',
+                            400: '#469971',
+                            500: '#236647',
+                            600: '#236647',
+                            700: '#1E573C',
+                            800: '#16422D',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
     <style>
+        html.large-text {
+            font-size: 18px;
+        }
+
         body {
             font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+            background-color: #F6F3EC;
+            color: #16191D;
             -webkit-tap-highlight-color: transparent;
             overscroll-behavior-y: none;
+        }
+
+        h1, h2 {
+            font-family: 'Rubik', 'Heebo', sans-serif;
+        }
+
+        /* When embedded inside VisionLearn Layout, hide standalone title text to prevent double header */
+        html.vl-embedded .vl-standalone-title {
+            display: none;
+        }
+
+        html.vl-embedded body,
+        html.vl-embedded .vl-app-wrap {
+            min-height: auto;
+            padding-top: 0.25rem;
         }
 
         /* Enforce strict LTR for math expressions and vertical grid */
@@ -31,18 +115,18 @@
         }
 
         @keyframes pulseHighlight {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.45); }
-            50% { box-shadow: 0 0 0 6px rgba(99, 102, 241, 0); }
+            0%, 100% { box-shadow: 0 0 0 0 rgba(23, 86, 118, 0.42); }
+            50% { box-shadow: 0 0 0 6px rgba(23, 86, 118, 0); }
         }
 
         @keyframes pulseAmber {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
-            50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+            0%, 100% { box-shadow: 0 0 0 0 rgba(184, 77, 36, 0.42); }
+            50% { box-shadow: 0 0 0 6px rgba(184, 77, 36, 0); }
         }
 
         @keyframes pulseEmerald {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
-            50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            0%, 100% { box-shadow: 0 0 0 0 rgba(35, 102, 71, 0.42); }
+            50% { box-shadow: 0 0 0 6px rgba(35, 102, 71, 0); }
         }
 
         @keyframes shake {
@@ -77,19 +161,19 @@
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col items-center">
 
     <!-- Main Mobile-First Container -->
-    <div class="w-full max-w-md min-h-screen flex flex-col bg-slate-50 px-3 py-2.5 sm:py-4">
+    <div class="vl-app-wrap w-full max-w-lg min-h-screen flex flex-col bg-slate-50 px-3 py-2.5 sm:py-4">
 
-        <!-- Top Header & Settings Toggle -->
-        <header class="flex items-center justify-between gap-2 mb-2">
-            <div>
+        <!-- Top Controls Bar (Title hidden when embedded inside VisionLearn unified header) -->
+        <header class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="vl-standalone-title">
                 <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
                     כפל במאונך
                 </h1>
                 <p class="text-xs text-slate-500 font-medium">לומדים צעד אחר צעד</p>
             </div>
             <button id="toggleSettingsBtn"
-                class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-200 shadow-sm text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 active:scale-95 transition">
-                <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 shadow-sm text-xs sm:text-sm font-bold text-slate-800 hover:bg-slate-100 active:scale-95 transition">
+                <svg class="w-4 h-4 text-indigo-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
                 </svg>
@@ -102,7 +186,7 @@
             <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-bold text-slate-600">בחר מספרים (2-3 ספרות × 2 ספרות):</span>
                 <button id="randomExerciseBtn"
-                    class="text-xs font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1.5 rounded-lg active:scale-95 transition">
+                    class="text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1.5 rounded-lg active:scale-95 transition">
                     🎲 תרגיל אקראי
                 </button>
             </div>
@@ -115,7 +199,7 @@
                         class="w-14 text-center font-extrabold text-base bg-white border border-slate-300 rounded-lg py-1 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
                 <button id="applyExerciseBtn"
-                    class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold shadow-sm hover:bg-indigo-700 active:scale-95 transition">
+                    class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold shadow-sm hover:bg-indigo-800 active:scale-95 transition">
                     התחל
                 </button>
             </div>
@@ -123,9 +207,9 @@
         </section>
 
         <!-- Mode Switcher Tabs -->
-        <nav class="grid grid-cols-2 gap-1.5 bg-slate-200/75 p-1 rounded-2xl mb-2.5">
+        <nav class="grid grid-cols-2 gap-1.5 bg-slate-200/80 p-1 rounded-2xl mb-2.5">
             <button id="tabDemo"
-                class="py-2 rounded-xl text-sm font-bold transition shadow-sm bg-white text-indigo-700">
+                class="py-2 rounded-xl text-sm font-bold transition shadow-sm bg-white text-slate-900">
                 📖 הסבר שלב-שלב
             </button>
             <button id="tabPractice"

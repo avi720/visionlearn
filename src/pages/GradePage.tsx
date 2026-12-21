@@ -49,7 +49,7 @@ export function GradePage() {
   return (
     <Layout>
       <header className="grade-editorial-header" data-theme={page.theme}>
-        <Link to="/" className="breadcrumb-back" id="back-to-home">
+        <Link to="/?view=grades" className="breadcrumb-back" id="back-to-home">
           <ArrowRight size={16} aria-hidden="true" />
           חזרה לכל הכיתות והשאלונים
         </Link>
