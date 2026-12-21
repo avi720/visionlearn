@@ -18,18 +18,18 @@ export function AppViewerPage() {
 
   useEffect(() => {
     document.title = app
-      ? `${app.title} — אפליקציות לימודיות`
-      : 'אפליקציה לא נמצאה — אפליקציות לימודיות';
+      ? `${app.title} — VisionLearn`
+      : 'אפליקציה לא נמצאה — VisionLearn';
   }, [app]);
 
   if (!app) {
     return (
       <Layout>
         <div className="empty-state">
-          <h1 style={{ marginBottom: '0.5rem' }}>האפליקציה לא נמצאה</h1>
-          <p style={{ marginBottom: '1.25rem' }}>בדקו את הקישור או חזרו לדף הראשי.</p>
-          <Link to="/" className="back-btn">
-            <ArrowRight size={16} />
+          <h1>המעבדה לא נמצאה</h1>
+          <p>בדקו את הקישור או חזרו לדף הראשי.</p>
+          <Link to="/" className="btn-ink">
+            <ArrowRight size={16} aria-hidden="true" />
             חזרה לדף הראשי
           </Link>
         </div>
@@ -42,17 +42,20 @@ export function AppViewerPage() {
       <header className="viewer-toolbar">
         <div className="viewer-toolbar-right">
           {fromGrade ? (
-            <Link to={`/grade/${fromGrade.id}`} className="toolbar-btn primary" id="viewer-back">
-              <ArrowRight size={15} />
+            <Link to={`/grade/${fromGrade.id}`} className="viewer-back-btn" id="viewer-back">
+              <ArrowRight size={15} aria-hidden="true" />
               חזרה ל{fromGrade.title}
             </Link>
           ) : (
-            <Link to="/" className="toolbar-btn primary" id="viewer-back">
-              <Home size={15} />
-              דף ראשי
+            <Link to="/" className="viewer-back-btn" id="viewer-back">
+              <Home size={15} aria-hidden="true" />
+              כל המעבדות
             </Link>
           )}
-          <h1 className="viewer-title">{app.title}</h1>
+          <div className="viewer-heading-group">
+            <h1 className="viewer-title">{app.title}</h1>
+            <span className="viewer-subject">{app.subjectLabel}</span>
+          </div>
         </div>
 
         <div className="viewer-actions">
@@ -61,11 +64,11 @@ export function AppViewerPage() {
               href={app.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="toolbar-btn"
+              className="viewer-action-btn"
               id="viewer-open-standalone"
             >
-              <ExternalLink size={15} />
-              פתיחה במסך מלא
+              <ExternalLink size={15} aria-hidden="true" />
+              מסך מלא
             </a>
           )}
         </div>

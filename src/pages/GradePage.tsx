@@ -1,16 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, Filter } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Layout } from '../components/Layout';
 import { TopicSection } from '../components/TopicSection';
 import { GRADE_PAGES, getPageStats } from '../data/catalog';
-import type { PageTheme } from '../types/catalog';
-
-function getThemeBadgeClass(theme: PageTheme): string {
-  if (theme === 'exam') return 'badge-exam';
-  if (theme === 'english') return 'badge-english';
-  return 'badge-math';
-}
 
 export function GradePage() {
   const { pageId } = useParams<{ pageId: string }>();
@@ -25,18 +18,18 @@ export function GradePage() {
 
   useEffect(() => {
     document.title = page
-      ? `${page.title} — אפליקציות לימודיות אינטראקטיביות`
-      : 'דף לא נמצא — אפליקציות לימודיות';
+      ? `${page.title} — VisionLearn`
+      : 'דף לא נמצא — VisionLearn';
   }, [page]);
 
   if (!page) {
     return (
       <Layout>
         <div className="empty-state">
-          <h1 style={{ marginBottom: '0.5rem' }}>הכיתה או השאלון לא נמצאו</h1>
-          <p style={{ marginBottom: '1.25rem' }}>הקישור שחיפשתם אינו קיים בקטלוג.</p>
-          <Link to="/" className="back-btn">
-            <ArrowRight size={16} />
+          <h1>הכיתה או השאלון לא נמצאו</h1>
+          <p>הקישור שחיפשתם אינו קיים במפת הנושאים.</p>
+          <Link to="/" className="btn-ink">
+            <ArrowRight size={16} aria-hidden="true" />
             חזרה לדף הראשי
           </Link>
         </div>
@@ -55,55 +48,70 @@ export function GradePage() {
 
   return (
     <Layout>
-      <section className="grade-header-card">
-        <Link to="/" className="back-btn" id="back-to-home">
-          <ArrowRight size={16} />
-          חזרה לדף הראשי
+      <header className="grade-editorial-header" data-theme={page.theme}>
+        <Link to="/" className="breadcrumb-back" id="back-to-home">
+          <ArrowRight size={16} aria-hidden="true" />
+          חזרה לכל הכיתות והשאלונים
         </Link>
 
-        <div className="grade-header-meta">
-          <span className={`badge ${getThemeBadgeClass(page.theme)}`}>{page.badge}</span>
-          <span className={`badge ${appsCount > 0 ? 'badge-active' : 'badge-muted'}`}>
-            {topicsCount === 1 ? 'נושא אחד' : `${topicsCount} נושאים`} &middot;{' '}
-            {appsCount === 0
-              ? 'בקרוב'
-              : appsCount === 1
-                ? 'אפליקציה אחת פעילה'
-                : `${appsCount} אפליקציות פעילות`}
-          </span>
+        <div className="grade-header-row">
+          <div>
+            <p className="grade-kicker" data-theme={page.theme}>
+              {page.badge}
+            </p>
+            <h1 className="grade-page-title">{page.title}</h1>
+            <p className="grade-page-intro">{page.intro}</p>
+          </div>
+
+          <div className="grade-summary-col">
+            <div className="summary-line">
+              <span>{topicsCount === 1 ? 'נושא אחד' : `${topicsCount} נושאי לימוד`}</span>
+              {appsCount > 0 && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="summary-live">
+                    <span className="live-dot" aria-hidden="true" />
+                    {appsCount === 1 ? 'מעבדה אחת פעילה' : `${appsCount} מעבדות פעילות`}
+                  </span>
+                </>
+              )}
+            </div>
+
+            {appsCount > 0 && (
+              <button
+                type="button"
+                id="filter-active-topics"
+                className={`filter-tab ${onlyActive ? 'active' : ''}`}
+                onClick={() => setOnlyActive((prev) => !prev)}
+                aria-pressed={onlyActive}
+              >
+                {onlyActive ? 'הצג את כל הנושאים' : 'הצג רק נושאים עם מעבדה'}
+              </button>
+            )}
+          </div>
         </div>
+      </header>
 
-        <h1 className="grade-header-title">{page.title}</h1>
-        <p className="grade-header-intro">{page.intro}</p>
+      {page.notice && <div className="notice-strip">{page.notice}</div>}
 
-        {appsCount > 0 && (
-          <div className="filter-bar">
-            <button
-              type="button"
-              id="filter-active-topics"
-              className={`toggle-btn ${onlyActive ? 'active' : ''}`}
-              onClick={() => setOnlyActive((prev) => !prev)}
-            >
-              <Filter size={15} />
-              {onlyActive ? 'מציג רק נושאים עם אפליקציות פעילות' : 'הצג רק נושאים עם אפליקציות'}
-            </button>
-          </div>
-        )}
-      </section>
+      <div className="syllabus-chapters">
+        {visibleGroups.map((group, idx) => (
+          <section key={group.heading ?? idx} className="chapter-block">
+            {group.heading && (
+              <div className="chapter-head">
+                <h2 className="chapter-heading">{group.heading}</h2>
+                {group.subtitle && <span className="chapter-sub">{group.subtitle}</span>}
+              </div>
+            )}
 
-      {page.notice && <div className="info-banner">{page.notice}</div>}
-
-      {visibleGroups.map((group, idx) => (
-        <section key={group.heading ?? idx} className="chapter-group">
-          {group.heading && <h2 className="chapter-heading">{group.heading}</h2>}
-          {group.subtitle && <p className="chapter-subtitle">{group.subtitle}</p>}
-          <div className="topics-list">
-            {group.topics.map((topic) => (
-              <TopicSection key={topic.id} topic={topic} pageId={page.id} />
-            ))}
-          </div>
-        </section>
-      ))}
+            <div className="syllabus-list">
+              {group.topics.map((topic) => (
+                <TopicSection key={topic.id} topic={topic} pageId={page.id} />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
     </Layout>
   );
 }

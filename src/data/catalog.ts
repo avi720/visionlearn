@@ -531,7 +531,7 @@ export const GRADE_PAGES: Record<string, GradePageData> = {
     theme: 'english',
     badge: 'אנגלית · מעבר ל-A1 (תחילת Band I)',
     title: "כיתה ד'",
-    shortDesc: 'פונטיקה מתקדמת (Silent E וצירופי תנועות), יסודות הדקדוק (To Be, Have/Has, a/an/the), הבנת הנקרא וכתיבה.',
+    shortDesc: 'פונטיקה מתקדמת וצירופי תנועות, יסודות הדקדוק (פועל To Be, שייכות ויחיד/רבים), הבנת הנקרא וכתיבה.',
     intro: "נושאי הלימוד באנגלית לכיתה ד' לפי תוכנית הלימודים 2020: השלמת Pre-Band I ומעבר ל-Basic User I (A1).",
     groups: [
       {
@@ -580,7 +580,7 @@ export const GRADE_PAGES: Record<string, GradePageData> = {
     theme: 'english',
     badge: 'אנגלית · A1 (ליבת Band I)',
     title: "כיתה ה'",
-    shortDesc: 'זמני הווה (Present Simple ו-Present Progressive), נושאי דקדוק Band I, הבנת הנקרא וכתיבה מודרכת.',
+    shortDesc: 'זמני הווה (הווה פשוט והווה ממושך), מבני דקדוק מרכזיים, הבנת הנקרא וכתיבה מודרכת.',
     intro: "נושאי הלימוד באנגלית לכיתה ה' לפי תוכנית הלימודים 2020 (Basic User I / A1 – ליבת Band I).",
     groups: [
       {
