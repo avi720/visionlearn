@@ -1,0 +1,2526 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>טריגונומטריה במשולש ישר-זווית, מצולעים וזוויות גובה ועומק</title>
+  <script src="/vl-embed.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #fffdf9;
+      --tint: #eee9de;
+      --ink: #1d2428;
+      --muted: #5a656d;
+      --border: #ded8cc;
+      --border-strong: #c8c0b1;
+      --primary: #175676;
+      --primary-hover: #12435c;
+      --primary-soft: #e7f1f6;
+      --accent: #b84d24;
+      --accent-soft: #f9ece6;
+      --success: #236647;
+      --success-soft: #e7f3ec;
+      --danger: #a33628;
+      --danger-soft: #f9e8e6;
+      --warn: #a16207;
+      --warn-soft: #fbf4e3;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(29, 36, 40, 0.04), 0 6px 18px rgba(29, 36, 40, 0.05);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { font-size: 16px; }
+    html.large-text { font-size: 18px; }
+
+    body {
+      margin: 0;
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    html.vl-embedded body { background: transparent; }
+
+    h1, h2, h3, h4, .card-title {
+      font-family: 'Rubik', 'Heebo', sans-serif;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    button, input, select { font-family: inherit; font-size: inherit; }
+    button { cursor: pointer; }
+
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Rubik', sans-serif;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hidden { display: none !important; }
+
+    header {
+      background: rgba(246, 243, 236, 0.94);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(8px);
+    }
+    html.vl-embedded header {
+      position: static;
+      background: transparent;
+      border-bottom: none;
+      padding: 4px 0 10px;
+      backdrop-filter: none;
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    html.vl-embedded .standalone-brand { display: none; }
+    html.vl-embedded .header-inner { justify-content: center; }
+
+    .standalone-brand { display: flex; align-items: center; gap: 11px; }
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      direction: ltr;
+      letter-spacing: -0.02em;
+    }
+    .standalone-brand h1 { font-size: 1.06rem; font-weight: 800; color: var(--ink); }
+    .standalone-brand p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
+
+    .mode-tabs {
+      display: flex;
+      gap: 5px;
+      background: var(--tint);
+      padding: 4px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      min-height: 40px;
+      border-radius: 9px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--ink); background: rgba(255, 255, 255, 0.55); }
+    .tab-btn.active {
+      background: var(--ink);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    main {
+      max-width: 1220px;
+      margin: 16px auto 34px;
+      padding: 0 14px;
+    }
+    html.vl-embedded main { margin: 4px auto 18px; padding: 0 4px; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sub-pill-bar, .preset-row, .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .preset-row { margin-top: 8px; margin-bottom: 0; }
+    .toggle-row { margin-top: 10px; margin-bottom: 0; }
+
+    .pill-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      min-height: 40px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+    .pill-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .pill-btn.accent.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .pill-btn.soft {
+      background: var(--tint);
+      border-color: var(--border);
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      min-height: 40px;
+    }
+    .pill-btn.soft.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .pill-btn.chk.active {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 14px;
+      min-height: 40px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.14s ease;
+    }
+    .btn:hover:not(:disabled) { background: var(--tint); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-accent:hover:not(:disabled) { background: #9c3f1c; }
+
+    .stage-box {
+      position: relative;
+      background: #faf7f1;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px;
+      overflow: hidden;
+    }
+    .stage-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      color: var(--ink);
+    }
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .legend-dot.dashed {
+      background: transparent;
+      border-top: 3px dashed var(--warn);
+      height: 0;
+      border-radius: 0;
+    }
+
+    .control-group {
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .group-lbl {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .slider-row { margin-bottom: 10px; }
+    .slider-row:last-child { margin-bottom: 0; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+
+    .val-chip {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 2px 9px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .val-chip.accent { color: var(--accent); border-color: rgba(184, 77, 36, 0.35); background: var(--accent-soft); }
+    .val-chip.success { color: var(--success); border-color: rgba(35, 102, 71, 0.35); background: var(--success-soft); }
+    .val-chip.warn { color: var(--warn); border-color: rgba(161, 98, 7, 0.35); background: var(--warn-soft); }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #d7d0c3;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+    }
+    input[type="range"].accent::-webkit-slider-thumb { background: var(--accent); }
+    input[type="range"].success::-webkit-slider-thumb { background: var(--success); }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #fff;
+      cursor: pointer;
+    }
+
+    /* Live Trig Ratio Gauges */
+    .gauge-stack { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+    .gauge-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+    }
+    .gauge-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .gauge-frac { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .gauge-track {
+      height: 9px;
+      background: #e1dbd0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .gauge-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.16s ease;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .result-grid.two { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 520px) {
+      .result-grid, .result-grid.two { grid-template-columns: 1fr 1fr; }
+    }
+    .stat-tile {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .stat-tile .lbl { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+    .stat-tile .num { font-size: 0.96rem; font-weight: 800; margin-top: 2px; color: var(--ink); }
+    .stat-tile.primary { background: var(--primary-soft); border-color: rgba(23, 86, 118, 0.28); }
+    .stat-tile.primary .num { color: var(--primary); }
+    .stat-tile.accent { background: var(--accent-soft); border-color: rgba(184, 77, 36, 0.28); }
+    .stat-tile.accent .num { color: var(--accent); }
+    .stat-tile.success { background: var(--success-soft); border-color: rgba(35, 102, 71, 0.28); }
+    .stat-tile.success .num { color: var(--success); }
+
+    .formula-box {
+      background: #faf7f1;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-top: 11px;
+      font-size: 0.89rem;
+      line-height: 1.75;
+    }
+    .callout {
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.9rem;
+      margin-top: 11px;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      line-height: 1.65;
+    }
+    .callout.warn { background: var(--warn-soft); border-color: rgba(161, 98, 7, 0.3); }
+    .callout.danger { background: var(--danger-soft); border-color: rgba(163, 54, 40, 0.3); }
+    .callout.success { background: var(--success-soft); border-color: rgba(35, 102, 71, 0.3); }
+    .callout strong { color: var(--primary); }
+    .callout.warn strong { color: var(--warn); }
+    .callout.danger strong { color: var(--danger); }
+    .callout.success strong { color: var(--success); }
+
+    /* Guide mode */
+    .guide-step-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .guide-step-card.active {
+      background: var(--surface);
+      border-color: rgba(23, 86, 118, 0.35);
+      border-right-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(23, 86, 118, 0.08);
+    }
+    .guide-step-card .step-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--tint);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .guide-step-card.active .step-num { background: var(--primary); color: #fff; }
+    .guide-step-card .step-body {
+      margin-top: 6px;
+      padding-right: 32px;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+    .step-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* Animated dashed sightline */
+    @keyframes dashMove {
+      to { stroke-dashoffset: -28; }
+    }
+    .sight-anim {
+      stroke-dasharray: 8 6;
+      animation: dashMove 1.4s linear infinite;
+    }
+
+    /* Practice mode */
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .stats-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .mini-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .mini-stat span { color: var(--primary); font-family: 'Rubik', sans-serif; }
+
+    .q-dots { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+    .q-dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .q-dot.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .q-dot.ok { background: var(--success-soft); color: var(--success); border-color: var(--success); }
+    .q-dot.bad { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+
+    .q-badge {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .q-prompt { font-size: 1.02rem; font-weight: 700; line-height: 1.65; margin-bottom: 10px; }
+    .q-tol-note { font-size: 0.8rem; color: var(--muted); margin-top: 6px; font-weight: 600; }
+
+    .num-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .num-input-row input {
+      flex: 1 1 140px;
+      min-height: 44px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 6px 12px;
+      background: #fff;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      direction: ltr;
+      text-align: center;
+      color: var(--ink);
+    }
+    .num-input-row input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .unit-tag {
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--tint);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .q-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .sol-box {
+      margin-top: 12px;
+      background: #faf7f1;
+      border: 1px solid var(--border-strong);
+      border-right: 4px solid var(--primary);
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      line-height: 1.75;
+    }
+    .sol-box h4 { font-size: 0.92rem; color: var(--primary); margin-bottom: 6px; }
+    .sol-box ul { margin: 4px 0 0; padding: 0 18px 0 0; }
+    .sol-box li { margin-bottom: 4px; }
+
+    .table-mini {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.85rem;
+    }
+    .table-mini th, .table-mini td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .table-mini th { background: var(--tint); font-weight: 800; color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="standalone-brand">
+        <div class="brand-badge">sin°</div>
+        <div>
+          <h1>טריגונומטריה במשולש ישר-זווית, מצולעים וזוויות גובה ועומק</h1>
+          <p>בגרות 3 יח״ל · שאלונים 172 ו-371 · אשכול התמצאות במישור ובמרחב</p>
+        </div>
+      </div>
+      <nav class="mode-tabs" role="tablist" aria-label="מצבי למידה">
+        <button class="tab-btn active" data-tab="lab" role="tab" aria-selected="true">מעבדה ויזואלית</button>
+        <button class="tab-btn" data-tab="guide" role="tab" aria-selected="false">מדריך שלב-אחר-שלב</button>
+        <button class="tab-btn" data-tab="practice" role="tab" aria-selected="false">תרגול ואתגר</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: INTERACTIVE LAB -->
+    <section id="tab-lab" class="tab-panel active">
+      <div class="sub-pill-bar" id="shape-bar">
+        <button class="pill-btn active" data-shape="right">משולש ישר-זווית</button>
+        <button class="pill-btn" data-shape="isosceles">משולש שווה-שוקיים</button>
+        <button class="pill-btn" data-shape="rectangle">מלבן ואלכסון</button>
+        <button class="pill-btn" data-shape="trapezoid">טרפז שווה-שוקיים</button>
+        <button class="pill-btn accent" data-shape="elev_dep">זווית גובה/עומק</button>
+      </div>
+
+      <div class="lab-grid">
+        <div class="card">
+          <div class="card-title">
+            <span id="stage-title">זיהוי צלעות ויחסים טריגונומטריים</span>
+            <span class="val-chip" id="stage-badge"><span class="math-ltr">α = 37°</span></span>
+          </div>
+          <div class="stage-box" id="lab-svg-host"></div>
+          <div class="legend-row">
+            <span class="legend-chip"><span class="legend-dot" style="background:#b84d24"></span>ניצב מול הזווית</span>
+            <span class="legend-chip"><span class="legend-dot" style="background:#236647"></span>ניצב ליד הזווית</span>
+            <span class="legend-chip"><span class="legend-dot" style="background:#175676"></span>יתר</span>
+            <span class="legend-chip"><span class="legend-dot dashed"></span>גובה / קו אופק</span>
+          </div>
+          <div id="stage-below"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>שליטה ובקרה</span>
+            <span class="val-chip success" id="shape-metric-chip">שטח והיקף</span>
+          </div>
+          <div id="lab-controls"></div>
+          <div id="lab-ratios"></div>
+          <div id="lab-summary"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: GUIDED STEPS -->
+    <section id="tab-guide" class="tab-panel">
+      <div class="sub-pill-bar" id="guide-example-bar"></div>
+      <div class="lab-grid">
+        <div class="card">
+          <div class="card-title">
+            <span id="guide-vis-title">שרטוט מלווה</span>
+            <span class="val-chip" id="guide-step-chip">שלב 1 מתוך 4</span>
+          </div>
+          <div class="stage-box" id="guide-svg-host"></div>
+          <div id="guide-tip" class="callout warn" style="margin-top:12px;"></div>
+        </div>
+        <div class="card">
+          <h2 id="guide-heading" style="font-size:1.1rem; margin-bottom:6px;"></h2>
+          <p id="guide-problem-text" style="margin:0 0 12px; color:var(--muted); font-size:0.93rem; line-height:1.65;"></p>
+          <div id="guide-steps-host"></div>
+          <div class="step-nav">
+            <button class="btn" id="guide-prev-step">→ שלב קודם</button>
+            <button class="btn btn-primary" id="guide-next-step">שלב הבא ←</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PRACTICE & CHALLENGE -->
+    <section id="tab-practice" class="tab-panel">
+      <div class="quiz-meta">
+        <div class="sub-pill-bar" style="margin-bottom:0;" id="diff-bar">
+          <button class="pill-btn active" data-diff="basic">בסיסי</button>
+          <button class="pill-btn" data-diff="advanced">מתקדם</button>
+          <button class="pill-btn accent" data-diff="challenge">אתגר</button>
+        </div>
+        <div class="stats-row">
+          <div class="mini-stat">ניקוד: <span id="stat-score">0</span></div>
+          <div class="mini-stat">רצף: <span id="stat-streak">0</span></div>
+          <div class="mini-stat">דיוק: <span id="stat-acc">0%</span></div>
+          <button class="btn" id="btn-new-set">סט שאלות חדש</button>
+        </div>
+      </div>
+
+      <div class="q-dots" id="q-dots"></div>
+
+      <div class="lab-grid">
+        <div class="card">
+          <div class="card-title">
+            <span>שרטוט השאלה (בקנה מידה מדויק)</span>
+            <span class="val-chip" id="q-topic-chip">טריגונומטריה</span>
+          </div>
+          <div class="stage-box" id="q-svg-host"></div>
+          <div class="legend-row">
+            <span class="legend-chip"><span class="legend-dot" style="background:#b84d24"></span>נעלם / ערך מבוקש</span>
+            <span class="legend-chip"><span class="legend-dot" style="background:#175676"></span>נתון</span>
+            <span class="legend-chip"><span class="legend-dot dashed"></span>קו עזר / גובה / אופק</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="q-badge" id="q-badge">שאלה 1 מתוך 6</span>
+          <div class="q-prompt" id="q-prompt"></div>
+
+          <div class="num-input-row">
+            <input type="number" id="q-input" step="any" placeholder="הקלידו תשובה מספרית..." aria-label="תשובה מספרית">
+            <span class="unit-tag" id="q-unit">ס״מ</span>
+            <button class="btn btn-primary" id="btn-check">בדוק תשובה</button>
+          </div>
+          <div class="q-tol-note" id="q-tol-note">ניתן לעגל ל-2 ספרות אחרי הנקודה · סובלנות בדיקה: <span class="math-ltr">±0.15</span></div>
+
+          <div class="q-actions">
+            <button class="btn" id="btn-hint">רמז</button>
+            <button class="btn" id="btn-solution">פתרון מלא</button>
+            <button class="btn btn-accent" id="btn-next-q">שאלה הבאה ←</button>
+          </div>
+
+          <div id="q-hint-box" class="callout warn hidden"></div>
+          <div id="q-feedback" class="callout hidden"></div>
+          <div id="q-solution-box" class="sol-box hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // ---------- Math & Formatting Helpers ----------
+    const DEG = Math.PI / 180;
+    const rad = (d) => d * DEG;
+    const deg = (r) => r / DEG;
+    const sinD = (d) => Math.sin(rad(d));
+    const cosD = (d) => Math.cos(rad(d));
+    const tanD = (d) => Math.tan(rad(d));
+    const fmt = (n, dec = 2) => {
+      if (!Number.isFinite(n)) return '—';
+      const rounded = Math.abs(n) < 1e-9 ? 0 : Number(n.toFixed(dec));
+      return rounded.toString();
+    };
+    const mSpan = (txt) => `<span class="math-ltr">${txt}</span>`;
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+    const COLORS = {
+      opp: '#b84d24',
+      adj: '#236647',
+      hyp: '#175676',
+      aux: '#a16207',
+      ink: '#1d2428',
+      muted: '#5a656d',
+      bgFill: 'rgba(23, 86, 118, 0.06)',
+      triHi: 'rgba(184, 77, 36, 0.09)',
+      auxFill: 'rgba(161, 98, 7, 0.08)'
+    };
+
+    // ---------- SVG Geometry Utilities ----------
+    function makeBounds(points) {
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const p of points) {
+        if (p.x < minX) minX = p.x;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.y > maxY) maxY = p.y;
+      }
+      return { minX, maxX, minY, maxY, w: Math.max(0.001, maxX - minX), h: Math.max(0.001, maxY - minY) };
+    }
+
+    function createMapper(points, W = 520, H = 340, pad = { l: 56, r: 56, t: 48, b: 50 }) {
+      const b = makeBounds(points);
+      const scale = Math.min((W - pad.l - pad.r) / b.w, (H - pad.t - pad.b) / b.h);
+      const offX = pad.l + (W - pad.l - pad.r - b.w * scale) / 2 - b.minX * scale;
+      const offY = pad.t + (H - pad.t - pad.b - b.h * scale) / 2 + b.maxY * scale; // invert Y (math up -> SVG down)
+      const map = (p) => ({ x: p.x * scale + offX, y: -p.y * scale + offY });
+      return { W, H, map, scale };
+    }
+
+    function unitVec(from, to) {
+      const dx = to.x - from.x, dy = to.y - from.y;
+      const len = Math.hypot(dx, dy) || 1;
+      return { x: dx / len, y: dy / len };
+    }
+
+    function svgRightAngle(corner, p1, p2, size = 13, stroke = COLORS.ink) {
+      const u = unitVec(corner, p1);
+      const v = unitVec(corner, p2);
+      const a = { x: corner.x + u.x * size, y: corner.y + u.y * size };
+      const b = { x: a.x + v.x * size, y: a.y + v.y * size };
+      const c = { x: corner.x + v.x * size, y: corner.y + v.y * size };
+      return `<path d="M ${a.x.toFixed(1)} ${a.y.toFixed(1)} L ${b.x.toFixed(1)} ${b.y.toFixed(1)} L ${c.x.toFixed(1)} ${c.y.toFixed(1)}" fill="none" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>`;
+    }
+
+    function svgAngleArc(vertex, p1, p2, r = 34, color = COLORS.accent, labelText = '', fill = true) {
+      const a1 = Math.atan2(p1.y - vertex.y, p1.x - vertex.x);
+      const a2 = Math.atan2(p2.y - vertex.y, p2.x - vertex.x);
+      let diff = a2 - a1;
+      while (diff <= -Math.PI) diff += 2 * Math.PI;
+      while (diff > Math.PI) diff -= 2 * Math.PI;
+      const s = { x: vertex.x + r * Math.cos(a1), y: vertex.y + r * Math.sin(a1) };
+      const e = { x: vertex.x + r * Math.cos(a2), y: vertex.y + r * Math.sin(a2) };
+      const sweep = diff >= 0 ? 1 : 0;
+      const mid = a1 + diff / 2;
+      const tx = vertex.x + (r + 18) * Math.cos(mid);
+      const ty = vertex.y + (r + 18) * Math.sin(mid) + 4;
+      let out = '';
+      if (fill) {
+        out += `<path d="M ${vertex.x.toFixed(1)} ${vertex.y.toFixed(1)} L ${s.x.toFixed(1)} ${s.y.toFixed(1)} A ${r} ${r} 0 0 ${sweep} ${e.x.toFixed(1)} ${e.y.toFixed(1)} Z" fill="${color}" fill-opacity="0.16"/>`;
+      }
+      out += `<path d="M ${s.x.toFixed(1)} ${s.y.toFixed(1)} A ${r} ${r} 0 0 ${sweep} ${e.x.toFixed(1)} ${e.y.toFixed(1)}" fill="none" stroke="${color}" stroke-width="2.2"/>`;
+      if (labelText) {
+        out += svgLabelPill(tx, ty, labelText, color, true);
+      }
+      return out;
+    }
+
+    function svgLabelPill(x, y, text, color = COLORS.ink, isLtr = true, bg = '#fffdf9') {
+      const charW = isLtr ? 7.4 : 7.8;
+      const w = Math.max(30, text.length * charW + 14);
+      const h = 22;
+      return `<g>
+        <rect x="${(x - w / 2).toFixed(1)}" y="${(y - h / 2 - 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="6" fill="${bg}" fill-opacity="0.94" stroke="${color}" stroke-opacity="0.35" stroke-width="1"/>
+        <text x="${x.toFixed(1)}" y="${(y + 2.5).toFixed(1)}" text-anchor="middle" ${isLtr ? 'direction="ltr"' : ''} font-family="Rubik,Heebo,sans-serif" font-size="12.5" font-weight="700" fill="${color}">${text}</text>
+      </g>`;
+    }
+
+    function svgSegLabel(p1, p2, text, color, offset = 22, isLtr = true, sideSign = 1) {
+      const mx = (p1.x + p2.x) / 2;
+      const my = (p1.y + p2.y) / 2;
+      const dx = p2.x - p1.x, dy = p2.y - p1.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = (-dy / len) * sideSign;
+      const ny = (dx / len) * sideSign;
+      return svgLabelPill(mx + nx * offset, my + ny * offset, text, color, isLtr);
+    }
+
+    function svgVertLabel(p, text, center, dist = 19) {
+      const u = unitVec(center, p);
+      return `<text x="${(p.x + u.x * dist).toFixed(1)}" y="${(p.y + u.y * dist + 5).toFixed(1)}" text-anchor="middle" direction="ltr" font-family="Rubik,sans-serif" font-size="14" font-weight="800" fill="${COLORS.ink}">${text}</text>`;
+    }
+
+    function svgWrap(content, W = 520, H = 340, aria = 'שרטוט גיאומטרי') {
+      return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}">${content}</svg>`;
+    }
+
+    // ---------- Application State ----------
+    const state = {
+      tab: 'lab',
+      shape: 'right',
+      // Right triangle
+      rtAngle: 37,
+      rtKnownMode: 'adj', // 'adj' or 'hyp'
+      rtSize: 10,
+      rtActiveCorner: 'A', // 'A' (bottom-left) or 'C' (top-right)
+      rtShowWords: true,
+      // Isosceles
+      isoLeg: 12,
+      isoBaseAngle: 55,
+      isoShowHalfTri: true,
+      // Rectangle
+      rectW: 12,
+      rectAngle: 34,
+      rectShowBothDiag: false,
+      // Isosceles trapezoid
+      trapTop: 7,
+      trapLeg: 9,
+      trapAngle: 58,
+      trapShowCong: true,
+      trapShowDiag: false,
+      // Elevation / Depression
+      edMode: 'both', // 'elev', 'dep', 'both'
+      edDist: 30,
+      edAngle: 32,
+      edEyeH: 0,
+      edAnim: true,
+      // Guide
+      guideEx: 0,
+      guideStep: 0,
+      // Practice
+      diff: 'basic',
+      questions: [],
+      qIdx: 0,
+      answers: {},
+      stats: { score: 0, streak: 0, total: 0, right: 0 }
+    };
+
+    // ---------- DOM Refs ----------
+    const dom = {
+      shapeBar: document.getElementById('shape-bar'),
+      stageTitle: document.getElementById('stage-title'),
+      stageBadge: document.getElementById('stage-badge'),
+      labSvgHost: document.getElementById('lab-svg-host'),
+      stageBelow: document.getElementById('stage-below'),
+      shapeMetricChip: document.getElementById('shape-metric-chip'),
+      labControls: document.getElementById('lab-controls'),
+      labRatios: document.getElementById('lab-ratios'),
+      labSummary: document.getElementById('lab-summary'),
+      guideExampleBar: document.getElementById('guide-example-bar'),
+      guideVisTitle: document.getElementById('guide-vis-title'),
+      guideStepChip: document.getElementById('guide-step-chip'),
+      guideSvgHost: document.getElementById('guide-svg-host'),
+      guideTip: document.getElementById('guide-tip'),
+      guideHeading: document.getElementById('guide-heading'),
+      guideProblemText: document.getElementById('guide-problem-text'),
+      guideStepsHost: document.getElementById('guide-steps-host'),
+      guidePrevStep: document.getElementById('guide-prev-step'),
+      guideNextStep: document.getElementById('guide-next-step'),
+      diffBar: document.getElementById('diff-bar'),
+      statScore: document.getElementById('stat-score'),
+      statStreak: document.getElementById('stat-streak'),
+      statAcc: document.getElementById('stat-acc'),
+      btnNewSet: document.getElementById('btn-new-set'),
+      qDots: document.getElementById('q-dots'),
+      qTopicChip: document.getElementById('q-topic-chip'),
+      qSvgHost: document.getElementById('q-svg-host'),
+      qBadge: document.getElementById('q-badge'),
+      qPrompt: document.getElementById('q-prompt'),
+      qInput: document.getElementById('q-input'),
+      qUnit: document.getElementById('q-unit'),
+      qTolNote: document.getElementById('q-tol-note'),
+      btnCheck: document.getElementById('btn-check'),
+      btnHint: document.getElementById('btn-hint'),
+      btnSolution: document.getElementById('btn-solution'),
+      btnNextQ: document.getElementById('btn-next-q'),
+      qHintBox: document.getElementById('q-hint-box'),
+      qFeedback: document.getElementById('q-feedback'),
+      qSolutionBox: document.getElementById('q-solution-box')
+    };
+
+    // ---------- Tab Switching ----------
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.tab;
+        state.tab = t;
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          const act = b.dataset.tab === t;
+          b.classList.toggle('active', act);
+          b.setAttribute('aria-selected', String(act));
+        });
+        document.querySelectorAll('.tab-panel').forEach((p) => {
+          p.classList.toggle('active', p.id === `tab-${t}`);
+        });
+      });
+    });
+
+    // ---------- LAB RENDERING ----------
+    dom.shapeBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-shape]');
+      if (!btn) return;
+      state.shape = btn.dataset.shape;
+      dom.shapeBar.querySelectorAll('.pill-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.shape === state.shape);
+      });
+      renderLab();
+    });
+
+    function buildRatioGauges(angleDeg, opp, adj, hyp) {
+      const s = sinD(angleDeg);
+      const c = cosD(angleDeg);
+      const t = tanD(angleDeg);
+      const tWidth = Math.min(100, (t / 3.5) * 100);
+      return `
+        <div class="control-group" style="background:var(--surface); margin-top:4px;">
+          <div class="group-lbl">
+            <span>מדי יחסים טריגונומטריים חיים</span>
+            <span class="val-chip">${mSpan(`α = ${fmt(angleDeg, 0)}°`)}</span>
+          </div>
+          <div class="gauge-stack">
+            <div class="gauge-card">
+              <div class="gauge-top">
+                <span style="color:${COLORS.opp}">${mSpan(`sin(${fmt(angleDeg, 0)}°) = ${fmt(s, 3)}`)}</span>
+                <span class="gauge-frac">מול / יתר: ${mSpan(`${fmt(opp)} / ${fmt(hyp)}`)}</span>
+              </div>
+              <div class="gauge-track"><div class="gauge-fill" style="width:${(s * 100).toFixed(1)}%; background:${COLORS.opp};"></div></div>
+            </div>
+            <div class="gauge-card">
+              <div class="gauge-top">
+                <span style="color:${COLORS.adj}">${mSpan(`cos(${fmt(angleDeg, 0)}°) = ${fmt(c, 3)}`)}</span>
+                <span class="gauge-frac">ליד / יתר: ${mSpan(`${fmt(adj)} / ${fmt(hyp)}`)}</span>
+              </div>
+              <div class="gauge-track"><div class="gauge-fill" style="width:${(c * 100).toFixed(1)}%; background:${COLORS.adj};"></div></div>
+            </div>
+            <div class="gauge-card">
+              <div class="gauge-top">
+                <span style="color:${COLORS.hyp}">${mSpan(`tan(${fmt(angleDeg, 0)}°) = ${fmt(t, 3)}`)}</span>
+                <span class="gauge-frac">מול / ליד: ${mSpan(`${fmt(opp)} / ${fmt(adj)}`)}</span>
+              </div>
+              <div class="gauge-track"><div class="gauge-fill" style="width:${tWidth.toFixed(1)}%; background:${COLORS.hyp};"></div></div>
+            </div>
+          </div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:8px; text-align:center;">
+            בדיקת זהות: ${mSpan(`sin²α + cos²α = ${fmt(s * s + c * c, 3)}`)} · יחס: ${mSpan(`sin α / cos α = ${fmt(s / c, 3)}`)}
+          </div>
+        </div>
+      `;
+    }
+
+    function bindSlider(id, onChange) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        onChange(Number(el.value));
+        updateLabVisuals();
+      });
+    }
+
+    function renderLab() {
+      let ctrlHtml = '';
+      if (state.shape === 'right') {
+        ctrlHtml = `
+          <div class="control-group">
+            <div class="group-lbl">
+              <span>פרמטרי המשולש</span>
+              <button class="pill-btn soft ${state.rtActiveCorner === 'C' ? 'active' : ''}" id="btn-swap-angle">
+                החלף זווית פעילה (${state.rtActiveCorner === 'A' ? '∠A → ∠C' : '∠C → ∠A'})
+              </button>
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>זווית חדה ${mSpan('∠A')}</span><span class="val-chip accent" id="val-rt-ang"></span></div>
+              <input type="range" id="sl-rt-ang" class="accent" min="15" max="75" step="1" value="${state.rtAngle}">
+            </div>
+            <div class="slider-row">
+              <div class="slider-head">
+                <span id="lbl-rt-size">${state.rtKnownMode === 'adj' ? 'אורך ניצב AB' : 'אורך יתר AC'}</span>
+                <span class="val-chip" id="val-rt-size"></span>
+              </div>
+              <input type="range" id="sl-rt-size" min="4" max="20" step="1" value="${state.rtSize}">
+            </div>
+            <div class="toggle-row">
+              <button class="pill-btn soft ${state.rtKnownMode === 'adj' ? 'active' : ''}" id="btn-rt-adj">קביעה לפי ניצב בסיס</button>
+              <button class="pill-btn soft ${state.rtKnownMode === 'hyp' ? 'active' : ''}" id="btn-rt-hyp">קביעה לפי יתר</button>
+              <button class="pill-btn chk ${state.rtShowWords ? 'active' : ''}" id="btn-rt-words">תוויות מול/ליד/יתר</button>
+            </div>
+            <div class="preset-row">
+              <button class="pill-btn soft" data-rt-preset="30">30°</button>
+              <button class="pill-btn soft" data-rt-preset="37">37° (≈3-4-5)</button>
+              <button class="pill-btn soft" data-rt-preset="45">45° (שווה-שוקיים)</button>
+              <button class="pill-btn soft" data-rt-preset="60">60°</button>
+            </div>
+          </div>`;
+      } else if (state.shape === 'isosceles') {
+        ctrlHtml = `
+          <div class="control-group">
+            <div class="group-lbl"><span>הורדת גובה לבסיס במשולש שווה-שוקיים</span></div>
+            <div class="slider-row">
+              <div class="slider-head"><span>אורך השוק ${mSpan('AB = AC')}</span><span class="val-chip" id="val-iso-leg"></span></div>
+              <input type="range" id="sl-iso-leg" min="5" max="18" step="1" value="${state.isoLeg}">
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>זווית בסיס ${mSpan('α')}</span><span class="val-chip accent" id="val-iso-ang"></span></div>
+              <input type="range" id="sl-iso-ang" class="accent" min="20" max="75" step="1" value="${state.isoBaseAngle}">
+            </div>
+            <div class="toggle-row">
+              <button class="pill-btn chk ${state.isoShowHalfTri ? 'active' : ''}" id="btn-iso-tri">הדגש משולש חצי ישר-זווית</button>
+            </div>
+            <div class="preset-row">
+              <button class="pill-btn soft" data-iso-preset="60,10">שווה-צלעות (60°)</button>
+              <button class="pill-btn soft" data-iso-preset="35,12">רחב-זווית (35°)</button>
+              <button class="pill-btn soft" data-iso-preset="70,15">חד גבוה (70°)</button>
+            </div>
+          </div>`;
+      } else if (state.shape === 'rectangle') {
+        ctrlHtml = `
+          <div class="control-group">
+            <div class="group-lbl"><span>מלבן ואלכסון — שני משולשים ישרי-זווית חופפים</span></div>
+            <div class="slider-row">
+              <div class="slider-head"><span>רוחב המלבן ${mSpan('AB')}</span><span class="val-chip success" id="val-rect-w"></span></div>
+              <input type="range" id="sl-rect-w" class="success" min="4" max="18" step="1" value="${state.rectW}">
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>זווית האלכסון עם הבסיס ${mSpan('α')}</span><span class="val-chip accent" id="val-rect-ang"></span></div>
+              <input type="range" id="sl-rect-ang" class="accent" min="18" max="72" step="1" value="${state.rectAngle}">
+            </div>
+            <div class="toggle-row">
+              <button class="pill-btn chk ${state.rectShowBothDiag ? 'active' : ''}" id="btn-rect-diag2">הצג גם אלכסון שני ${mSpan('BD')}</button>
+            </div>
+            <div class="preset-row">
+              <button class="pill-btn soft" data-rect-preset="8,37">יחס 3:4 (37°)</button>
+              <button class="pill-btn soft" data-rect-preset="10,45">ריבוע (45°)</button>
+              <button class="pill-btn soft" data-rect-preset="6,60">מלבן גבוה (60°)</button>
+            </div>
+          </div>`;
+      } else if (state.shape === 'trapezoid') {
+        ctrlHtml = `
+          <div class="control-group">
+            <div class="group-lbl"><span>טרפז שווה-שוקיים — הורדת שני גבהים מהבסיס הקצר</span></div>
+            <div class="slider-row">
+              <div class="slider-head"><span>בסיס עליון ${mSpan('DC = a')}</span><span class="val-chip" id="val-trap-top"></span></div>
+              <input type="range" id="sl-trap-top" min="3" max="14" step="1" value="${state.trapTop}">
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>אורך שוק ${mSpan('AD = BC = c')}</span><span class="val-chip" id="val-trap-leg"></span></div>
+              <input type="range" id="sl-trap-leg" min="4" max="14" step="1" value="${state.trapLeg}">
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>זווית בסיס ${mSpan('α')}</span><span class="val-chip accent" id="val-trap-ang"></span></div>
+              <input type="range" id="sl-trap-ang" class="accent" min="30" max="80" step="1" value="${state.trapAngle}">
+            </div>
+            <div class="toggle-row">
+              <button class="pill-btn chk ${state.trapShowCong ? 'active' : ''}" id="btn-trap-cong">הדגש משולשים בצדדים</button>
+              <button class="pill-btn chk ${state.trapShowDiag ? 'active' : ''}" id="btn-trap-diag">הצג אלכסון ${mSpan('AC')}</button>
+            </div>
+          </div>`;
+      } else if (state.shape === 'elev_dep') {
+        ctrlHtml = `
+          <div class="control-group">
+            <div class="group-lbl"><span>זווית גובה מול זווית עומק (קו אופק מקביל לקרקע)</span></div>
+            <div class="toggle-row" style="margin-top:0; margin-bottom:10px;">
+              <button class="pill-btn soft ${state.edMode === 'elev' ? 'active' : ''}" data-ed-mode="elev">זווית גובה</button>
+              <button class="pill-btn soft ${state.edMode === 'dep' ? 'active' : ''}" data-ed-mode="dep">זווית עומק</button>
+              <button class="pill-btn soft ${state.edMode === 'both' ? 'active' : ''}" data-ed-mode="both">השוואה (מתחלפות)</button>
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>מרחק אופקי ${mSpan('d')}</span><span class="val-chip success" id="val-ed-dist"></span></div>
+              <input type="range" id="sl-ed-dist" class="success" min="10" max="80" step="2" value="${state.edDist}">
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>זווית ראייה ${mSpan('α')}</span><span class="val-chip accent" id="val-ed-ang"></span></div>
+              <input type="range" id="sl-ed-ang" class="accent" min="12" max="62" step="1" value="${state.edAngle}">
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>גובה עיני הצופה / מרפסת ${mSpan('h₀')}</span><span class="val-chip" id="val-ed-eye"></span></div>
+              <input type="range" id="sl-ed-eye" min="0" max="15" step="1" value="${state.edEyeH}">
+            </div>
+            <div class="toggle-row">
+              <button class="pill-btn chk ${state.edAnim ? 'active' : ''}" id="btn-ed-anim">הנפשת קרן ראייה</button>
+            </div>
+          </div>`;
+      }
+
+      dom.labControls.innerHTML = ctrlHtml;
+
+      // Wire controls
+      if (state.shape === 'right') {
+        bindSlider('sl-rt-ang', (v) => { state.rtAngle = v; });
+        bindSlider('sl-rt-size', (v) => { state.rtSize = v; });
+        document.getElementById('btn-swap-angle').addEventListener('click', () => {
+          state.rtActiveCorner = state.rtActiveCorner === 'A' ? 'C' : 'A';
+          renderLab();
+        });
+        document.getElementById('btn-rt-adj').addEventListener('click', () => {
+          state.rtKnownMode = 'adj';
+          renderLab();
+        });
+        document.getElementById('btn-rt-hyp').addEventListener('click', () => {
+          state.rtKnownMode = 'hyp';
+          renderLab();
+        });
+        document.getElementById('btn-rt-words').addEventListener('click', () => {
+          state.rtShowWords = !state.rtShowWords;
+          renderLab();
+        });
+        dom.labControls.querySelectorAll('[data-rt-preset]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.rtAngle = Number(b.dataset.rtPreset);
+            const sl = document.getElementById('sl-rt-ang');
+            if (sl) sl.value = state.rtAngle;
+            updateLabVisuals();
+          });
+        });
+      } else if (state.shape === 'isosceles') {
+        bindSlider('sl-iso-leg', (v) => { state.isoLeg = v; });
+        bindSlider('sl-iso-ang', (v) => { state.isoBaseAngle = v; });
+        document.getElementById('btn-iso-tri').addEventListener('click', () => {
+          state.isoShowHalfTri = !state.isoShowHalfTri;
+          renderLab();
+        });
+        dom.labControls.querySelectorAll('[data-iso-preset]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const [ang, leg] = b.dataset.isoPreset.split(',').map(Number);
+            state.isoBaseAngle = ang;
+            state.isoLeg = leg;
+            document.getElementById('sl-iso-ang').value = ang;
+            document.getElementById('sl-iso-leg').value = leg;
+            updateLabVisuals();
+          });
+        });
+      } else if (state.shape === 'rectangle') {
+        bindSlider('sl-rect-w', (v) => { state.rectW = v; });
+        bindSlider('sl-rect-ang', (v) => { state.rectAngle = v; });
+        document.getElementById('btn-rect-diag2').addEventListener('click', () => {
+          state.rectShowBothDiag = !state.rectShowBothDiag;
+          renderLab();
+        });
+        dom.labControls.querySelectorAll('[data-rect-preset]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const [w, ang] = b.dataset.rectPreset.split(',').map(Number);
+            state.rectW = w;
+            state.rectAngle = ang;
+            document.getElementById('sl-rect-w').value = w;
+            document.getElementById('sl-rect-ang').value = ang;
+            updateLabVisuals();
+          });
+        });
+      } else if (state.shape === 'trapezoid') {
+        bindSlider('sl-trap-top', (v) => { state.trapTop = v; });
+        bindSlider('sl-trap-leg', (v) => { state.trapLeg = v; });
+        bindSlider('sl-trap-ang', (v) => { state.trapAngle = v; });
+        document.getElementById('btn-trap-cong').addEventListener('click', () => {
+          state.trapShowCong = !state.trapShowCong;
+          renderLab();
+        });
+        document.getElementById('btn-trap-diag').addEventListener('click', () => {
+          state.trapShowDiag = !state.trapShowDiag;
+          renderLab();
+        });
+      } else if (state.shape === 'elev_dep') {
+        bindSlider('sl-ed-dist', (v) => { state.edDist = v; });
+        bindSlider('sl-ed-ang', (v) => { state.edAngle = v; });
+        bindSlider('sl-ed-eye', (v) => { state.edEyeH = v; });
+        dom.labControls.querySelectorAll('[data-ed-mode]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.edMode = b.dataset.edMode;
+            renderLab();
+          });
+        });
+        document.getElementById('btn-ed-anim').addEventListener('click', () => {
+          state.edAnim = !state.edAnim;
+          renderLab();
+        });
+      }
+
+      updateLabVisuals();
+    }
+
+    function updateLabVisuals() {
+      if (state.shape === 'right') drawLabRight();
+      else if (state.shape === 'isosceles') drawLabIsosceles();
+      else if (state.shape === 'rectangle') drawLabRectangle();
+      else if (state.shape === 'trapezoid') drawLabTrapezoid();
+      else if (state.shape === 'elev_dep') drawLabElevDep();
+    }
+
+    function drawLabRight() {
+      const angA = state.rtAngle;
+      const angC = 90 - angA;
+      let b, a, c;
+      if (state.rtKnownMode === 'adj') {
+        b = state.rtSize;
+        a = b * tanD(angA);
+        c = b / cosD(angA);
+      } else {
+        c = state.rtSize;
+        b = c * cosD(angA);
+        a = c * sinD(angA);
+      }
+      const activeAng = state.rtActiveCorner === 'A' ? angA : angC;
+      const oppLen = state.rtActiveCorner === 'A' ? a : b;
+      const adjLen = state.rtActiveCorner === 'A' ? b : a;
+      const oppName = state.rtActiveCorner === 'A' ? 'BC' : 'AB';
+      const adjName = state.rtActiveCorner === 'A' ? 'AB' : 'BC';
+
+      document.getElementById('val-rt-ang').innerHTML = mSpan(`${angA}°`);
+      document.getElementById('val-rt-size').innerHTML = mSpan(`${state.rtSize} cm`);
+
+      dom.stageTitle.textContent = 'משולש ישר-זווית — זהות הצלעות משתנה עם הזווית';
+      dom.stageBadge.innerHTML = mSpan(state.rtActiveCorner === 'A' ? `∠A = ${angA}°` : `∠C = ${angC}°`);
+      dom.shapeMetricChip.textContent = 'שטח והיקף';
+
+      const pA = { x: 0, y: 0 }, pB = { x: b, y: 0 }, pC = { x: b, y: a };
+      const { W, H, map } = createMapper([pA, pB, pC], 520, 340, { l: 64, r: 72, t: 48, b: 54 });
+      const A = map(pA), B = map(pB), C = map(pC);
+      const cen = { x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 };
+
+      const colAB = state.rtActiveCorner === 'A' ? COLORS.adj : COLORS.opp;
+      const colBC = state.rtActiveCorner === 'A' ? COLORS.opp : COLORS.adj;
+      const wordAB = state.rtActiveCorner === 'A' ? 'ליד ' : 'מול ';
+      const wordBC = state.rtActiveCorner === 'A' ? 'מול ' : 'ליד ';
+
+      let svg = `<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="${COLORS.bgFill}"/>`;
+      svg += svgRightAngle(B, A, C, 14, COLORS.ink);
+      if (state.rtActiveCorner === 'A') {
+        svg += svgAngleArc(A, B, C, 38, COLORS.accent, `${angA}°`);
+        svg += svgAngleArc(C, A, B, 26, COLORS.muted, `${angC}°`, false);
+      } else {
+        svg += svgAngleArc(C, A, B, 38, COLORS.accent, `${angC}°`);
+        svg += svgAngleArc(A, B, C, 26, COLORS.muted, `${angA}°`, false);
+      }
+      svg += `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${colAB}" stroke-width="5" stroke-linecap="round"/>`;
+      svg += `<line x1="${B.x}" y1="${B.y}" x2="${C.x}" y2="${C.y}" stroke="${colBC}" stroke-width="5" stroke-linecap="round"/>`;
+      svg += `<line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="${COLORS.hyp}" stroke-width="5" stroke-linecap="round"/>`;
+
+      const lblAB = state.rtShowWords ? `${wordAB}(${fmt(b)})` : `AB = ${fmt(b)}`;
+      const lblBC = state.rtShowWords ? `${wordBC}(${fmt(a)})` : `BC = ${fmt(a)}`;
+      const lblAC = state.rtShowWords ? `יתר (${fmt(c)})` : `AC = ${fmt(c)}`;
+
+      svg += svgSegLabel(A, B, lblAB, colAB, 24, !state.rtShowWords, 1);
+      svg += svgSegLabel(B, C, lblBC, colBC, 36, !state.rtShowWords, 1);
+      svg += svgSegLabel(A, C, lblAC, COLORS.hyp, 26, !state.rtShowWords, -1);
+
+      svg += svgVertLabel(A, 'A', cen, 20);
+      svg += svgVertLabel(B, 'B', cen, 20);
+      svg += svgVertLabel(C, 'C', cen, 20);
+
+      dom.labSvgHost.innerHTML = svgWrap(svg, W, H, 'משולש ישר זווית אינטראקטיבי');
+
+      const area = (a * b) / 2;
+      const perim = a + b + c;
+      dom.stageBelow.innerHTML = `
+        <div class="result-grid">
+          <div class="stat-tile accent"><div class="lbl">מול (${mSpan(oppName)})</div><div class="num">${mSpan(`${fmt(oppLen)} cm`)}</div></div>
+          <div class="stat-tile success"><div class="lbl">ליד (${mSpan(adjName)})</div><div class="num">${mSpan(`${fmt(adjLen)} cm`)}</div></div>
+          <div class="stat-tile primary"><div class="lbl">יתר (${mSpan('AC')})</div><div class="num">${mSpan(`${fmt(c)} cm`)}</div></div>
+        </div>`;
+
+      dom.labRatios.innerHTML = buildRatioGauges(activeAng, oppLen, adjLen, c);
+      dom.labSummary.innerHTML = `
+        <div class="result-grid two">
+          <div class="stat-tile"><div class="lbl">שטח המשולש</div><div class="num">${mSpan(`${fmt(area)} cm²`)}</div></div>
+          <div class="stat-tile"><div class="lbl">היקף המשולש</div><div class="num">${mSpan(`${fmt(perim)} cm`)}</div></div>
+        </div>
+        <div class="callout" style="margin-top:10px;">
+          <strong>שימו לב:</strong> היתר (${mSpan('AC')}) הוא תמיד הצלע שמול זווית ${mSpan('90°')} והוא הכי ארוך במשולש. כשלוחצים על <strong>החלף זווית פעילה</strong>, הניצב <strong>מול</strong> והניצב <strong>ליד</strong> מתחלפים ביניהם!
+          בדיקת פיתגורס: ${mSpan(`${fmt(a)}² + ${fmt(b)}² = ${fmt(a * a + b * b, 1)}`)} לעומת ${mSpan(`${fmt(c)}² = ${fmt(c * c, 1)}`)}.
+        </div>`;
+    }
+
+    function drawLabIsosceles() {
+      const leg = state.isoLeg;
+      const ang = state.isoBaseAngle;
+      const halfB = leg * cosD(ang);
+      const base = 2 * halfB;
+      const h = leg * sinD(ang);
+      const apex = 180 - 2 * ang;
+      const area = (base * h) / 2;
+      const perim = 2 * leg + base;
+
+      document.getElementById('val-iso-leg').innerHTML = mSpan(`${leg} cm`);
+      document.getElementById('val-iso-ang').innerHTML = mSpan(`${ang}°`);
+      dom.stageTitle.textContent = 'משולש שווה-שוקיים — הגובה חוצה את הבסיס ואת זווית הראש';
+      dom.stageBadge.innerHTML = mSpan(`∠B = ∠C = ${ang}°`);
+      dom.shapeMetricChip.textContent = `זווית ראש ${apex}°`;
+
+      const pB = { x: -halfB, y: 0 }, pC = { x: halfB, y: 0 }, pD = { x: 0, y: 0 }, pA = { x: 0, y: h };
+      const { W, H, map } = createMapper([pB, pC, pA], 520, 340, { l: 54, r: 54, t: 44, b: 56 });
+      const B = map(pB), C = map(pC), D = map(pD), A = map(pA);
+      const cen = { x: D.x, y: (A.y + D.y) / 2 };
+
+      let svg = `<polygon points="${B.x},${B.y} ${C.x},${C.y} ${A.x},${A.y}" fill="${COLORS.bgFill}"/>`;
+      if (state.isoShowHalfTri) {
+        svg += `<polygon points="${B.x},${B.y} ${D.x},${D.y} ${A.x},${A.y}" fill="${COLORS.triHi}"/>`;
+      }
+      svg += `<line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="${COLORS.muted}" stroke-width="2.5"/>`;
+      svg += `<line x1="${D.x}" y1="${D.y}" x2="${C.x}" y2="${C.y}" stroke="${COLORS.muted}" stroke-width="2.5"/>`;
+      svg += `<line x1="${B.x}" y1="${B.y}" x2="${D.x}" y2="${D.y}" stroke="${COLORS.adj}" stroke-width="4.5"/>`;
+      svg += `<line x1="${B.x}" y1="${B.y}" x2="${A.x}" y2="${A.y}" stroke="${COLORS.hyp}" stroke-width="4.5"/>`;
+      svg += `<line x1="${A.x}" y1="${A.y}" x2="${D.x}" y2="${D.y}" stroke="${COLORS.opp}" stroke-width="3.5" stroke-dasharray="7 5"/>`;
+
+      svg += svgRightAngle(D, B, A, 13, COLORS.ink);
+      svg += svgAngleArc(B, C, A, 34, COLORS.accent, `${ang}°`);
+      svg += svgAngleArc(C, A, B, 26, COLORS.muted, `${ang}°`, false);
+      svg += svgAngleArc(A, B, D, 28, COLORS.aux, `${fmt(apex / 2, 1)}°`, false);
+
+      // Equal tick marks on legs
+      const mAB = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
+      const mAC = { x: (A.x + C.x) / 2, y: (A.y + C.y) / 2 };
+      svg += `<circle cx="${mAB.x}" cy="${mAB.y}" r="3.5" fill="${COLORS.hyp}"/>`;
+      svg += `<circle cx="${mAC.x}" cy="${mAC.y}" r="3.5" fill="${COLORS.muted}"/>`;
+
+      svg += svgSegLabel(B, A, `שוק ${fmt(leg)}`, COLORS.hyp, 26, false, 1);
+      svg += svgSegLabel(B, D, `b/2 = ${fmt(halfB)}`, COLORS.adj, 24, true, 1);
+      svg += svgSegLabel(D, A, `h = ${fmt(h)}`, COLORS.opp, 32, true, 1);
+      svg += svgVertLabel(A, 'A', cen, 19);
+      svg += svgVertLabel(B, 'B', cen, 20);
+      svg += svgVertLabel(C, 'C', cen, 20);
+      svg += svgLabelPill(D.x, D.y + 42, `בסיס מלא: BC = ${fmt(base)}`, COLORS.ink, false);
+
+      dom.labSvgHost.innerHTML = svgWrap(svg, W, H, 'משולש שווה שוקיים עם גובה');
+      dom.stageBelow.innerHTML = `
+        <div class="result-grid">
+          <div class="stat-tile accent"><div class="lbl">גובה לבסיס (${mSpan('h')})</div><div class="num">${mSpan(`${fmt(h)} cm`)}</div></div>
+          <div class="stat-tile success"><div class="lbl">חצי בסיס (${mSpan('BD')})</div><div class="num">${mSpan(`${fmt(halfB)} cm`)}</div></div>
+          <div class="stat-tile primary"><div class="lbl">בסיס מלא (${mSpan('BC')})</div><div class="num">${mSpan(`${fmt(base)} cm`)}</div></div>
+        </div>`;
+      dom.labRatios.innerHTML = buildRatioGauges(ang, h, halfB, leg);
+      dom.labSummary.innerHTML = `
+        <div class="result-grid two">
+          <div class="stat-tile"><div class="lbl">שטח המשולש</div><div class="num">${mSpan(`${fmt(area)} cm²`)}</div></div>
+          <div class="stat-tile"><div class="lbl">היקף המשולש</div><div class="num">${mSpan(`${fmt(perim)} cm`)}</div></div>
+        </div>
+        <div class="formula-box">
+          <strong>במשולש ${mSpan('△ABD')} (ישר-זווית):</strong><br>
+          ${mSpan(`h = a · sin(${ang}°) = ${leg} · ${fmt(sinD(ang), 3)} ≈ ${fmt(h)} cm`)}<br>
+          ${mSpan(`b = 2 · a · cos(${ang}°) = 2 · ${leg} · ${fmt(cosD(ang), 3)} ≈ ${fmt(base)} cm`)}<br>
+          ${mSpan(`S = (b · h) / 2 ≈ ${fmt(area)} cm²`)}
+        </div>`;
+    }
+
+    function drawLabRectangle() {
+      const w = state.rectW;
+      const ang = state.rectAngle;
+      const h = w * tanD(ang);
+      const d = w / cosD(ang);
+      const area = w * h;
+      const perim = 2 * (w + h);
+
+      document.getElementById('val-rect-w').innerHTML = mSpan(`${w} cm`);
+      document.getElementById('val-rect-ang').innerHTML = mSpan(`${ang}°`);
+      dom.stageTitle.textContent = 'מלבן ואלכסון — פתרון בעזרת המשולש התחתון';
+      dom.stageBadge.innerHTML = mSpan(`∠CAB = ${ang}°`);
+      dom.shapeMetricChip.textContent = `אלכסון ${fmt(d)} cm`;
+
+      const pA = { x: 0, y: 0 }, pB = { x: w, y: 0 }, pC = { x: w, y: h }, pD = { x: 0, y: h };
+      const { W, H, map } = createMapper([pA, pB, pC, pD], 520, 340, { l: 58, r: 70, t: 44, b: 50 });
+      const A = map(pA), B = map(pB), C = map(pC), D = map(pD);
+      const cen = { x: (A.x + C.x) / 2, y: (A.y + C.y) / 2 };
+
+      let svg = `<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}" fill="${COLORS.bgFill}" stroke="${COLORS.muted}" stroke-width="2"/>`;
+      svg += `<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="${COLORS.triHi}"/>`;
+      if (state.rectShowBothDiag) {
+        svg += `<line x1="${B.x}" y1="${B.y}" x2="${D.x}" y2="${D.y}" stroke="${COLORS.aux}" stroke-width="2.2" stroke-dasharray="6 5"/>`;
+        svg += svgAngleArc(cen, B, C, 24, COLORS.aux, `${fmt(180 - 2 * ang, 0)}°`, false);
+      }
+      svg += svgRightAngle(B, A, C, 14, COLORS.ink);
+      svg += svgAngleArc(A, B, C, 38, COLORS.accent, `${ang}°`);
+      svg += `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${COLORS.adj}" stroke-width="5"/>`;
+      svg += `<line x1="${B.x}" y1="${B.y}" x2="${C.x}" y2="${C.y}" stroke="${COLORS.opp}" stroke-width="5"/>`;
+      svg += `<line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="${COLORS.hyp}" stroke-width="4.5"/>`;
+
+      svg += svgSegLabel(A, B, `w = ${fmt(w)}`, COLORS.adj, 24, true, 1);
+      svg += svgSegLabel(B, C, `h = ${fmt(h)}`, COLORS.opp, 38, true, 1);
+      svg += svgSegLabel(A, C, `d = ${fmt(d)}`, COLORS.hyp, 22, true, -1);
+
+      svg += svgVertLabel(A, 'A', cen, 19);
+      svg += svgVertLabel(B, 'B', cen, 19);
+      svg += svgVertLabel(C, 'C', cen, 19);
+      svg += svgVertLabel(D, 'D', cen, 19);
+
+      dom.labSvgHost.innerHTML = svgWrap(svg, W, H, 'מלבן עם אלכסון');
+      dom.stageBelow.innerHTML = `
+        <div class="result-grid">
+          <div class="stat-tile success"><div class="lbl">רוחב (${mSpan('w')})</div><div class="num">${mSpan(`${fmt(w)} cm`)}</div></div>
+          <div class="stat-tile accent"><div class="lbl">גובה (${mSpan('h')})</div><div class="num">${mSpan(`${fmt(h)} cm`)}</div></div>
+          <div class="stat-tile primary"><div class="lbl">אלכסון (${mSpan('d')})</div><div class="num">${mSpan(`${fmt(d)} cm`)}</div></div>
+        </div>`;
+      dom.labRatios.innerHTML = buildRatioGauges(ang, h, w, d);
+      dom.labSummary.innerHTML = `
+        <div class="result-grid two">
+          <div class="stat-tile"><div class="lbl">שטח המלבן</div><div class="num">${mSpan(`${fmt(area)} cm²`)}</div></div>
+          <div class="stat-tile"><div class="lbl">היקף המלבן</div><div class="num">${mSpan(`${fmt(perim)} cm`)}</div></div>
+        </div>
+        <div class="formula-box">
+          ${mSpan(`h = w · tan(${ang}°) = ${w} · ${fmt(tanD(ang), 3)} ≈ ${fmt(h)} cm`)}<br>
+          ${mSpan(`d = w / cos(${ang}°) = ${w} / ${fmt(cosD(ang), 3)} ≈ ${fmt(d)} cm`)}<br>
+          ${state.rectShowBothDiag ? `הזווית החדה בין האלכסונים: ${mSpan(`2 · ${ang}° = ${2 * ang}°`)} (והקהה: ${mSpan(`${180 - 2 * ang}°`)})` : `האלכסון מחלק את המלבן לשני משולשים ישרי-זווית חופפים.`}
+        </div>`;
+    }
+
+    function drawLabTrapezoid() {
+      const a = state.trapTop;
+      const c = state.trapLeg;
+      const ang = state.trapAngle;
+      const x = c * cosD(ang);
+      const h = c * sinD(ang);
+      const b = a + 2 * x;
+      const area = ((a + b) * h) / 2;
+      const perim = a + b + 2 * c;
+
+      document.getElementById('val-trap-top').innerHTML = mSpan(`${a} cm`);
+      document.getElementById('val-trap-leg').innerHTML = mSpan(`${c} cm`);
+      document.getElementById('val-trap-ang').innerHTML = mSpan(`${ang}°`);
+      dom.stageTitle.textContent = 'טרפז שווה-שוקיים — שני גבהים יוצרים מלבן ושני משולשים חופפים';
+      dom.stageBadge.innerHTML = mSpan(`b = ${fmt(b)} cm`);
+      dom.shapeMetricChip.textContent = `שטח ${fmt(area)} cm²`;
+
+      const pA = { x: 0, y: 0 }, pE = { x: x, y: 0 }, pF = { x: x + a, y: 0 }, pB = { x: b, y: 0 };
+      const pD = { x: x, y: h }, pC = { x: x + a, y: h };
+      const { W, H, map } = createMapper([pA, pB, pC, pD], 520, 340, { l: 50, r: 50, t: 48, b: 56 });
+      const A = map(pA), E = map(pE), F = map(pF), B = map(pB), D = map(pD), C = map(pC);
+      const cen = { x: (A.x + B.x) / 2, y: (A.y + D.y) / 2 };
+
+      let svg = `<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}" fill="${COLORS.bgFill}"/>`;
+      if (state.trapShowCong) {
+        svg += `<polygon points="${A.x},${A.y} ${E.x},${E.y} ${D.x},${D.y}" fill="${COLORS.triHi}"/>`;
+        svg += `<polygon points="${F.x},${F.y} ${B.x},${B.y} ${C.x},${C.y}" fill="rgba(23,86,118,0.08)"/>`;
+      }
+      if (state.trapShowDiag) {
+        svg += `<line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="${COLORS.aux}" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+      }
+      // Bases & right leg
+      svg += `<line x1="${D.x}" y1="${D.y}" x2="${C.x}" y2="${C.y}" stroke="${COLORS.ink}" stroke-width="3"/>`;
+      svg += `<line x1="${E.x}" y1="${E.y}" x2="${F.x}" y2="${F.y}" stroke="${COLORS.ink}" stroke-width="3"/>`;
+      svg += `<line x1="${F.x}" y1="${F.y}" x2="${B.x}" y2="${B.y}" stroke="${COLORS.muted}" stroke-width="3"/>`;
+      svg += `<line x1="${C.x}" y1="${C.y}" x2="${B.x}" y2="${B.y}" stroke="${COLORS.muted}" stroke-width="3"/>`;
+      // Highlighted left triangle AED
+      svg += `<line x1="${A.x}" y1="${A.y}" x2="${E.x}" y2="${E.y}" stroke="${COLORS.adj}" stroke-width="4.5"/>`;
+      svg += `<line x1="${A.x}" y1="${A.y}" x2="${D.x}" y2="${D.y}" stroke="${COLORS.hyp}" stroke-width="4.5"/>`;
+      // Two heights
+      svg += `<line x1="${D.x}" y1="${D.y}" x2="${E.x}" y2="${E.y}" stroke="${COLORS.opp}" stroke-width="3.2" stroke-dasharray="7 4"/>`;
+      svg += `<line x1="${C.x}" y1="${C.y}" x2="${F.x}" y2="${F.y}" stroke="${COLORS.aux}" stroke-width="2.5" stroke-dasharray="7 4"/>`;
+
+      svg += svgRightAngle(E, A, D, 12, COLORS.ink);
+      svg += svgRightAngle(F, B, C, 12, COLORS.ink);
+      svg += svgAngleArc(A, E, D, 30, COLORS.accent, `${ang}°`);
+      svg += svgAngleArc(B, C, F, 24, COLORS.muted, `${ang}°`, false);
+
+      svg += svgSegLabel(D, C, `a = ${a}`, COLORS.ink, 20, true, -1);
+      svg += svgSegLabel(E, F, `a = ${a}`, COLORS.ink, 20, true, 1);
+      svg += svgSegLabel(A, E, `x = ${fmt(x)}`, COLORS.adj, 22, true, 1);
+      svg += svgSegLabel(A, D, `c = ${c}`, COLORS.hyp, 26, true, -1);
+      svg += svgSegLabel(E, D, `h = ${fmt(h)}`, COLORS.opp, 32, true, -1);
+      svg += svgLabelPill((A.x + B.x) / 2, A.y + 44, `בסיס תחתון: b = a + 2x = ${fmt(b)}`, COLORS.ink, false);
+
+      svg += svgVertLabel(A, 'A', cen, 18);
+      svg += svgVertLabel(B, 'B', cen, 18);
+      svg += svgVertLabel(C, 'C', cen, 18);
+      svg += svgVertLabel(D, 'D', cen, 18);
+      svg += `<text x="${E.x}" y="${E.y + 16}" text-anchor="middle" direction="ltr" font-family="Rubik,sans-serif" font-size="11.5" font-weight="800" fill="${COLORS.muted}">E</text>`;
+      svg += `<text x="${F.x}" y="${F.y + 16}" text-anchor="middle" direction="ltr" font-family="Rubik,sans-serif" font-size="11.5" font-weight="800" fill="${COLORS.muted}">F</text>`;
+
+      dom.labSvgHost.innerHTML = svgWrap(svg, W, H, 'טרפז שווה שוקיים עם שני גבהים');
+      dom.stageBelow.innerHTML = `
+        <div class="result-grid">
+          <div class="stat-tile accent"><div class="lbl">גובה הטרפז (${mSpan('h')})</div><div class="num">${mSpan(`${fmt(h)} cm`)}</div></div>
+          <div class="stat-tile success"><div class="lbl">קטע צד (${mSpan('x = AE')})</div><div class="num">${mSpan(`${fmt(x)} cm`)}</div></div>
+          <div class="stat-tile primary"><div class="lbl">בסיס תחתון (${mSpan('b')})</div><div class="num">${mSpan(`${fmt(b)} cm`)}</div></div>
+        </div>`;
+      dom.labRatios.innerHTML = buildRatioGauges(ang, h, x, c);
+      const diagAC = Math.hypot(a + x, h);
+      dom.labSummary.innerHTML = `
+        <div class="result-grid two">
+          <div class="stat-tile"><div class="lbl">שטח הטרפז</div><div class="num">${mSpan(`${fmt(area)} cm²`)}</div></div>
+          <div class="stat-tile"><div class="lbl">היקף הטרפז</div><div class="num">${mSpan(`${fmt(perim)} cm`)}</div></div>
+        </div>
+        <div class="formula-box">
+          ${mSpan(`x = (b − a) / 2 = c · cos(${ang}°) ≈ ${fmt(x)} cm`)}<br>
+          ${mSpan(`b = ${a} + 2 · ${fmt(x)} ≈ ${fmt(b)} cm`)} · ${mSpan(`S = ((a + b) · h) / 2 ≈ ${fmt(area)} cm²`)}
+          ${state.trapShowDiag ? `<br>במשולש ${mSpan('△AFC')}: אלכסון ${mSpan(`AC = √((${fmt(a + x)})² + (${fmt(h)})²) ≈ ${fmt(diagAC)} cm`)}` : ''}
+        </div>`;
+    }
+
+    function drawLabElevDep() {
+      const d = state.edDist;
+      const ang = state.edAngle;
+      const eyeH = state.edEyeH;
+      const hDiff = d * tanD(ang);
+      const totalH = eyeH + hDiff;
+      const sightL = d / cosD(ang);
+
+      document.getElementById('val-ed-dist').innerHTML = mSpan(`${d} m`);
+      document.getElementById('val-ed-ang').innerHTML = mSpan(`${ang}°`);
+      document.getElementById('val-ed-eye').innerHTML = mSpan(`${eyeH} m`);
+
+      const titleMap = {
+        elev: 'זווית גובה — מישר אופקי כלפי מעלה',
+        dep: 'זווית עומק — מישר אופקי כלפי מטה',
+        both: 'שוויון זווית גובה וזווית עומק (מתחלפות!)'
+      };
+      dom.stageTitle.textContent = titleMap[state.edMode];
+      dom.stageBadge.innerHTML = mSpan(`α = ${ang}°`);
+      dom.shapeMetricChip.textContent = `גובה כולל ${fmt(totalH, 1)} m`;
+
+      const pG1 = { x: 0, y: 0 }, pG2 = { x: d, y: 0 };
+      const pEye = { x: 0, y: eyeH };
+      const pBase = { x: d, y: eyeH };
+      const pTop = { x: d, y: totalH };
+      const pTopH = { x: 0, y: totalH };
+      const { W, H, map } = createMapper(
+        [{ x: -d * 0.08, y: 0 }, { x: d * 1.15, y: 0 }, { x: 0, y: totalH + d * 0.08 }],
+        520, 340, { l: 54, r: 58, t: 44, b: 50 }
+      );
+      const G1 = map(pG1), G2 = map(pG2), Eye = map(pEye), Base = map(pBase), Top = map(pTop), TopH = map(pTopH);
+
+      let svg = '';
+      // Ground
+      svg += `<line x1="20" y1="${G1.y}" x2="${W - 20}" y2="${G2.y}" stroke="#7c7365" stroke-width="3"/>`;
+      // Building silhouette
+      const bWidth = 28;
+      svg += `<rect x="${G2.x - 2}" y="${Top.y}" width="${bWidth}" height="${G2.y - Top.y}" rx="3" fill="#dfe7ec" stroke="${COLORS.hyp}" stroke-width="2"/>`;
+      // Small windows
+      const rows = Math.min(6, Math.max(2, Math.floor((G2.y - Top.y) / 28)));
+      for (let r = 0; r < rows; r++) {
+        const wy = Top.y + 10 + r * ((G2.y - Top.y - 18) / rows);
+        svg += `<rect x="${G2.x + 5}" y="${wy}" width="14" height="9" rx="1.5" fill="#fffdf9" opacity="0.85"/>`;
+      }
+      // Observer pole/figure
+      if (eyeH > 0) {
+        svg += `<line x1="${G1.x}" y1="${G1.y}" x2="${Eye.x}" y2="${Eye.y}" stroke="${COLORS.ink}" stroke-width="3"/>`;
+      }
+      svg += `<circle cx="${Eye.x}" cy="${Eye.y}" r="5" fill="${COLORS.accent}"/>`;
+      svg += `<circle cx="${Top.x}" cy="${Top.y}" r="5" fill="${COLORS.hyp}"/>`;
+
+      // Shaded right triangle
+      svg += `<polygon points="${Eye.x},${Eye.y} ${Base.x},${Base.y} ${Top.x},${Top.y}" fill="${COLORS.triHi}"/>`;
+
+      // Horizontal lines (dashed)
+      svg += `<line x1="${Eye.x}" y1="${Eye.y}" x2="${Base.x}" y2="${Base.y}" stroke="${COLORS.adj}" stroke-width="3" stroke-dasharray="7 5"/>`;
+      if (state.edMode === 'dep' || state.edMode === 'both') {
+        svg += `<line x1="${Top.x}" y1="${Top.y}" x2="${Math.max(24, TopH.x)}" y2="${TopH.y}" stroke="${COLORS.warn}" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+        svg += `<text x="${TopH.x + 12}" y="${TopH.y - 8}" font-family="Heebo,sans-serif" font-size="11.5" font-weight="700" fill="${COLORS.warn}">קו אופק עליון</text>`;
+      }
+      // Height leg
+      svg += `<line x1="${Base.x}" y1="${Base.y}" x2="${Top.x}" y2="${Top.y}" stroke="${COLORS.opp}" stroke-width="4.5"/>`;
+      svg += svgRightAngle(Base, Eye, Top, 12, COLORS.ink);
+
+      // Line of sight
+      svg += `<line x1="${Eye.x}" y1="${Eye.y}" x2="${Top.x}" y2="${Top.y}" stroke="${COLORS.hyp}" stroke-width="3.5" ${state.edAnim ? 'class="sight-anim"' : ''}/>`;
+
+      // Angle arcs
+      if (state.edMode === 'elev' || state.edMode === 'both') {
+        svg += svgAngleArc(Eye, Base, Top, 38, COLORS.accent, `${ang}°`);
+      }
+      if (state.edMode === 'dep' || state.edMode === 'both') {
+        svg += svgAngleArc(Top, Eye, TopH, 42, COLORS.warn, `${ang}°`);
+      }
+
+      svg += svgSegLabel(Eye, Base, `d = ${d} m`, COLORS.adj, 22, true, 1);
+      svg += svgSegLabel(Base, Top, `Δh = ${fmt(hDiff, 1)} m`, COLORS.opp, 44, true, 1);
+      svg += svgSegLabel(Eye, Top, `L = ${fmt(sightL, 1)} m`, COLORS.hyp, 22, true, -1);
+      if (eyeH > 0) {
+        svg += svgLabelPill(G1.x - 10, (G1.y + Eye.y) / 2, `h₀=${eyeH}m`, COLORS.ink, true);
+      }
+
+      dom.labSvgHost.innerHTML = svgWrap(svg, W, H, 'זווית גובה וזווית עומק');
+      dom.stageBelow.innerHTML = `
+        <div class="result-grid">
+          <div class="stat-tile accent"><div class="lbl">הפרש גובה (${mSpan('Δh')})</div><div class="num">${mSpan(`${fmt(hDiff, 1)} m`)}</div></div>
+          <div class="stat-tile primary"><div class="lbl">גובה המגדל (${mSpan('H')})</div><div class="num">${mSpan(`${fmt(totalH, 1)} m`)}</div></div>
+          <div class="stat-tile success"><div class="lbl">קו ראייה (${mSpan('L')})</div><div class="num">${mSpan(`${fmt(sightL, 1)} m`)}</div></div>
+        </div>`;
+
+      dom.labRatios.innerHTML = buildRatioGauges(ang, hDiff, d, sightL);
+      dom.labSummary.innerHTML = `
+        <div class="formula-box">
+          ${mSpan(`Δh = d · tan(${ang}°) = ${d} · ${fmt(tanD(ang), 3)} ≈ ${fmt(hDiff, 1)} m`)}<br>
+          ${eyeH > 0 ? `גובה כולל: ${mSpan(`H = ${eyeH} + ${fmt(hDiff, 1)} = ${fmt(totalH, 1)} m`)}<br>` : ''}
+          ${mSpan(`L = d / cos(${ang}°) = ${d} / ${fmt(cosD(ang), 3)} ≈ ${fmt(sightL, 1)} m`)}
+        </div>
+        <div class="callout warn" style="margin-top:10px;">
+          <strong>זוויות מתחלפות (צורת Z):</strong> קו האופק העליון וקו האופק התחתון מקבילים זה לזה! לכן <strong>זווית העומק</strong> (מלמעלה למטה) שווה תמיד ל<strong>זווית הגובה</strong> (מלמטה למעלה). שימו לב: זווית עומק תמיד נמדדת ביחס ל<strong>קו האופק</strong>, אף פעם לא ביחס לקיר המגדל!
+        </div>`;
+    }
+
+    // ---------- GUIDED EXAMPLES (5 WORKED) ----------
+    const GUIDE_EXAMPLES = [
+      {
+        pill: '1. נעלם במונה',
+        title: 'דוגמה 1: מציאת צלע (נעלם במונה)',
+        visTitle: 'משולש ישר-זווית — מציאת ניצב BC',
+        problem: `במשולש ישר-זווית ${mSpan('△ABC')} (${mSpan('∠B = 90°')}), נתון היתר ${mSpan('AC = 14 cm')} וזווית ${mSpan('∠A = 32°')}. מצאו את אורך הניצב ${mSpan('BC')}.`,
+        tip: `<strong>טיפ מפתח:</strong> כשהנעלם נמצא <strong>במונה</strong>, פשוט מכפילים את שני האגפים במספר שבמכנה!`,
+        steps: [
+          { t: 'זיהוי הצלעות ביחס לזווית', b: `מול זווית ${mSpan('32°')} נמצא הניצב המבוקש ${mSpan('BC')} (<strong>מול</strong>). מול הזווית הישרה נמצא ${mSpan('AC = 14')} (<strong>יתר</strong>).` },
+          { t: 'בחירת הפונקציה המתאימה', b: `הפונקציה שמקשרת בין <strong>מול</strong> ל<strong>יתר</strong> היא סינוס: ${mSpan('sin(α) = מול / יתר')}.` },
+          { t: 'הצבה במשוואה ובידוד', b: `${mSpan('sin(32°) = BC / 14')} ← כופלים ב-${mSpan('14')}: ${mSpan('BC = 14 · sin(32°)')}.` },
+          { t: 'חישוב ובדיקת היגיון', b: `${mSpan('BC = 14 · 0.5299 ≈ 7.42 cm')}. הגיוני! הניצב קצר מהיתר (${mSpan('7.42 < 14')}).` }
+        ],
+        draw(step) {
+          const b = 14 * cosD(32), a = 14 * sinD(32);
+          const pA = { x: 0, y: 0 }, pB = { x: b, y: 0 }, pC = { x: b, y: a };
+          const { W, H, map } = createMapper([pA, pB, pC], 520, 320, { l: 56, r: 66, t: 42, b: 50 });
+          const A = map(pA), B = map(pB), C = map(pC);
+          const cen = { x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 };
+          let s = `<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="${COLORS.bgFill}"/>`;
+          s += svgRightAngle(B, A, C, 13, COLORS.ink);
+          s += svgAngleArc(A, B, C, 38, COLORS.accent, '32°');
+          s += `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${COLORS.muted}" stroke-width="2.5"/>`;
+          s += `<line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="${COLORS.hyp}" stroke-width="${step >= 0 ? 5 : 3}"/>`;
+          s += `<line x1="${B.x}" y1="${B.y}" x2="${C.x}" y2="${C.y}" stroke="${COLORS.opp}" stroke-width="${step >= 1 ? 5 : 3}"/>`;
+          s += svgSegLabel(A, C, step === 0 ? 'יתר: 14' : 'AC = 14', COLORS.hyp, 24, step !== 0, -1);
+          s += svgSegLabel(B, C, step === 3 ? '7.42 cm' : (step === 0 ? 'מול: BC = ?' : 'BC = ?'), COLORS.opp, 34, step !== 0, 1);
+          if (step >= 1) s += svgLabelPill(W / 2, 26, 'sin(32°) = BC / 14', COLORS.primary, true);
+          s += svgVertLabel(A, 'A', cen, 19) + svgVertLabel(B, 'B', cen, 19) + svgVertLabel(C, 'C', cen, 19);
+          return svgWrap(s, W, H, 'דוגמה 1');
+        }
+      },
+      {
+        pill: '2. נעלם במכנה',
+        title: 'דוגמה 2: מציאת צלע (נעלם במכנה)',
+        visTitle: 'משולש ישר-זווית — מציאת ניצב PQ',
+        problem: `במשולש ישר-זווית ${mSpan('△PQR')} (${mSpan('∠Q = 90°')}), נתון הניצב ${mSpan('QR = 9 cm')} וזווית ${mSpan('∠P = 38°')}. מצאו את אורך הניצב ${mSpan('PQ')}.`,
+        tip: `<strong>טעות נפוצה!</strong> אל תכפילו ${mSpan('9 · tan(38°)')}! כשהנעלם <strong>במכנה</strong>, הוא מתחלף במקום עם פונקציית הטריגו — לכן <strong>מחלקים</strong>!`,
+        steps: [
+          { t: 'זיהוי הצלעות ביחס לזווית', b: `מול ${mSpan('38°')} נמצא ${mSpan('QR = 9')} (<strong>מול</strong>). ליד ${mSpan('38°')} נמצא הנעלם ${mSpan('PQ')} (<strong>ליד</strong>).` },
+          { t: 'בחירת היחס המתאים', b: `הפונקציה שמקשרת בין <strong>מול</strong> ל<strong>ליד</strong> היא טנגנס: ${mSpan('tan(α) = מול / ליד')}.` },
+          { t: 'החלפת מקום (נעלם במכנה)', b: `${mSpan('tan(38°) = 9 / PQ')} ← כופלים ב-${mSpan('PQ')} ומחלקים ב-${mSpan('tan(38°)')}: ${mSpan('PQ = 9 / tan(38°)')}.` },
+          { t: 'חישוב ובדיקת היגיון', b: `${mSpan('PQ = 9 / 0.7813 ≈ 11.52 cm')}. הגיוני! מכיוון ש-${mSpan('38° < 45°')}, הניצב שמולה (${mSpan('9')}) קטן מהניצב שלידה (${mSpan('11.52')}).` }
+        ],
+        draw(step) {
+          const a = 9, b = 9 / tanD(38);
+          const pP = { x: 0, y: 0 }, pQ = { x: b, y: 0 }, pR = { x: b, y: a };
+          const { W, H, map } = createMapper([pP, pQ, pR], 520, 320, { l: 56, r: 64, t: 42, b: 54 });
+          const P = map(pP), Q = map(pQ), R = map(pR);
+          const cen = { x: (P.x + Q.x + R.x) / 3, y: (P.y + Q.y + R.y) / 3 };
+          let s = `<polygon points="${P.x},${P.y} ${Q.x},${Q.y} ${R.x},${R.y}" fill="${COLORS.bgFill}"/>`;
+          s += svgRightAngle(Q, P, R, 13, COLORS.ink);
+          s += svgAngleArc(P, Q, R, 38, COLORS.accent, '38°');
+          s += `<line x1="${P.x}" y1="${P.y}" x2="${R.x}" y2="${R.y}" stroke="${COLORS.muted}" stroke-width="2.5"/>`;
+          s += `<line x1="${Q.x}" y1="${Q.y}" x2="${R.x}" y2="${R.y}" stroke="${COLORS.hyp}" stroke-width="4.5"/>`;
+          s += `<line x1="${P.x}" y1="${P.y}" x2="${Q.x}" y2="${Q.y}" stroke="${COLORS.opp}" stroke-width="4.5"/>`;
+          s += svgSegLabel(Q, R, step === 0 ? 'מול: 9' : 'QR = 9', COLORS.hyp, 32, step !== 0, 1);
+          s += svgSegLabel(P, Q, step === 3 ? '11.52 cm' : (step === 0 ? 'ליד: PQ = ?' : 'PQ = ?'), COLORS.opp, 24, step !== 0, 1);
+          if (step >= 2) s += svgLabelPill(W / 2, 26, 'PQ = 9 / tan(38°)', COLORS.accent, true);
+          else if (step === 1) s += svgLabelPill(W / 2, 26, 'tan(38°) = 9 / PQ', COLORS.primary, true);
+          s += svgVertLabel(P, 'P', cen, 19) + svgVertLabel(Q, 'Q', cen, 19) + svgVertLabel(R, 'R', cen, 19);
+          return svgWrap(s, W, H, 'דוגמה 2');
+        }
+      },
+      {
+        pill: '3. מציאת זווית',
+        title: 'דוגמה 3: מציאת זווית חדה בעזרת פונקציה הפוכה',
+        visTitle: 'מציאת זווית בעזרת tan⁻¹',
+        problem: `במשולש ישר-זווית ${mSpan('△KLM')} (${mSpan('∠L = 90°')}), שני הניצבים הם ${mSpan('KL = 12 m')} ו-${mSpan('LM = 7 m')}. מצאו את גודל הזווית ${mSpan('α = ∠K')}.`,
+        tip: `<strong>במחשבון:</strong> למציאת <strong>זווית</strong> לוחצים ${mSpan('SHIFT')} ואז ${mSpan('tan')} לקבלת ${mSpan('tan⁻¹')}, ומקלידים ${mSpan('(7 ÷ 12)')}.`,
+        steps: [
+          { t: 'זיהוי הצלעות ביחס ל-α', b: `מול הזווית ${mSpan('α')} נמצא ${mSpan('LM = 7 m')} (<strong>מול</strong>), ולידה נמצא ${mSpan('KL = 12 m')} (<strong>ליד</strong>).` },
+          { t: 'כתיבת יחס טנגנס', b: `${mSpan('tan(α) = מול / ליד = 7 / 12 ≈ 0.5833')}.` },
+          { t: 'הפעלת הפונקציה ההפוכה', b: `${mSpan('α = tan⁻¹(7 / 12) = tan⁻¹(0.5833)')}.` },
+          { t: 'תוצאה ובדיקת היגיון', b: `${mSpan('α ≈ 30.26°')}. הגיוני! אם שני הניצבים היו שווים היינו מקבלים ${mSpan('45°')}; כאן ${mSpan('7 < 12')} ולכן ${mSpan('α < 45°')}.` }
+        ],
+        draw(step) {
+          const pK = { x: 0, y: 0 }, pL = { x: 12, y: 0 }, pM = { x: 12, y: 7 };
+          const ang = deg(Math.atan2(7, 12));
+          const { W, H, map } = createMapper([pK, pL, pM], 520, 320, { l: 56, r: 64, t: 42, b: 54 });
+          const K = map(pK), L = map(pL), M = map(pM);
+          const cen = { x: (K.x + L.x + M.x) / 3, y: (K.y + L.y + M.y) / 3 };
+          let s = `<polygon points="${K.x},${K.y} ${L.x},${L.y} ${M.x},${M.y}" fill="${COLORS.bgFill}"/>`;
+          s += svgRightAngle(L, K, M, 13, COLORS.ink);
+          s += svgAngleArc(K, L, M, 40, COLORS.accent, step === 3 ? `${fmt(ang)}°` : 'α = ?');
+          s += `<line x1="${K.x}" y1="${K.y}" x2="${M.x}" y2="${M.y}" stroke="${COLORS.muted}" stroke-width="2.5"/>`;
+          s += `<line x1="${K.x}" y1="${K.y}" x2="${L.x}" y2="${L.y}" stroke="${COLORS.adj}" stroke-width="4.5"/>`;
+          s += `<line x1="${L.x}" y1="${L.y}" x2="${M.x}" y2="${M.y}" stroke="${COLORS.hyp}" stroke-width="4.5"/>`;
+          s += svgSegLabel(K, L, 'KL = 12 m', COLORS.adj, 24, true, 1);
+          s += svgSegLabel(L, M, 'LM = 7 m', COLORS.hyp, 36, true, 1);
+          if (step >= 2) s += svgLabelPill(W / 2, 26, 'α = tan⁻¹(7 / 12) ≈ 30.26°', COLORS.accent, true);
+          else if (step === 1) s += svgLabelPill(W / 2, 26, 'tan(α) = 7 / 12', COLORS.primary, true);
+          s += svgVertLabel(K, 'K', cen, 19) + svgVertLabel(L, 'L', cen, 19) + svgVertLabel(M, 'M', cen, 19);
+          return svgWrap(s, W, H, 'דוגמה 3');
+        }
+      },
+      {
+        pill: '4. טרפז שווה-שוקיים',
+        title: 'דוגמה 4: גובה, בסיס תחתון ושטח טרפז',
+        visTitle: 'טרפז שווה-שוקיים עם שני גבהים',
+        problem: `בטרפז שווה-שוקיים ${mSpan('ABCD')}, הבסיס העליון ${mSpan('DC = 8 cm')}, כל שוק ${mSpan('AD = BC = 10 cm')} וזווית הבסיס ${mSpan('∠A = 53°')}. חשבו את הגובה ${mSpan('h')} ואת שטח הטרפז.`,
+        tip: `<strong>שיטה מנצחת למצולעים:</strong> הורידו שני גבהים מקודקודי הבסיס הקצר — באמצע נוצר <strong>מלבן</strong> ובצדדים שני משולשים ישרי-זווית <strong>חופפים</strong>!`,
+        steps: [
+          { t: 'בניית עזר — הורדת גבהים', b: `מורידים גבהים ${mSpan('DE')} ו-${mSpan('CF')} לבסיס ${mSpan('AB')}. מתקבל ${mSpan('EF = DC = 8 cm')} ו-${mSpan('AE = FB = x')}.` },
+          { t: 'מציאת הגובה h', b: `במשולש ${mSpan('△AED')}: ${mSpan('sin(53°) = h / 10')} ← ${mSpan('h = 10 · sin(53°) ≈ 7.99 cm')}.` },
+          { t: 'מציאת הבסיס התחתון b', b: `${mSpan('cos(53°) = x / 10')} ← ${mSpan('x ≈ 6.02 cm')}. לכן ${mSpan('b = 8 + 2 · 6.02 = 20.04 cm')}.` },
+          { t: 'חישוב שטח הטרפז', b: `${mSpan('S = ((8 + 20.04) · 7.99) / 2 ≈ 112.0 cm²')}.` }
+        ],
+        draw(step) {
+          const a = 8, c = 10, ang = 53;
+          const x = c * cosD(ang), h = c * sinD(ang), b = a + 2 * x;
+          const pA = { x: 0, y: 0 }, pE = { x: x, y: 0 }, pF = { x: x + a, y: 0 }, pB = { x: b, y: 0 };
+          const pD = { x: x, y: h }, pC = { x: x + a, y: h };
+          const { W, H, map } = createMapper([pA, pB, pC, pD], 520, 320, { l: 48, r: 48, t: 42, b: 56 });
+          const A = map(pA), E = map(pE), F = map(pF), B = map(pB), D = map(pD), C = map(pC);
+          const cen = { x: (A.x + B.x) / 2, y: (A.y + D.y) / 2 };
+          let s = `<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}" fill="${COLORS.bgFill}" stroke="${COLORS.muted}" stroke-width="2.2"/>`;
+          if (step >= 0) {
+            s += `<polygon points="${A.x},${A.y} ${E.x},${E.y} ${D.x},${D.y}" fill="${COLORS.triHi}"/>`;
+            s += `<line x1="${D.x}" y1="${D.y}" x2="${E.x}" y2="${E.y}" stroke="${COLORS.opp}" stroke-width="3.2" stroke-dasharray="6 4"/>`;
+            s += `<line x1="${C.x}" y1="${C.y}" x2="${F.x}" y2="${F.y}" stroke="${COLORS.aux}" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+            s += svgRightAngle(E, A, D, 11, COLORS.ink);
+            s += svgRightAngle(F, B, C, 11, COLORS.ink);
+          }
+          s += `<line x1="${A.x}" y1="${A.y}" x2="${D.x}" y2="${D.y}" stroke="${COLORS.hyp}" stroke-width="4.2"/>`;
+          s += svgAngleArc(A, E, D, 28, COLORS.accent, '53°');
+          s += svgSegLabel(D, C, '8', COLORS.ink, 18, true, -1);
+          s += svgSegLabel(A, D, '10', COLORS.hyp, 22, true, -1);
+          if (step >= 1) s += svgSegLabel(E, D, step >= 1 ? 'h≈7.99' : 'h=?', COLORS.opp, 32, true, -1);
+          if (step >= 2) {
+            s += svgSegLabel(A, E, 'x≈6.02', COLORS.adj, 22, true, 1);
+            s += svgSegLabel(E, F, '8', COLORS.ink, 20, true, 1);
+            s += svgLabelPill((A.x + B.x) / 2, A.y + 42, 'AB ≈ 20.04 cm', COLORS.primary, true);
+          }
+          s += svgVertLabel(A, 'A', cen, 18) + svgVertLabel(B, 'B', cen, 18) + svgVertLabel(C, 'C', cen, 18) + svgVertLabel(D, 'D', cen, 18);
+          return svgWrap(s, W, H, 'דוגמה 4');
+        }
+      },
+      {
+        pill: '5. זווית עומק (מגדל)',
+        title: 'דוגמה 5: מגדלור, סירה וזווית עומק',
+        visTitle: 'זווית עומק מראש מגדלור אל סירה',
+        problem: `מראש מגדלור שגובהו ${mSpan('24 m')}, רואה הצופה סירה בזווית עומק של ${mSpan('28°')}. מצאו את המרחק האופקי של הסירה מבסיס המגדלור ואת אורך קו הראייה.`,
+        tip: `<strong>זכרו!</strong> מעבירים את זווית העומק (${mSpan('28°')}) מלמעלה אל הסירה למטה בעזרת <strong>זוויות מתחלפות</strong> (צורת Z).`,
+        steps: [
+          { t: 'שרטוט קו אופק וזווית עומק', b: `זווית העומק נמדדת בין <strong>קו האופק העליון</strong> של הצופה לבין קו הראייה אל הסירה: ${mSpan('28°')}.` },
+          { t: 'העברת הזווית למשולש', b: `קו האופק מקביל לפני הים, לכן זווית הגובה מהסירה לראש המגדלור שווה גם היא ל-${mSpan('28°')} (מתחלפות).` },
+          { t: 'מציאת המרחק האופקי d', b: `${mSpan('tan(28°) = 24 / d')} ← נעלם במכנה! ${mSpan('d = 24 / tan(28°) ≈ 45.14 m')}.` },
+          { t: 'מציאת קו הראייה L', b: `${mSpan('sin(28°) = 24 / L')} ← ${mSpan('L = 24 / sin(28°) ≈ 51.12 m')}.` }
+        ],
+        draw(step) {
+          const h = 24, d = h / tanD(28);
+          const pTop = { x: 0, y: h }, pBase = { x: 0, y: 0 }, pBoat = { x: d, y: 0 }, pHor = { x: d * 0.72, y: h };
+          const { W, H, map } = createMapper([pBase, pBoat, pTop, pHor], 520, 320, { l: 58, r: 50, t: 44, b: 50 });
+          const Base = map(pBase), Boat = map(pBoat), Top = map(pTop), Hor = map(pHor);
+          let s = `<line x1="16" y1="${Base.y}" x2="${W - 16}" y2="${Boat.y}" stroke="#5b90ab" stroke-width="3"/>`;
+          s += `<rect x="${Base.x - 18}" y="${Top.y}" width="18" height="${Base.y - Top.y}" fill="#dfe7ec" stroke="${COLORS.hyp}" stroke-width="2"/>`;
+          s += `<polygon points="${Top.x},${Top.y} ${Base.x},${Base.y} ${Boat.x},${Boat.y}" fill="${COLORS.triHi}"/>`;
+          s += `<line x1="${Top.x}" y1="${Top.y}" x2="${Hor.x}" y2="${Hor.y}" stroke="${COLORS.warn}" stroke-width="2.6" stroke-dasharray="7 5"/>`;
+          s += `<text x="${Hor.x}" y="${Hor.y - 8}" text-anchor="end" font-family="Heebo,sans-serif" font-size="11.5" font-weight="700" fill="${COLORS.warn}">קו אופק</text>`;
+          s += `<line x1="${Top.x}" y1="${Top.y}" x2="${Boat.x}" y2="${Boat.y}" stroke="${COLORS.hyp}" stroke-width="3.5" ${step === 0 ? 'class="sight-anim"' : ''}/>`;
+          s += `<line x1="${Base.x}" y1="${Base.y}" x2="${Top.x}" y2="${Top.y}" stroke="${COLORS.opp}" stroke-width="4.5"/>`;
+          s += svgRightAngle(Base, Boat, Top, 12, COLORS.ink);
+          s += svgAngleArc(Top, Hor, Boat, 42, COLORS.warn, '28°');
+          if (step >= 1) {
+            s += svgAngleArc(Boat, Top, Base, 40, COLORS.accent, '28°');
+          }
+          s += svgSegLabel(Base, Top, '24 m', COLORS.opp, 34, true, -1);
+          s += svgSegLabel(Base, Boat, step >= 2 ? 'd ≈ 45.14 m' : 'd = ?', COLORS.adj, 24, true, 1);
+          if (step === 3) s += svgSegLabel(Top, Boat, 'L ≈ 51.12 m', COLORS.hyp, 22, true, -1);
+          s += `<circle cx="${Boat.x}" cy="${Boat.y}" r="5" fill="${COLORS.accent}"/>`;
+          return svgWrap(s, W, H, 'דוגמה 5');
+        }
+      }
+    ];
+
+    function renderGuide() {
+      dom.guideExampleBar.innerHTML = GUIDE_EXAMPLES.map((ex, i) =>
+        `<button class="pill-btn ${i === state.guideEx ? 'active' : ''} ${i === 4 ? 'accent' : ''}" data-gex="${i}">${ex.pill}</button>`
+      ).join('');
+      const ex = GUIDE_EXAMPLES[state.guideEx];
+      dom.guideVisTitle.textContent = ex.visTitle;
+      dom.guideStepChip.textContent = `שלב ${state.guideStep + 1} מתוך ${ex.steps.length}`;
+      dom.guideHeading.textContent = ex.title;
+      dom.guideProblemText.innerHTML = ex.problem;
+      dom.guideTip.innerHTML = ex.tip;
+      dom.guideSvgHost.innerHTML = ex.draw(state.guideStep);
+
+      dom.guideStepsHost.innerHTML = ex.steps.map((st, idx) => `
+        <div class="guide-step-card ${idx === state.guideStep ? 'active' : ''}" data-gstep="${idx}">
+          <div class="step-head"><span class="step-num">${idx + 1}</span><span>${st.t}</span></div>
+          ${idx <= state.guideStep ? `<div class="step-body">${st.b}</div>` : ''}
+        </div>
+      `).join('');
+
+      dom.guidePrevStep.disabled = state.guideStep === 0;
+      dom.guideNextStep.textContent = state.guideStep < ex.steps.length - 1
+        ? 'שלב הבא ←'
+        : (state.guideEx < GUIDE_EXAMPLES.length - 1 ? 'לדוגמה הבאה ←' : 'סיום · חזרה ל-1');
+    }
+
+    dom.guideExampleBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-gex]');
+      if (!btn) return;
+      state.guideEx = Number(btn.dataset.gex);
+      state.guideStep = 0;
+      renderGuide();
+    });
+    dom.guideStepsHost.addEventListener('click', (e) => {
+      const card = e.target.closest('.guide-step-card[data-gstep]');
+      if (!card) return;
+      state.guideStep = Number(card.dataset.gstep);
+      renderGuide();
+    });
+    dom.guidePrevStep.addEventListener('click', () => {
+      if (state.guideStep > 0) { state.guideStep--; renderGuide(); }
+    });
+    dom.guideNextStep.addEventListener('click', () => {
+      const ex = GUIDE_EXAMPLES[state.guideEx];
+      if (state.guideStep < ex.steps.length - 1) {
+        state.guideStep++;
+      } else {
+        state.guideEx = (state.guideEx + 1) % GUIDE_EXAMPLES.length;
+        state.guideStep = 0;
+      }
+      renderGuide();
+    });
+
+    // ---------- PRACTICE & CHALLENGE QUESTION GENERATORS ----------
+    function makeRightSvg(a, b, angA, labels, opts = {}) {
+      const pA = { x: 0, y: 0 }, pB = { x: b, y: 0 }, pC = { x: b, y: a };
+      const { W, H, map } = createMapper([pA, pB, pC], 500, 320, { l: 58, r: 66, t: 40, b: 50 });
+      const A = map(pA), B = map(pB), C = map(pC);
+      const cen = { x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 };
+      let s = `<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="${COLORS.bgFill}"/>`;
+      s += svgRightAngle(B, A, C, 13, COLORS.ink);
+      if (opts.showTopAng) {
+        s += svgAngleArc(C, A, B, 36, opts.topAngUnknown ? COLORS.opp : COLORS.accent, opts.topAngLabel);
+      } else {
+        s += svgAngleArc(A, B, C, 38, opts.angUnknown ? COLORS.opp : COLORS.accent, opts.angLabel || `${angA}°`);
+      }
+      const colAB = opts.unknown === 'AB' ? COLORS.opp : COLORS.hyp;
+      const colBC = opts.unknown === 'BC' ? COLORS.opp : COLORS.hyp;
+      const colAC = opts.unknown === 'AC' ? COLORS.opp : COLORS.hyp;
+      s += `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${colAB}" stroke-width="${opts.unknown === 'AB' || labels.AB ? 4.2 : 2.5}"/>`;
+      s += `<line x1="${B.x}" y1="${B.y}" x2="${C.x}" y2="${C.y}" stroke="${colBC}" stroke-width="${opts.unknown === 'BC' || labels.BC ? 4.2 : 2.5}"/>`;
+      s += `<line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="${colAC}" stroke-width="${opts.unknown === 'AC' || labels.AC ? 4.2 : 2.5}"/>`;
+      if (labels.AB) s += svgSegLabel(A, B, labels.AB, colAB, 24, true, 1);
+      if (labels.BC) s += svgSegLabel(B, C, labels.BC, colBC, 36, true, 1);
+      if (labels.AC) s += svgSegLabel(A, C, labels.AC, colAC, 26, true, -1);
+      s += svgVertLabel(A, 'A', cen, 19) + svgVertLabel(B, 'B', cen, 19) + svgVertLabel(C, 'C', cen, 19);
+      return svgWrap(s, W, H, 'שרטוט משולש ישר זווית לשאלה');
+    }
+
+    function genBasicQuestions() {
+      // Q1: sin numerator (find opposite from hypotenuse)
+      const a1 = randInt(24, 62), h1 = randInt(8, 22);
+      const ans1 = h1 * sinD(a1);
+      // Q2: cos numerator (find adjacent from hypotenuse)
+      const a2 = randInt(25, 65), h2 = randInt(10, 24);
+      const ans2 = h2 * cosD(a2);
+      // Q3: tan numerator (find opposite from adjacent)
+      const a3 = randInt(22, 58), adj3 = randInt(7, 18);
+      const ans3 = adj3 * tanD(a3);
+      // Q4: find angle via atan
+      const opp4 = randInt(5, 14), adj4 = randInt(6, 16);
+      const ans4 = deg(Math.atan2(opp4, adj4));
+      // Q5: find angle via asin
+      const hyp5 = randInt(12, 22), opp5 = randInt(5, hyp5 - 3);
+      const ans5 = deg(Math.asin(opp5 / hyp5));
+      // Q6: find angle via acos
+      const hyp6 = randInt(12, 24), adj6 = randInt(5, hyp6 - 3);
+      const ans6 = deg(Math.acos(adj6 / hyp6));
+
+      return [
+        {
+          topic: 'סינוס · נעלם במונה',
+          unit: 'ס״מ',
+          tol: 0.15,
+          answer: ans1,
+          prompt: `במשולש ישר-זווית ${mSpan('△ABC')} (${mSpan('∠B = 90°')}), נתונים ${mSpan(`AC = ${h1} cm`)} ו-${mSpan(`∠A = ${a1}°`)}. מצאו את אורך הניצב ${mSpan('BC')}.`,
+          svg: makeRightSvg(ans1, h1 * cosD(a1), a1, { AC: `${h1}`, BC: '?' }, { unknown: 'BC' }),
+          hint: `${mSpan('BC')} הוא הניצב ש<strong>מול</strong> ${mSpan(`${a1}°`)} ו-${mSpan('AC')} הוא היתר. באיזה יחס מופיעים מול ויתר?`,
+          sol: [
+            `נזהה: ${mSpan('BC')} מול הזווית, ${mSpan(`AC = ${h1}`)} יתר.`,
+            `${mSpan(`sin(${a1}°) = BC / ${h1}`)}`,
+            `${mSpan(`BC = ${h1} · sin(${a1}°) = ${h1} · ${fmt(sinD(a1), 4)} ≈ ${fmt(ans1)} cm`)}`
+          ]
+        },
+        {
+          topic: 'קוסינוס · נעלם במונה',
+          unit: 'ס״מ',
+          tol: 0.15,
+          answer: ans2,
+          prompt: `במשולש ישר-זווית ${mSpan('△ABC')} (${mSpan('∠B = 90°')}), היתר ${mSpan(`AC = ${h2} cm`)} ו-${mSpan(`∠A = ${a2}°`)}. מצאו את אורך הניצב ${mSpan('AB')}.`,
+          svg: makeRightSvg(h2 * sinD(a2), ans2, a2, { AC: `${h2}`, AB: '?' }, { unknown: 'AB' }),
+          hint: `${mSpan('AB')} נמצא <strong>ליד</strong> הזווית ${mSpan(`${a2}°`)}, ונתון היתר. השתמשו ב-${mSpan('cos')}.`,
+          sol: [
+            `${mSpan(`cos(${a2}°) = AB / ${h2}`)}`,
+            `${mSpan(`AB = ${h2} · cos(${a2}°) = ${h2} · ${fmt(cosD(a2), 4)} ≈ ${fmt(ans2)} cm`)}`
+          ]
+        },
+        {
+          topic: 'טנגנס · נעלם במונה',
+          unit: 'ס״מ',
+          tol: 0.15,
+          answer: ans3,
+          prompt: `במשולש ישר-זווית ${mSpan('△ABC')} (${mSpan('∠B = 90°')}), נתון ${mSpan(`AB = ${adj3} cm`)} ו-${mSpan(`∠A = ${a3}°`)}. חשבו את ${mSpan('BC')}.`,
+          svg: makeRightSvg(ans3, adj3, a3, { AB: `${adj3}`, BC: '?' }, { unknown: 'BC' }),
+          hint: `נתון הניצב ש<strong>ליד</strong> הזווית ומבוקש הניצב ש<strong>מול</strong> הזווית → השתמשו ב-${mSpan('tan')}.`,
+          sol: [
+            `${mSpan(`tan(${a3}°) = BC / ${adj3}`)}`,
+            `${mSpan(`BC = ${adj3} · tan(${a3}°) = ${adj3} · ${fmt(tanD(a3), 4)} ≈ ${fmt(ans3)} cm`)}`
+          ]
+        },
+        {
+          topic: 'מציאת זווית · tan⁻¹',
+          unit: 'מעלות (°)',
+          tol: 0.15,
+          answer: ans4,
+          prompt: `במשולש ישר-זווית ${mSpan('△ABC')} (${mSpan('∠B = 90°')}), נתונים הניצבים ${mSpan(`AB = ${adj4} cm`)} ו-${mSpan(`BC = ${opp4} cm`)}. מצאו את ${mSpan('∠A')}.`,
+          svg: makeRightSvg(opp4, adj4, ans4, { AB: `${adj4}`, BC: `${opp4}` }, { angUnknown: true, angLabel: '?' }),
+          hint: `רשמו ${mSpan(`tan(∠A) = ${opp4} / ${adj4}`)} והשתמשו במחשבון ב-${mSpan('SHIFT + tan')}.`,
+          sol: [
+            `${mSpan(`tan(∠A) = ${opp4} / ${adj4} ≈ ${fmt(opp4 / adj4, 4)}`)}`,
+            `${mSpan(`∠A = tan⁻¹(${opp4} / ${adj4}) ≈ ${fmt(ans4)}°`)}`
+          ]
+        },
+        {
+          topic: 'מציאת זווית · sin⁻¹',
+          unit: 'מעלות (°)',
+          tol: 0.15,
+          answer: ans5,
+          prompt: `במשולש ישר-זווית ${mSpan('△ABC')} (${mSpan('∠B = 90°')}), נתונים ${mSpan(`BC = ${opp5} cm`)} ויתר ${mSpan(`AC = ${hyp5} cm`)}. חשבו את ${mSpan('∠A')}.`,
+          svg: makeRightSvg(opp5, Math.sqrt(hyp5 * hyp5 - opp5 * opp5), ans5, { BC: `${opp5}`, AC: `${hyp5}` }, { angUnknown: true, angLabel: '?' }),
+          hint: `מול ${mSpan('∠A')} נמצא ${mSpan(String(opp5))} והיתר הוא ${mSpan(String(hyp5))}. הפעילו ${mSpan('sin⁻¹')}.`,
+          sol: [
+            `${mSpan(`sin(∠A) = ${opp5} / ${hyp5} ≈ ${fmt(opp5 / hyp5, 4)}`)}`,
+            `${mSpan(`∠A = sin⁻¹(${opp5} / ${hyp5}) ≈ ${fmt(ans5)}°`)}`
+          ]
+        },
+        {
+          topic: 'מציאת זווית · cos⁻¹',
+          unit: 'מעלות (°)',
+          tol: 0.15,
+          answer: ans6,
+          prompt: `במשולש ישר-זווית ${mSpan('△ABC')} (${mSpan('∠B = 90°')}), נתונים ${mSpan(`AB = ${adj6} cm`)} ויתר ${mSpan(`AC = ${hyp6} cm`)}. חשבו את ${mSpan('∠A')}.`,
+          svg: makeRightSvg(Math.sqrt(hyp6 * hyp6 - adj6 * adj6), adj6, ans6, { AB: `${adj6}`, AC: `${hyp6}` }, { angUnknown: true, angLabel: '?' }),
+          hint: `${mSpan('AB')} צמוד ל-${mSpan('∠A')} ו-${mSpan('AC')} הוא היתר. הפעילו ${mSpan('cos⁻¹')}.`,
+          sol: [
+            `${mSpan(`cos(∠A) = ${adj6} / ${hyp6} ≈ ${fmt(adj6 / hyp6, 4)}`)}`,
+            `${mSpan(`∠A = cos⁻¹(${adj6} / ${hyp6}) ≈ ${fmt(ans6)}°`)}`
+          ]
+        }
+      ];
+    }
+
+    function genAdvancedQuestions() {
+      // Q1: denominator sin -> find hypotenuse
+      const a1 = randInt(25, 58), opp1 = randInt(7, 16);
+      const ans1 = opp1 / sinD(a1);
+      // Q2: denominator tan -> find adjacent
+      const a2 = randInt(24, 58), opp2 = randInt(8, 18);
+      const ans2 = opp2 / tanD(a2);
+      // Q3: denominator cos -> find hypotenuse
+      const a3 = randInt(28, 62), adj3 = randInt(7, 16);
+      const ans3 = adj3 / cosD(a3);
+      // Q4: isosceles triangle -> find full base
+      const leg4 = randInt(9, 18), ang4 = randInt(32, 68);
+      const h4 = leg4 * sinD(ang4), half4 = leg4 * cosD(ang4), ans4 = 2 * half4;
+      // Q5: rectangle -> find diagonal from width and angle
+      const w5 = randInt(8, 18), ang5 = randInt(25, 55);
+      const h5 = w5 * tanD(ang5), ans5 = w5 / cosD(ang5);
+      // Q6: angle of elevation -> find tower height
+      const d6 = pick([15, 20, 25, 30, 35, 40]), ang6 = randInt(24, 56);
+      const ans6 = d6 * tanD(ang6);
+
+      // Isosceles SVG
+      const pB = { x: -half4, y: 0 }, pC = { x: half4, y: 0 }, pD = { x: 0, y: 0 }, pA = { x: 0, y: h4 };
+      const mp4 = createMapper([pB, pC, pA], 500, 320, { l: 48, r: 48, t: 40, b: 54 });
+      const B4 = mp4.map(pB), C4 = mp4.map(pC), D4 = mp4.map(pD), A4 = mp4.map(pA);
+      const isoSvg = svgWrap(
+        `<polygon points="${B4.x},${B4.y} ${C4.x},${C4.y} ${A4.x},${A4.y}" fill="${COLORS.bgFill}" stroke="${COLORS.hyp}" stroke-width="3"/>
+         <line x1="${A4.x}" y1="${A4.y}" x2="${D4.x}" y2="${D4.y}" stroke="${COLORS.aux}" stroke-width="2.5" stroke-dasharray="6 4"/>
+         <line x1="${B4.x}" y1="${B4.y}" x2="${C4.x}" y2="${C4.y}" stroke="${COLORS.opp}" stroke-width="4.2"/>
+         ${svgRightAngle(D4, B4, A4, 12, COLORS.ink)}
+         ${svgAngleArc(B4, C4, A4, 34, COLORS.accent, `${ang4}°`)}
+         ${svgSegLabel(B4, A4, `${leg4}`, COLORS.hyp, 22, true, 1)}
+         ${svgSegLabel(A4, C4, `${leg4}`, COLORS.hyp, 22, true, -1)}
+         ${svgSegLabel(B4, C4, 'BC = ?', COLORS.opp, 24, true, 1)}
+         ${svgVertLabel(A4, 'A', { x: D4.x, y: (A4.y + D4.y) / 2 }, 18)}
+         ${svgVertLabel(B4, 'B', { x: D4.x, y: (A4.y + D4.y) / 2 }, 18)}
+         ${svgVertLabel(C4, 'C', { x: D4.x, y: (A4.y + D4.y) / 2 }, 18)}`,
+        mp4.W, mp4.H, 'משולש שווה שוקיים לשאלה'
+      );
+
+      // Rectangle SVG
+      const rA = { x: 0, y: 0 }, rB = { x: w5, y: 0 }, rC = { x: w5, y: h5 }, rD = { x: 0, y: h5 };
+      const mp5 = createMapper([rA, rB, rC, rD], 500, 320, { l: 52, r: 58, t: 40, b: 50 });
+      const A5 = mp5.map(rA), B5 = mp5.map(rB), C5 = mp5.map(rC), D5 = mp5.map(rD);
+      const cen5 = { x: (A5.x + C5.x) / 2, y: (A5.y + C5.y) / 2 };
+      const rectSvg = svgWrap(
+        `<polygon points="${A5.x},${A5.y} ${B5.x},${B5.y} ${C5.x},${C5.y} ${D5.x},${D5.y}" fill="${COLORS.bgFill}" stroke="${COLORS.muted}" stroke-width="2.2"/>
+         <line x1="${A5.x}" y1="${A5.y}" x2="${B5.x}" y2="${B5.y}" stroke="${COLORS.hyp}" stroke-width="4.2"/>
+         <line x1="${A5.x}" y1="${A5.y}" x2="${C5.x}" y2="${C5.y}" stroke="${COLORS.opp}" stroke-width="4.2"/>
+         ${svgRightAngle(B5, A5, C5, 13, COLORS.ink)}
+         ${svgAngleArc(A5, B5, C5, 36, COLORS.accent, `${ang5}°`)}
+         ${svgSegLabel(A5, B5, `${w5}`, COLORS.hyp, 23, true, 1)}
+         ${svgSegLabel(A5, C5, 'AC = ?', COLORS.opp, 24, true, -1)}
+         ${svgVertLabel(A5, 'A', cen5, 18)}${svgVertLabel(B5, 'B', cen5, 18)}${svgVertLabel(C5, 'C', cen5, 18)}${svgVertLabel(D5, 'D', cen5, 18)}`,
+        mp5.W, mp5.H, 'מלבן עם אלכסון לשאלה'
+      );
+
+      // Elevation SVG
+      const mp6 = createMapper([{ x: 0, y: 0 }, { x: d6, y: 0 }, { x: d6, y: ans6 }], 500, 320, { l: 48, r: 64, t: 40, b: 50 });
+      const G6 = mp6.map({ x: 0, y: 0 }), T6B = mp6.map({ x: d6, y: 0 }), T6T = mp6.map({ x: d6, y: ans6 });
+      const elevSvg = svgWrap(
+        `<line x1="16" y1="${G6.y}" x2="484" y2="${G6.y}" stroke="#7c7365" stroke-width="3"/>
+         <rect x="${T6B.x - 2}" y="${T6T.y}" width="22" height="${T6B.y - T6T.y}" fill="#dfe7ec" stroke="${COLORS.hyp}" stroke-width="2"/>
+         <line x1="${G6.x}" y1="${G6.y}" x2="${T6B.x}" y2="${T6B.y}" stroke="${COLORS.hyp}" stroke-width="4"/>
+         <line x1="${T6B.x}" y1="${T6B.y}" x2="${T6T.x}" y2="${T6T.y}" stroke="${COLORS.opp}" stroke-width="4.5"/>
+         <line x1="${G6.x}" y1="${G6.y}" x2="${T6T.x}" y2="${T6T.y}" stroke="${COLORS.aux}" stroke-width="2.6" stroke-dasharray="7 5"/>
+         ${svgRightAngle(T6B, G6, T6T, 12, COLORS.ink)}
+         ${svgAngleArc(G6, T6B, T6T, 38, COLORS.accent, `${ang6}°`)}
+         ${svgSegLabel(G6, T6B, `${d6} m`, COLORS.hyp, 23, true, 1)}
+         ${svgSegLabel(T6B, T6T, 'h = ?', COLORS.opp, 34, true, 1)}`,
+        mp6.W, mp6.H, 'זווית גובה לבניין'
+      );
+
+      return [
+        {
+          topic: 'נעלם במכנה · סינוס',
+          unit: 'ס״מ',
+          tol: 0.15,
+          answer: ans1,
+          prompt: `במשולש ישר-זווית ${mSpan('△ABC')} (${mSpan('∠B = 90°')}), נתונים ${mSpan(`BC = ${opp1} cm`)} ו-${mSpan(`∠A = ${a1}°`)}. מצאו את אורך היתר ${mSpan('AC')}.`,
+          svg: makeRightSvg(opp1, opp1 / tanD(a1), a1, { BC: `${opp1}`, AC: '?' }, { unknown: 'AC' }),
+          hint: `הציבו ${mSpan(`sin(${a1}°) = ${opp1} / AC`)}. זכרו: כשהנעלם במכנה — מחלקים!`,
+          sol: [
+            `${mSpan(`sin(${a1}°) = ${opp1} / AC`)}`,
+            `${mSpan(`AC = ${opp1} / sin(${a1}°) = ${opp1} / ${fmt(sinD(a1), 4)} ≈ ${fmt(ans1)} cm`)}`
+          ]
+        },
+        {
+          topic: 'נעלם במכנה · טנגנס',
+          unit: 'ס״מ',
+          tol: 0.15,
+          answer: ans2,
+          prompt: `במשולש ישר-זווית ${mSpan('△ABC')} (${mSpan('∠B = 90°')}), נתונים ${mSpan(`BC = ${opp2} cm`)} ו-${mSpan(`∠A = ${a2}°`)}. חשבו את הניצב ${mSpan('AB')}.`,
+          svg: makeRightSvg(opp2, ans2, a2, { BC: `${opp2}`, AB: '?' }, { unknown: 'AB' }),
+          hint: `השתמשו ב-${mSpan(`tan(${a2}°) = ${opp2} / AB`)} ובודדו את ${mSpan('AB')} על ידי חלוקה.`,
+          sol: [
+            `${mSpan(`tan(${a2}°) = ${opp2} / AB`)}`,
+            `${mSpan(`AB = ${opp2} / tan(${a2}°) ≈ ${fmt(ans2)} cm`)}`
+          ]
+        },
+        {
+          topic: 'נעלם במכנה · קוסינוס',
+          unit: 'ס״מ',
+          tol: 0.15,
+          answer: ans3,
+          prompt: `במשולש ישר-זווית ${mSpan('△ABC')} (${mSpan('∠B = 90°')}), נתונים ${mSpan(`AB = ${adj3} cm`)} ו-${mSpan(`∠A = ${a3}°`)}. חשבו את היתר ${mSpan('AC')}.`,
+          svg: makeRightSvg(adj3 * tanD(a3), adj3, a3, { AB: `${adj3}`, AC: '?' }, { unknown: 'AC' }),
+          hint: `ניצב ליד חלקי יתר הוא קוסינוס: ${mSpan(`cos(${a3}°) = ${adj3} / AC`)}.`,
+          sol: [
+            `${mSpan(`cos(${a3}°) = ${adj3} / AC`)}`,
+            `${mSpan(`AC = ${adj3} / cos(${a3}°) ≈ ${fmt(ans3)} cm`)}`
+          ]
+        },
+        {
+          topic: 'משולש שווה-שוקיים',
+          unit: 'ס״מ',
+          tol: 0.15,
+          answer: ans4,
+          prompt: `במשולש שווה-שוקיים ${mSpan('△ABC')} (${mSpan('AB = AC')}), אורך כל שוק ${mSpan(`${leg4} cm`)} וזווית הבסיס ${mSpan(`∠B = ${ang4}°`)}. מצאו את אורך הבסיס המלא ${mSpan('BC')}.`,
+          svg: isoSvg,
+          hint: `הורידו גובה לבסיס! מצאו את חצי הבסיס ${mSpan('BD')} בעזרת ${mSpan('cos')} ואל תשכחו להכפיל פי ${mSpan('2')}.`,
+          sol: [
+            `נוריד גובה ${mSpan('AD ⊥ BC')}. במשולש שווה-שוקיים הגובה חוצה את הבסיס.`,
+            `במשולש ${mSpan('△ABD')}: ${mSpan(`BD = ${leg4} · cos(${ang4}°) ≈ ${fmt(half4)} cm`)}.`,
+            `הבסיס המלא: ${mSpan(`BC = 2 · ${fmt(half4)} ≈ ${fmt(ans4)} cm`)}.`
+          ]
+        },
+        {
+          topic: 'מלבן ואלכסון',
+          unit: 'ס״מ',
+          tol: 0.15,
+          answer: ans5,
+          prompt: `במלבן ${mSpan('ABCD')}, אורך הצלע ${mSpan(`AB = ${w5} cm`)}, והאלכסון ${mSpan('AC')} יוצר זווית של ${mSpan(`${ang5}°`)} עם הצלע ${mSpan('AB')}. מצאו את אורך האלכסון ${mSpan('AC')}.`,
+          svg: rectSvg,
+          hint: `במשולש ${mSpan('△ABC')} (${mSpan('∠B = 90°')}), ${mSpan('AB')} הוא הניצב שליד הזווית והאלכסון ${mSpan('AC')} הוא היתר.`,
+          sol: [
+            `${mSpan(`cos(${ang5}°) = ${w5} / AC`)}`,
+            `${mSpan(`AC = ${w5} / cos(${ang5}°) ≈ ${fmt(ans5)} cm`)}`
+          ]
+        },
+        {
+          topic: 'זווית גובה',
+          unit: 'מטרים',
+          tol: 0.15,
+          answer: ans6,
+          prompt: `צופה עומד על הקרקע במרחק ${mSpan(`${d6} m`)} מבסיס בניין. הוא מביט לראש הבניין בזווית גובה של ${mSpan(`${ang6}°`)}. מהו גובה הבניין? (הזניחו את גובה הצופה).`,
+          svg: elevSvg,
+          hint: `במשולש שנוצר, הגובה הוא הניצב מול ${mSpan(`${ang6}°`)} והמרחק האופקי (${mSpan(`${d6}`)}) הוא הניצב ליד.`,
+          sol: [
+            `${mSpan(`tan(${ang6}°) = h / ${d6}`)}`,
+            `${mSpan(`h = ${d6} · tan(${ang6}°) ≈ ${fmt(ans6)} m`)}`
+          ]
+        }
+      ];
+    }
+
+    function genChallengeQuestions() {
+      // Q1: Isosceles trapezoid -> bottom base
+      const a1 = randInt(5, 10), c1 = randInt(6, 12), ang1 = randInt(40, 72);
+      const x1 = c1 * cosD(ang1), h1 = c1 * sinD(ang1), b1 = a1 + 2 * x1;
+      const tmp1 = createMapper([{ x: 0, y: 0 }, { x: b1, y: 0 }, { x: x1 + a1, y: h1 }, { x: x1, y: h1 }], 500, 320, { l: 46, r: 46, t: 40, b: 56 });
+      const T1A = tmp1.map({ x: 0, y: 0 }), T1E = tmp1.map({ x: x1, y: 0 }), T1F = tmp1.map({ x: x1 + a1, y: 0 }), T1B = tmp1.map({ x: b1, y: 0 });
+      const T1D = tmp1.map({ x: x1, y: h1 }), T1C = tmp1.map({ x: x1 + a1, y: h1 });
+      const trapSvg1 = svgWrap(
+        `<polygon points="${T1A.x},${T1A.y} ${T1B.x},${T1B.y} ${T1C.x},${T1C.y} ${T1D.x},${T1D.y}" fill="${COLORS.bgFill}" stroke="${COLORS.hyp}" stroke-width="3"/>
+         <line x1="${T1D.x}" y1="${T1D.y}" x2="${T1E.x}" y2="${T1E.y}" stroke="${COLORS.aux}" stroke-width="2.4" stroke-dasharray="6 4"/>
+         <line x1="${T1C.x}" y1="${T1C.y}" x2="${T1F.x}" y2="${T1F.y}" stroke="${COLORS.aux}" stroke-width="2.4" stroke-dasharray="6 4"/>
+         <line x1="${T1A.x}" y1="${T1A.y}" x2="${T1B.x}" y2="${T1B.y}" stroke="${COLORS.opp}" stroke-width="4.2"/>
+         ${svgRightAngle(T1E, T1A, T1D, 11, COLORS.ink)}
+         ${svgRightAngle(T1F, T1B, T1C, 11, COLORS.ink)}
+         ${svgAngleArc(T1A, T1E, T1D, 28, COLORS.accent, `${ang1}°`)}
+         ${svgSegLabel(T1D, T1C, `${a1}`, COLORS.hyp, 18, true, -1)}
+         ${svgSegLabel(T1A, T1D, `${c1}`, COLORS.hyp, 22, true, -1)}
+         ${svgSegLabel(T1A, T1B, 'AB = ?', COLORS.opp, 28, true, 1)}`,
+        tmp1.W, tmp1.H, 'טרפז שווה שוקיים'
+      );
+
+      // Q2: Isosceles trapezoid -> find base angle from bases and leg
+      const a2 = randInt(4, 9), x2 = randInt(3, 6), c2 = randInt(x2 + 3, x2 + 9);
+      const b2 = a2 + 2 * x2, h2 = Math.sqrt(c2 * c2 - x2 * x2), ang2 = deg(Math.acos(x2 / c2));
+      const tmp2 = createMapper([{ x: 0, y: 0 }, { x: b2, y: 0 }, { x: x2 + a2, y: h2 }, { x: x2, y: h2 }], 500, 320, { l: 46, r: 46, t: 40, b: 56 });
+      const T2A = tmp2.map({ x: 0, y: 0 }), T2E = tmp2.map({ x: x2, y: 0 }), T2B = tmp2.map({ x: b2, y: 0 });
+      const T2D = tmp2.map({ x: x2, y: h2 }), T2C = tmp2.map({ x: x2 + a2, y: h2 });
+      const trapSvg2 = svgWrap(
+        `<polygon points="${T2A.x},${T2A.y} ${T2B.x},${T2B.y} ${T2C.x},${T2C.y} ${T2D.x},${T2D.y}" fill="${COLORS.bgFill}" stroke="${COLORS.hyp}" stroke-width="3"/>
+         <line x1="${T2D.x}" y1="${T2D.y}" x2="${T2E.x}" y2="${T2E.y}" stroke="${COLORS.aux}" stroke-width="2.4" stroke-dasharray="6 4"/>
+         ${svgRightAngle(T2E, T2A, T2D, 11, COLORS.ink)}
+         ${svgAngleArc(T2A, T2E, T2D, 30, COLORS.opp, 'α = ?')}
+         ${svgSegLabel(T2D, T2C, `${a2}`, COLORS.hyp, 18, true, -1)}
+         ${svgSegLabel(T2A, T2D, `${c2}`, COLORS.hyp, 22, true, -1)}
+         ${svgSegLabel(T2A, T2B, `${b2}`, COLORS.hyp, 24, true, 1)}`,
+        tmp2.W, tmp2.H, 'מציאת זווית בטרפז'
+      );
+
+      // Q3: Angle of depression from cliff -> horizontal distance
+      const cliff3 = pick([18, 22, 26, 32, 40]), ang3 = randInt(22, 52);
+      const d3 = cliff3 / tanD(ang3);
+      const mp3 = createMapper([{ x: 0, y: 0 }, { x: d3, y: 0 }, { x: 0, y: cliff3 }, { x: d3 * 0.65, y: cliff3 }], 500, 320, { l: 56, r: 46, t: 42, b: 50 });
+      const C3B = mp3.map({ x: 0, y: 0 }), C3T = mp3.map({ x: 0, y: cliff3 }), C3Boat = mp3.map({ x: d3, y: 0 }), C3H = mp3.map({ x: d3 * 0.65, y: cliff3 });
+      const depSvg = svgWrap(
+        `<line x1="16" y1="${C3B.y}" x2="484" y2="${C3B.y}" stroke="#5b90ab" stroke-width="3"/>
+         <rect x="${C3B.x - 16}" y="${C3T.y}" width="16" height="${C3B.y - C3T.y}" fill="#dfe7ec" stroke="${COLORS.hyp}" stroke-width="2"/>
+         <line x1="${C3T.x}" y1="${C3T.y}" x2="${C3H.x}" y2="${C3H.y}" stroke="${COLORS.warn}" stroke-width="2.4" stroke-dasharray="6 4"/>
+         <line x1="${C3T.x}" y1="${C3T.y}" x2="${C3Boat.x}" y2="${C3Boat.y}" stroke="${COLORS.aux}" stroke-width="2.8" stroke-dasharray="7 4"/>
+         <line x1="${C3B.x}" y1="${C3B.y}" x2="${C3Boat.x}" y2="${C3Boat.y}" stroke="${COLORS.opp}" stroke-width="4.2"/>
+         ${svgRightAngle(C3B, C3Boat, C3T, 12, COLORS.ink)}
+         ${svgAngleArc(C3T, C3H, C3Boat, 40, COLORS.warn, `${ang3}°`)}
+         ${svgSegLabel(C3B, C3T, `${cliff3} m`, COLORS.hyp, 32, true, -1)}
+         ${svgSegLabel(C3B, C3Boat, 'd = ?', COLORS.opp, 24, true, 1)}
+         <circle cx="${C3Boat.x}" cy="${C3Boat.y}" r="5" fill="${COLORS.accent}"/>`,
+        mp3.W, mp3.H, 'זווית עומק מצוק'
+      );
+
+      // Q4: Composite house (rectangle + isosceles roof) -> total height
+      const w4 = randInt(8, 16), wall4 = randInt(4, 9), roofAng4 = randInt(25, 50);
+      const roofH4 = (w4 / 2) * tanD(roofAng4);
+      const totH4 = wall4 + roofH4;
+      const mp4 = createMapper([{ x: 0, y: 0 }, { x: w4, y: 0 }, { x: w4, y: wall4 }, { x: w4 / 2, y: totH4 }, { x: 0, y: wall4 }], 500, 320, { l: 56, r: 62, t: 40, b: 50 });
+      const H4A = mp4.map({ x: 0, y: 0 }), H4B = mp4.map({ x: w4, y: 0 }), H4C = mp4.map({ x: w4, y: wall4 }), H4D = mp4.map({ x: 0, y: wall4 }), H4Top = mp4.map({ x: w4 / 2, y: totH4 }), H4Mid = mp4.map({ x: w4 / 2, y: wall4 });
+      const houseSvg = svgWrap(
+        `<rect x="${H4D.x}" y="${H4D.y}" width="${H4C.x - H4D.x}" height="${H4A.y - H4D.y}" fill="${COLORS.bgFill}" stroke="${COLORS.hyp}" stroke-width="2.6"/>
+         <polygon points="${H4D.x},${H4D.y} ${H4C.x},${H4C.y} ${H4Top.x},${H4Top.y}" fill="${COLORS.triHi}" stroke="${COLORS.hyp}" stroke-width="2.6"/>
+         <line x1="${H4Top.x}" y1="${H4Top.y}" x2="${H4Mid.x}" y2="${H4Mid.y}" stroke="${COLORS.opp}" stroke-width="3" stroke-dasharray="6 4"/>
+         ${svgRightAngle(H4Mid, H4D, H4Top, 10, COLORS.ink)}
+         ${svgAngleArc(H4D, H4C, H4Top, 32, COLORS.accent, `${roofAng4}°`)}
+         ${svgSegLabel(H4A, H4B, `${w4} m`, COLORS.hyp, 23, true, 1)}
+         ${svgSegLabel(H4B, H4C, `${wall4} m`, COLORS.hyp, 34, true, 1)}
+         ${svgLabelPill(H4Top.x, H4Top.y - 18, 'גובה כולל = ?', COLORS.opp, false)}`,
+        mp4.W, mp4.H, 'מצולע מורכב צורת בית'
+      );
+
+      // Q5: Balcony between two buildings (elevation + depression)
+      const d5 = pick([16, 20, 24, 28, 32]);
+      const depAng5 = randInt(22, 42), elevAng5 = randInt(25, 52);
+      const hDown5 = d5 * tanD(depAng5), hUp5 = d5 * tanD(elevAng5), tot5 = hDown5 + hUp5;
+      const mp5 = createMapper([{ x: 0, y: 0 }, { x: d5, y: 0 }, { x: d5, y: tot5 }, { x: 0, y: hDown5 }], 500, 320, { l: 48, r: 58, t: 38, b: 48 });
+      const P5Eye = mp5.map({ x: 0, y: hDown5 }), P5Mid = mp5.map({ x: d5, y: hDown5 }), P5Bot = mp5.map({ x: d5, y: 0 }), P5Top = mp5.map({ x: d5, y: tot5 }), P5G1 = mp5.map({ x: 0, y: 0 });
+      const balcSvg = svgWrap(
+        `<line x1="16" y1="${P5G1.y}" x2="484" y2="${P5G1.y}" stroke="#7c7365" stroke-width="2.6"/>
+         <line x1="${P5G1.x}" y1="${P5G1.y}" x2="${P5Eye.x}" y2="${P5Eye.y}" stroke="${COLORS.ink}" stroke-width="5"/>
+         <rect x="${P5Bot.x - 2}" y="${P5Top.y}" width="20" height="${P5Bot.y - P5Top.y}" fill="#dfe7ec" stroke="${COLORS.hyp}" stroke-width="2"/>
+         <line x1="${P5Eye.x}" y1="${P5Eye.y}" x2="${P5Mid.x}" y2="${P5Mid.y}" stroke="${COLORS.adj}" stroke-width="2.6" stroke-dasharray="6 4"/>
+         <line x1="${P5Eye.x}" y1="${P5Eye.y}" x2="${P5Top.x}" y2="${P5Top.y}" stroke="${COLORS.aux}" stroke-width="2.6" stroke-dasharray="6 4"/>
+         <line x1="${P5Eye.x}" y1="${P5Eye.y}" x2="${P5Bot.x}" y2="${P5Bot.y}" stroke="${COLORS.aux}" stroke-width="2.6" stroke-dasharray="6 4"/>
+         ${svgRightAngle(P5Mid, P5Eye, P5Top, 10, COLORS.ink)}
+         ${svgAngleArc(P5Eye, P5Mid, P5Top, 36, COLORS.accent, `${elevAng5}°`)}
+         ${svgAngleArc(P5Eye, P5Bot, P5Mid, 30, COLORS.warn, `${depAng5}°`)}
+         ${svgSegLabel(P5Eye, P5Mid, `${d5} m`, COLORS.adj, -16, true, 1)}
+         ${svgSegLabel(P5Bot, P5Top, 'H = ?', COLORS.opp, 34, true, 1)}`,
+        mp5.W, mp5.H, 'שתי זוויות גובה ועומק בין שני בניינים'
+      );
+
+      // Q6: Rectangle area from diagonal and angle
+      const diag6 = randInt(10, 22), ang6 = randInt(28, 62);
+      const w6 = diag6 * cosD(ang6), h6 = diag6 * sinD(ang6), area6 = w6 * h6;
+      const mp6 = createMapper([{ x: 0, y: 0 }, { x: w6, y: 0 }, { x: w6, y: h6 }, { x: 0, y: h6 }], 500, 320, { l: 50, r: 52, t: 40, b: 48 });
+      const R6A = mp6.map({ x: 0, y: 0 }), R6B = mp6.map({ x: w6, y: 0 }), R6C = mp6.map({ x: w6, y: h6 }), R6D = mp6.map({ x: 0, y: h6 });
+      const rectAreaSvg = svgWrap(
+        `<polygon points="${R6A.x},${R6A.y} ${R6B.x},${R6B.y} ${R6C.x},${R6C.y} ${R6D.x},${R6D.y}" fill="${COLORS.bgFill}" stroke="${COLORS.muted}" stroke-width="2.2"/>
+         <line x1="${R6A.x}" y1="${R6A.y}" x2="${R6C.x}" y2="${R6C.y}" stroke="${COLORS.hyp}" stroke-width="4.2"/>
+         ${svgRightAngle(R6B, R6A, R6C, 13, COLORS.ink)}
+         ${svgAngleArc(R6A, R6B, R6C, 36, COLORS.accent, `${ang6}°`)}
+         ${svgSegLabel(R6A, R6C, `d = ${diag6}`, COLORS.hyp, 24, true, -1)}
+         ${svgLabelPill((R6A.x + R6C.x) / 2, (R6A.y + R6C.y) / 2 + 26, 'שטח המלבן = ?', COLORS.opp, false)}`,
+        mp6.W, mp6.H, 'שטח מלבן מאלכסון וזווית'
+      );
+
+      return [
+        {
+          topic: 'טרפז שווה-שוקיים · בסיס',
+          unit: 'ס״מ',
+          tol: 0.15,
+          answer: b1,
+          prompt: `בטרפז שווה-שוקיים ${mSpan('ABCD')}, הבסיס העליון ${mSpan(`DC = ${a1} cm`)}, השוק ${mSpan(`AD = ${c1} cm`)} וזווית הבסיס ${mSpan(`∠A = ${ang1}°`)}. מצאו את אורך הבסיס התחתון ${mSpan('AB')}.`,
+          svg: trapSvg1,
+          hint: `הורידו שני גבהים! מצאו ${mSpan(`x = ${c1} · cos(${ang1}°)`)} וחברו פעמיים לבסיס העליון.`,
+          sol: [
+            `${mSpan(`x = AE = ${c1} · cos(${ang1}°) ≈ ${fmt(x1)} cm`)}`,
+            `${mSpan(`AB = DC + 2x = ${a1} + 2 · ${fmt(x1)} ≈ ${fmt(b1)} cm`)}`
+          ]
+        },
+        {
+          topic: 'טרפז שווה-שוקיים · זווית',
+          unit: 'מעלות (°)',
+          tol: 0.15,
+          answer: ang2,
+          prompt: `בטרפז שווה-שוקיים ${mSpan('ABCD')}, הבסיס העליון ${mSpan(`DC = ${a2} cm`)}, הבסיס התחתון ${mSpan(`AB = ${b2} cm`)} והשוק ${mSpan(`AD = ${c2} cm`)}. מצאו את זווית הבסיס ${mSpan('α = ∠A')}.`,
+          svg: trapSvg2,
+          hint: `מצאו קודם את הקטע ${mSpan(`x = (${b2} − ${a2}) / 2 = ${x2}`)}, ואז הפעילו ${mSpan('cos⁻¹')}.`,
+          sol: [
+            `${mSpan(`x = AE = (${b2} − ${a2}) / 2 = ${x2} cm`)}`,
+            `${mSpan(`cos(α) = ${x2} / ${c2} ≈ ${fmt(x2 / c2, 4)}`)}`,
+            `${mSpan(`α = cos⁻¹(${x2} / ${c2}) ≈ ${fmt(ang2)}°`)}`
+          ]
+        },
+        {
+          topic: 'זווית עומק מצוק',
+          unit: 'מטרים',
+          tol: 0.15,
+          answer: d3,
+          prompt: `מראש צוק שגובהו ${mSpan(`${cliff3} m`)} נצפית סירה בזווית עומק של ${mSpan(`${ang3}°`)}. מהו המרחק האופקי של הסירה מתחתית הצוק?`,
+          svg: depSvg,
+          hint: `העבירו את זווית העומק (${mSpan(`${ang3}°`)}) למטה כזווית גובה (מתחלפות), ואז ${mSpan(`tan(${ang3}°) = ${cliff3} / d`)}.`,
+          sol: [
+            `זווית הגובה מהסירה לראש הצוק שווה לזווית העומק: ${mSpan(`${ang3}°`)}.`,
+            `${mSpan(`d = ${cliff3} / tan(${ang3}°) ≈ ${fmt(d3)} m`)}`
+          ]
+        },
+        {
+          topic: 'מצולע מורכב · גובה כולל',
+          unit: 'מטרים',
+          tol: 0.15,
+          answer: totH4,
+          prompt: `חזית בית מורכבת ממלבן שרוחבו ${mSpan(`${w4} m`)} וגובהו ${mSpan(`${wall4} m`)}, ומעליו גג שווה-שוקיים שזווית הבסיס שלו ${mSpan(`${roofAng4}°`)}. מהו הגובה הכולל של הבית מהקרקע עד קודקוד הגג?`,
+          svg: houseSvg,
+          hint: `הבסיס של הגג הוא ${mSpan(`${w4} m`)}, לכן חציו ${mSpan(`${w4 / 2} m`)}. חשבו את גובה הגג עם ${mSpan('tan')} וחברו לגובה הקיר.`,
+          sol: [
+            `חצי רוחב הגג: ${mSpan(`${w4} / 2 = ${w4 / 2} m`)}.`,
+            `גובה הגג: ${mSpan(`h_roof = ${w4 / 2} · tan(${roofAng4}°) ≈ ${fmt(roofH4)} m`)}.`,
+            `גובה כולל: ${mSpan(`H = ${wall4} + ${fmt(roofH4)} ≈ ${fmt(totH4)} m`)}.`
+          ]
+        },
+        {
+          topic: 'בניין מול בניין · כפול',
+          unit: 'מטרים',
+          tol: 0.15,
+          answer: tot5,
+          prompt: `ממרפסת שמול בניין, במרחק אופקי ${mSpan(`${d5} m`)} ממנו, רואים את גג הבניין בזווית גובה של ${mSpan(`${elevAng5}°`)} ואת בסיסו בזווית עומק של ${mSpan(`${depAng5}°`)}. מצאו את הגובה הכולל של הבניין.`,
+          svg: balcSvg,
+          hint: `חלקו את הבניין לשני חלקים בעזרת קו האופק: חלק עליון (${mSpan(`d · tan(${elevAng5}°)`)}) וחלק תחתון (${mSpan(`d · tan(${depAng5}°)`)}) וחברו!`,
+          sol: [
+            `מעל קו האופק: ${mSpan(`h₁ = ${d5} · tan(${elevAng5}°) ≈ ${fmt(hUp5)} m`)}.`,
+            `מתחת לקו האופק: ${mSpan(`h₂ = ${d5} · tan(${depAng5}°) ≈ ${fmt(hDown5)} m`)}.`,
+            `גובה כולל: ${mSpan(`H = ${fmt(hUp5)} + ${fmt(hDown5)} ≈ ${fmt(tot5)} m`)}.`
+          ]
+        },
+        {
+          topic: 'שטח מלבן מאלכסון',
+          unit: 'סמ״ר',
+          tol: 0.5,
+          answer: area6,
+          prompt: `אורך אלכסון של מלבן הוא ${mSpan(`${diag6} cm`)}, והוא יוצר זווית של ${mSpan(`${ang6}°`)} עם הבסיס. חשבו את שטח המלבן.`,
+          svg: rectAreaSvg,
+          hint: `חשבו את הרוחב בעזרת ${mSpan('cos')} ואת הגובה בעזרת ${mSpan('sin')}, ואז הכפילו אותם זה בזה.`,
+          sol: [
+            `רוחב: ${mSpan(`w = ${diag6} · cos(${ang6}°) ≈ ${fmt(w6)} cm`)}.`,
+            `גובה: ${mSpan(`h = ${diag6} · sin(${ang6}°) ≈ ${fmt(h6)} cm`)}.`,
+            `שטח: ${mSpan(`S = w · h ≈ ${fmt(w6)} · ${fmt(h6)} ≈ ${fmt(area6)} cm²`)}.`
+          ]
+        }
+      ];
+    }
+
+    function loadQuizSet() {
+      if (state.diff === 'basic') state.questions = genBasicQuestions();
+      else if (state.diff === 'advanced') state.questions = genAdvancedQuestions();
+      else state.questions = genChallengeQuestions();
+      state.qIdx = 0;
+      state.answers = {};
+      renderQuiz();
+    }
+
+    function updateQuizStats() {
+      dom.statScore.textContent = String(state.stats.score);
+      dom.statStreak.textContent = String(state.stats.streak);
+      const acc = state.stats.total ? Math.round((state.stats.right / state.stats.total) * 100) : 0;
+      dom.statAcc.textContent = `${acc}%`;
+    }
+
+    function renderQuiz() {
+      const qs = state.questions;
+      const q = qs[state.qIdx];
+      dom.qDots.innerHTML = qs.map((_, i) => {
+        const rec = state.answers[i];
+        let cls = 'q-dot';
+        if (i === state.qIdx) cls += ' active';
+        else if (rec === true) cls += ' ok';
+        else if (rec === false) cls += ' bad';
+        return `<button class="${cls}" data-qi="${i}">${i + 1}</button>`;
+      }).join('');
+
+      dom.qTopicChip.textContent = q.topic;
+      dom.qSvgHost.innerHTML = q.svg;
+      dom.qBadge.textContent = `שאלה ${state.qIdx + 1} מתוך ${qs.length}`;
+      dom.qPrompt.innerHTML = q.prompt;
+      dom.qUnit.textContent = q.unit;
+      dom.qTolNote.innerHTML = `ניתן לעגל ל-2 ספרות אחרי הנקודה · סובלנות בדיקה: ${mSpan(`±${q.tol}`)}`;
+      dom.qInput.value = '';
+      dom.qHintBox.classList.add('hidden');
+      dom.qFeedback.classList.add('hidden');
+      dom.qSolutionBox.classList.add('hidden');
+      dom.btnNextQ.textContent = state.qIdx < qs.length - 1 ? 'שאלה הבאה ←' : 'לשאלה 1 ↺';
+      updateQuizStats();
+    }
+
+    function checkAnswer() {
+      const q = state.questions[state.qIdx];
+      const raw = dom.qInput.value.trim();
+      if (raw === '') {
+        dom.qFeedback.className = 'callout warn';
+        dom.qFeedback.innerHTML = '<strong>הקלידו מספר</strong> לפני הלחיצה על בדיקת תשובה.';
+        return;
+      }
+      const userVal = Number(raw);
+      if (!Number.isFinite(userVal)) return;
+      const ok = Math.abs(userVal - q.answer) <= q.tol;
+      if (state.answers[state.qIdx] === undefined) {
+        state.stats.total++;
+        if (ok) {
+          state.stats.right++;
+          state.stats.streak++;
+          state.stats.score += state.diff === 'challenge' ? 20 : (state.diff === 'advanced' ? 15 : 10);
+        } else {
+          state.stats.streak = 0;
+        }
+        state.answers[state.qIdx] = ok;
+      }
+      if (ok) {
+        dom.qFeedback.className = 'callout success';
+        dom.qFeedback.innerHTML = `<strong>מדויק כל הכבוד!</strong> התשובה היא ${mSpan(`${fmt(q.answer)} ${q.unit === 'מעלות (°)' ? '°' : q.unit}`)}.`;
+      } else {
+        dom.qFeedback.className = 'callout danger';
+        dom.qFeedback.innerHTML = `<strong>כמעט...</strong> הקלדתם ${mSpan(fmt(userVal))}, נסו שוב או לחצו על <strong>רמז</strong> / <strong>פתרון מלא</strong>. (בדקו אם המחשבון במצב ${mSpan('DEG')} ולא ${mSpan('RAD')}!)`;
+      }
+      renderDotsOnly();
+      updateQuizStats();
+    }
+
+    function renderDotsOnly() {
+      dom.qDots.querySelectorAll('.q-dot').forEach((dot, i) => {
+        const rec = state.answers[i];
+        dot.className = 'q-dot' + (i === state.qIdx ? ' active' : (rec === true ? ' ok' : (rec === false ? ' bad' : '')));
+      });
+    }
+
+    dom.diffBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-diff]');
+      if (!btn) return;
+      state.diff = btn.dataset.diff;
+      dom.diffBar.querySelectorAll('.pill-btn').forEach((b) => b.classList.toggle('active', b.dataset.diff === state.diff));
+      loadQuizSet();
+    });
+    dom.qDots.addEventListener('click', (e) => {
+      const dot = e.target.closest('button[data-qi]');
+      if (!dot) return;
+      state.qIdx = Number(dot.dataset.qi);
+      renderQuiz();
+    });
+    dom.btnNewSet.addEventListener('click', loadQuizSet);
+    dom.btnCheck.addEventListener('click', checkAnswer);
+    dom.qInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkAnswer();
+    });
+    dom.btnHint.addEventListener('click', () => {
+      const q = state.questions[state.qIdx];
+      dom.qHintBox.classList.remove('hidden');
+      dom.qHintBox.innerHTML = `<strong>רמז:</strong> ${q.hint}`;
+    });
+    dom.btnSolution.addEventListener('click', () => {
+      const q = state.questions[state.qIdx];
+      dom.qSolutionBox.classList.remove('hidden');
+      dom.qSolutionBox.innerHTML = `<h4>פתרון מלא צעד-אחר-צעד</h4><ul>${q.sol.map((l) => `<li>${l}</li>`).join('')}</ul>`;
+    });
+    dom.btnNextQ.addEventListener('click', () => {
+      state.qIdx = (state.qIdx + 1) % state.questions.length;
+      renderQuiz();
+    });
+
+    // Expose safe smoke-test hook for Node verification script
+    window.__VL_TEST_HOOK__ = {
+      genBasic: genBasicQuestions,
+      genAdvanced: genAdvancedQuestions,
+      genChallenge: genChallengeQuestions
+    };
+
+    // ---------- Initial Boot ----------
+    renderLab();
+    renderGuide();
+    loadQuizSet();
+  })();
+  </script>
+</body>
+</html>

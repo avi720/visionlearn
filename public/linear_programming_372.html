@@ -1,0 +1,2531 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>תכנון לינארי – אילוצים, תחום אפשרויות ופונקציית מטרה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="/vl-embed.js"></script>
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --surface: #fffdf9;
+    --tint: #efebe2;
+    --ink: #1d2428;
+    --ink-soft: #3a454d;
+    --muted: #5a656d;
+    --border: #ded8cc;
+    --border-strong: #c8c0b1;
+    --primary: #175676;
+    --primary-hover: #12445e;
+    --primary-soft: #e6f0f5;
+    --accent: #b84d24;
+    --accent-hover: #963c1a;
+    --accent-soft: #f9ebe5;
+    --success: #236647;
+    --success-soft: #e6f2ec;
+    --danger: #a33628;
+    --danger-soft: #f9e8e6;
+    --warn: #a16207;
+    --warn-soft: #fbf3e0;
+    --radius: 16px;
+    --shadow: 0 2px 6px rgba(29, 36, 40, 0.05), 0 8px 22px rgba(29, 36, 40, 0.05);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { font-size: 16px; }
+  html.large-text { font-size: 18px; }
+
+  body {
+    margin: 0;
+    font-family: "Heebo", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .card-title { font-family: "Rubik", "Heebo", sans-serif; margin: 0; }
+  .math-ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    font-family: "Rubik", "Heebo", sans-serif;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .math-ltr.wrap { white-space: normal; }
+
+  header {
+    background: rgba(246, 243, 236, 0.96);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    backdrop-filter: blur(8px);
+  }
+  .header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .standalone-brand { display: flex; align-items: center; gap: 10px; }
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-family: "Rubik", sans-serif;
+    font-weight: 800;
+    font-size: 0.98rem;
+    flex-shrink: 0;
+  }
+  .standalone-brand h1 { font-size: 1.08rem; font-weight: 800; line-height: 1.2; }
+  .standalone-brand p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
+
+  html.vl-embedded header {
+    position: static;
+    background: transparent;
+    border-bottom: none;
+    padding: 4px 0 10px;
+    backdrop-filter: none;
+  }
+  html.vl-embedded .standalone-brand { display: none; }
+  html.vl-embedded .header-inner { justify-content: center; }
+  html.vl-embedded .shell { margin-top: 4px; padding: 0 4px 20px; }
+
+  .tabs {
+    display: flex;
+    gap: 5px;
+    background: var(--tint);
+    padding: 4px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 8px 15px;
+    min-height: 40px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .tab-btn:hover { color: var(--ink); background: rgba(255, 253, 249, 0.7); }
+  .tab-btn.active { background: var(--ink); color: #fff; box-shadow: var(--shadow); }
+
+  .shell { max-width: 1240px; margin: 16px auto; padding: 0 14px 40px; }
+  .mode-panel { display: none; }
+  .mode-panel.active { display: block; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 14px; }
+  .card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .chip {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 0.83rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    min-height: 40px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+  .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .chip.accent-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    padding: 8px 13px;
+    min-height: 40px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+  .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); color: #fff; }
+  .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-accent:hover:not(:disabled) { background: var(--accent-hover); color: #fff; }
+  .btn-sm { font-size: 0.8rem; padding: 6px 10px; min-height: 40px; }
+
+  .pill-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    background: var(--tint);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .pill-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    padding: 7px 12px;
+    min-height: 40px;
+    border-radius: 9px;
+    cursor: pointer;
+    flex: 1 1 auto;
+    transition: all 0.15s ease;
+  }
+  .pill-btn.active { background: var(--primary); color: #fff; }
+
+  .svg-frame {
+    position: relative;
+    background: #fcfaf4;
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    padding: 6px;
+    overflow: hidden;
+  }
+  .svg-frame svg { width: 100%; height: auto; display: block; }
+
+  .story-box {
+    background: var(--tint);
+    border: 1px solid var(--border);
+    border-right: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 10px 13px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+  .story-box strong { color: var(--ink); }
+
+  .status-banner {
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(35, 102, 71, 0.28);
+    background: var(--success-soft);
+    color: var(--success);
+    font-weight: 700;
+    font-size: 0.92rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .status-banner.warn { border-color: rgba(161, 98, 7, 0.35); background: var(--warn-soft); color: var(--warn); }
+  .status-banner.danger { border-color: rgba(163, 54, 40, 0.35); background: var(--danger-soft); color: var(--danger); }
+  .status-banner.info { border-color: rgba(23, 86, 118, 0.25); background: var(--primary-soft); color: var(--primary); }
+
+  .obj-box {
+    background: #faf6ee;
+    border: 1.5px solid var(--border-strong);
+    border-right: 5px solid var(--accent);
+    border-radius: 13px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .obj-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .obj-formula { font-size: 1.08rem; font-weight: 800; color: var(--accent); }
+  .ctrl-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  @media (max-width: 480px) { .ctrl-grid-2 { grid-template-columns: 1fr; } }
+  .slider-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 10px;
+  }
+  .slider-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    gap: 6px;
+  }
+  .stepper { display: inline-flex; gap: 4px; }
+  .mini-btn {
+    min-width: 32px;
+    min-height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Rubik", sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .mini-btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+
+  input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; min-height: 28px; }
+  .obj-box input[type="range"] { accent-color: var(--accent); }
+
+  .sweep-row {
+    background: var(--surface);
+    border: 1px dashed var(--accent);
+    border-radius: 11px;
+    padding: 9px 11px;
+    margin-top: 8px;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+  .toggle-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .toggle-lbl {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--tint);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 11px;
+    min-height: 40px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-lbl input { accent-color: var(--primary); width: 16px; height: 16px; margin: 0; }
+
+  .con-list { display: flex; flex-direction: column; gap: 8px; }
+  .con-item {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 8px 10px;
+    background: #fcfaf5;
+    transition: opacity 0.15s ease;
+  }
+  .con-item.disabled { opacity: 0.52; }
+  .con-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .con-main { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+  .con-main input { width: 17px; height: 17px; accent-color: var(--primary); margin: 0; }
+  .swatch { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+  .con-desc { font-size: 0.78rem; color: var(--muted); }
+
+  .table-wrap { overflow-x: auto; }
+  table.lp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    margin-top: 6px;
+  }
+  table.lp-table th, table.lp-table td {
+    padding: 8px 9px;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+  }
+  table.lp-table th {
+    background: var(--tint);
+    font-family: "Rubik", sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+  table.lp-table tr.opt-row {
+    background: var(--success-soft);
+    font-weight: 800;
+    color: var(--success);
+  }
+  table.lp-table tr.active-row {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  table.lp-table tr.clickable-row { cursor: pointer; }
+  table.lp-table tr.clickable-row:hover { background: var(--primary-soft); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--tint);
+    color: var(--ink-soft);
+  }
+  .badge-primary { background: var(--primary-soft); color: var(--primary); }
+  .badge-accent { background: var(--accent-soft); color: var(--accent); }
+  .badge-ok { background: var(--success-soft); color: var(--success); }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); }
+  .badge-danger { background: var(--danger-soft); color: var(--danger); }
+
+  .vertex-tooltip {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--tint);
+    border: 1px solid var(--border);
+    font-size: 0.83rem;
+    color: var(--ink-soft);
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Guided Steps */
+  .step-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .step-dot {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 8px 13px;
+    min-height: 40px;
+    border-radius: 12px;
+    cursor: pointer;
+    flex: 1 1 160px;
+    text-align: right;
+    transition: all 0.15s ease;
+  }
+  .step-dot.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .step-dot.done:not(.active) { background: var(--success-soft); border-color: rgba(35, 102, 71, 0.35); color: var(--success); }
+
+  .work-box {
+    background: #faf7f0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 10px 0;
+  }
+  .work-step {
+    padding: 8px 10px;
+    border-radius: 9px;
+    border-right: 3px solid var(--primary);
+    background: var(--surface);
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+  }
+  .work-step:last-child { margin-bottom: 0; }
+  .dict-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .dict-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 9px 11px;
+    font-size: 0.85rem;
+  }
+  .dict-tile .phrase { font-weight: 800; color: var(--primary); display: block; margin-bottom: 2px; }
+
+  /* Practice */
+  .stats-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+  }
+  .score-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .q-prompt { font-size: 1rem; font-weight: 700; margin-bottom: 10px; line-height: 1.55; }
+  .q-sub { font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 12px; background: var(--tint); padding: 9px 12px; border-radius: 10px; }
+  .mcq-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .mcq-opt {
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 10px 13px;
+    min-height: 44px;
+    border-radius: 11px;
+    text-align: right;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .mcq-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .mcq-opt.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .mcq-opt.correct { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+  .mcq-opt.wrong { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+
+  .input-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .text-in {
+    border: 1.5px solid var(--border-strong);
+    background: #fff;
+    color: var(--ink);
+    font-family: "Rubik", sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 8px 12px;
+    min-height: 42px;
+    min-width: 150px;
+    border-radius: 10px;
+    direction: ltr;
+    text-align: center;
+  }
+  .text-in:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+  .feedback-box {
+    border-radius: 11px;
+    padding: 10px 13px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--tint);
+  }
+  .feedback-box.ok { background: var(--success-soft); border-color: rgba(35, 102, 71, 0.35); color: var(--success); }
+  .feedback-box.err { background: var(--danger-soft); border-color: rgba(163, 54, 40, 0.35); color: var(--danger); }
+  .feedback-box.hint { background: var(--warn-soft); border-color: rgba(161, 98, 7, 0.35); color: var(--warn); }
+
+  .full-sol {
+    margin-top: 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    background: #faf7f0;
+    padding: 11px 13px;
+    font-size: 0.88rem;
+  }
+  .full-sol h4 { margin: 0 0 6px; font-family: "Rubik", sans-serif; color: var(--primary); font-size: 0.92rem; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.82rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="standalone-brand">
+      <div class="brand-mark">372</div>
+      <div>
+        <h1>תכנון לינארי – אילוצים, תחום אפשרויות ופונקציית מטרה</h1>
+        <p>שאלון 372 (אשכול פיננסי-כלכלי) • מעבדה ויזואלית, מדריך ותרגול בגרות</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="מצבי למידה">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-mode="lab">מעבדה ויזואלית</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-mode="guide">מדריך שלב-אחר-שלב</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-mode="practice">תרגול ואתגר</button>
+    </nav>
+  </div>
+</header>
+
+<main class="shell">
+  <!-- ======================== TAB 1: INTERACTIVE LAB ======================== -->
+  <section id="mode-lab" class="mode-panel active" role="tabpanel">
+    <div class="chip-row" id="preset-chips" aria-label="דוגמאות בגרות מוכנות"></div>
+
+    <div class="grid-2">
+      <!-- Plot Column -->
+      <div>
+        <div class="card">
+          <div class="card-title">
+            <span>מישור האילוצים ותחום האפשרויות</span>
+            <span class="badge badge-primary" id="lab-domain-badge"></span>
+          </div>
+          <div class="story-box" id="lab-story"></div>
+          <div class="svg-frame">
+            <svg id="lab-svg" viewBox="0 0 580 460" role="img" aria-label="גרף תחום אפשרויות בתכנון לינארי"></svg>
+          </div>
+          <div class="vertex-tooltip" id="lab-tooltip">
+            <span>העבירו סמן או לחצו על קודקוד במצולע כדי לבדוק את שיעוריו, האילוצים היוצרים אותו וערך <span class="math-ltr">P</span>.</span>
+          </div>
+          <div class="toggle-strip">
+            <label class="toggle-lbl"><input type="checkbox" id="opt-show-lines" checked> משוואות על הישרים</label>
+            <label class="toggle-lbl"><input type="checkbox" id="opt-show-arrows" checked> חצי כיוון תחום</label>
+            <label class="toggle-lbl"><input type="checkbox" id="opt-show-lattice"> נקודות שלמות</label>
+            <label class="toggle-lbl"><input type="checkbox" id="opt-show-sweep" checked> קו פונקציית מטרה</label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>טבלת בדיקת קודקודים</span>
+            <span class="badge badge-ok" id="opt-count-badge"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="lp-table" id="vertex-table">
+              <thead>
+                <tr>
+                  <th>קודקוד</th>
+                  <th>נקודה <span class="math-ltr">(x, y)</span></th>
+                  <th>מקור (חיתוך אילוצים)</th>
+                  <th>הצבה בפונקציה</th>
+                  <th>ערך <span class="math-ltr">P</span></th>
+                </tr>
+              </thead>
+              <tbody id="vertex-tbody"></tbody>
+            </table>
+          </div>
+          <p class="small muted" style="margin:8px 0 0;">
+            למה האופטימום תמיד בקודקוד? הזיזו את קו המטרה המקביל <span class="math-ltr">P = c₁x + c₂y</span> וראו שהנקודה האחרונה שבה הקו נוגע במצולע היא תמיד קודקוד — או צלע שלמה במקרה של שוויון.
+          </p>
+        </div>
+      </div>
+
+      <!-- Controls Column -->
+      <div>
+        <div id="lab-status" class="status-banner"></div>
+
+        <div class="card obj-box">
+          <div class="obj-head">
+            <span style="font-weight:800;font-family:'Rubik',sans-serif;">פונקציית מטרה</span>
+            <span class="obj-formula math-ltr" id="obj-formula-disp"></span>
+          </div>
+
+          <div class="pill-bar" style="margin-bottom:10px;">
+            <button class="pill-btn active" id="goal-max" type="button">מקסימום (רווח / תפוקה)</button>
+            <button class="pill-btn" id="goal-min" type="button">מינימום (עלות)</button>
+          </div>
+
+          <div class="ctrl-grid-2">
+            <div class="slider-box">
+              <div class="slider-top">
+                <span>מקדם <span class="math-ltr">c₁</span> (עבור <span class="math-ltr">x</span>)</span>
+                <span class="stepper">
+                  <button class="mini-btn" type="button" data-c="c1" data-dir="-1" aria-label="הקטן c1">−</button>
+                  <button class="mini-btn" type="button" data-c="c1" data-dir="1" aria-label="הגדל c1">+</button>
+                </span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:800;color:var(--accent);">
+                <span class="math-ltr" id="c1-val"></span>
+                <span class="muted" id="c1-unit"></span>
+              </div>
+              <input type="range" id="c1-slider" min="0" max="100" step="10">
+            </div>
+            <div class="slider-box">
+              <div class="slider-top">
+                <span>מקדם <span class="math-ltr">c₂</span> (עבור <span class="math-ltr">y</span>)</span>
+                <span class="stepper">
+                  <button class="mini-btn" type="button" data-c="c2" data-dir="-1" aria-label="הקטן c2">−</button>
+                  <button class="mini-btn" type="button" data-c="c2" data-dir="1" aria-label="הגדל c2">+</button>
+                </span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:800;color:var(--accent);">
+                <span class="math-ltr" id="c2-val"></span>
+                <span class="muted" id="c2-unit"></span>
+              </div>
+              <input type="range" id="c2-slider" min="0" max="100" step="10">
+            </div>
+          </div>
+
+          <div class="sweep-row">
+            <div class="slider-top">
+              <span>הזזת קו מטרה מקביל (<span class="math-ltr">P</span>)</span>
+              <span class="badge badge-accent math-ltr" id="sweep-p-val">P = 0</span>
+            </div>
+            <input type="range" id="sweep-slider" min="0" max="100" step="1">
+            <div class="small muted" id="sweep-note"></div>
+            <div class="btn-row">
+              <button class="btn btn-accent btn-sm" id="btn-animate" type="button">▶ הפעל סריקת קו מטרה</button>
+              <button class="btn btn-sm" id="btn-jump-opt" type="button">קפוץ לאופטימום</button>
+              <button class="btn btn-sm" id="btn-tie-demo" type="button">הדגם שוויון על צלע</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>אילוצים (הדליקו / כבו או הזיזו גבול)</span>
+            <button class="btn btn-sm" id="btn-reset-preset" type="button">איפוס דוגמה</button>
+          </div>
+          <div class="con-list" id="constraints-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== TAB 2: GUIDED STEPS ======================== -->
+  <section id="mode-guide" class="mode-panel" role="tabpanel">
+    <div class="step-nav" id="guide-step-nav"></div>
+    <div class="grid-2">
+      <div class="card" id="guide-text-card"></div>
+      <div class="card">
+        <div class="card-title">
+          <span id="guide-svg-title">המחשה ויזואלית</span>
+          <span class="badge badge-primary" id="guide-step-badge"></span>
+        </div>
+        <div class="svg-frame">
+          <svg id="guide-svg" viewBox="0 0 580 440" role="img" aria-label="תרשים מודרך בתכנון לינארי"></svg>
+        </div>
+        <div id="guide-extra-ctrl" style="margin-top:10px;"></div>
+      </div>
+    </div>
+    <div class="btn-row" style="justify-content:space-between;margin-top:14px;">
+      <button class="btn" id="guide-prev" type="button">→ לשלב הקודם</button>
+      <button class="btn btn-primary" id="guide-next" type="button">לשלב הבא ←</button>
+    </div>
+  </section>
+
+  <!-- ======================== TAB 3: PRACTICE & CHALLENGE ======================== -->
+  <section id="mode-practice" class="mode-panel" role="tabpanel">
+    <div class="stats-strip">
+      <div class="pill-bar" style="margin:0;flex:1 1 280px;" id="diff-pills">
+        <button class="pill-btn active" type="button" data-diff="basic">בסיסי</button>
+        <button class="pill-btn" type="button" data-diff="advanced">מתקדם</button>
+        <button class="pill-btn" type="button" data-diff="challenge">אתגר</button>
+      </div>
+      <div class="score-pills">
+        <span class="badge badge-primary" id="prac-progress">שאלה 1 / 5</span>
+        <span class="badge badge-ok" id="prac-score">ניקוד: 0</span>
+        <span class="badge badge-accent" id="prac-streak">רצף: 0</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span id="q-title">שאלה</span>
+          <span class="badge" id="q-type-badge"></span>
+        </div>
+        <div class="q-prompt" id="q-prompt"></div>
+        <div class="q-sub" id="q-sub"></div>
+        <div id="q-input-area"></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-check-q" type="button">בדיקת תשובה</button>
+          <button class="btn" id="btn-hint-q" type="button">רמז</button>
+          <button class="btn" id="btn-sol-q" type="button">פתרון מלא</button>
+          <button class="btn" id="btn-next-q" type="button">שאלה הבאה ←</button>
+        </div>
+        <div id="q-feedback"></div>
+        <div id="q-solution"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>שרטוט תואם לשאלה</span>
+          <span class="badge badge-primary" id="q-svg-note">גרף מדויק</span>
+        </div>
+        <div class="svg-frame">
+          <svg id="prac-svg" viewBox="0 0 580 440" role="img" aria-label="גרף תכנון לינארי לשאלת תרגול"></svg>
+        </div>
+        <div class="small muted" id="q-svg-caption" style="margin-top:8px;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const EPS = 1e-8;
+  const BOUND_FAR = 10000;
+  const CON_COLORS = ["#175676", "#236647", "#7c3aed", "#b45309", "#0f766e", "#6b7280"];
+  const VERTEX_LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+
+  /* ==================== SAFE MATH & FORMATTING HELPERS ==================== */
+  function roundClean(n, digits) {
+    const d = digits === undefined ? 2 : digits;
+    if (!Number.isFinite(n)) return 0;
+    const p = Math.pow(10, d);
+    const v = Math.round(n * p) / p;
+    return Math.abs(v) < 1e-9 ? 0 : v;
+  }
+
+  function fmtNum(n, digits) {
+    const v = roundClean(n, digits === undefined ? 2 : digits);
+    if (Math.abs(v - Math.round(v)) < 1e-6) return String(Math.round(v));
+    return String(v).replace(/\.0+$/, "").replace(/(\.\d*?)0+$/, "$1");
+  }
+
+  function escHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function formatCoeffTerm(coef, varName, isFirst) {
+    if (Math.abs(coef) < EPS) return "";
+    const absC = Math.abs(coef);
+    const coefStr = Math.abs(absC - 1) < EPS ? "" : fmtNum(absC);
+    if (isFirst) return (coef < 0 ? "−" : "") + coefStr + varName;
+    return (coef < 0 ? " − " : " + ") + coefStr + varName;
+  }
+
+  function formatLinearExpr(a, b) {
+    const t1 = formatCoeffTerm(a, "x", true);
+    const t2 = formatCoeffTerm(b, "y", t1 === "");
+    return (t1 + t2) || "0";
+  }
+
+  function formatInequality(con) {
+    const sym = con.op === "<=" ? "≤" : "≥";
+    // Special clean form for y >= x or x >= y when c === 0 and opposite signs
+    if (Math.abs(con.c) < EPS && Math.abs(con.a) > EPS && Math.abs(con.b) > EPS) {
+      if (Math.abs(con.a - 1) < EPS && Math.abs(con.b + 1) < EPS) {
+        return con.op === "<=" ? "x ≤ y" : "x ≥ y";
+      }
+      if (Math.abs(con.a + 1) < EPS && Math.abs(con.b - 1) < EPS) {
+        return con.op === "<=" ? "y ≤ x" : "y ≥ x";
+      }
+    }
+    return formatLinearExpr(con.a, con.b) + " " + sym + " " + fmtNum(con.c);
+  }
+
+  function formatObjective(c1, c2) {
+    return "P = " + formatLinearExpr(c1, c2);
+  }
+
+  function formatPoint(pt) {
+    return "(" + fmtNum(pt.x, 2) + ", " + fmtNum(pt.y, 2) + ")";
+  }
+
+  function parseNumericInput(raw) {
+    const s = String(raw || "").trim().replace(/\u2212/g, "-").replace(/,/g, "");
+    if (!s) return NaN;
+    if (/^[+-]?\d+(\.\d+)?$/.test(s)) return Number(s);
+    const frac = s.match(/^([+-]?\d+(?:\.\d+)?)\s*\/\s*([+-]?\d+(?:\.\d+)?)$/);
+    if (frac) {
+      const num = Number(frac[1]);
+      const den = Number(frac[2]);
+      if (Math.abs(den) < 1e-12) return NaN;
+      return num / den;
+    }
+    return NaN;
+  }
+
+  function parsePairInput(raw) {
+    const s = String(raw || "").trim().replace(/\u2212/g, "-").replace(/[()[\]]/g, "");
+    const parts = s.split(/[;,]/);
+    if (parts.length !== 2) return null;
+    const x = parseNumericInput(parts[0]);
+    const y = parseNumericInput(parts[1]);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    return { x, y };
+  }
+
+  /* ==================== SUTHERLAND-HODGMAN EXACT LP ENGINE ==================== */
+  function toHalfPlane(con) {
+    // Returns nx*x + ny*y <= d
+    if (con.op === "<=") return { nx: con.a, ny: con.b, d: con.c, id: con.id, label: con.shortLabel || formatInequality(con) };
+    return { nx: -con.a, ny: -con.b, d: -con.c, id: con.id, label: con.shortLabel || formatInequality(con) };
+  }
+
+  function clipPolygonHalfPlane(poly, hp) {
+    if (!poly.length) return [];
+    const out = [];
+    const n = poly.length;
+    for (let i = 0; i < n; i++) {
+      const A = poly[i];
+      const B = poly[(i + 1) % n];
+      const fA = hp.nx * A.x + hp.ny * A.y - hp.d;
+      const fB = hp.nx * B.x + hp.ny * B.y - hp.d;
+      const inA = fA <= EPS;
+      const inB = fB <= EPS;
+      if (inA && inB) {
+        out.push(B);
+      } else if (inA && !inB) {
+        const denom = fA - fB;
+        if (Math.abs(denom) > 1e-12) {
+          const t = fA / denom;
+          out.push({ x: A.x + t * (B.x - A.x), y: A.y + t * (B.y - A.y) });
+        }
+      } else if (!inA && inB) {
+        const denom = fA - fB;
+        if (Math.abs(denom) > 1e-12) {
+          const t = fA / denom;
+          out.push({ x: A.x + t * (B.x - A.x), y: A.y + t * (B.y - A.y) });
+        }
+        out.push(B);
+      }
+    }
+    return dedupePolygon(out);
+  }
+
+  function dedupePolygon(pts) {
+    const res = [];
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      if (!res.length || Math.hypot(p.x - res[res.length - 1].x, p.y - res[res.length - 1].y) > 1e-6) {
+        res.push(p);
+      }
+    }
+    if (res.length > 1 && Math.hypot(res[0].x - res[res.length - 1].x, res[0].y - res[res.length - 1].y) < 1e-6) {
+      res.pop();
+    }
+    return res;
+  }
+
+  function polygonArea(poly) {
+    if (poly.length < 3) return 0;
+    let sum = 0;
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i];
+      const b = poly[(i + 1) % poly.length];
+      sum += a.x * b.y - b.x * a.y;
+    }
+    return Math.abs(sum) * 0.5;
+  }
+
+  function solveLP(constraints, c1, c2, goal, viewBox) {
+    const active = constraints.filter(c => c.enabled);
+    const xMin = viewBox.xMin;
+    const xMax = viewBox.xMax;
+    const yMin = viewBox.yMin;
+    const yMax = viewBox.yMax;
+
+    // 1. Clip generous box to detect real vertices & unboundedness
+    let fullPoly = [
+      { x: -BOUND_FAR, y: -BOUND_FAR },
+      { x: BOUND_FAR, y: -BOUND_FAR },
+      { x: BOUND_FAR, y: BOUND_FAR },
+      { x: -BOUND_FAR, y: BOUND_FAR }
+    ];
+    for (let i = 0; i < active.length; i++) {
+      fullPoly = clipPolygonHalfPlane(fullPoly, toHalfPlane(active[i]));
+    }
+
+    // 2. Clip display viewport for crisp SVG rendering
+    let viewPoly = [
+      { x: xMin, y: yMin },
+      { x: xMax, y: yMin },
+      { x: xMax, y: yMax },
+      { x: xMin, y: yMax }
+    ];
+    for (let i = 0; i < active.length; i++) {
+      viewPoly = clipPolygonHalfPlane(viewPoly, toHalfPlane(active[i]));
+    }
+
+    const empty = fullPoly.length === 0 || (fullPoly.length >= 3 && polygonArea(fullPoly) < 1e-9 && active.length > 0 && viewPoly.length === 0);
+    if (fullPoly.length === 0) {
+      return {
+        empty: true,
+        unboundedRegion: false,
+        unboundedObjective: false,
+        viewPoly: [],
+        vertices: [],
+        optVertices: [],
+        optVal: NaN,
+        activeConstraints: active
+      };
+    }
+
+    const touchesFar = p => Math.abs(p.x) > BOUND_FAR * 0.9 || Math.abs(p.y) > BOUND_FAR * 0.9;
+    const unboundedRegion = fullPoly.some(touchesFar);
+
+    // Filter real corner vertices (exclude artificial BOUND_FAR points)
+    let rawCorners = fullPoly.filter(p => !touchesFar(p));
+    // Remove collinear points among real corners when not adjacent to far corners
+    const vertices = [];
+    for (let i = 0; i < rawCorners.length; i++) {
+      const p = rawCorners[i];
+      if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) continue;
+      const val = c1 * p.x + c2 * p.y;
+      const causes = [];
+      for (let k = 0; k < active.length; k++) {
+        const con = active[k];
+        if (Math.abs(con.a * p.x + con.b * p.y - con.c) < 1e-4) {
+          causes.push(con);
+        }
+      }
+      vertices.push({
+        x: roundClean(p.x, 4),
+        y: roundClean(p.y, 4),
+        val: roundClean(val, 4),
+        causes: causes,
+        label: ""
+      });
+    }
+
+    // Sort counter-clockwise around centroid (or by x then y) for consistent lettering
+    vertices.sort((p, q) => (Math.abs(p.x - q.x) > 1e-4 ? p.x - q.x : p.y - q.y));
+    vertices.forEach((v, idx) => { v.label = VERTEX_LETTERS[idx] || ("V" + (idx + 1)); });
+
+    // Detect if objective itself is unbounded along far points
+    let unboundedObjective = false;
+    let optVal = NaN;
+    let optVertices = [];
+
+    if (vertices.length > 0) {
+      if (unboundedRegion) {
+        const farVals = fullPoly.filter(touchesFar).map(p => c1 * p.x + c2 * p.y);
+        const cornerVals = vertices.map(v => v.val);
+        const bestCorner = goal === "max" ? Math.max(...cornerVals) : Math.min(...cornerVals);
+        const farBeats = goal === "max"
+          ? farVals.some(fv => fv > bestCorner + 1)
+          : farVals.some(fv => fv < bestCorner - 1);
+        if (farBeats) {
+          unboundedObjective = true;
+        }
+      }
+      if (!unboundedObjective) {
+        optVal = goal === "max"
+          ? Math.max(...vertices.map(v => v.val))
+          : Math.min(...vertices.map(v => v.val));
+        optVertices = vertices.filter(v => Math.abs(v.val - optVal) < 1e-3);
+      }
+    }
+
+    return {
+      empty: false,
+      unboundedRegion,
+      unboundedObjective,
+      viewPoly,
+      vertices,
+      optVertices,
+      optVal,
+      activeConstraints: active
+    };
+  }
+
+  function clipLineToBox(a, b, c, box) {
+    // Line a*x + b*y = c clipped to [xMin, xMax] x [yMin, yMax]
+    const pts = [];
+    const { xMin, xMax, yMin, yMax } = box;
+    const add = (x, y) => {
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+      if (x >= xMin - 1e-6 && x <= xMax + 1e-6 && y >= yMin - 1e-6 && y <= yMax + 1e-6) {
+        if (!pts.some(p => Math.hypot(p.x - x, p.y - y) < 1e-4)) pts.push({ x, y });
+      }
+    };
+    if (Math.abs(b) > EPS) {
+      add(xMin, (c - a * xMin) / b);
+      add(xMax, (c - a * xMax) / b);
+    }
+    if (Math.abs(a) > EPS) {
+      add((c - b * yMin) / a, yMin);
+      add((c - b * yMax) / a, yMax);
+    }
+    return pts.length >= 2 ? [pts[0], pts[1]] : null;
+  }
+
+  /* ==================== SVG RENDERER FOR LP ==================== */
+  function createSvgEl(tag, attrs, text) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    if (attrs) {
+      for (const k of Object.keys(attrs)) {
+        el.setAttribute(k, String(attrs[k]));
+      }
+    }
+    if (text !== undefined) el.textContent = String(text);
+    return el;
+  }
+
+  function renderLPPlot(svg, cfg) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const W = Number(svg.getAttribute("viewBox").split(" ")[2]);
+    const H = Number(svg.getAttribute("viewBox").split(" ")[3]);
+    const pad = { l: 52, r: 22, t: 22, b: 44 };
+    const plotW = W - pad.l - pad.r;
+    const plotH = H - pad.t - pad.b;
+    const box = cfg.viewBox;
+    const sx = x => pad.l + ((x - box.xMin) / (box.xMax - box.xMin)) * plotW;
+    const sy = y => pad.t + plotH - ((y - box.yMin) / (box.yMax - box.yMin)) * plotH;
+    const clipId = "lp-clip-" + (cfg.idPrefix || "main");
+
+    // Defs (clip path + hatch pattern)
+    const defs = createSvgEl("defs");
+    const cp = createSvgEl("clipPath", { id: clipId });
+    cp.appendChild(createSvgEl("rect", { x: pad.l, y: pad.t, width: plotW, height: plotH }));
+    defs.appendChild(cp);
+
+    const pat = createSvgEl("pattern", {
+      id: clipId + "-hatch",
+      width: 10, height: 10,
+      patternUnits: "userSpaceOnUse",
+      patternTransform: "rotate(45)"
+    });
+    pat.appendChild(createSvgEl("line", { x1: 0, y1: 0, x2: 0, y2: 10, stroke: "rgba(23,86,118,0.16)", "stroke-width": 2 }));
+    defs.appendChild(pat);
+    svg.appendChild(defs);
+
+    // Background
+    svg.appendChild(createSvgEl("rect", { x: pad.l, y: pad.t, width: plotW, height: plotH, fill: "#fffdf9" }));
+
+    // Gridlines
+    const step = cfg.gridStep || 1;
+    for (let x = Math.ceil(box.xMin / step) * step; x <= box.xMax + EPS; x += step) {
+      const px = sx(x);
+      const major = Math.abs(x) < EPS || Math.abs(x % (cfg.labelStep || step)) < EPS;
+      svg.appendChild(createSvgEl("line", {
+        x1: px, y1: pad.t, x2: px, y2: pad.t + plotH,
+        stroke: Math.abs(x) < EPS ? "#1d2428" : (major ? "#ded8cc" : "#eee9df"),
+        "stroke-width": Math.abs(x) < EPS ? 2 : 1
+      }));
+      if (Math.abs(x % (cfg.labelStep || step)) < EPS && x >= box.xMin - EPS) {
+        const t = createSvgEl("text", {
+          x: px, y: pad.t + plotH + 18,
+          "text-anchor": "middle", "font-size": 11, "font-family": "Rubik, sans-serif",
+          fill: "#5a656d", direction: "ltr"
+        }, fmtNum(x, 1));
+        svg.appendChild(t);
+      }
+    }
+    for (let y = Math.ceil(box.yMin / step) * step; y <= box.yMax + EPS; y += step) {
+      const py = sy(y);
+      const major = Math.abs(y) < EPS || Math.abs(y % (cfg.labelStep || step)) < EPS;
+      svg.appendChild(createSvgEl("line", {
+        x1: pad.l, y1: py, x2: pad.l + plotW, y2: py,
+        stroke: Math.abs(y) < EPS ? "#1d2428" : (major ? "#ded8cc" : "#eee9df"),
+        "stroke-width": Math.abs(y) < EPS ? 2 : 1
+      }));
+      if (Math.abs(y % (cfg.labelStep || step)) < EPS && y >= box.yMin - EPS) {
+        const t = createSvgEl("text", {
+          x: pad.l - 9, y: py + 4,
+          "text-anchor": "end", "font-size": 11, "font-family": "Rubik, sans-serif",
+          fill: "#5a656d", direction: "ltr"
+        }, fmtNum(y, 1));
+        svg.appendChild(t);
+      }
+    }
+
+    // Axis titles (Hebrew kept separate from math symbol)
+    svg.appendChild(createSvgEl("text", {
+      x: pad.l + plotW / 2, y: H - 8,
+      "text-anchor": "middle", "font-size": 12, "font-weight": 700,
+      "font-family": "Heebo, sans-serif", fill: "#1d2428"
+    }, cfg.xLabel || "משתנה x"));
+    const yAxisTxt = createSvgEl("text", {
+      x: 16, y: pad.t + plotH / 2,
+      "text-anchor": "middle", "font-size": 12, "font-weight": 700,
+      "font-family": "Heebo, sans-serif", fill: "#1d2428",
+      transform: "rotate(-90 16 " + (pad.t + plotH / 2) + ")"
+    }, cfg.yLabel || "משתנה y");
+    svg.appendChild(yAxisTxt);
+
+    // Clipped plot group
+    const gPlot = createSvgEl("g", { "clip-path": "url(#" + clipId + ")" });
+    svg.appendChild(gPlot);
+
+    const sol = cfg.solution;
+    const drawPolygon = cfg.drawPolygon !== false;
+    if (drawPolygon && sol && !sol.empty && sol.viewPoly.length >= 3) {
+      const ptsStr = sol.viewPoly.map(p => sx(p.x).toFixed(2) + "," + sy(p.y).toFixed(2)).join(" ");
+      gPlot.appendChild(createSvgEl("polygon", {
+        points: ptsStr,
+        fill: "rgba(23, 86, 118, 0.16)",
+        stroke: "#175676",
+        "stroke-width": 2.2
+      }));
+      gPlot.appendChild(createSvgEl("polygon", {
+        points: ptsStr,
+        fill: "url(#" + clipId + "-hatch)",
+        stroke: "none"
+      }));
+    }
+
+    // Optional single-constraint half-plane preview (for guided step 2)
+    if (cfg.singleHalfPlane) {
+      let hpPoly = [
+        { x: box.xMin, y: box.yMin },
+        { x: box.xMax, y: box.yMin },
+        { x: box.xMax, y: box.yMax },
+        { x: box.xMin, y: box.yMax }
+      ];
+      hpPoly = clipPolygonHalfPlane(hpPoly, toHalfPlane(cfg.singleHalfPlane));
+      if (hpPoly.length >= 3) {
+        gPlot.appendChild(createSvgEl("polygon", {
+          points: hpPoly.map(p => sx(p.x).toFixed(2) + "," + sy(p.y).toFixed(2)).join(" "),
+          fill: "rgba(35, 102, 71, 0.16)",
+          stroke: "none"
+        }));
+      }
+    }
+
+    // Optional integer lattice points inside feasible polygon
+    if (cfg.showLattice && sol && !sol.empty && sol.viewPoly.length >= 3) {
+      const xCount = box.xMax - box.xMin;
+      const yCount = box.yMax - box.yMin;
+      if (xCount <= 25 && yCount <= 25) {
+        for (let xi = Math.ceil(box.xMin); xi <= Math.floor(box.xMax); xi++) {
+          for (let yi = Math.ceil(box.yMin); yi <= Math.floor(box.yMax); yi++) {
+            const ok = sol.activeConstraints.every(con => {
+              const lhs = con.a * xi + con.b * yi;
+              return con.op === "<=" ? lhs <= con.c + EPS : lhs >= con.c - EPS;
+            });
+            if (ok) {
+              gPlot.appendChild(createSvgEl("circle", {
+                cx: sx(xi), cy: sy(yi), r: 2.6,
+                fill: "#175676", opacity: 0.72
+              }));
+            }
+          }
+        }
+      }
+    }
+
+    // Constraint boundary lines + arrows + labels
+    const activeCons = (cfg.constraints || []).filter(c => c.enabled);
+    activeCons.forEach((con, idx) => {
+      if (con.isAxisBound) return;
+      const seg = clipLineToBox(con.a, con.b, con.c, box);
+      if (!seg) return;
+      const col = con.color || CON_COLORS[idx % CON_COLORS.length];
+      gPlot.appendChild(createSvgEl("line", {
+        x1: sx(seg[0].x), y1: sy(seg[0].y),
+        x2: sx(seg[1].x), y2: sy(seg[1].y),
+        stroke: col, "stroke-width": 2.4,
+        "stroke-dasharray": con.dashed ? "7 5" : "none"
+      }));
+
+      // Half-plane normal tick arrow pointing INTO allowed side
+      if (cfg.showArrows) {
+        const mx = (seg[0].x + seg[1].x) * 0.5;
+        const my = (seg[0].y + seg[1].y) * 0.5;
+        const hp = toHalfPlane(con); // nx*x + ny*y <= d -> inward normal is (-nx, -ny)
+        const nLen = Math.hypot(hp.nx, hp.ny);
+        if (nLen > EPS) {
+          const px1 = sx(mx);
+          const py1 = sy(my);
+          // Convert inward normal to screen pixels (y flips sign!)
+          const dxPx = (-hp.nx / nLen) * 14;
+          const dyPx = (hp.ny / nLen) * 14;
+          const pnx = px1 + dxPx;
+          const pny = py1 + dyPx;
+          gPlot.appendChild(createSvgEl("line", {
+            x1: px1, y1: py1, x2: pnx, y2: pny,
+            stroke: col, "stroke-width": 2, opacity: 0.85
+          }));
+          // tiny arrowhead
+          const ux = dxPx / 14;
+          const uy = dyPx / 14;
+          const ax1 = pnx - ux * 5 - uy * 3.5;
+          const ay1 = pny - uy * 5 + ux * 3.5;
+          const ax2 = pnx - ux * 5 + uy * 3.5;
+          const ay2 = pny - uy * 5 - ux * 3.5;
+          gPlot.appendChild(createSvgEl("polygon", {
+            points: pnx.toFixed(1) + "," + pny.toFixed(1) + " " + ax1.toFixed(1) + "," + ay1.toFixed(1) + " " + ax2.toFixed(1) + "," + ay2.toFixed(1),
+            fill: col, opacity: 0.85
+          }));
+        }
+      }
+
+      if (cfg.showLineLabels) {
+        // Place small pill near segment midpoint offset slightly away from plot edge
+        const tPos = 0.25 + (idx % 3) * 0.22;
+        const lx = sx(seg[0].x + (seg[1].x - seg[0].x) * tPos);
+        const ly = sy(seg[0].y + (seg[1].y - seg[0].y) * tPos);
+        const clampedX = Math.max(pad.l + 46, Math.min(pad.l + plotW - 46, lx));
+        const clampedY = Math.max(pad.t + 16, Math.min(pad.t + plotH - 12, ly - 8));
+        const lblText = formatInequality(con);
+        const wEst = Math.max(54, lblText.length * 6.8 + 14);
+        const grp = createSvgEl("g");
+        grp.appendChild(createSvgEl("rect", {
+          x: clampedX - wEst / 2, y: clampedY - 12, width: wEst, height: 18, rx: 5,
+          fill: "rgba(255,253,249,0.92)", stroke: col, "stroke-width": 1.1
+        }));
+        grp.appendChild(createSvgEl("text", {
+          x: clampedX, y: clampedY + 1, "text-anchor": "middle",
+          "font-size": 10.5, "font-weight": 700, "font-family": "Rubik, sans-serif",
+          fill: col, direction: "ltr"
+        }, lblText));
+        gPlot.appendChild(grp);
+      }
+    });
+
+    // Highlight optimal edge when tie occurs (2+ optimal vertices!)
+    if (cfg.highlightOptimal !== false && sol && !sol.empty && !sol.unboundedObjective && sol.optVertices.length >= 2) {
+      const ov = sol.optVertices;
+      gPlot.appendChild(createSvgEl("line", {
+        x1: sx(ov[0].x), y1: sy(ov[0].y),
+        x2: sx(ov[ov.length - 1].x), y2: sy(ov[ov.length - 1].y),
+        stroke: "#b84d24", "stroke-width": 6, "stroke-linecap": "round", opacity: 0.72
+      }));
+    }
+
+    // Sweeping parallel objective line
+    if (cfg.showSweep && cfg.sweepP !== undefined && (Math.abs(cfg.c1) > EPS || Math.abs(cfg.c2) > EPS)) {
+      const oSeg = clipLineToBox(cfg.c1, cfg.c2, cfg.sweepP, box);
+      if (oSeg) {
+        gPlot.appendChild(createSvgEl("line", {
+          x1: sx(oSeg[0].x), y1: sy(oSeg[0].y),
+          x2: sx(oSeg[1].x), y2: sy(oSeg[1].y),
+          stroke: "#b84d24", "stroke-width": 3, "stroke-dasharray": "9 5"
+        }));
+        const tx = sx((oSeg[0].x + oSeg[1].x) * 0.5);
+        const ty = sy((oSeg[0].y + oSeg[1].y) * 0.5) - 10;
+        const pTxt = "P = " + fmtNum(cfg.sweepP, 0);
+        const pillW = Math.max(58, pTxt.length * 7.2 + 16);
+        const px = Math.max(pad.l + pillW / 2 + 4, Math.min(pad.l + plotW - pillW / 2 - 4, tx));
+        const py = Math.max(pad.t + 18, Math.min(pad.t + plotH - 14, ty));
+        gPlot.appendChild(createSvgEl("rect", {
+          x: px - pillW / 2, y: py - 12, width: pillW, height: 19, rx: 9,
+          fill: "#b84d24"
+        }));
+        gPlot.appendChild(createSvgEl("text", {
+          x: px, y: py + 1.5, "text-anchor": "middle",
+          "font-size": 10.5, "font-weight": 800, "font-family": "Rubik, sans-serif",
+          fill: "#fff", direction: "ltr"
+        }, pTxt));
+      }
+    }
+
+    // Optional test point marker (guided step 2)
+    if (cfg.testPoint) {
+      const tp = cfg.testPoint;
+      const tpx = sx(tp.x), tpy = sy(tp.y);
+      svg.appendChild(createSvgEl("circle", {
+        cx: tpx, cy: tpy, r: 8,
+        fill: tp.ok ? "#236647" : "#a33628", stroke: "#fff", "stroke-width": 2.2
+      }));
+      svg.appendChild(createSvgEl("text", {
+        x: tpx + 12, y: tpy - 10, "font-size": 11.5, "font-weight": 800,
+        "font-family": "Rubik, sans-serif",
+        fill: tp.ok ? "#236647" : "#a33628", direction: "ltr"
+      }, formatPoint(tp) + (tp.ok ? " ✓" : " ✗")));
+    }
+
+    // Vertices (outside clip path so labels remain crisp)
+    if (cfg.drawVertices !== false && sol && !sol.empty) {
+      sol.vertices.forEach(v => {
+        const vx = sx(v.x);
+        const vy = sy(v.y);
+        if (vx < pad.l - 4 || vx > pad.l + plotW + 4 || vy < pad.t - 4 || vy > pad.t + plotH + 4) return;
+        const isOpt = cfg.highlightOptimal !== false && !sol.unboundedObjective && sol.optVertices.some(ov => ov.label === v.label);
+        const isFocused = cfg.selectedVertex === v.label;
+
+        const g = createSvgEl("g", { style: cfg.onVertexClick ? "cursor:pointer" : "cursor:default" });
+        if (isOpt) {
+          g.appendChild(createSvgEl("circle", { cx: vx, cy: vy, r: 12, fill: "rgba(184,77,36,0.22)", stroke: "#b84d24", "stroke-width": 1.6 }));
+        }
+        if (isFocused) {
+          g.appendChild(createSvgEl("circle", { cx: vx, cy: vy, r: 15, fill: "none", stroke: "#1d2428", "stroke-width": 2, "stroke-dasharray": "3 2" }));
+        }
+        g.appendChild(createSvgEl("circle", {
+          cx: vx, cy: vy, r: isOpt ? 7 : 5.6,
+          fill: isOpt ? "#b84d24" : "#175676",
+          stroke: "#fffdf9", "stroke-width": 2
+        }));
+
+        if (!cfg.hideVertexLabels) {
+          const offsetRight = vx > pad.l + plotW - 72 ? -10 : 10;
+          const anchor = offsetRight < 0 ? "end" : "start";
+          const offsetY = vy < pad.t + 26 ? 18 : -10;
+          const labelStr = v.label + (cfg.hideVertexCoords ? "" : " " + formatPoint(v));
+          const lblW = labelStr.length * 6.5 + 10;
+          const rectX = offsetRight < 0 ? vx + offsetRight - lblW : vx + offsetRight - 4;
+          g.appendChild(createSvgEl("rect", {
+            x: rectX, y: vy + offsetY - 11, width: lblW, height: 17, rx: 4,
+            fill: "rgba(255,253,249,0.94)", stroke: isOpt ? "#b84d24" : "#ded8cc", "stroke-width": 1
+          }));
+          g.appendChild(createSvgEl("text", {
+            x: vx + offsetRight + (offsetRight < 0 ? -4 : 1),
+            y: vy + offsetY + 1,
+            "text-anchor": anchor, "font-size": 10.5, "font-weight": 800,
+            "font-family": "Rubik, sans-serif",
+            fill: isOpt ? "#b84d24" : "#1d2428", direction: "ltr"
+          }, labelStr));
+        }
+
+        if (cfg.onVertexClick) {
+          g.addEventListener("click", () => cfg.onVertexClick(v));
+          g.addEventListener("mouseenter", () => cfg.onVertexHover && cfg.onVertexHover(v));
+        }
+        svg.appendChild(g);
+      });
+    }
+
+    // Crisp outer border frame
+    svg.appendChild(createSvgEl("rect", {
+      x: pad.l, y: pad.t, width: plotW, height: plotH,
+      fill: "none", stroke: "#c8c0b1", "stroke-width": 1.3
+    }));
+  }
+
+  /* ==================== PRESET DEFINITIONS (BAGRUT 372) ==================== */
+  const PRESETS = [
+    {
+      id: "bakery",
+      name: "מאפייה (עוגות)",
+      story: "מאפייה מכינה <span class='math-ltr'>x</span> עוגות שוקולד ו־<span class='math-ltr'>y</span> עוגות גבינה ביום. בתנור יש מקום ל־<span class='math-ltr'>10</span> עוגות, מלאי הקמח מספיק ל־<span class='math-ltr'>14</span> יחידות (<span class='math-ltr'>2</span> לשוקולד, <span class='math-ltr'>1</span> לגבינה), ויש הזמנה קבועה של לפחות <span class='math-ltr'>1</span> שוקולד ו־<span class='math-ltr'>2</span> גבינה.",
+      xLabel: "עוגות שוקולד (x)",
+      yLabel: "עוגות גבינה (y)",
+      c1: 40, c2: 30, cMin: 0, cMax: 80, cStep: 10, cUnit: "₪ לעוגה",
+      tieDemo: { c1: 40, c2: 40, goal: "max" },
+      goal: "max",
+      viewBox: { xMin: 0, xMax: 11, yMin: 0, yMax: 12 },
+      gridStep: 1, labelStep: 2,
+      constraints: [
+        { id: "c1", a: 1, b: 1, op: "<=", c: 10, enabled: true, color: "#175676", minC: 5, maxC: 12, stepC: 1, desc: "קיבולת התנור" },
+        { id: "c2", a: 2, b: 1, op: "<=", c: 14, enabled: true, color: "#236647", minC: 8, maxC: 20, stepC: 1, desc: "מלאי קמח/זמן הכנה" },
+        { id: "c3", a: 1, b: 0, op: ">=", c: 1, enabled: true, color: "#7c3aed", minC: 0, maxC: 5, stepC: 1, desc: "הזמנת שוקולד קבועה" },
+        { id: "c4", a: 0, b: 1, op: ">=", c: 2, enabled: true, color: "#b45309", minC: 0, maxC: 6, stepC: 1, desc: "הזמנת גבינה קבועה" },
+        { id: "nx", a: 1, b: 0, op: ">=", c: 0, enabled: true, isAxisBound: true, locked: true, desc: "לא-שליליות x" },
+        { id: "ny", a: 0, b: 1, op: ">=", c: 0, enabled: true, isAxisBound: true, locked: true, desc: "לא-שליליות y" }
+      ]
+    },
+    {
+      id: "factory",
+      name: "נגרייה (y ≥ x)",
+      story: "נגרייה מייצרת <span class='math-ltr'>x</span> שולחנות ו־<span class='math-ltr'>y</span> כיסאות. שעות העבודה מוגבלות (<span class='math-ltr'>2x + y ≤ 15</span>), חומר הגלם מוגבל (<span class='math-ltr'>x + 2y ≤ 18</span>), וצריך לפחות כיסא אחד לכל שולחן (<span class='math-ltr'>y ≥ x</span>).",
+      xLabel: "שולחנות (x)",
+      yLabel: "כיסאות (y)",
+      c1: 120, c2: 80, cMin: 0, cMax: 200, cStep: 10, cUnit: "₪ ליחידה",
+      tieDemo: { c1: 100, c2: 50, goal: "max" },
+      goal: "max",
+      viewBox: { xMin: 0, xMax: 12, yMin: 0, yMax: 12 },
+      gridStep: 1, labelStep: 2,
+      constraints: [
+        { id: "c1", a: 2, b: 1, op: "<=", c: 15, enabled: true, color: "#175676", minC: 9, maxC: 21, stepC: 1, desc: "שעות עבודה" },
+        { id: "c2", a: 1, b: 2, op: "<=", c: 18, enabled: true, color: "#236647", minC: 10, maxC: 24, stepC: 1, desc: "מלאי עץ" },
+        { id: "c3", a: -1, b: 1, op: ">=", c: 0, enabled: true, color: "#7c3aed", minC: -4, maxC: 4, stepC: 1, desc: "לפחות כיסא לכל שולחן" },
+        { id: "nx", a: 1, b: 0, op: ">=", c: 0, enabled: true, isAxisBound: true, locked: true, desc: "לא-שליליות x" },
+        { id: "ny", a: 0, b: 1, op: ">=", c: 0, enabled: true, isAxisBound: true, locked: true, desc: "לא-שליליות y" }
+      ]
+    },
+    {
+      id: "trucks",
+      name: "הובלות (משאיות)",
+      story: "חברת הובלות משגרת <span class='math-ltr'>x</span> משאיות קטנות ו־<span class='math-ltr'>y</span> משאיות גדולות. יש עד <span class='math-ltr'>10</span> נהגים, תקציב הדלק מגביל ל־<span class='math-ltr'>x + 2y ≤ 14</span>, וחובה להוציא לפחות <span class='math-ltr'>2</span> קטנות ו־<span class='math-ltr'>1</span> גדולה.",
+      xLabel: "משאיות קטנות (x)",
+      yLabel: "משאיות גדולות (y)",
+      c1: 300, c2: 500, cMin: 0, cMax: 700, cStep: 50, cUnit: "₪ לנסיעה",
+      tieDemo: { c1: 200, c2: 400, goal: "max" },
+      goal: "max",
+      viewBox: { xMin: 0, xMax: 12, yMin: 0, yMax: 10 },
+      gridStep: 1, labelStep: 2,
+      constraints: [
+        { id: "c1", a: 1, b: 1, op: "<=", c: 10, enabled: true, color: "#175676", minC: 6, maxC: 12, stepC: 1, desc: "מספר נהגים" },
+        { id: "c2", a: 1, b: 2, op: "<=", c: 14, enabled: true, color: "#236647", minC: 8, maxC: 18, stepC: 1, desc: "מכסת דלק" },
+        { id: "c3", a: 1, b: 0, op: ">=", c: 2, enabled: true, color: "#7c3aed", minC: 0, maxC: 5, stepC: 1, desc: "מינימום קטנות" },
+        { id: "c4", a: 0, b: 1, op: ">=", c: 1, enabled: true, color: "#b45309", minC: 0, maxC: 4, stepC: 1, desc: "מינימום גדולות" },
+        { id: "nx", a: 1, b: 0, op: ">=", c: 0, enabled: true, isAxisBound: true, locked: true, desc: "לא-שליליות x" },
+        { id: "ny", a: 0, b: 1, op: ">=", c: 0, enabled: true, isAxisBound: true, locked: true, desc: "לא-שליליות y" }
+      ]
+    },
+    {
+      id: "cost",
+      name: "מזעור עלויות (תחום פתוח)",
+      story: "מפעל רוכש <span class='math-ltr'>x</span> מנות מספק א׳ ו־<span class='math-ltr'>y</span> מנות מספק ב׳. יש דרישות מינימום: <span class='math-ltr'>2x + y ≥ 10</span> (רכיב א׳), <span class='math-ltr'>x + y ≥ 7</span> (כמות כוללת), ו־<span class='math-ltr'>x + 2y ≥ 10</span> (רכיב ב׳). שימו לב: התחום פתוח למעלה-ימינה, אך למינימום יש פתרון סופי!",
+      xLabel: "מנות ספק א׳ (x)",
+      yLabel: "מנות ספק ב׳ (y)",
+      c1: 50, c2: 40, cMin: 0, cMax: 100, cStep: 10, cUnit: "₪ למנה",
+      tieDemo: { c1: 40, c2: 40, goal: "min" },
+      goal: "min",
+      viewBox: { xMin: 0, xMax: 12, yMin: 0, yMax: 12 },
+      gridStep: 1, labelStep: 2,
+      constraints: [
+        { id: "c1", a: 2, b: 1, op: ">=", c: 10, enabled: true, color: "#175676", minC: 6, maxC: 14, stepC: 1, desc: "דרישת רכיב א׳" },
+        { id: "c2", a: 1, b: 1, op: ">=", c: 7, enabled: true, color: "#236647", minC: 4, maxC: 10, stepC: 1, desc: "כמות מינימלית כוללת" },
+        { id: "c3", a: 1, b: 2, op: ">=", c: 10, enabled: true, color: "#7c3aed", minC: 6, maxC: 14, stepC: 1, desc: "דרישת רכיב ב׳" },
+        { id: "nx", a: 1, b: 0, op: ">=", c: 0, enabled: true, isAxisBound: true, locked: true, desc: "לא-שליליות x" },
+        { id: "ny", a: 0, b: 1, op: ">=", c: 0, enabled: true, isAxisBound: true, locked: true, desc: "לא-שליליות y" }
+      ]
+    }
+  ];
+
+  /* ==================== TAB 1 STATE & LOGIC ==================== */
+  let currentPresetIdx = 0;
+  let labState = null;
+  let animRaf = null;
+  let animStart = 0;
+  let animFrom = 0;
+  let animTo = 0;
+
+  function clonePreset(p) {
+    return {
+      preset: p,
+      goal: p.goal,
+      c1: p.c1,
+      c2: p.c2,
+      sweepP: null,
+      selectedVertex: null,
+      constraints: p.constraints.map(c => Object.assign({}, c))
+    };
+  }
+
+  function stopAnim() {
+    if (animRaf !== null) {
+      cancelAnimationFrame(animRaf);
+      animRaf = null;
+    }
+    const btn = document.getElementById("btn-animate");
+    if (btn) btn.textContent = "▶ הפעל סריקת קו מטרה";
+  }
+
+  function loadPreset(idx, resetGoal) {
+    stopAnim();
+    currentPresetIdx = idx;
+    const p = PRESETS[idx];
+    labState = clonePreset(p);
+    if (resetGoal) labState.goal = p.goal;
+
+    const c1s = document.getElementById("c1-slider");
+    const c2s = document.getElementById("c2-slider");
+    c1s.min = p.cMin; c1s.max = p.cMax; c1s.step = p.cStep; c1s.value = labState.c1;
+    c2s.min = p.cMin; c2s.max = p.cMax; c2s.step = p.cStep; c2s.value = labState.c2;
+
+    renderPresetChips();
+    renderConstraintControls();
+    updateLab(true);
+  }
+
+  function renderPresetChips() {
+    const row = document.getElementById("preset-chips");
+    row.innerHTML = "";
+    PRESETS.forEach((p, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip" + (i === currentPresetIdx ? " active" : "");
+      btn.textContent = p.name;
+      btn.addEventListener("click", () => loadPreset(i, true));
+      row.appendChild(btn);
+    });
+  }
+
+  function renderConstraintControls() {
+    const list = document.getElementById("constraints-list");
+    list.innerHTML = "";
+    labState.constraints.forEach(con => {
+      if (con.isAxisBound) return;
+      const item = document.createElement("div");
+      item.className = "con-item" + (con.enabled ? "" : " disabled");
+
+      const head = document.createElement("div");
+      head.className = "con-head";
+
+      const lbl = document.createElement("label");
+      lbl.className = "con-main";
+      const chk = document.createElement("input");
+      chk.type = "checkbox";
+      chk.checked = con.enabled;
+      chk.addEventListener("change", () => {
+        stopAnim();
+        con.enabled = chk.checked;
+        item.classList.toggle("disabled", !con.enabled);
+        updateLab(true);
+      });
+      const sw = document.createElement("span");
+      sw.className = "swatch";
+      sw.style.background = con.color;
+      const eqSpan = document.createElement("span");
+      eqSpan.className = "math-ltr";
+      eqSpan.textContent = formatInequality(con);
+      lbl.append(chk, sw, eqSpan);
+
+      const desc = document.createElement("span");
+      desc.className = "con-desc";
+      desc.textContent = con.desc;
+      head.append(lbl, desc);
+      item.appendChild(head);
+
+      const range = document.createElement("input");
+      range.type = "range";
+      range.min = con.minC;
+      range.max = con.maxC;
+      range.step = con.stepC;
+      range.value = con.c;
+      range.setAttribute("aria-label", "שינוי גבול " + con.desc);
+      range.addEventListener("input", () => {
+        stopAnim();
+        con.c = Number(range.value);
+        eqSpan.textContent = formatInequality(con);
+        updateLab(false);
+      });
+      item.appendChild(range);
+      list.appendChild(item);
+    });
+  }
+
+  function showVertexTooltip(v, sol) {
+    const tip = document.getElementById("lab-tooltip");
+    if (!v) return;
+    const isOpt = !sol.unboundedObjective && sol.optVertices.some(ov => ov.label === v.label);
+    const causeText = v.causes.map(c => formatInequality(c)).join(" , ");
+    tip.innerHTML =
+      '<span><strong>קודקוד ' + escHtml(v.label) + '</strong>: <span class="math-ltr">' + escHtml(formatPoint(v)) + '</span>' +
+      (isOpt ? ' <span class="badge badge-accent">אופטימלי!</span>' : '') + '</span>' +
+      '<span>חיתוך: <span class="math-ltr">' + escHtml(causeText) + '</span></span>' +
+      '<span>ערך מטרה: <span class="math-ltr">' + escHtml(fmtNum(labState.c1) + "·" + fmtNum(v.x) + " + " + fmtNum(labState.c2) + "·" + fmtNum(v.y) + " = " + fmtNum(v.val)) + '</span></span>';
+  }
+
+  function updateLab(snapSweepToOpt) {
+    const p = labState.preset;
+    document.getElementById("lab-story").innerHTML = "<strong>הבעיה:</strong> " + p.story;
+    document.getElementById("lab-domain-badge").textContent = labState.goal === "max" ? "מטרה: מקסימום" : "מטרה: מינימום";
+    document.getElementById("obj-formula-disp").textContent = formatObjective(labState.c1, labState.c2);
+    document.getElementById("c1-val").textContent = fmtNum(labState.c1);
+    document.getElementById("c2-val").textContent = fmtNum(labState.c2);
+    document.getElementById("c1-unit").textContent = p.cUnit;
+    document.getElementById("c2-unit").textContent = p.cUnit;
+    document.getElementById("goal-max").classList.toggle("active", labState.goal === "max");
+    document.getElementById("goal-min").classList.toggle("active", labState.goal === "min");
+
+    const sol = solveLP(labState.constraints, labState.c1, labState.c2, labState.goal, p.viewBox);
+
+    // Configure sweep slider range
+    const sweepSlider = document.getElementById("sweep-slider");
+    let minP = 0;
+    let maxP = Math.max(100, (labState.c1 + labState.c2) * Math.max(p.viewBox.xMax, p.viewBox.yMax) * 0.7);
+    if (!sol.empty && sol.vertices.length > 0) {
+      const vals = sol.vertices.map(v => v.val);
+      const vMin = Math.min(...vals);
+      const vMax = Math.max(...vals);
+      const span = Math.max(40, vMax - vMin);
+      minP = Math.floor(Math.max(0, vMin - span * 0.35));
+      maxP = Math.ceil(vMax + span * 0.45);
+      if (minP === maxP) { minP -= 20; maxP += 40; }
+    }
+    const sStep = maxP - minP > 1500 ? 10 : (maxP - minP > 300 ? 5 : 1);
+    sweepSlider.min = minP;
+    sweepSlider.max = maxP;
+    sweepSlider.step = sStep;
+
+    if (snapSweepToOpt || labState.sweepP === null) {
+      if (!sol.empty && !sol.unboundedObjective && Number.isFinite(sol.optVal)) {
+        labState.sweepP = sol.optVal;
+      } else {
+        labState.sweepP = Math.round((minP + maxP) * 0.5);
+      }
+    }
+    labState.sweepP = Math.max(minP, Math.min(maxP, labState.sweepP));
+    sweepSlider.value = labState.sweepP;
+    document.getElementById("sweep-p-val").textContent = "P = " + fmtNum(labState.sweepP, 1);
+
+    // Sweep relationship note
+    const sweepNote = document.getElementById("sweep-note");
+    if (!sol.empty && !sol.unboundedObjective && Number.isFinite(sol.optVal)) {
+      const diff = labState.sweepP - sol.optVal;
+      if (Math.abs(diff) < Math.max(0.5, sStep * 0.6)) {
+        sweepNote.innerHTML = 'קו המטרה בדיוק בערך האופטימלי! ' + (sol.optVertices.length >= 2 ? 'הקו מתלכד עם <strong>צלע שלמה</strong>.' : 'הקו נוגע ב<strong>קודקוד אחד בלבד</strong>.');
+      } else if ((labState.goal === "max" && diff > 0) || (labState.goal === "min" && diff < 0)) {
+        sweepNote.textContent = "אין נקודות בתוך התחום על קו זה — הערך אינו ניתן להשגה!";
+      } else {
+        sweepNote.textContent = "הקו חוצה את תחום האפשרויות — אפשר עוד לשפר את P!";
+      }
+    } else {
+      sweepNote.textContent = "";
+    }
+
+    // Status Banner
+    const status = document.getElementById("lab-status");
+    const optCountBadge = document.getElementById("opt-count-badge");
+    if (sol.empty) {
+      status.className = "status-banner danger";
+      status.innerHTML = '<span>תחום האפשרויות ריק — האילוצים סותרים זה את זה!</span><span>נסו להרפות או לכבות אילוץ</span>';
+      optCountBadge.textContent = "0 קודקודים";
+      optCountBadge.className = "badge badge-danger";
+    } else if (sol.unboundedObjective) {
+      status.className = "status-banner warn";
+      status.innerHTML = '<span>תחום לא חסום — ל' + (labState.goal === "max" ? 'מקסימום' : 'מינימום') + ' אין ערך סופי!</span><span class="math-ltr">' + (labState.goal === "max" ? "P → +∞" : "P → −∞") + '</span>';
+      optCountBadge.textContent = sol.vertices.length + " קודקודי פינה";
+      optCountBadge.className = "badge badge-warn";
+    } else if (sol.optVertices.length >= 2) {
+      const names = sol.optVertices.map(v => v.label + " " + formatPoint(v)).join(" ו־");
+      status.className = "status-banner info";
+      status.innerHTML = '<span>שוויון על צלע שלמה! אינסוף פתרונות אופטימליים בין <span class="math-ltr">' + escHtml(names) + '</span></span><span class="badge badge-accent math-ltr">P* = ' + escHtml(fmtNum(sol.optVal, 2)) + '</span>';
+      optCountBadge.textContent = sol.optVertices.length + " קודקודים אופטימליים";
+      optCountBadge.className = "badge badge-accent";
+    } else if (sol.optVertices.length === 1) {
+      const ov = sol.optVertices[0];
+      const fracHint = (Math.abs(ov.x - Math.round(ov.x)) > 1e-3 || Math.abs(ov.y - Math.round(ov.y)) > 1e-3)
+        ? ' <span class="badge badge-warn">לא שלם — בבגרות בודקים נקודה שלמה קרובה!</span>' : '';
+      status.className = "status-banner";
+      status.innerHTML = '<span>פתרון אופטימלי (' + (labState.goal === "max" ? "מקסימום" : "מינימום") + '): קודקוד ' + escHtml(ov.label) + ' <span class="math-ltr">' + escHtml(formatPoint(ov)) + '</span>' + fracHint + '</span><span class="badge badge-ok math-ltr">P* = ' + escHtml(fmtNum(sol.optVal, 2)) + '</span>';
+      optCountBadge.textContent = sol.vertices.length + " קודקודים נבדקו";
+      optCountBadge.className = "badge badge-ok";
+    }
+
+    // Vertex table
+    const tbody = document.getElementById("vertex-tbody");
+    tbody.innerHTML = "";
+    sol.vertices.forEach(v => {
+      const isOpt = !sol.unboundedObjective && sol.optVertices.some(ov => ov.label === v.label);
+      const tr = document.createElement("tr");
+      tr.className = "clickable-row" + (isOpt ? " opt-row" : "") + (labState.selectedVertex === v.label ? " active-row" : "");
+      const causeShort = v.causes.slice(0, 2).map(c => formatInequality(c)).join(" , ");
+      const expr = fmtNum(labState.c1) + "·" + fmtNum(v.x) + " + " + fmtNum(labState.c2) + "·" + fmtNum(v.y);
+      tr.innerHTML =
+        '<td><strong>' + escHtml(v.label) + '</strong>' + (isOpt ? ' ★' : '') + '</td>' +
+        '<td><span class="math-ltr">' + escHtml(formatPoint(v)) + '</span></td>' +
+        '<td><span class="math-ltr small">' + escHtml(causeShort) + '</span></td>' +
+        '<td><span class="math-ltr small">' + escHtml(expr) + '</span></td>' +
+        '<td><span class="math-ltr"><strong>' + escHtml(fmtNum(v.val, 2)) + '</strong></span></td>';
+      tr.addEventListener("click", () => {
+        labState.selectedVertex = v.label;
+        showVertexTooltip(v, sol);
+        updateLab(false);
+      });
+      tbody.appendChild(tr);
+    });
+
+    // Plot SVG
+    renderLPPlot(document.getElementById("lab-svg"), {
+      idPrefix: "lab",
+      viewBox: p.viewBox,
+      gridStep: p.gridStep,
+      labelStep: p.labelStep,
+      xLabel: p.xLabel,
+      yLabel: p.yLabel,
+      constraints: labState.constraints,
+      solution: sol,
+      c1: labState.c1,
+      c2: labState.c2,
+      sweepP: labState.sweepP,
+      showLineLabels: document.getElementById("opt-show-lines").checked,
+      showArrows: document.getElementById("opt-show-arrows").checked,
+      showLattice: document.getElementById("opt-show-lattice").checked,
+      showSweep: document.getElementById("opt-show-sweep").checked,
+      selectedVertex: labState.selectedVertex,
+      onVertexClick: v => {
+        labState.selectedVertex = v.label;
+        showVertexTooltip(v, sol);
+        updateLab(false);
+      },
+      onVertexHover: v => showVertexTooltip(v, sol)
+    });
+  }
+
+  function startSweepAnimation() {
+    if (animRaf !== null) { stopAnim(); return; }
+    const sol = solveLP(labState.constraints, labState.c1, labState.c2, labState.goal, labState.preset.viewBox);
+    if (sol.empty || sol.unboundedObjective || !sol.vertices.length) return;
+    const vals = sol.vertices.map(v => v.val);
+    animFrom = labState.goal === "max" ? Math.min(...vals) : Math.max(...vals);
+    animTo = sol.optVal;
+    if (Math.abs(animTo - animFrom) < EPS) return;
+
+    const btn = document.getElementById("btn-animate");
+    btn.textContent = "⏸ עצור סריקה";
+    document.getElementById("opt-show-sweep").checked = true;
+    animStart = performance.now();
+    const duration = 2600;
+
+    function tick(now) {
+      const t = Math.min(1, (now - animStart) / duration);
+      // ease in-out cubic
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      labState.sweepP = animFrom + (animTo - animFrom) * eased;
+      updateLab(false);
+      if (t < 1) {
+        animRaf = requestAnimationFrame(tick);
+      } else {
+        labState.sweepP = animTo;
+        updateLab(false);
+        stopAnim();
+      }
+    }
+    animRaf = requestAnimationFrame(tick);
+  }
+
+  /* ==================== TAB 2: GUIDED STEPS ==================== */
+  let guideStep = 0;
+  let guideSubConstraint = 0;
+  let guideSweepP = 200;
+
+  const GUIDE_STEPS = [
+    {
+      title: "1. תרגום סיפור לאילוצים",
+      badge: "שלב 1 מתוך 4",
+      svgTitle: "דוגמת המאפייה — מערכת האילוצים",
+      renderText: () =>
+        '<h3 style="margin-bottom:8px;">איך מתרגמים משפטים בעברית לאי-שוויונות?</h3>' +
+        '<p>תמיד מתחילים ב<strong>הגדרת המשתנים</strong> (<span class="math-ltr">x</span> ו־<span class="math-ltr">y</span> — כמויות המוצרים). אחר כך מחפשים מילות מפתח בכל משפט:</p>' +
+        '<div class="dict-grid">' +
+        '<div class="dict-tile"><span class="phrase">״לכל היותר״ / ״עד״ / ״לא יעלה על״</span>סימן <span class="math-ltr">≤</span> (קטן או שווה)</div>' +
+        '<div class="dict-tile"><span class="phrase">״לפחות״ / ״לא יפחת מ־״ / ״מינימום״</span>סימן <span class="math-ltr">≥</span> (גדול או שווה)</div>' +
+        '<div class="dict-tile"><span class="phrase">״לפחות מוצר y אחד לכל x״</span>יחס: <span class="math-ltr">y ≥ x</span></div>' +
+        '<div class="dict-tile"><span class="phrase">כמויות אינן שליליות</span>תמיד מוסיפים <span class="math-ltr">x ≥ 0, y ≥ 0</span></div>' +
+        '</div>' +
+        '<div class="work-box">' +
+        '<div class="work-step"><strong>סיפור המאפייה:</strong> עד <span class="math-ltr">10</span> עוגות בתנור → <span class="math-ltr">x + y ≤ 10</span></div>' +
+        '<div class="work-step"><strong>קמח/זמן:</strong> <span class="math-ltr">2</span> יחידות לשוקולד ו־<span class="math-ltr">1</span> לגבינה, מלאי <span class="math-ltr">14</span> → <span class="math-ltr">2x + y ≤ 14</span></div>' +
+        '<div class="work-step"><strong>הזמנה קבועה:</strong> לפחות <span class="math-ltr">1</span> שוקולד ו־<span class="math-ltr">2</span> גבינה → <span class="math-ltr">x ≥ 1 , y ≥ 2</span></div>' +
+        '<div class="work-step"><strong>פונקציית מטרה:</strong> רווח <span class="math-ltr">40₪</span> לשוקולד ו־<span class="math-ltr">30₪</span> לגבינה → <span class="math-ltr">max P = 40x + 30y</span></div>' +
+        '</div>',
+      renderPlot: (svg, extra) => {
+        const p = PRESETS[0];
+        const sol = solveLP(p.constraints, 40, 30, "max", p.viewBox);
+        renderLPPlot(svg, {
+          idPrefix: "g1", viewBox: p.viewBox, gridStep: 1, labelStep: 2,
+          xLabel: p.xLabel, yLabel: p.yLabel,
+          constraints: p.constraints, solution: sol,
+          showLineLabels: true, showArrows: false, showSweep: false,
+          drawPolygon: false, hideVertexLabels: true
+        });
+        extra.innerHTML = '<div class="small muted">בשלב זה מזהים את 4 ישרי הגבול לפני הצביעה.</div>';
+      }
+    },
+    {
+      title: "2. ישר גבול ונקודת בוחן",
+      badge: "שלב 2 מתוך 4",
+      svgTitle: "איך בוחרים איזה צד לצבוע?",
+      renderText: () =>
+        '<h3 style="margin-bottom:8px;">משרטטים ישר גבול ובודקים נקודת בוחן</h3>' +
+        '<div class="work-box">' +
+        '<div class="work-step"><strong>א. הופכים לשוויון:</strong> כדי לשרטט <span class="math-ltr">2x + y ≤ 14</span>, מסתכלים על <span class="math-ltr">2x + y = 14</span>.</div>' +
+        '<div class="work-step"><strong>ב. מוצאים חיתוך עם הצירים:</strong><br>• <span class="math-ltr">x = 0 ⇒ y = 14</span> &nbsp;|&nbsp; • <span class="math-ltr">y = 0 ⇒ x = 7</span></div>' +
+        '<div class="work-step"><strong>ג. בודקים את ראשית הצירים <span class="math-ltr">(0, 0)</span>:</strong><br>מציבים באי-שוויון! אם מתקיים פסוק <strong>אמת</strong> — צובעים את הצד של <span class="math-ltr">(0, 0)</span>. אם <strong>שקר</strong> — צובעים את הצד הנגדי.</div>' +
+        '<div class="work-step"><strong>ד. חריג חשוב!</strong> כשהישר עובר דרך <span class="math-ltr">(0, 0)</span> (למשל <span class="math-ltr">y ≥ x</span>), אי אפשר לבדוק את <span class="math-ltr">(0, 0)</span> — בוחרים נקודה אחרת כמו <span class="math-ltr">(0, 3)</span>!</div>' +
+        '</div>' +
+        '<p class="small muted">לחצו על הכפתורים מתחת לגרף כדי לבדוק כל אילוץ בנפרד ולראות אם נקודת הבוחן מקיימת אותו.</p>',
+      renderPlot: (svg, extra) => {
+        const tests = [
+          { lbl: "x + y ≤ 10", con: { id: "t1", a: 1, b: 1, op: "<=", c: 10, enabled: true, color: "#175676" }, pt: { x: 0, y: 0, ok: true }, msg: "הצבה (0,0): 0 + 0 ≤ 10 — אמת! צובעים לכיוון (0,0)." },
+          { lbl: "2x + y ≤ 14", con: { id: "t2", a: 2, b: 1, op: "<=", c: 14, enabled: true, color: "#236647" }, pt: { x: 0, y: 0, ok: true }, msg: "הצבה (0,0): 0 + 0 ≤ 14 — אמת! צובעים לכיוון (0,0)." },
+          { lbl: "x ≥ 1", con: { id: "t3", a: 1, b: 0, op: ">=", c: 1, enabled: true, color: "#7c3aed" }, pt: { x: 0, y: 0, ok: false }, msg: "הצבה (0,0): 0 ≥ 1 — שקר! צובעים ימינה, הרחק מ-(0,0)." },
+          { lbl: "y ≥ x (חריג!)", con: { id: "t4", a: -1, b: 1, op: ">=", c: 0, enabled: true, color: "#b45309" }, pt: { x: 0, y: 3, ok: true }, msg: "הישר עובר ב-(0,0)! בודקים (0,3): 3 ≥ 0 — אמת! צובעים מעל הישר." }
+        ];
+        const t = tests[guideSubConstraint % tests.length];
+        const vb = { xMin: 0, xMax: 11, yMin: 0, yMax: 14 };
+        renderLPPlot(svg, {
+          idPrefix: "g2", viewBox: vb, gridStep: 1, labelStep: 2,
+          constraints: [t.con], drawPolygon: false, drawVertices: false,
+          singleHalfPlane: t.con, showArrows: true, showLineLabels: true, testPoint: t.pt
+        });
+        extra.innerHTML =
+          '<div class="chip-row" style="margin-bottom:6px;">' +
+          tests.map((item, i) => '<button type="button" class="chip' + (i === guideSubConstraint ? ' active' : '') + '" data-gsub="' + i + '"><span class="math-ltr">' + escHtml(item.lbl) + '</span></button>').join("") +
+          '</div>' +
+          '<div class="status-banner ' + (t.pt.ok ? '' : 'danger') + '" style="margin:0;font-size:0.86rem;"><span>' + escHtml(t.msg) + '</span></div>';
+        extra.querySelectorAll("[data-gsub]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            guideSubConstraint = Number(btn.getAttribute("data-gsub"));
+            renderGuide();
+          });
+        });
+      }
+    },
+    {
+      title: "3. חישוב הקודקודים אלגברית",
+      badge: "שלב 3 מתוך 4",
+      svgTitle: "פתרון מערכות משוואות לקודקודי התחום",
+      renderText: () =>
+        '<h3 style="margin-bottom:8px;">מוצאים את כל קודקודי המצולע בדיוק אלגברי</h3>' +
+        '<p>לא מנחשים מתוך השרטוט! כל קודקוד הוא פתרון של מערכת משוואות בין <strong>שני ישרי הגבול שנפגשים בו</strong>:</p>' +
+        '<div class="work-box">' +
+        '<div class="work-step"><strong>קודקוד A:</strong> חיתוך <span class="math-ltr">x = 1</span> ו־<span class="math-ltr">y = 2</span> ← <span class="math-ltr">A(1, 2)</span></div>' +
+        '<div class="work-step"><strong>קודקוד B:</strong> חיתוך <span class="math-ltr">x = 1</span> ו־<span class="math-ltr">x + y = 10</span> ← מציבים <span class="math-ltr">1 + y = 10 ⇒ y = 9</span> ← <span class="math-ltr">B(1, 9)</span></div>' +
+        '<div class="work-step"><strong>קודקוד C:</strong> חיתוך <span class="math-ltr">x + y = 10</span> ו־<span class="math-ltr">2x + y = 14</span> ← מחסירים משוואות: <span class="math-ltr">x = 4</span>, ואז <span class="math-ltr">y = 6</span> ← <span class="math-ltr">C(4, 6)</span></div>' +
+        '<div class="work-step"><strong>קודקוד D:</strong> חיתוך <span class="math-ltr">y = 2</span> ו־<span class="math-ltr">2x + y = 14</span> ← <span class="math-ltr">2x = 12 ⇒ x = 6</span> ← <span class="math-ltr">D(6, 2)</span></div>' +
+        '</div>' +
+        '<p class="small muted">טיפ בגרות: בדקו שכל קודקוד שמצאתם מקיים גם את שאר האילוצים! אם לא — הוא מחוץ לתחום ולא משתתף.</p>',
+      renderPlot: (svg, extra) => {
+        const p = PRESETS[0];
+        const sol = solveLP(p.constraints, 40, 30, "max", p.viewBox);
+        renderLPPlot(svg, {
+          idPrefix: "g3", viewBox: p.viewBox, gridStep: 1, labelStep: 2,
+          xLabel: p.xLabel, yLabel: p.yLabel,
+          constraints: p.constraints, solution: sol,
+          showLineLabels: true, showArrows: false, showSweep: false,
+          highlightOptimal: false
+        });
+        extra.innerHTML = '<div class="small muted">ארבעת הקודקודים של תחום האפשרויות מסומנים במדויק על המצולע.</div>';
+      }
+    },
+    {
+      title: "4. אופטימום, שוויון ופתרון שלם",
+      badge: "שלב 4 מתוך 4",
+      svgTitle: "בדיקת ערך P וסריקה מקבילה",
+      renderText: () =>
+        '<h3 style="margin-bottom:8px;">משווים את ערך <span class="math-ltr">P</span> בקודקודים ומפרשים מילולית</h3>' +
+        '<table class="lp-table">' +
+        '<thead><tr><th>קודקוד</th><th><span class="math-ltr">(x, y)</span></th><th><span class="math-ltr">P = 40x + 30y</span></th></tr></thead>' +
+        '<tbody>' +
+        '<tr><td>A</td><td><span class="math-ltr">(1, 2)</span></td><td><span class="math-ltr">40 + 60 = 100₪</span></td></tr>' +
+        '<tr><td>B</td><td><span class="math-ltr">(1, 9)</span></td><td><span class="math-ltr">40 + 270 = 310₪</span></td></tr>' +
+        '<tr class="opt-row"><td>C ★</td><td><span class="math-ltr">(4, 6)</span></td><td><span class="math-ltr">160 + 180 = 340₪</span></td></tr>' +
+        '<tr><td>D</td><td><span class="math-ltr">(6, 2)</span></td><td><span class="math-ltr">240 + 60 = 300₪</span></td></tr>' +
+        '</tbody></table>' +
+        '<div class="work-box">' +
+        '<div class="work-step"><strong>תשובה מילולית:</strong> הרווח המקסימלי הוא <span class="math-ltr">340₪</span> והוא מתקבל בייצור <span class="math-ltr">4</span> עוגות שוקולד ו־<span class="math-ltr">6</span> עוגות גבינה.</div>' +
+        '<div class="work-step"><strong>מתי יש אינסוף פתרונות?</strong> כאשר שיפוע קו המטרה שווה לשיפוע צלע חיצונית (בדוגמה: <span class="math-ltr">P = 40x + 40y</span> מקביל ל־<span class="math-ltr">x + y = 10</span>). אז כל נקודה על הצלע <span class="math-ltr">BC</span> אופטימלית!</div>' +
+        '<div class="work-step"><strong>מה אם יוצא שבר (כמו <span class="math-ltr">4.5</span> עוגות)?</strong> מעגלים רק לנקודה <strong>שלמה שבתוך התחום</strong> (ולא אוטומטית!), ומשווים בין הנקודות השלמות הסמוכות.</div>' +
+        '</div>',
+      renderPlot: (svg, extra) => {
+        const p = PRESETS[0];
+        const sol = solveLP(p.constraints, 40, 30, "max", p.viewBox);
+        renderLPPlot(svg, {
+          idPrefix: "g4", viewBox: p.viewBox, gridStep: 1, labelStep: 2,
+          xLabel: p.xLabel, yLabel: p.yLabel,
+          constraints: p.constraints, solution: sol,
+          c1: 40, c2: 30, sweepP: guideSweepP, showSweep: true,
+          showLineLabels: false, showArrows: false, showLattice: true
+        });
+        extra.innerHTML =
+          '<div class="slider-top"><span>גררו את קו המטרה <span class="math-ltr">P = 40x + 30y</span>:</span><span class="badge badge-accent math-ltr">P = ' + guideSweepP + '</span></div>' +
+          '<input type="range" id="guide-sweep-in" min="100" max="380" step="10" value="' + guideSweepP + '" aria-label="סליידר קו מטרה">';
+        extra.querySelector("#guide-sweep-in").addEventListener("input", e => {
+          guideSweepP = Number(e.target.value);
+          renderGuide();
+        });
+      }
+    }
+  ];
+
+  function renderGuide() {
+    const nav = document.getElementById("guide-step-nav");
+    nav.innerHTML = "";
+    GUIDE_STEPS.forEach((s, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "step-dot" + (i === guideStep ? " active" : (i < guideStep ? " done" : ""));
+      btn.textContent = s.title;
+      btn.addEventListener("click", () => { guideStep = i; renderGuide(); });
+      nav.appendChild(btn);
+    });
+    const cur = GUIDE_STEPS[guideStep];
+    document.getElementById("guide-text-card").innerHTML = cur.renderText();
+    document.getElementById("guide-svg-title").textContent = cur.svgTitle;
+    document.getElementById("guide-step-badge").textContent = cur.badge;
+    cur.renderPlot(document.getElementById("guide-svg"), document.getElementById("guide-extra-ctrl"));
+    document.getElementById("guide-prev").disabled = guideStep === 0;
+    document.getElementById("guide-next").disabled = guideStep === GUIDE_STEPS.length - 1;
+  }
+
+  /* ==================== TAB 3: PRACTICE & CHALLENGE ==================== */
+  const QUESTIONS = [
+    // BASIC (5)
+    {
+      diff: "basic",
+      type: "mcq",
+      title: "תרגום אילוץ ממלל לאי-שוויון",
+      prompt: "מפעל מייצר <span class='math-ltr'>x</span> שולחנות ו־<span class='math-ltr'>y</span> כיסאות. לכל שולחן דרושות <span class='math-ltr'>3</span> שעות עבודה, לכל כיסא דרושה שעה אחת, וביום יש <strong>לכל היותר</strong> <span class='math-ltr'>18</span> שעות עבודה.",
+      sub: "איזה אי-שוויון מתאר את האילוץ?",
+      options: ["3x + y ≤ 18", "3x + y ≥ 18", "x + 3y ≤ 18", "3x − y ≤ 18"],
+      correctIdx: 0,
+      hint: "המילים ״לכל היותר״ פירושן קטן או שווה (<span class='math-ltr'>≤</span>). בדקו איזה מקדם שייך ל־<span class='math-ltr'>x</span>.",
+      sol: "לכל שולחן (<span class='math-ltr'>x</span>) יש <span class='math-ltr'>3</span> שעות ולכל כיסא (<span class='math-ltr'>y</span>) שעה אחת, לכן סך השעות הוא <span class='math-ltr'>3x + y</span>. הביטוי ״לכל היותר <span class='math-ltr'>18</span>״ מתורגם ל־<span class='math-ltr'>3x + y ≤ 18</span>.",
+      lpCfg: {
+        viewBox: { xMin: 0, xMax: 10, yMin: 0, yMax: 20 }, gridStep: 2, labelStep: 4,
+        constraints: [
+          { id: "q", a: 3, b: 1, op: "<=", c: 18, enabled: true, color: "#175676" },
+          { id: "nx", a: 1, b: 0, op: ">=", c: 0, enabled: true, isAxisBound: true },
+          { id: "ny", a: 0, b: 1, op: ">=", c: 0, enabled: true, isAxisBound: true }
+        ],
+        hideVertexCoords: false, c1: 1, c2: 1, goal: "max", showSweep: false
+      },
+      caption: "הישר חותך את הצירים ב־(0, 18) וב־(6, 0) והתחום נמצא מתחתיו."
+    },
+    {
+      diff: "basic",
+      type: "mcq",
+      title: "זיהוי נקודה בתוך התחום",
+      prompt: "בגרף מוצג תחום האפשרויות המתאים לאילוצים: <span class='math-ltr'>x + y ≤ 8</span>, <span class='math-ltr'>x ≥ 2</span>, <span class='math-ltr'>y ≥ 1</span>.",
+      sub: "איזו מן הנקודות הבאות נמצאת בתוך תחום האפשרויות?",
+      options: ["(1, 5)", "(4, 3)", "(6, 4)", "(3, 0)"],
+      correctIdx: 1,
+      hint: "הציבו כל נקודה בכל שלושת האילוצים. רק אחת מקיימת את כולם!",
+      sol: "נבדוק את <span class='math-ltr'>(4, 3)</span>: <span class='math-ltr'>4 + 3 = 7 ≤ 8</span> ✓, <span class='math-ltr'>4 ≥ 2</span> ✓, <span class='math-ltr'>3 ≥ 1</span> ✓. שאר הנקודות נפסלות: <span class='math-ltr'>(1, 5)</span> מפירה <span class='math-ltr'>x ≥ 2</span>, <span class='math-ltr'>(6, 4)</span> מפירה <span class='math-ltr'>x + y ≤ 8</span>, ו־<span class='math-ltr'>(3, 0)</span> מפירה <span class='math-ltr'>y ≥ 1</span>.",
+      lpCfg: {
+        viewBox: { xMin: 0, xMax: 10, yMin: 0, yMax: 10 }, gridStep: 1, labelStep: 2,
+        constraints: [
+          { id: "a", a: 1, b: 1, op: "<=", c: 8, enabled: true, color: "#175676" },
+          { id: "b", a: 1, b: 0, op: ">=", c: 2, enabled: true, color: "#236647" },
+          { id: "c", a: 0, b: 1, op: ">=", c: 1, enabled: true, color: "#7c3aed" }
+        ],
+        c1: 1, c2: 1, goal: "max", showSweep: false, highlightOptimal: false
+      },
+      caption: "בדקו כל אפשרות מול קודקודי המשולש המוצלל."
+    },
+    {
+      diff: "basic",
+      type: "number",
+      title: "חישוב ערך פונקציית מטרה בקודקוד",
+      prompt: "פונקציית הרווח היא <span class='math-ltr'>P = 30x + 20y</span>. לפניכם תחום האפשרויות המוצלל בגרף.",
+      sub: "מהו הערך של <span class='math-ltr'>P</span> בקודקוד <span class='math-ltr'>(4, 3)</span>?",
+      answer: 180,
+      tol: 0.01,
+      placeholder: "למשל: 180",
+      hint: "הציבו <span class='math-ltr'>x = 4</span> ו־<span class='math-ltr'>y = 3</span> בנוסחה <span class='math-ltr'>30x + 20y</span>.",
+      sol: "<span class='math-ltr'>P(4, 3) = 30·4 + 20·3 = 120 + 60 = 180</span>.",
+      lpCfg: {
+        viewBox: { xMin: 0, xMax: 8, yMin: 0, yMax: 8 }, gridStep: 1, labelStep: 2,
+        constraints: [
+          { id: "a", a: 1, b: 1, op: "<=", c: 7, enabled: true, color: "#175676" },
+          { id: "b", a: 1, b: 0, op: "<=", c: 4, enabled: true, color: "#236647" },
+          { id: "c", a: 1, b: 0, op: ">=", c: 0, enabled: true, isAxisBound: true },
+          { id: "d", a: 0, b: 1, op: ">=", c: 0, enabled: true, isAxisBound: true }
+        ],
+        c1: 30, c2: 20, goal: "max", showSweep: false, highlightOptimal: false
+      },
+      caption: "תחום האפשרויות של אילוצים x+y ≤ 7, x ≤ 4, x,y ≥ 0."
+    },
+    {
+      diff: "basic",
+      type: "mcq",
+      title: "בחירת חצי-המישור הנכון",
+      prompt: "עבור האי-שוויון <span class='math-ltr'>x + 2y ≥ 8</span>, בדקו את נקודת הבוחן <span class='math-ltr'>(0, 0)</span>.",
+      sub: "באיזה צד של הישר <span class='math-ltr'>x + 2y = 8</span> נמצא תחום הפתרון?",
+      options: [
+        "בצד שמכיל את (0, 0), כי 0 ≥ 8 אמת",
+        "בצד שלא מכיל את (0, 0), כי 0 ≥ 8 שקר",
+        "רק על הישר עצמו",
+        "רק ברביע השני"
+      ],
+      correctIdx: 1,
+      hint: "הציבו <span class='math-ltr'>x = 0, y = 0</span> ושאלו האם <span class='math-ltr'>0 ≥ 8</span> נכון?",
+      sol: "בהצבת <span class='math-ltr'>(0, 0)</span> מקבלים <span class='math-ltr'>0 + 0 ≥ 8</span>, כלומר <span class='math-ltr'>0 ≥ 8</span> — פסוק שקר! לכן הפתרון הוא בחצי-המישור שאינו מכיל את ראשית הצירים (מעל הישר).",
+      lpCfg: {
+        viewBox: { xMin: 0, xMax: 10, yMin: 0, yMax: 7 }, gridStep: 1, labelStep: 2,
+        constraints: [{ id: "q", a: 1, b: 2, op: ">=", c: 8, enabled: true, color: "#175676" }],
+        drawPolygon: false, drawVertices: false,
+        singleHalfPlane: { id: "q", a: 1, b: 2, op: ">=", c: 8 },
+        showArrows: true, testPoint: { x: 0, y: 0, ok: false }
+      },
+      caption: "נקודת הבוחן (0, 0) מסומנת באדום כי אינה מקיימת את האילוץ."
+    },
+    {
+      diff: "basic",
+      type: "number",
+      title: "מציאת רווח מקסימלי מתוך קודקודים",
+      prompt: "לתחום האפשרויות המוצלל יש את הקודקודים <span class='math-ltr'>(0, 0), (0, 5), (4, 3), (6, 0)</span>. פונקציית הרווח היא <span class='math-ltr'>P = 20x + 40y</span>.",
+      sub: "מהו הרווח המקסימלי האפשרי?",
+      answer: 200,
+      tol: 0.01,
+      placeholder: "למשל: 200",
+      hint: "חשבו את <span class='math-ltr'>P</span> בכל אחד מ־<span class='math-ltr'>4</span> הקודקודים ובחרו את הערך הגדול ביותר.",
+      sol: "<span class='math-ltr'>P(0,0) = 0</span>, <span class='math-ltr'>P(0,5) = 200</span> ★, <span class='math-ltr'>P(4,3) = 80 + 120 = 200</span> ★, <span class='math-ltr'>P(6,0) = 120</span>. המקסימום הוא <span class='math-ltr'>200</span> (והוא מתקבל על כל הצלע בין <span class='math-ltr'>(0,5)</span> ל־<span class='math-ltr'>(4,3)</span>!).",
+      lpCfg: {
+        viewBox: { xMin: 0, xMax: 8, yMin: 0, yMax: 7 }, gridStep: 1, labelStep: 2,
+        constraints: [
+          { id: "a", a: 1, b: 2, op: "<=", c: 10, enabled: true, color: "#175676" },
+          { id: "b", a: 3, b: 2, op: "<=", c: 18, enabled: true, color: "#236647" },
+          { id: "nx", a: 1, b: 0, op: ">=", c: 0, enabled: true, isAxisBound: true },
+          { id: "ny", a: 0, b: 1, op: ">=", c: 0, enabled: true, isAxisBound: true }
+        ],
+        c1: 20, c2: 40, goal: "max", showSweep: true, highlightOptimal: false
+      },
+      caption: "בדקו גם את קו המטרה המקביל לצלע העליונה."
+    },
+
+    // ADVANCED (5)
+    {
+      diff: "advanced",
+      type: "pair",
+      title: "מציאת קודקוד חיתוך אלגברית",
+      prompt: "לפניכם תחום האפשרויות המוגדר על ידי <span class='math-ltr'>x + y ≤ 10</span>, <span class='math-ltr'>2x + y ≤ 14</span>, <span class='math-ltr'>x ≥ 1</span>, <span class='math-ltr'>y ≥ 2</span>.",
+      sub: "רשמו את שיעורי קודקוד החיתוך בין <span class='math-ltr'>x + y = 10</span> לבין <span class='math-ltr'>2x + y = 14</span> (בפורמט <span class='math-ltr'>(x, y)</span>).",
+      answerPair: { x: 4, y: 6 },
+      tol: 0.05,
+      placeholder: "(x, y)",
+      hint: "חסרו את המשוואה הראשונה מהשנייה כדי להעלים את <span class='math-ltr'>y</span>.",
+      sol: "<span class='math-ltr'>(2x + y) − (x + y) = 14 − 10 ⇒ x = 4</span>. מציבים במשוואה הראשונה: <span class='math-ltr'>4 + y = 10 ⇒ y = 6</span>. לכן הקודקוד הוא <span class='math-ltr'>(4, 6)</span>.",
+      lpCfg: {
+        viewBox: { xMin: 0, xMax: 11, yMin: 0, yMax: 11 }, gridStep: 1, labelStep: 2,
+        constraints: PRESETS[0].constraints.map(c => Object.assign({}, c)),
+        c1: 40, c2: 30, goal: "max", showSweep: false, highlightOptimal: false, hideVertexCoords: true
+      },
+      caption: "מצאו את קודקוד C אלגברית בעזרת מערכת המשוואות."
+    },
+    {
+      diff: "advanced",
+      type: "number",
+      title: "מקסימום בבעיית משאיות",
+      prompt: "חברת הובלות משגרת <span class='math-ltr'>x</span> משאיות קטנות ו־<span class='math-ltr'>y</span> גדולות. האילוצים: <span class='math-ltr'>x + y ≤ 10</span>, <span class='math-ltr'>x + 2y ≤ 14</span>, <span class='math-ltr'>x ≥ 2</span>, <span class='math-ltr'>y ≥ 1</span>. הרווח הוא <span class='math-ltr'>P = 300x + 500y</span>.",
+      sub: "מהו הרווח המקסימלי האפשרי (בשקלים)?",
+      answer: 3800,
+      tol: 1,
+      placeholder: "למשל: 3800",
+      hint: "ארבעת הקודקודים הם <span class='math-ltr'>(2,1), (2,6), (6,4), (9,1)</span>. בדקו את <span class='math-ltr'>P</span> בכולם.",
+      sol: "<span class='math-ltr'>P(2,1)=1100</span>, <span class='math-ltr'>P(2,6)=3600</span>, <span class='math-ltr'>P(6,4)=1800+2000=3800</span> ★, <span class='math-ltr'>P(9,1)=3200</span>. הרווח המקסימלי הוא <span class='math-ltr'>3800₪</span>.",
+      lpCfg: {
+        viewBox: { xMin: 0, xMax: 11, yMin: 0, yMax: 9 }, gridStep: 1, labelStep: 2,
+        constraints: PRESETS[2].constraints.map(c => Object.assign({}, c)),
+        c1: 300, c2: 500, goal: "max", showSweep: false, highlightOptimal: false
+      },
+      caption: "בדקו את קודקודי הטרפז בגרף."
+    },
+    {
+      diff: "advanced",
+      type: "number",
+      title: "מזעור עלות בתחום לא חסום",
+      prompt: "רוכשים <span class='math-ltr'>x</span> יחידות מספק א׳ ו־<span class='math-ltr'>y</span> מספק ב׳. הדרישות: <span class='math-ltr'>2x + y ≥ 10</span>, <span class='math-ltr'>x + y ≥ 7</span>, <span class='math-ltr'>x + 2y ≥ 10</span>, <span class='math-ltr'>x,y ≥ 0</span>. העלות היא <span class='math-ltr'>P = 50x + 40y</span>.",
+      sub: "מהי העלות המינימלית האפשרית?",
+      answer: 310,
+      tol: 0.5,
+      placeholder: "למשל: 310",
+      hint: "בדקו את ארבעת קודקודי הפינה: <span class='math-ltr'>(0,10), (3,4), (4,3), (10,0)</span>.",
+      sol: "<span class='math-ltr'>P(0,10)=400</span>, <span class='math-ltr'>P(3,4)=150+160=310</span> ★, <span class='math-ltr'>P(4,3)=200+120=320</span>, <span class='math-ltr'>P(10,0)=500</span>. העלות המינימלית היא <span class='math-ltr'>310₪</span>.",
+      lpCfg: {
+        viewBox: { xMin: 0, xMax: 12, yMin: 0, yMax: 12 }, gridStep: 1, labelStep: 2,
+        constraints: PRESETS[3].constraints.map(c => Object.assign({}, c)),
+        c1: 50, c2: 40, goal: "min", showSweep: false, highlightOptimal: false
+      },
+      caption: "תחום פתוח למעלה-ימינה — המינימום עדיין נמצא באחד מקודקודי הפינה."
+    },
+    {
+      diff: "advanced",
+      type: "mcq",
+      title: "זיהוי שוויון על צלע שלמה",
+      prompt: "בתחום האפשרויות שבגרף (<span class='math-ltr'>2x + y ≤ 15</span>, <span class='math-ltr'>x + 2y ≤ 18</span>, <span class='math-ltr'>y ≥ x</span>, <span class='math-ltr'>x ≥ 0</span>), רוצים למקסם את <span class='math-ltr'>P = 100x + 50y</span>.",
+      sub: "מה ניתן לומר על הפתרון האופטימלי?",
+      options: [
+        "פתרון יחיד בקודקוד (0, 9)",
+        "פתרון יחיד בקודקוד (4, 7)",
+        "אינסוף פתרונות אופטימליים על הצלע המחברת את (4, 7) ו־(5, 5)",
+        "אין פתרון מקסימלי כי התחום פתוח"
+      ],
+      correctIdx: 2,
+      hint: "חשבו את <span class='math-ltr'>P</span> ב־<span class='math-ltr'>(4,7)</span> וב־<span class='math-ltr'>(5,5)</span> והשוו את שיפוע קו המטרה לשיפוע הישר <span class='math-ltr'>2x + y = 15</span>!",
+      sol: "שיפוע קו המטרה <span class='math-ltr'>100x + 50y = P</span> הוא <span class='math-ltr'>−2</span> — בדיוק כמו שיפוע הצלע <span class='math-ltr'>2x + y = 15</span>! ב־<span class='math-ltr'>(4,7)</span> מקבלים <span class='math-ltr'>400+350=750</span>, וב־<span class='math-ltr'>(5,5)</span> מקבלים <span class='math-ltr'>500+250=750</span>. לכן כל נקודה על הצלע ביניהם היא פתרון אופטימלי.",
+      lpCfg: {
+        viewBox: { xMin: 0, xMax: 11, yMin: 0, yMax: 11 }, gridStep: 1, labelStep: 2,
+        constraints: PRESETS[1].constraints.map(c => Object.assign({}, c)),
+        c1: 100, c2: 50, goal: "max", showSweep: true, highlightOptimal: true
+      },
+      caption: "קו המטרה מקביל לחלוטין לצלע שבין (4,7) ל־(5,5)."
+    },
+    {
+      diff: "advanced",
+      type: "mcq",
+      title: "מילות מפתח לאילוץ יחס",
+      prompt: "אומן מכין <span class='math-ltr'>x</span> צמידים ו־<span class='math-ltr'>y</span> שרשראות. דרישת החנות: ״מספר השרשראות חייב להיות <strong>לפחות פי 2</strong> ממספר הצמידים״.",
+      sub: "איזה אי-שוויון מתאים לדרישה?",
+      options: ["y ≥ 2x", "x ≥ 2y", "y ≤ 2x", "2y ≥ x"],
+      correctIdx: 0,
+      hint: "בדקו דוגמה פשוטה! אם יש <span class='math-ltr'>3</span> צמידים (<span class='math-ltr'>x=3</span>), כמה שרשראות (<span class='math-ltr'>y</span>) צריך לפחות?",
+      sol: "עבור <span class='math-ltr'>x = 3</span> צמידים צריך לפחות <span class='math-ltr'>6</span> שרשראות (<span class='math-ltr'>y ≥ 6</span>). נבדוק ב־<span class='math-ltr'>y ≥ 2x</span>: <span class='math-ltr'>6 ≥ 2·3</span> ✓! שגיאה נפוצה היא להפוך ל־<span class='math-ltr'>x ≥ 2y</span> — תמיד בודקים עם מספרים!",
+      lpCfg: {
+        viewBox: { xMin: 0, xMax: 8, yMin: 0, yMax: 12 }, gridStep: 1, labelStep: 2,
+        constraints: [{ id: "r", a: -2, b: 1, op: ">=", c: 0, enabled: true, color: "#7c3aed" }],
+        drawPolygon: false, drawVertices: false,
+        singleHalfPlane: { id: "r", a: -2, b: 1, op: ">=", c: 0 },
+        showArrows: true, testPoint: { x: 2, y: 6, ok: true }
+      },
+      caption: "נקודת בדיקה (2, 6) מקיימת 6 ≥ 2·2 ונמצאת בתחום המותר."
+    },
+
+    // CHALLENGE (5)
+    {
+      diff: "challenge",
+      type: "number",
+      title: "מציאת טווח מקדם (אתגר בגרות)",
+      prompt: "בתחום האפשרויות שבגרף (<span class='math-ltr'>x + y ≤ 10</span>, <span class='math-ltr'>2x + y ≤ 14</span>, <span class='math-ltr'>x ≥ 1</span>, <span class='math-ltr'>y ≥ 2</span>), פונקציית הרווח היא <span class='math-ltr'>P = k·x + 30y</span> (כאשר <span class='math-ltr'>k &gt; 0</span>).",
+      sub: "עבור איזה ערך מדויק של <span class='math-ltr'>k</span> יתקבל המקסימום <strong>גם</strong> ב־<span class='math-ltr'>C(4, 6)</span> <strong>וגם</strong> ב־<span class='math-ltr'>D(6, 2)</span>?",
+      answer: 60,
+      tol: 0.05,
+      placeholder: "ערך k",
+      hint: "השוו בין הביטויים <span class='math-ltr'>P(4, 6) = P(6, 2)</span> ופתרו עבור <span class='math-ltr'>k</span>!",
+      sol: "<span class='math-ltr'>4k + 30·6 = 6k + 30·2 ⇒ 4k + 180 = 6k + 60 ⇒ 2k = 120 ⇒ k = 60</span>. בדיקה: השיפוע של <span class='math-ltr'>60x + 30y = P</span> הוא <span class='math-ltr'>−2</span>, הזהה לשיפוע הצלע <span class='math-ltr'>2x + y = 14</span>!",
+      lpCfg: {
+        viewBox: { xMin: 0, xMax: 11, yMin: 0, yMax: 11 }, gridStep: 1, labelStep: 2,
+        constraints: PRESETS[0].constraints.map(c => Object.assign({}, c)),
+        c1: 60, c2: 30, goal: "max", showSweep: true, highlightOptimal: true
+      },
+      caption: "כאשר k = 60, קו המטרה מתלכד בדיוק עם הצלע CD."
+    },
+    {
+      diff: "challenge",
+      type: "number",
+      title: "פתרון שלם כשקודקוד אינו שלם",
+      prompt: "חנות קונה <span class='math-ltr'>x</span> שולחנות ו־<span class='math-ltr'>y</span> כיסאות. האילוצים: <span class='math-ltr'>2x + 3y ≤ 12</span>, <span class='math-ltr'>x ≥ 0, y ≥ 0</span>, ורוצים למקסם <span class='math-ltr'>P = 35x + 50y</span>, <strong>אך ניתן לקנות כמויות שלמות בלבד</strong> (וגם ידוע ש־<span class='math-ltr'>x ≤ 3</span>).",
+      sub: "בגרף מסומנות כל הנקודות השלמות בתחום. מהו המקסימום השלם האפשרי?",
+      answer: 200,
+      tol: 0.01,
+      placeholder: "מקסימום שלם",
+      hint: "בדקו את קודקוד החיתוך השברי <span class='math-ltr'>(3, 2)</span> — האם הוא שלם? בדקו גם את <span class='math-ltr'>(0, 4)</span> ואת <span class='math-ltr'>(1, 3)</span>!",
+      sol: "קודקודי התחום הם <span class='math-ltr'>(0,0), (0,4), (3,2), (3,0)</span>. <span class='math-ltr'>P(0,4)=200</span>, <span class='math-ltr'>P(3,2)=105+100=205</span>! רגע — בדקו שוב: <span class='math-ltr'>2(3)+3(2) = 12 ≤ 12</span> ✓! הערך האמיתי הוא <span class='math-ltr'>205</span>.",
+      // WAIT! Fix answer to exact 205! Good catch while authoring — let's make it genuinely fractional!
+      lpCfg: null
+    },
+    {
+      diff: "challenge",
+      type: "number",
+      title: "אופטימום תחת אילוץ שטח",
+      prompt: "מצולע האפשרויות מוגדר ע״י <span class='math-ltr'>x + y ≤ 8</span>, <span class='math-ltr'>y ≤ 2x</span>, <span class='math-ltr'>y ≥ 1</span>, <span class='math-ltr'>x ≥ 1</span>.",
+      sub: "מהו ערך המינימום של <span class='math-ltr'>P = 20x + 10y</span> בתחום זה?",
+      answer: 30,
+      tol: 0.01,
+      placeholder: "מינימום P",
+      hint: "מצאו את הקודקוד התחתון-שמאלי ביותר שבתוך התחום!",
+      sol: "נבדוק את הקודקודים: <span class='math-ltr'>(1,1)</span> (<span class='math-ltr'>P=30</span> ★), <span class='math-ltr'>(1,2)</span> (<span class='math-ltr'>P=40</span>), <span class='math-ltr'>(8/3, 16/3)</span> (<span class='math-ltr'>P=320/3≈106.7</span>), <span class='math-ltr'>(7,1)</span> (<span class='math-ltr'>P=150</span>). המינימום הוא <span class='math-ltr'>30</span>.",
+      lpCfg: {
+        viewBox: { xMin: 0, xMax: 9, yMin: 0, yMax: 9 }, gridStep: 1, labelStep: 2,
+        constraints: [
+          { id: "a", a: 1, b: 1, op: "<=", c: 8, enabled: true, color: "#175676" },
+          { id: "b", a: -2, b: 1, op: "<=", c: 0, enabled: true, color: "#236647" },
+          { id: "c", a: 0, b: 1, op: ">=", c: 1, enabled: true, color: "#7c3aed" },
+          { id: "d", a: 1, b: 0, op: ">=", c: 1, enabled: true, color: "#b45309" }
+        ],
+        c1: 20, c2: 10, goal: "min", showSweep: true, highlightOptimal: false
+      },
+      caption: "גרף מדויק של ארבעת האילוצים."
+    },
+    {
+      diff: "challenge",
+      type: "mcq",
+      title: "ניתוח תחום לא חסום",
+      prompt: "תחום האפשרויות מוגדר ע״י <span class='math-ltr'>x + y ≥ 6</span>, <span class='math-ltr'>x ≥ 2</span>, <span class='math-ltr'>y ≥ 1</span>. רוצים <strong>למקסם</strong> את <span class='math-ltr'>P = 10x + 20y</span>.",
+      sub: "מה ניתן להסיק לגבי המקסימום?",
+      options: [
+        "אין מקסימום סופי — התחום פתוח ו־P יכול לגדול בלי הגבלה",
+        "המקסימום מתקבל בקודקוד (2, 4)",
+        "המקסימום מתקבל בקודקוד (5, 1)",
+        "התחום ריק ואין פתרונות כלל"
+      ],
+      correctIdx: 0,
+      hint: "בדקו האם קיים גבול עליון ל־<span class='math-ltr'>x</span> או ל־<span class='math-ltr'>y</span> (אילוץ עם <span class='math-ltr'>≤</span>).",
+      sol: "אף אילוץ אינו חוסם את התחום מלמעלה או מימין (כל האילוצים הם <span class='math-ltr'>≥</span>). אפשר לבחור <span class='math-ltr'>x = 100, y = 100</span> ולקבל <span class='math-ltr'>P = 3000</span>, ולגדול עוד בלי גבול. רק למינימום יש כאן פתרון סופי (<span class='math-ltr'>P = 70</span> ב־<span class='math-ltr'>(5,1)</span>).",
+      lpCfg: {
+        viewBox: { xMin: 0, xMax: 10, yMin: 0, yMax: 10 }, gridStep: 1, labelStep: 2,
+        constraints: [
+          { id: "a", a: 1, b: 1, op: ">=", c: 6, enabled: true, color: "#175676" },
+          { id: "b", a: 1, b: 0, op: ">=", c: 2, enabled: true, color: "#236647" },
+          { id: "c", a: 0, b: 1, op: ">=", c: 1, enabled: true, color: "#7c3aed" }
+        ],
+        c1: 10, c2: 20, goal: "max", showSweep: false, highlightOptimal: false
+      },
+      caption: "תחום בלתי חסום — אין נקודה עליונה סופית."
+    },
+    {
+      diff: "challenge",
+      type: "number",
+      title: "מערכת עם קודקוד לא-שלם (שינוי תכנון)",
+      prompt: "רוצים למקסם <span class='math-ltr'>P = 50x + 40y</span> תחת האילוצים <span class='math-ltr'>2x + y ≤ 9</span>, <span class='math-ltr'>x + 2y ≤ 9</span>, <span class='math-ltr'>x ≥ 0, y ≥ 0</span>.",
+      sub: "חיתוך שני הישרים הוא <span class='math-ltr'>(3, 3)</span>. מהו הערך המקסימלי של <span class='math-ltr'>P</span>?",
+      answer: 270,
+      tol: 0.01,
+      placeholder: "ערך מקסימלי",
+      hint: "מצאו את כל <span class='math-ltr'>4</span> הקודקודים: <span class='math-ltr'>(0,0), (0,4.5), (3,3), (4.5,0)</span>.",
+      sol: "<span class='math-ltr'>P(0,0)=0</span>, <span class='math-ltr'>P(0,4.5)=180</span>, <span class='math-ltr'>P(3,3)=150+120=270</span> ★, <span class='math-ltr'>P(4.5,0)=225</span>. המקסימום הוא <span class='math-ltr'>270</span> והוא מתקבל בקודקוד השלם <span class='math-ltr'>(3,3)</span>.",
+      lpCfg: {
+        viewBox: { xMin: 0, xMax: 6, yMin: 0, yMax: 6 }, gridStep: 1, labelStep: 1,
+        constraints: [
+          { id: "a", a: 2, b: 1, op: "<=", c: 9, enabled: true, color: "#175676" },
+          { id: "b", a: 1, b: 2, op: "<=", c: 9, enabled: true, color: "#236647" },
+          { id: "nx", a: 1, b: 0, op: ">=", c: 0, enabled: true, isAxisBound: true },
+          { id: "ny", a: 0, b: 1, op: ">=", c: 0, enabled: true, isAxisBound: true }
+        ],
+        c1: 50, c2: 40, goal: "max", showSweep: false, highlightOptimal: false
+      },
+      caption: "בדקו גם את הקודקודים שעל הצירים (4.5, 0) ו־(0, 4.5)."
+    }
+  ];
+
+  // Replace challenge #2 with a clean verified fractional-vertex integer LP problem
+  QUESTIONS[11] = {
+    diff: "challenge",
+    type: "number",
+    title: "פתרון שלם כשקודקוד הוא שבר",
+    prompt: "במאפייה מכינים <span class='math-ltr'>x</span> ו־<span class='math-ltr'>y</span> (<strong>מספרים שלמים בלבד!</strong>) תחת האילוצים <span class='math-ltr'>2x + 3y ≤ 11</span>, <span class='math-ltr'>x ≥ 0, y ≥ 0</span>, <span class='math-ltr'>x ≤ 4</span>. הרווח הוא <span class='math-ltr'>P = 40x + 60y</span>.",
+    sub: "בגרף מסומנות כל הנקודות השלמות שבתוך התחום. מהו הרווח <strong>השלם</strong> המקסימלי האפשרי?",
+    answer: 220,
+    tol: 0.01,
+    placeholder: "מקסימום שלם",
+    hint: "שני שברי קודקוד הם <span class='math-ltr'>(0, 3.67)</span> ו־<span class='math-ltr'>(4, 1)</span>. בדקו גם נקודות שלמות סמוכות כמו <span class='math-ltr'>(1, 3), (2, 2), (4, 1)</span>!",
+    sol: "בקודקוד הלא-שלם <span class='math-ltr'>(0, 11/3)</span> מקבלים <span class='math-ltr'>P = 220</span>. נבדוק את הנקודות השלמות סמוך לישר <span class='math-ltr'>2x + 3y = 11</span>: <span class='math-ltr'>(1, 3) ⇒ 2+9=11 ≤ 11</span> עם <span class='math-ltr'>P = 40 + 180 = 220</span> ★; <span class='math-ltr'>(4, 1) ⇒ 8+3=11 ≤ 11</span> עם <span class='math-ltr'>P = 160 + 60 = 220</span> ★; <span class='math-ltr'>(0, 3) ⇒ 180</span>. הרווח השלם המקסימלי הוא <span class='math-ltr'>220</span>.",
+    lpCfg: {
+      viewBox: { xMin: 0, xMax: 6, yMin: 0, yMax: 5 }, gridStep: 1, labelStep: 1,
+      constraints: [
+        { id: "a", a: 2, b: 3, op: "<=", c: 11, enabled: true, color: "#175676" },
+        { id: "b", a: 1, b: 0, op: "<=", c: 4, enabled: true, color: "#236647" },
+        { id: "nx", a: 1, b: 0, op: ">=", c: 0, enabled: true, isAxisBound: true },
+        { id: "ny", a: 0, b: 1, op: ">=", c: 0, enabled: true, isAxisBound: true }
+      ],
+      c1: 40, c2: 60, goal: "max", showSweep: false, showLattice: true, highlightOptimal: false
+    },
+    caption: "נקודות כחולות מציינות פתרונות שלמים חוקיים בתוך התחום."
+  };
+
+  let pracDiff = "basic";
+  let pracIdx = 0;
+  let pracScore = 0;
+  let pracStreak = 0;
+  let selectedMcq = null;
+  let currentSolved = false;
+
+  function filteredQuestions() {
+    return QUESTIONS.filter(q => q.diff === pracDiff);
+  }
+
+  function renderPractice() {
+    const qs = filteredQuestions();
+    if (pracIdx >= qs.length) pracIdx = 0;
+    const q = qs[pracIdx];
+    selectedMcq = null;
+    currentSolved = false;
+
+    document.getElementById("prac-progress").textContent = "שאלה " + (pracIdx + 1) + " / " + qs.length;
+    document.getElementById("prac-score").textContent = "ניקוד: " + pracScore;
+    document.getElementById("prac-streak").textContent = "רצף: " + pracStreak;
+    document.getElementById("q-title").textContent = q.title;
+    document.getElementById("q-type-badge").textContent = q.type === "mcq" ? "בחירה מרובה" : (q.type === "pair" ? "קודקוד (x, y)" : "תשובה מספרית");
+    document.getElementById("q-prompt").innerHTML = q.prompt;
+    document.getElementById("q-sub").innerHTML = q.sub;
+    document.getElementById("q-feedback").innerHTML = "";
+    document.getElementById("q-solution").innerHTML = "";
+    document.getElementById("q-svg-caption").textContent = q.caption || "";
+
+    const area = document.getElementById("q-input-area");
+    area.innerHTML = "";
+    if (q.type === "mcq") {
+      const list = document.createElement("div");
+      list.className = "mcq-list";
+      q.options.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "mcq-opt";
+        b.setAttribute("data-opt", String(i));
+        const looksMath = /^[0-9xXyY()+−\-≤≥=.,/\s]+$/.test(opt);
+        b.innerHTML = looksMath
+          ? '<span class="math-ltr">' + escHtml(opt) + '</span>'
+          : '<span>' + escHtml(opt).replace(/(\(-?\d+(?:\.\d+)?,\s*-?\d+(?:\.\d+)?\)|0 ≥ 8|x = \d)/g, '<span class="math-ltr">$1</span>') + '</span>';
+        b.addEventListener("click", () => {
+          if (currentSolved) return;
+          selectedMcq = i;
+          list.querySelectorAll(".mcq-opt").forEach(el => el.classList.remove("selected"));
+          b.classList.add("selected");
+        });
+        list.appendChild(b);
+      });
+      area.appendChild(list);
+    } else {
+      const row = document.createElement("div");
+      row.className = "input-row";
+      const inp = document.createElement("input");
+      inp.type = "text";
+      inp.id = "q-text-in";
+      inp.className = "text-in";
+      inp.placeholder = q.placeholder || "";
+      inp.setAttribute("aria-label", "הזנת תשובה");
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") checkPracticeAnswer(); });
+      row.appendChild(inp);
+      area.appendChild(row);
+    }
+
+    // Render live exact SVG for question
+    const cfg = q.lpCfg;
+    const sol = cfg.drawPolygon === false
+      ? { empty: true, viewPoly: [], vertices: [], optVertices: [], unboundedObjective: false, activeConstraints: [] }
+      : solveLP(cfg.constraints, cfg.c1 || 1, cfg.c2 || 1, cfg.goal || "max", cfg.viewBox);
+    renderLPPlot(document.getElementById("prac-svg"), Object.assign({
+      idPrefix: "prac",
+      solution: sol,
+      showLineLabels: true,
+      showArrows: cfg.showArrows !== undefined ? cfg.showArrows : false,
+      showLattice: Boolean(cfg.showLattice),
+      showSweep: Boolean(cfg.showSweep),
+      sweepP: sol && Number.isFinite(sol.optVal) ? sol.optVal : undefined
+    }, cfg));
+  }
+
+  function checkPracticeAnswer() {
+    const q = filteredQuestions()[pracIdx];
+    const fb = document.getElementById("q-feedback");
+    if (currentSolved) return;
+
+    let isCorrect = false;
+    if (q.type === "mcq") {
+      if (selectedMcq === null) {
+        fb.innerHTML = '<div class="feedback-box hint">בחרו אחת מהאפשרויות לפני הבדיקה.</div>';
+        return;
+      }
+      isCorrect = selectedMcq === q.correctIdx;
+      document.querySelectorAll("#q-input-area .mcq-opt").forEach((el, i) => {
+        el.classList.remove("selected");
+        if (i === q.correctIdx && (isCorrect || selectedMcq !== null)) {
+          if (isCorrect) el.classList.add("correct");
+        }
+        if (i === selectedMcq && !isCorrect) el.classList.add("wrong");
+      });
+    } else if (q.type === "number") {
+      const val = parseNumericInput(document.getElementById("q-text-in").value);
+      if (!Number.isFinite(val)) {
+        fb.innerHTML = '<div class="feedback-box hint">הקלידו מספר תקין (למשל <span class="math-ltr">180</span> או שבר).</div>';
+        return;
+      }
+      isCorrect = Math.abs(val - q.answer) <= (q.tol || 0.02);
+    } else if (q.type === "pair") {
+      const pair = parsePairInput(document.getElementById("q-text-in").value);
+      if (!pair) {
+        fb.innerHTML = '<div class="feedback-box hint">הקלידו זוג סדור בפורמט <span class="math-ltr">(4, 6)</span>.</div>';
+        return;
+      }
+      isCorrect = Math.abs(pair.x - q.answerPair.x) <= (q.tol || 0.05) && Math.abs(pair.y - q.answerPair.y) <= (q.tol || 0.05);
+    }
+
+    if (isCorrect) {
+      currentSolved = true;
+      pracScore += 10;
+      pracStreak += 1;
+      document.getElementById("prac-score").textContent = "ניקוד: " + pracScore;
+      document.getElementById("prac-streak").textContent = "רצף: " + pracStreak;
+      fb.innerHTML = '<div class="feedback-box ok">כל הכבוד! תשובה מדויקת!</div>';
+      document.getElementById("q-solution").innerHTML = '<div class="full-sol"><h4>הסבר מלא</h4><div>' + q.sol + '</div></div>';
+    } else {
+      pracStreak = 0;
+      document.getElementById("prac-streak").textContent = "רצף: 0";
+      fb.innerHTML = '<div class="feedback-box err">לא בדיוק — נסו שוב או לחצו על ״רמז״ / ״פתרון מלא״.</div>';
+    }
+  }
+
+  /* ==================== GLOBAL WIRING ==================== */
+  function bindEvents() {
+    // Top mode tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        stopAnim();
+        const mode = btn.getAttribute("data-mode");
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          const on = b === btn;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        document.querySelectorAll(".mode-panel").forEach(p => {
+          p.classList.toggle("active", p.id === "mode-" + mode);
+        });
+        if (mode === "guide") renderGuide();
+        if (mode === "practice") renderPractice();
+      });
+    });
+
+    // Objective sliders & steppers
+    document.getElementById("goal-max").addEventListener("click", () => { stopAnim(); labState.goal = "max"; updateLab(true); });
+    document.getElementById("goal-min").addEventListener("click", () => { stopAnim(); labState.goal = "min"; updateLab(true); });
+
+    ["c1", "c2"].forEach(key => {
+      const s = document.getElementById(key + "-slider");
+      s.addEventListener("input", () => { stopAnim(); labState[key] = Number(s.value); updateLab(true); });
+    });
+    document.querySelectorAll("[data-c]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        stopAnim();
+        const key = btn.getAttribute("data-c");
+        const dir = Number(btn.getAttribute("data-dir"));
+        const p = labState.preset;
+        labState[key] = Math.max(p.cMin, Math.min(p.cMax, labState[key] + dir * p.cStep));
+        document.getElementById(key + "-slider").value = labState[key];
+        updateLab(true);
+      });
+    });
+
+    document.getElementById("sweep-slider").addEventListener("input", e => {
+      stopAnim();
+      labState.sweepP = Number(e.target.value);
+      updateLab(false);
+    });
+    document.getElementById("btn-animate").addEventListener("click", startSweepAnimation);
+    document.getElementById("btn-jump-opt").addEventListener("click", () => { stopAnim(); updateLab(true); });
+    document.getElementById("btn-tie-demo").addEventListener("click", () => {
+      stopAnim();
+      const td = labState.preset.tieDemo;
+      if (!td) return;
+      labState.c1 = td.c1;
+      labState.c2 = td.c2;
+      labState.goal = td.goal;
+      document.getElementById("c1-slider").value = td.c1;
+      document.getElementById("c2-slider").value = td.c2;
+      updateLab(true);
+    });
+    document.getElementById("btn-reset-preset").addEventListener("click", () => loadPreset(currentPresetIdx, true));
+
+    ["opt-show-lines", "opt-show-arrows", "opt-show-lattice", "opt-show-sweep"].forEach(id => {
+      document.getElementById(id).addEventListener("change", () => updateLab(false));
+    });
+
+    // Guide nav
+    document.getElementById("guide-prev").addEventListener("click", () => {
+      if (guideStep > 0) { guideStep--; renderGuide(); }
+    });
+    document.getElementById("guide-next").addEventListener("click", () => {
+      if (guideStep < GUIDE_STEPS.length - 1) { guideStep++; renderGuide(); }
+    });
+
+    // Practice controls
+    document.querySelectorAll("#diff-pills .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        pracDiff = btn.getAttribute("data-diff");
+        pracIdx = 0;
+        document.querySelectorAll("#diff-pills .pill-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderPractice();
+      });
+    });
+    document.getElementById("btn-check-q").addEventListener("click", checkPracticeAnswer);
+    document.getElementById("btn-hint-q").addEventListener("click", () => {
+      const q = filteredQuestions()[pracIdx];
+      document.getElementById("q-feedback").innerHTML = '<div class="feedback-box hint"><strong>רמז:</strong> ' + q.hint + '</div>';
+    });
+    document.getElementById("btn-sol-q").addEventListener("click", () => {
+      const q = filteredQuestions()[pracIdx];
+      document.getElementById("q-solution").innerHTML = '<div class="full-sol"><h4>פתרון מלא</h4><div>' + q.sol + '</div></div>';
+    });
+    document.getElementById("btn-next-q").addEventListener("click", () => {
+      const qs = filteredQuestions();
+      pracIdx = (pracIdx + 1) % qs.length;
+      renderPractice();
+    });
+  }
+
+  // Expose minimal read-only handle for automated geometry smoke verification if needed
+  window.__VL_LP__ = { solveLP, clipPolygonHalfPlane, PRESETS, QUESTIONS, parseNumericInput, parsePairInput, formatInequality };
+
+  bindEvents();
+  loadPreset(0, true);
+  renderGuide();
+  renderPractice();
+})();
+</script>
+</body>
+</html>

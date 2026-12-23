@@ -1,0 +1,2296 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אוריינות נתונים, גרפים, ממוצע משוקלל וחציון | שאלון 172/371</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="/vl-embed.js"></script>
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --surface: #fffdf9;
+    --ink: #1d2428;
+    --ink-soft: #3c464d;
+    --muted: #5a656d;
+    --border: #ded8cc;
+    --border-strong: #c8bfb0;
+    --tint: #efeae0;
+    --primary: #175676;
+    --primary-hover: #12445e;
+    --primary-soft: #e7f0f5;
+    --accent: #b84d24;
+    --accent-hover: #983e1b;
+    --accent-soft: #f9ece6;
+    --success: #236647;
+    --success-soft: #e6f2ec;
+    --danger: #a33628;
+    --danger-soft: #faeae8;
+    --warn: #a16207;
+    --warn-soft: #fcf4e3;
+    --series3: #6c4f82;
+    --series4: #2d7d6f;
+    --series5: #c4841d;
+    --radius: 16px;
+    --shadow: 0 1px 2px rgba(29, 36, 40, 0.04), 0 6px 18px rgba(29, 36, 40, 0.05);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { font-size: 16px; scroll-behavior: smooth; }
+  html.large-text { font-size: 18px; }
+
+  body {
+    margin: 0;
+    font-family: "Heebo", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .card-title, .display { font-family: "Rubik", "Heebo", sans-serif; margin: 0; }
+  button, input, select { font-family: inherit; }
+
+  .math-ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    font-family: "Rubik", "Heebo", sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    line-height: 1.08;
+    margin: 0 3px;
+    font-size: 0.88em;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .frac > span:first-child { border-bottom: 1.6px solid currentColor; padding: 0 4px 1px; }
+  .frac > span:last-child { padding: 1px 4px 0; }
+
+  /* Header & Tabs */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(246, 243, 236, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+  }
+  .header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .standalone-brand { display: flex; align-items: center; gap: 11px; }
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent) 0%, #8f3a19 100%);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(184, 77, 36, 0.25);
+  }
+  .brand-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    display: block;
+    line-height: 1.1;
+  }
+  .standalone-brand h1 { font-size: 1.08rem; font-weight: 800; line-height: 1.25; }
+  .standalone-brand p { margin: 1px 0 0; font-size: 0.78rem; color: var(--muted); }
+
+  html.vl-embedded .app-header {
+    position: static;
+    background: transparent;
+    backdrop-filter: none;
+    border-bottom: none;
+    padding: 4px 0 10px;
+  }
+  html.vl-embedded .standalone-brand { display: none; }
+  html.vl-embedded .header-inner { justify-content: center; }
+  html.vl-embedded .shell { padding-top: 4px; }
+
+  .tabs {
+    display: flex;
+    gap: 5px;
+    background: var(--tint);
+    padding: 4px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 8px 16px;
+    min-height: 40px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--ink); background: rgba(255, 253, 249, 0.65); }
+  .tab-btn.active { background: var(--ink); color: #fff; box-shadow: var(--shadow); }
+  .tab-btn:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* Layout */
+  .shell { max-width: 1240px; margin: 0 auto; padding: 16px 14px 40px; }
+  .mode-panel { display: none; animation: fadeIn 0.18s ease; }
+  .mode-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+  .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card-sub { font-size: 0.84rem; color: var(--muted); margin: -4px 0 12px; }
+
+  /* Controls & Buttons */
+  .pill-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    background: var(--tint);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .pill-btn {
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 7px 12px;
+    min-height: 40px;
+    border-radius: 9px;
+    cursor: pointer;
+    flex: 1 1 auto;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .pill-btn:hover:not(.active) { background: rgba(255, 253, 249, 0.7); color: var(--ink); }
+  .pill-btn.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(23, 86, 118, 0.22); }
+  .pill-btn.accent-active.active { background: var(--accent); box-shadow: 0 2px 6px rgba(184, 77, 36, 0.22); }
+
+  .btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.86rem;
+    font-weight: 700;
+    padding: 7px 14px;
+    min-height: 40px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.14s;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); color: #fff; }
+  .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-accent:hover:not(:disabled) { background: var(--accent-hover); color: #fff; }
+  .btn-soft-accent { background: var(--accent-soft); border-color: rgba(184, 77, 36, 0.3); color: var(--accent); }
+  .btn-soft-accent:hover:not(:disabled) { background: #f3dfd5; color: var(--accent-hover); }
+  .btn-sm { font-size: 0.8rem; padding: 5px 10px; min-height: 40px; }
+
+  .toggle-chip {
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    min-height: 40px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.14s;
+  }
+  .toggle-chip .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border-strong);
+    transition: background 0.14s;
+  }
+  .toggle-chip.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+  .toggle-chip.active .dot { background: var(--primary); }
+  .toggle-chip.warn-active.active { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+  .toggle-chip.warn-active.active .dot { background: var(--danger); }
+
+  select.sel, input.num-input {
+    min-height: 40px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    padding: 6px 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  input.num-input { direction: ltr; text-align: center; font-family: "Rubik", sans-serif; width: 120px; }
+  input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; min-height: 28px; }
+  input[type="range"].accent-range { accent-color: var(--accent); }
+
+  /* Visual Frame */
+  .svg-frame {
+    background: #fbf9f4;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .svg-frame svg { width: 100%; height: auto; display: block; }
+  .svg-frame.misleading { border: 2px dashed var(--danger); background: #fdf6f5; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 0.8rem; color: var(--ink-soft); font-weight: 600; }
+  .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+  .leg-swatch { width: 12px; height: 12px; border-radius: 4px; display: inline-block; flex-shrink: 0; }
+
+  /* KPI Grid */
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  @media (max-width: 520px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 8px;
+    text-align: center;
+  }
+  .kpi-lbl { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
+  .kpi-val { font-size: 1.18rem; font-weight: 800; font-family: "Rubik", sans-serif; margin-top: 2px; line-height: 1.2; }
+  .kpi.k-primary { border-top: 3px solid var(--primary); }
+  .kpi.k-primary .kpi-val { color: var(--primary); }
+  .kpi.k-accent { border-top: 3px solid var(--accent); }
+  .kpi.k-accent .kpi-val { color: var(--accent); }
+  .kpi.k-success { border-top: 3px solid var(--success); }
+  .kpi.k-success .kpi-val { color: var(--success); }
+  .kpi.k-warn { border-top: 3px solid var(--warn); }
+  .kpi.k-warn .kpi-val { color: var(--warn); }
+
+  /* Callouts & Badges */
+  .callout {
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 0.87rem;
+    line-height: 1.55;
+    border: 1px solid var(--border);
+    background: var(--tint);
+    color: var(--ink-soft);
+  }
+  .callout.c-primary { background: var(--primary-soft); border-color: rgba(23, 86, 118, 0.25); color: #103c52; }
+  .callout.c-accent { background: var(--accent-soft); border-color: rgba(184, 77, 36, 0.28); color: #7a2f14; }
+  .callout.c-success { background: var(--success-soft); border-color: rgba(35, 102, 71, 0.28); color: #164731; }
+  .callout.c-danger { background: var(--danger-soft); border-color: rgba(163, 54, 40, 0.32); color: #702117; }
+  .callout.c-warn { background: var(--warn-soft); border-color: rgba(161, 98, 7, 0.28); color: #714505; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--tint);
+    color: var(--ink-soft);
+  }
+  .b-primary { background: var(--primary-soft); color: var(--primary); }
+  .b-accent { background: var(--accent-soft); color: var(--accent); }
+  .b-success { background: var(--success-soft); color: var(--success); }
+  .b-danger { background: var(--danger-soft); color: var(--danger); }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; }
+  table.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.84rem; background: var(--surface); }
+  .data-tbl th, .data-tbl td { padding: 7px 6px; text-align: center; border-bottom: 1px solid var(--border); }
+  .data-tbl th { background: var(--tint); color: var(--ink-soft); font-weight: 700; font-size: 0.78rem; white-space: nowrap; }
+  .data-tbl tbody tr.is-median td { background: var(--success-soft); }
+  .data-tbl tbody tr.is-selected td { background: var(--accent-soft); }
+  .data-tbl tbody tr.is-mode td:first-child { box-shadow: inset -4px 0 0 var(--accent); }
+  .data-tbl tfoot td { background: #f3eee4; font-weight: 800; border-top: 2px solid var(--border-strong); border-bottom: 0; }
+  .data-tbl tbody tr:last-child td { border-bottom: 0; }
+
+  .stepper { display: inline-flex; align-items: center; gap: 4px; direction: ltr; }
+  .step-mini {
+    min-width: 30px;
+    min-height: 30px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 0.95rem;
+    line-height: 1;
+  }
+  .step-mini:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+  .step-val { min-width: 28px; text-align: center; font-family: "Rubik", sans-serif; font-weight: 700; }
+
+  .roc-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-top: 10px;
+  }
+
+  /* Guide */
+  .scenario-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  @media (max-width: 780px) { .scenario-bar { grid-template-columns: repeat(2, 1fr); } }
+  .scen-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-soft);
+    border-radius: 13px;
+    padding: 10px 12px;
+    min-height: 54px;
+    text-align: right;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .scen-btn .sc-num { font-size: 0.72rem; font-weight: 800; color: var(--accent); }
+  .scen-btn .sc-title { font-size: 0.85rem; font-weight: 700; color: var(--ink); line-height: 1.25; }
+  .scen-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+  .scen-btn.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 2px 8px rgba(184, 77, 36, 0.12); }
+
+  .step-dots { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; align-items: center; }
+  .step-dot {
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-weight: 800;
+    cursor: pointer;
+    padding: 0 10px;
+  }
+  .step-dot.done { background: var(--success-soft); border-color: rgba(35, 102, 71, 0.35); color: var(--success); }
+  .step-dot.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  .step-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-right: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+  }
+  .step-box.warn-box { border-right-color: var(--accent); background: var(--accent-soft); }
+  .step-box h3 { font-size: 0.98rem; margin-bottom: 6px; color: var(--ink); }
+  .formula-strip {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin-top: 8px;
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  /* Practice */
+  .score-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .q-prompt { font-size: 1.04rem; font-weight: 700; line-height: 1.55; margin-bottom: 12px; color: var(--ink); }
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 12px 0; }
+  @media (max-width: 520px) { .options-grid { grid-template-columns: 1fr; } }
+  .opt-btn {
+    min-height: 48px;
+    padding: 10px 13px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-strong);
+    background: #fff;
+    color: var(--ink);
+    font-size: 0.93rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.14s;
+    text-align: center;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+
+  .solution-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-right: 4px solid var(--success);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-size: 0.89rem;
+    line-height: 1.65;
+  }
+  .solution-box ol { margin: 6px 0 0; padding-right: 20px; }
+  .solution-box li { margin-bottom: 5px; }
+
+  .pie-info-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(184, 77, 36, 0.25);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #7a2f14;
+  }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="standalone-brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 20h16"/>
+          <rect x="6" y="12" width="3" height="8" rx="0.5"/>
+          <rect x="11" y="7" width="3" height="13" rx="0.5"/>
+          <rect x="16" y="10" width="3" height="10" rx="0.5"/>
+          <path d="M6 8l5-4 6 3"/>
+        </svg>
+      </div>
+      <div>
+        <span class="brand-eyebrow">בגרות 3 יח"ל · שאלון 172 ו-371 · אשכול מדע וחברה</span>
+        <h1>אוריינות נתונים, גרפים, ממוצע משוקלל וחציון</h1>
+        <p>קריאת גרפים מרובי סדרות, קצב שינוי, משקלות, טבלת שכיחויות מצטברת ודיאגרמת עוגה</p>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="מצבי למידה">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="lab">מעבדה ויזואלית</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="guide">מדריך שלב-אחר-שלב</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="practice">תרגול ואתגר</button>
+    </nav>
+  </div>
+</header>
+
+<main class="shell">
+  <!-- ================= TAB 1: INTERACTIVE LAB ================= -->
+  <section id="panel-lab" class="mode-panel active" role="tabpanel">
+    <div class="card" style="margin-bottom:14px;">
+      <div class="row-between" style="gap:10px;">
+        <div class="pill-bar" id="dataset-switcher" role="group" aria-label="בחירת מערך נתונים" style="flex:1 1 420px;"></div>
+        <div class="pill-bar" id="chart-type-switcher" role="group" aria-label="בחירת סוג גרף">
+          <button class="pill-btn accent-active active" data-chart="bar">עמודות</button>
+          <button class="pill-btn accent-active" data-chart="line">קווי</button>
+          <button class="pill-btn accent-active" data-chart="pie">עוגה</button>
+        </div>
+      </div>
+      <div class="row-between" style="margin-top:10px;">
+        <div class="row">
+          <button class="toggle-chip warn-active" id="btn-truncate-axis" aria-pressed="false">
+            <span class="dot"></span>ציר <span class="math-ltr">Y</span> קטוע (גרף מטעה)
+          </button>
+          <button class="toggle-chip active" id="btn-show-roc" aria-pressed="true">
+            <span class="dot"></span>הדגש קצב שינוי
+          </button>
+          <button class="toggle-chip" id="btn-show-series2" aria-pressed="true">
+            <span class="dot"></span>הצג סדרה שנייה
+          </button>
+        </div>
+        <button class="btn btn-sm" id="btn-reset-dataset">איפוס נתונים</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Visual Side -->
+      <div class="stack">
+        <div class="card">
+          <div class="card-title">
+            <span id="lab-chart-title">הצגה גרפית</span>
+            <span class="badge b-primary" id="lab-unit-badge">יחידות</span>
+          </div>
+          <div id="lab-chart-frame" class="svg-frame">
+            <svg id="lab-main-svg" viewBox="0 0 640 340" role="img" aria-label="גרף נתונים אינטראקטיבי"></svg>
+          </div>
+          <div class="legend" id="lab-legend"></div>
+          <div id="pie-detail-strip" class="pie-info-strip" style="display:none;"></div>
+          <div id="axis-warning-box" class="callout c-danger" style="display:none;margin-top:10px;"></div>
+
+          <div class="roc-bar" id="roc-controls">
+            <span style="font-size:0.82rem;font-weight:700;">השוואת קצב שינוי:</span>
+            <select id="roc-from" class="sel" aria-label="תקופת התחלה"></select>
+            <span class="math-ltr">→</span>
+            <select id="roc-to" class="sel" aria-label="תקופת סיום"></select>
+            <span id="roc-result" style="font-size:0.86rem;font-weight:700;margin-right:auto;"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>מאזניים: ממוצע משוקלל מול ממוצע פשוט</span>
+            <span class="badge b-accent" id="balance-gap-badge"></span>
+          </div>
+          <p class="card-sub" id="balance-subtitle">ככל שלערך מסוים יש שכיחות גדולה יותר, נקודת האיזון נמשכת אליו.</p>
+          <div class="svg-frame">
+            <svg id="lab-balance-svg" viewBox="0 0 620 155" role="img" aria-label="מאזניים של ממוצע משוקלל מול ממוצע פשוט"></svg>
+          </div>
+          <div id="balance-formula" class="callout c-primary" style="margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <!-- Data & KPIs Side -->
+      <div class="stack">
+        <div class="card">
+          <div class="card-title">
+            <span>טבלת שכיחויות ונתונים (עריכה חיה)</span>
+            <span class="badge b-success" id="lab-total-badge">סה"כ</span>
+          </div>
+          <p class="card-sub" id="lab-table-hint">שנו את הערכים או השכיחויות כדי לראות איך הגרף, החציון, הזוויות והממוצע מתעדכנים מיידית.</p>
+          <div class="table-wrap">
+            <table class="data-tbl" id="lab-freq-table"></table>
+          </div>
+
+          <div class="kpi-grid" id="lab-kpi-grid"></div>
+          <div id="lab-insight-box" class="callout c-accent" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>פירוט חציון ושכיחות מצטברת</span></div>
+          <div id="lab-median-visual" class="svg-frame" style="padding:8px;">
+            <svg id="lab-median-svg" viewBox="0 0 560 94" role="img" aria-label="סרגל מיקום החציון"></svg>
+          </div>
+          <div id="lab-median-text" class="callout c-success" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: GUIDED STEPS ================= -->
+  <section id="panel-guide" class="mode-panel" role="tabpanel">
+    <div class="scenario-bar" id="guide-scenarios" role="tablist" aria-label="תרחישים מודרכים"></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span id="guide-viz-title">הדגמה ויזואלית</span>
+          <span class="badge b-accent" id="guide-step-badge">שלב 1 מתוך 4</span>
+        </div>
+        <div class="svg-frame" id="guide-svg-frame">
+          <svg id="guide-svg" viewBox="0 0 640 360" role="img" aria-label="הדגמה שלב אחר שלב"></svg>
+        </div>
+        <div class="row-between" style="margin-top:12px;">
+          <button class="toggle-chip warn-active" id="guide-extra-toggle" style="display:none;"></button>
+          <span id="guide-viz-caption" style="font-size:0.82rem;color:var(--muted);"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="step-dots" id="guide-step-dots"></div>
+        <div id="guide-step-content"></div>
+        <div class="row-between" style="margin-top:14px;">
+          <button class="btn" id="guide-prev">שלב קודם</button>
+          <button class="btn btn-primary" id="guide-next">שלב הבא</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3: PRACTICE & CHALLENGE ================= -->
+  <section id="panel-practice" class="mode-panel" role="tabpanel">
+    <div class="score-strip">
+      <div class="pill-bar" id="level-switcher" role="group" aria-label="רמת קושי">
+        <button class="pill-btn active" data-level="basic">בסיסי</button>
+        <button class="pill-btn" data-level="advanced">מתקדם</button>
+        <button class="pill-btn accent-active" data-level="challenge">אתגר</button>
+      </div>
+      <div class="row">
+        <span class="stat-pill">ניקוד: <span id="stat-score" class="math-ltr">0</span></span>
+        <span class="stat-pill">רצף: <span id="stat-streak" class="math-ltr">0</span></span>
+        <span class="stat-pill">נפתרו: <span id="stat-solved" class="math-ltr">0/0</span></span>
+        <button class="btn btn-sm" id="btn-reset-score">איפוס</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span id="q-topic-label">נתוני השאלה</span>
+          <span class="badge b-primary" id="q-level-badge">בסיסי</span>
+        </div>
+        <div class="svg-frame" id="q-svg-frame">
+          <svg id="q-svg" viewBox="0 0 640 320" role="img" aria-label="תרשים השאלה"></svg>
+        </div>
+        <div id="q-table-container" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="q-prompt" id="q-prompt"></div>
+
+        <div id="q-numeric-area" style="display:none;margin:12px 0;">
+          <div class="row">
+            <label for="q-num-input" id="q-input-label" style="font-weight:700;font-size:0.9rem;">התשובה שלך:</label>
+            <input type="text" inputmode="decimal" id="q-num-input" class="num-input" placeholder="0" autocomplete="off">
+            <span id="q-input-unit" style="font-weight:700;color:var(--muted);"></span>
+          </div>
+        </div>
+
+        <div id="q-mcq-area" class="options-grid" style="display:none;"></div>
+
+        <div class="row" style="margin-top:10px;">
+          <button class="btn btn-primary" id="btn-check">בדיקה</button>
+          <button class="btn btn-soft-accent" id="btn-hint">רמז</button>
+          <button class="btn" id="btn-solution">פתרון מלא</button>
+          <button class="btn btn-accent" id="btn-next" style="margin-right:auto;">שאלה הבאה</button>
+        </div>
+
+        <div id="q-hint-box" class="callout c-warn" style="display:none;margin-top:12px;"></div>
+        <div id="q-feedback-box" class="callout" style="display:none;margin-top:12px;"></div>
+        <div id="q-solution-box" class="solution-box" style="display:none;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ---------- Helpers ---------- */
+  const COLORS = ['#175676', '#b84d24', '#236647', '#6c4f82', '#c4841d', '#3a7d8c'];
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ltr = (s) => `<span class="math-ltr">${esc(s)}</span>`;
+  const frac = (n, d) => `<span class="frac"><span>${esc(n)}</span><span>${esc(d)}</span></span>`;
+  const fmt = (v, dec = 1) => {
+    if (!Number.isFinite(v)) return '0';
+    const r = Math.round(v * Math.pow(10, dec)) / Math.pow(10, dec);
+    return Number.isInteger(r) ? String(r) : r.toFixed(dec).replace(/\.?0+$/, '');
+  };
+  const randInt = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const shuffle = (arr) => {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const svgEl = (tag, attrs = {}, text = null) => {
+    const parts = Object.entries(attrs).map(([k, v]) => `${k}="${esc(v)}"`).join(' ');
+    return text === null ? `<${tag} ${parts}/>` : `<${tag} ${parts}>${esc(text)}</${tag}>`;
+  };
+  const niceStep = (range, target = 5) => {
+    if (range <= 0) return 1;
+    const raw = range / target;
+    const pow = Math.pow(10, Math.floor(Math.log10(raw)));
+    const f = raw / pow;
+    if (f <= 1) return pow;
+    if (f <= 2) return 2 * pow;
+    if (f <= 2.5) return 2.5 * pow;
+    if (f <= 5) return 5 * pow;
+    return 10 * pow;
+  };
+
+  /* ---------- Datasets ---------- */
+  const DATASETS = {
+    energy: {
+      id: 'energy',
+      tab: 'צריכת אנרגיה',
+      title: 'ייצור חשמל: רשת ארצית מול אנרגיה סולארית',
+      unit: 'מיליון קוט"ש',
+      xLabel: 'שנה',
+      numericLabel: 'שנת מדידה (מדד מרכזי)',
+      series1Name: 'אנרגיה סולארית',
+      series2Name: 'ייצור קונבנציונלי',
+      hasSeries2: true,
+      step: 10,
+      min: 10,
+      max: 300,
+      rows: [
+        { label: '2020', xVal: 2020, s1: 60, s2: 200 },
+        { label: '2021', xVal: 2021, s1: 75, s2: 195 },
+        { label: '2022', xVal: 2022, s1: 95, s2: 185 },
+        { label: '2023', xVal: 2023, s1: 120, s2: 170 },
+        { label: '2024', xVal: 2024, s1: 150, s2: 160 }
+      ]
+    },
+    grades: {
+      id: 'grades',
+      tab: 'התפלגות ציונים',
+      title: 'ציוני מבחן מתמטיקה (כמה תלמידים קיבלו כל ציון)',
+      unit: 'תלמידים',
+      xLabel: 'ציון',
+      numericLabel: 'ציון',
+      series1Name: 'מספר תלמידים',
+      series2Name: '',
+      hasSeries2: false,
+      step: 1,
+      min: 0,
+      max: 30,
+      rows: [
+        { label: '60', xVal: 60, s1: 3, s2: 0 },
+        { label: '70', xVal: 70, s1: 5, s2: 0 },
+        { label: '80', xVal: 80, s1: 9, s2: 0 },
+        { label: '90', xVal: 90, s1: 6, s2: 0 },
+        { label: '100', xVal: 100, s1: 2, s2: 0 }
+      ]
+    },
+    transport: {
+      id: 'transport',
+      tab: 'תחבורה ויוממות',
+      title: 'אמצעי תחבורה להגעה לעבודה וזמן נסיעה ממוצע',
+      unit: 'עובדים',
+      xLabel: 'זמן נסיעה (דק׳)',
+      numericLabel: 'דק׳ נסיעה',
+      series1Name: 'עובדים (סניף א׳)',
+      series2Name: 'עובדים (סניף ב׳)',
+      hasSeries2: true,
+      step: 2,
+      min: 0,
+      max: 120,
+      rows: [
+        { label: 'אופניים', xVal: 15, s1: 16, s2: 12 },
+        { label: 'הליכה', xVal: 20, s1: 10, s2: 18 },
+        { label: 'רכבת', xVal: 30, s1: 24, s2: 20 },
+        { label: 'רכב פרטי', xVal: 40, s1: 30, s2: 18 },
+        { label: 'אוטובוס', xVal: 55, s1: 20, s2: 32 }
+      ]
+    },
+    population: {
+      id: 'population',
+      tab: 'אוכלוסייה וגיל',
+      title: 'התפלגות אוכלוסייה לפי קבוצות גיל (באלפים)',
+      unit: 'אלפי תושבים',
+      xLabel: 'קבוצת גיל',
+      numericLabel: 'אמצע קבוצת גיל',
+      series1Name: '2024',
+      series2Name: '2019',
+      hasSeries2: true,
+      step: 5,
+      min: 5,
+      max: 180,
+      rows: [
+        { label: '0–19', xVal: 10, s1: 65, s2: 60 },
+        { label: '20–39', xVal: 30, s1: 80, s2: 70 },
+        { label: '40–59', xVal: 50, s1: 55, s2: 50 },
+        { label: '60–79', xVal: 70, s1: 35, s2: 25 },
+        { label: '80+', xVal: 85, s1: 15, s2: 10 }
+      ]
+    }
+  };
+
+  /* ---------- Stats Engine ---------- */
+  function computeStats(rows) {
+    const N = rows.reduce((s, r) => s + r.s1, 0);
+    const active = rows.filter((r) => r.s1 > 0);
+    if (N === 0 || active.length === 0) {
+      return { N: 0, wMean: 0, sMean: 0, median: 0, medPos: [], modes: [], maxFreq: 0, range: 0, cum: [], medRowIndices: [], percents: rows.map(() => 0), angles: rows.map(() => 0) };
+    }
+    const sumXF = rows.reduce((s, r) => s + r.xVal * r.s1, 0);
+    const wMean = sumXF / N;
+    const sMean = rows.reduce((s, r) => s + r.xVal, 0) / rows.length;
+
+    const sortedActive = active.slice().sort((a, b) => a.xVal - b.xVal);
+    const range = sortedActive[sortedActive.length - 1].xVal - sortedActive[0].xVal;
+
+    let running = 0;
+    const cum = rows.map((r) => {
+      running += r.s1;
+      return running;
+    });
+
+    const maxFreq = Math.max(...rows.map((r) => r.s1));
+    const modes = rows.filter((r) => r.s1 === maxFreq).map((r) => r.label);
+
+    const findAtPos = (pos) => {
+      for (let i = 0; i < cum.length; i++) {
+        if (cum[i] >= pos) return { idx: i, val: rows[i].xVal, label: rows[i].label };
+      }
+      return { idx: rows.length - 1, val: rows[rows.length - 1].xVal, label: rows[rows.length - 1].label };
+    };
+
+    let median = 0;
+    let medPos = [];
+    let medRowIndices = [];
+    if (N % 2 === 1) {
+      const p = (N + 1) / 2;
+      const hit = findAtPos(p);
+      median = hit.val;
+      medPos = [p];
+      medRowIndices = [hit.idx];
+    } else {
+      const p1 = N / 2;
+      const p2 = N / 2 + 1;
+      const h1 = findAtPos(p1);
+      const h2 = findAtPos(p2);
+      median = (h1.val + h2.val) / 2;
+      medPos = [p1, p2];
+      medRowIndices = h1.idx === h2.idx ? [h1.idx] : [h1.idx, h2.idx];
+    }
+
+    const percents = rows.map((r) => (r.s1 / N) * 100);
+    const angles = rows.map((r) => (r.s1 / N) * 360);
+    return { N, sumXF, wMean, sMean, median, medPos, modes, maxFreq, range, cum, medRowIndices, percents, angles };
+  }
+
+  /* ---------- SVG Chart Renderers ---------- */
+  function renderBarChart(svgElNode, opts) {
+    const W = opts.width || 640, H = opts.height || 340;
+    const pad = { top: 28, right: 26, bottom: 52, left: 60 };
+    const pw = W - pad.left - pad.right, ph = H - pad.top - pad.bottom;
+    const labels = opts.labels;
+    const s1 = opts.s1;
+    const s2 = opts.showS2 && opts.s2 && opts.s2.length ? opts.s2 : null;
+    const allVals = s2 ? s1.concat(s2) : s1.slice();
+    const rawMax = Math.max(...allVals, 1);
+    const rawMin = Math.min(...allVals, 0);
+
+    let yMin = 0;
+    let yMax = rawMax * 1.15;
+    if (opts.truncate) {
+      const actualMin = Math.min(...allVals);
+      const span = Math.max(rawMax - actualMin, 1);
+      yMin = Math.max(0, Math.floor((actualMin - span * 0.12) / niceStep(span, 4)) * niceStep(span, 4));
+      if (yMin >= actualMin && actualMin > 0) yMin = Math.max(0, actualMin - span * 0.15);
+      yMax = rawMax + span * 0.18;
+    }
+    const step = niceStep(yMax - yMin, 5);
+    yMax = Math.ceil(yMax / step) * step;
+    if (!opts.truncate) yMin = 0;
+    const ySpan = Math.max(yMax - yMin, 1);
+    const yPos = (v) => pad.top + ph - ((v - yMin) / ySpan) * ph;
+
+    let out = '';
+    if (opts.truncate && yMin > 0) {
+      out += svgEl('rect', { x: pad.left, y: pad.top, width: pw, height: ph, fill: '#fff5f3', opacity: 0.7 });
+    }
+    // Grid lines
+    for (let v = yMin; v <= yMax + 1e-6; v += step) {
+      const y = yPos(v);
+      out += svgEl('line', { x1: pad.left, y1: y, x2: pad.left + pw, y2: y, stroke: '#e2dcd0', 'stroke-width': 1 });
+      out += svgEl('text', { x: pad.left - 8, y: y + 4, 'text-anchor': 'end', fill: '#5a656d', 'font-size': 12, 'font-family': 'Rubik, sans-serif', direction: 'ltr' }, fmt(v, 0));
+    }
+    // Axis break mark when truncated
+    if (opts.truncate && yMin > 0) {
+      const ay = pad.top + ph;
+      out += svgEl('path', { d: `M ${pad.left - 6} ${ay - 9} L ${pad.left + 6} ${ay - 5} L ${pad.left - 6} ${ay - 1}`, fill: 'none', stroke: '#a33628', 'stroke-width': 2.5 });
+      out += svgEl('text', { x: pad.left + 8, y: pad.top + 14, fill: '#a33628', 'font-size': 11, 'font-weight': 800, 'text-anchor': 'start' }, 'ציר קטוע');
+    }
+
+    const slotW = pw / labels.length;
+    const groupW = slotW * 0.68;
+    const barW = s2 ? groupW / 2 - 2 : Math.min(groupW, 56);
+
+    labels.forEach((lbl, i) => {
+      const cx = pad.left + slotW * i + slotW / 2;
+      const isHL = opts.highlightIndices && opts.highlightIndices.includes(i);
+      if (isHL) {
+        out += svgEl('rect', { x: pad.left + slotW * i + 4, y: pad.top, width: slotW - 8, height: ph, fill: '#f9ece6', rx: 6 });
+      }
+      const val1 = Math.max(s1[i], yMin);
+      const b1y = yPos(val1);
+      const b1h = Math.max(0, pad.top + ph - b1y);
+      const b1x = s2 ? cx - barW - 2 : cx - barW / 2;
+      out += svgEl('rect', { x: b1x, y: b1y, width: barW, height: b1h, fill: isHL ? '#b84d24' : '#175676', rx: 4 });
+      out += svgEl('text', { x: b1x + barW / 2, y: b1y - 6, 'text-anchor': 'middle', fill: '#1d2428', 'font-size': 11.5, 'font-weight': 700, 'font-family': 'Rubik, sans-serif', direction: 'ltr' }, fmt(s1[i], 0));
+
+      if (s2) {
+        const val2 = Math.max(s2[i], yMin);
+        const b2y = yPos(val2);
+        const b2h = Math.max(0, pad.top + ph - b2y);
+        const b2x = cx + 2;
+        out += svgEl('rect', { x: b2x, y: b2y, width: barW, height: b2h, fill: '#b84d24', opacity: 0.82, rx: 4 });
+        out += svgEl('text', { x: b2x + barW / 2, y: b2y - 6, 'text-anchor': 'middle', fill: '#7a2f14', 'font-size': 11, 'font-weight': 700, 'font-family': 'Rubik, sans-serif', direction: 'ltr' }, fmt(s2[i], 0));
+      }
+
+      out += svgEl('text', { x: cx, y: pad.top + ph + 20, 'text-anchor': 'middle', fill: '#1d2428', 'font-size': 12, 'font-weight': 700 }, lbl);
+    });
+
+    // Axes lines
+    out += svgEl('line', { x1: pad.left, y1: pad.top, x2: pad.left, y2: pad.top + ph, stroke: '#1d2428', 'stroke-width': 1.8 });
+    out += svgEl('line', { x1: pad.left, y1: pad.top + ph, x2: pad.left + pw, y2: pad.top + ph, stroke: '#1d2428', 'stroke-width': 1.8 });
+
+    // Rate of change annotation
+    if (opts.roc && opts.roc.from !== opts.roc.to) {
+      const i1 = opts.roc.from, i2 = opts.roc.to;
+      const x1 = pad.left + slotW * i1 + slotW / 2 - (s2 ? barW / 2 + 2 : 0);
+      const x2 = pad.left + slotW * i2 + slotW / 2 - (s2 ? barW / 2 + 2 : 0);
+      const y1 = Math.max(pad.top + 14, yPos(s1[i1]) - 22);
+      const y2 = Math.max(pad.top + 14, yPos(s1[i2]) - 22);
+      const ym = Math.min(y1, y2, pad.top + 12);
+      out += svgEl('path', { d: `M ${x1} ${y1} Q ${(x1 + x2) / 2} ${ym - 14} ${x2} ${y2}`, fill: 'none', stroke: '#236647', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' });
+      const diff = s1[i2] - s1[i1];
+      const pct = s1[i1] > 0 ? (diff / s1[i1]) * 100 : 0;
+      const sign = diff >= 0 ? '+' : '';
+      const tag = s1[i1] > 0 ? `${sign}${fmt(diff, 0)} (${sign}${fmt(pct, 1)}%)` : `${sign}${fmt(diff, 0)}`;
+      const midX = (x1 + x2) / 2;
+      const pillW = Math.max(92, tag.length * 7.2);
+      out += svgEl('rect', { x: midX - pillW / 2, y: Math.max(2, ym - 16), width: pillW, height: 21, rx: 10, fill: '#236647' });
+      out += svgEl('text', { x: midX, y: Math.max(16, ym - 2), 'text-anchor': 'middle', fill: '#fff', 'font-size': 11, 'font-weight': 700, 'font-family': 'Rubik, sans-serif', direction: 'ltr' }, tag);
+    }
+
+    if (opts.unit) {
+      out += svgEl('text', { x: pad.left, y: pad.top - 10, 'text-anchor': 'start', fill: '#5a656d', 'font-size': 11.5, 'font-weight': 700 }, opts.unit);
+    }
+    svgElNode.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svgElNode.innerHTML = out;
+  }
+
+  function renderLineChart(svgElNode, opts) {
+    const W = opts.width || 640, H = opts.height || 340;
+    const pad = { top: 32, right: 32, bottom: 52, left: 60 };
+    const pw = W - pad.left - pad.right, ph = H - pad.top - pad.bottom;
+    const labels = opts.labels;
+    const s1 = opts.s1;
+    const s2 = opts.showS2 && opts.s2 && opts.s2.length ? opts.s2 : null;
+    const allVals = s2 ? s1.concat(s2) : s1.slice();
+    const rawMax = Math.max(...allVals, 1);
+    const actualMin = Math.min(...allVals);
+    let yMin = 0, yMax = rawMax * 1.15;
+    if (opts.truncate) {
+      const span = Math.max(rawMax - actualMin, 1);
+      yMin = Math.max(0, Math.floor((actualMin - span * 0.14) / niceStep(span, 4)) * niceStep(span, 4));
+      yMax = rawMax + span * 0.2;
+    }
+    const step = niceStep(yMax - yMin, 5);
+    yMax = Math.ceil(yMax / step) * step;
+    const ySpan = Math.max(yMax - yMin, 1);
+    const xPos = (i) => labels.length === 1 ? pad.left + pw / 2 : pad.left + (i / (labels.length - 1)) * pw;
+    const yPos = (v) => pad.top + ph - ((v - yMin) / ySpan) * ph;
+
+    let out = '';
+    if (opts.truncate && yMin > 0) {
+      out += svgEl('rect', { x: pad.left, y: pad.top, width: pw, height: ph, fill: '#fff5f3', opacity: 0.7 });
+    }
+    for (let v = yMin; v <= yMax + 1e-6; v += step) {
+      const y = yPos(v);
+      out += svgEl('line', { x1: pad.left, y1: y, x2: pad.left + pw, y2: y, stroke: '#e2dcd0', 'stroke-width': 1 });
+      out += svgEl('text', { x: pad.left - 8, y: y + 4, 'text-anchor': 'end', fill: '#5a656d', 'font-size': 12, 'font-family': 'Rubik, sans-serif', direction: 'ltr' }, fmt(v, 0));
+    }
+    if (opts.truncate && yMin > 0) {
+      const ay = pad.top + ph;
+      out += svgEl('path', { d: `M ${pad.left - 6} ${ay - 9} L ${pad.left + 6} ${ay - 5} L ${pad.left - 6} ${ay - 1}`, fill: 'none', stroke: '#a33628', 'stroke-width': 2.5 });
+      out += svgEl('text', { x: pad.left + 8, y: pad.top + 14, fill: '#a33628', 'font-size': 11, 'font-weight': 800, 'text-anchor': 'start' }, 'ציר קטוע');
+    }
+
+    // Highlight rate-of-change segment
+    if (opts.roc && opts.roc.from !== opts.roc.to) {
+      const i1 = Math.min(opts.roc.from, opts.roc.to);
+      const i2 = Math.max(opts.roc.from, opts.roc.to);
+      out += svgEl('rect', { x: xPos(i1), y: pad.top, width: xPos(i2) - xPos(i1), height: ph, fill: '#236647', opacity: 0.08 });
+      const diff = s1[opts.roc.to] - s1[opts.roc.from];
+      const pct = s1[opts.roc.from] > 0 ? (diff / s1[opts.roc.from]) * 100 : 0;
+      const sign = diff >= 0 ? '+' : '';
+      const tag = s1[opts.roc.from] > 0 ? `${sign}${fmt(diff, 0)} (${sign}${fmt(pct, 1)}%)` : `${sign}${fmt(diff, 0)}`;
+      const midX = (xPos(i1) + xPos(i2)) / 2;
+      const pillW = Math.max(96, tag.length * 7.2);
+      out += svgEl('rect', { x: midX - pillW / 2, y: 4, width: pillW, height: 21, rx: 10, fill: '#236647' });
+      out += svgEl('text', { x: midX, y: 18, 'text-anchor': 'middle', fill: '#fff', 'font-size': 11, 'font-weight': 700, 'font-family': 'Rubik, sans-serif', direction: 'ltr' }, tag);
+    }
+
+    // X-axis vertical guide + labels
+    labels.forEach((lbl, i) => {
+      const x = xPos(i);
+      out += svgEl('line', { x1: x, y1: pad.top, x2: x, y2: pad.top + ph, stroke: '#eee8dd', 'stroke-width': 1, 'stroke-dasharray': '3 3' });
+      out += svgEl('text', { x, y: pad.top + ph + 20, 'text-anchor': 'middle', fill: '#1d2428', 'font-size': 12, 'font-weight': 700 }, lbl);
+    });
+
+    const drawSeries = (vals, color, labelOffset) => {
+      const pts = vals.map((v, i) => `${xPos(i)},${yPos(v)}`).join(' ');
+      out += svgEl('polyline', { points: pts, fill: 'none', stroke: color, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+      vals.forEach((v, i) => {
+        const cx = xPos(i), cy = yPos(v);
+        out += svgEl('circle', { cx, cy, r: 5.5, fill: '#fffdf9', stroke: color, 'stroke-width': 2.8 });
+        out += svgEl('text', { x: cx, y: cy + labelOffset, 'text-anchor': 'middle', fill: color, 'font-size': 11.5, 'font-weight': 800, 'font-family': 'Rubik, sans-serif', direction: 'ltr' }, fmt(v, 0));
+      });
+    };
+
+    if (s2) drawSeries(s2, '#b84d24', -11);
+    drawSeries(s1, '#175676', s2 ? 19 : -11);
+
+    out += svgEl('line', { x1: pad.left, y1: pad.top, x2: pad.left, y2: pad.top + ph, stroke: '#1d2428', 'stroke-width': 1.8 });
+    out += svgEl('line', { x1: pad.left, y1: pad.top + ph, x2: pad.left + pw, y2: pad.top + ph, stroke: '#1d2428', 'stroke-width': 1.8 });
+    if (opts.unit) {
+      out += svgEl('text', { x: pad.left, y: pad.top - 12, 'text-anchor': 'start', fill: '#5a656d', 'font-size': 11.5, 'font-weight': 700 }, opts.unit);
+    }
+    svgElNode.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svgElNode.innerHTML = out;
+  }
+
+  function renderPieChart(svgElNode, opts) {
+    const W = opts.width || 640, H = opts.height || 340;
+    const cx = opts.cx || 215, cy = H / 2 + 4, R = opts.radius || 116;
+    const items = opts.items; // { label, value, color }
+    const total = items.reduce((s, it) => s + it.value, 0);
+    let out = '';
+
+    if (total <= 0) {
+      out += svgEl('circle', { cx, cy, r: R, fill: '#efeae0', stroke: '#c8bfb0', 'stroke-width': 2 });
+      out += svgEl('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', fill: '#5a656d', 'font-size': 15, 'font-weight': 700 }, 'אין נתונים');
+      svgElNode.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svgElNode.innerHTML = out;
+      return;
+    }
+
+    let angle = -Math.PI / 2;
+    const selected = opts.selectedIdx ?? -1;
+
+    items.forEach((it, i) => {
+      if (it.value <= 0) return;
+      const fracVal = it.value / total;
+      const sweep = fracVal * Math.PI * 2;
+      const end = angle + sweep;
+      const mid = angle + sweep / 2;
+      const pull = i === selected ? 10 : 0;
+      const ox = Math.cos(mid) * pull;
+      const oy = Math.sin(mid) * pull;
+      const color = it.color || COLORS[i % COLORS.length];
+
+      if (fracVal >= 0.9999) {
+        out += svgEl('circle', { cx: cx + ox, cy: cy + oy, r: R, fill: color, stroke: '#fffdf9', 'stroke-width': 2, class: 'pie-slice', 'data-idx': i, style: 'cursor:pointer' });
+      } else {
+        const x1 = cx + ox + R * Math.cos(angle);
+        const y1 = cy + oy + R * Math.sin(angle);
+        const x2 = cx + ox + R * Math.cos(end);
+        const y2 = cy + oy + R * Math.sin(end);
+        const large = sweep > Math.PI ? 1 : 0;
+        const d = `M ${cx + ox} ${cy + oy} L ${x1} ${y1} A ${R} ${R} 0 ${large} 1 ${x2} ${y2} Z`;
+        out += svgEl('path', { d, fill: color, stroke: '#fffdf9', 'stroke-width': 2.2, opacity: selected === -1 || i === selected ? 1 : 0.72, 'data-idx': i, style: 'cursor:pointer' });
+      }
+
+      if (fracVal >= 0.075) {
+        const lx = cx + ox + R * 0.63 * Math.cos(mid);
+        const ly = cy + oy + R * 0.63 * Math.sin(mid);
+        out += svgEl('text', { x: lx, y: ly + 4, 'text-anchor': 'middle', fill: '#fff', 'font-size': 12.5, 'font-weight': 800, 'font-family': 'Rubik, sans-serif', direction: 'ltr', style: 'pointer-events:none' }, `${fmt(fracVal * 100, 0)}%`);
+      }
+      angle = end;
+    });
+
+    // Side legend table inside SVG
+    const lx0 = 385;
+    let ly0 = 58;
+    out += svgEl('text', { x: lx0 + 215, y: 36, 'text-anchor': 'end', fill: '#1d2428', 'font-size': 13.5, 'font-weight': 800 }, 'פילוח גזרות (אחוז וזווית)');
+    items.forEach((it, i) => {
+      const pct = (it.value / total) * 100;
+      const deg = (it.value / total) * 360;
+      const color = it.color || COLORS[i % COLORS.length];
+      const isSel = i === selected;
+      if (isSel) {
+        out += svgEl('rect', { x: lx0 - 12, y: ly0 - 20, width: 235, height: 34, rx: 8, fill: '#f9ece6', stroke: '#b84d24', 'stroke-width': 1.2 });
+      }
+      out += svgEl('rect', { x: lx0 + 198, y: ly0 - 10, width: 13, height: 13, rx: 3, fill: color });
+      out += svgEl('text', { x: lx0 + 190, y: ly0 + 1, 'text-anchor': 'end', fill: '#1d2428', 'font-size': 12.5, 'font-weight': 700, 'data-idx': i, style: 'cursor:pointer' }, it.label);
+      const statStr = opts.hideAngles ? `${fmt(it.value, 0)}` : opts.hideValues ? `${fmt(pct, 1)}% | ${fmt(deg, 0)}°` : `${fmt(pct, 0)}% (${fmt(deg, 0)}°)`;
+      out += svgEl('text', { x: lx0 - 2, y: ly0 + 1, 'text-anchor': 'start', fill: '#5a656d', 'font-size': 12, 'font-weight': 700, 'font-family': 'Rubik, sans-serif', direction: 'ltr' }, statStr);
+      ly0 += 46;
+    });
+
+    svgElNode.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svgElNode.innerHTML = out;
+  }
+
+  function renderBalanceBeam(svgElNode, rows, stats) {
+    const W = 620, H = 155;
+    if (stats.N === 0) {
+      svgElNode.innerHTML = svgEl('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle', fill: '#5a656d', 'font-size': 15 }, 'הוסיפו שכיחות כדי להציג את המאזניים');
+      return;
+    }
+    const vals = rows.map((r) => r.xVal);
+    const minV = Math.min(...vals);
+    const maxV = Math.max(...vals);
+    const span = Math.max(maxV - minV, 1);
+    const padX = 56;
+    const xPos = (v) => padX + ((v - minV) / span) * (W - padX * 2);
+
+    const fulcX = xPos(stats.wMean);
+    const sMeanX = xPos(stats.sMean);
+    const beamY = 92;
+
+    let out = '';
+    // Beam
+    out += svgEl('line', { x1: padX - 18, y1: beamY, x2: W - padX + 18, y2: beamY, stroke: '#1d2428', 'stroke-width': 6, 'stroke-linecap': 'round' });
+
+    // Weight blocks per value
+    rows.forEach((r) => {
+      if (r.s1 <= 0) return;
+      const cx = xPos(r.xVal);
+      const sz = 16 + Math.min(34, (r.s1 / stats.maxFreq) * 32);
+      out += svgEl('rect', { x: cx - 18, y: beamY - 3 - sz, width: 36, height: sz, rx: 6, fill: '#175676', opacity: 0.88, stroke: '#fffdf9', 'stroke-width': 1.5 });
+      out += svgEl('text', { x: cx, y: beamY - 3 - sz / 2 + 4, 'text-anchor': 'middle', fill: '#fff', 'font-size': 11, 'font-weight': 800, 'font-family': 'Rubik, sans-serif', direction: 'ltr' }, fmt(r.s1, 0));
+      out += svgEl('text', { x: cx, y: beamY + 21, 'text-anchor': 'middle', fill: '#1d2428', 'font-size': 11.5, 'font-weight': 700, 'font-family': 'Rubik, sans-serif', direction: 'ltr' }, fmt(r.xVal, 0));
+    });
+
+    // Simple mean marker (hollow dashed pin above beam)
+    out += svgEl('line', { x1: sMeanX, y1: 22, x2: sMeanX, y2: beamY, stroke: '#b84d24', 'stroke-width': 2, 'stroke-dasharray': '4 3' });
+    out += svgEl('circle', { cx: sMeanX, cy: 20, r: 5, fill: '#fffdf9', stroke: '#b84d24', 'stroke-width': 2.5 });
+    out += svgEl('text', { x: Math.min(W - 88, Math.max(88, sMeanX)), y: 12, 'text-anchor': 'middle', fill: '#b84d24', 'font-size': 11, 'font-weight': 800, 'font-family': 'Rubik, sans-serif', direction: 'ltr' }, `Simple: ${fmt(stats.sMean, 1)}`);
+
+    // Weighted mean fulcrum triangle
+    out += svgEl('polygon', { points: `${fulcX},${beamY + 2} ${fulcX - 15},${beamY + 32} ${fulcX + 15},${beamY + 32}`, fill: '#236647' });
+    out += svgEl('text', { x: Math.min(W - 95, Math.max(95, fulcX)), y: beamY + 50, 'text-anchor': 'middle', fill: '#236647', 'font-size': 12.5, 'font-weight': 800, 'font-family': 'Rubik, sans-serif', direction: 'ltr' }, `Weighted: ${fmt(stats.wMean, 1)}`);
+
+    svgElNode.innerHTML = out;
+  }
+
+  function renderMedianStrip(svgElNode, rows, stats) {
+    const W = 560, H = 94;
+    if (stats.N === 0) {
+      svgElNode.innerHTML = svgEl('text', { x: W / 2, y: 50, 'text-anchor': 'middle', fill: '#5a656d', 'font-size': 14 }, 'אין נתונים');
+      return;
+    }
+    const padX = 22, barW = W - padX * 2, barY = 30, barH = 30;
+    let out = '';
+    let acc = 0;
+    rows.forEach((r, i) => {
+      if (r.s1 <= 0) return;
+      const w = (r.s1 / stats.N) * barW;
+      const x = padX + (acc / stats.N) * barW;
+      const isMed = stats.medRowIndices.includes(i);
+      out += svgEl('rect', { x, y: barY, width: w, height: barH, fill: isMed ? '#236647' : COLORS[i % COLORS.length], opacity: isMed ? 1 : 0.68, stroke: '#fffdf9', 'stroke-width': 1.5 });
+      if (w > 34) {
+        out += svgEl('text', { x: x + w / 2, y: barY + 19, 'text-anchor': 'middle', fill: '#fff', 'font-size': 11, 'font-weight': 800, 'font-family': 'Rubik, sans-serif', direction: 'ltr' }, fmt(r.xVal, 0));
+      }
+      acc += r.s1;
+      if (w > 26 || i === rows.length - 1) {
+        out += svgEl('text', { x: x + w, y: barY + barH + 16, 'text-anchor': 'middle', fill: '#5a656d', 'font-size': 10.5, 'font-family': 'Rubik, sans-serif', direction: 'ltr' }, String(acc));
+      }
+    });
+    // Position markers
+    stats.medPos.forEach((p) => {
+      const mx = padX + ((p - 0.5) / stats.N) * barW;
+      out += svgEl('polygon', { points: `${mx},${barY - 2} ${mx - 6},${barY - 12} ${mx + 6},${barY - 12}`, fill: '#b84d24' });
+    });
+    const labelPos = stats.medPos.length === 1 ? `#${stats.medPos[0]}` : `#${stats.medPos[0]} & #${stats.medPos[1]}`;
+    const midX = padX + ((stats.medPos[0] + stats.medPos[stats.medPos.length - 1]) / 2 - 0.5) / stats.N * barW;
+    out += svgEl('text', { x: Math.min(W - 60, Math.max(60, midX)), y: 14, 'text-anchor': 'middle', fill: '#b84d24', 'font-size': 11.5, 'font-weight': 800, 'font-family': 'Rubik, sans-serif', direction: 'ltr' }, `Median pos ${labelPos}`);
+
+    svgElNode.innerHTML = out;
+  }
+
+  /* ---------- Lab State ---------- */
+  const labState = {
+    datasetId: 'energy',
+    chartType: 'bar',
+    truncateAxis: false,
+    showRoc: true,
+    showSeries2: true,
+    rocFrom: 0,
+    rocTo: 4,
+    selectedPieIdx: 0,
+    rows: JSON.parse(JSON.stringify(DATASETS.energy.rows))
+  };
+
+  function initLabControls() {
+    const sw = $('dataset-switcher');
+    sw.innerHTML = Object.values(DATASETS).map((ds) =>
+      `<button class="pill-btn${ds.id === labState.datasetId ? ' active' : ''}" data-ds="${ds.id}">${esc(ds.tab)}</button>`
+    ).join('');
+    sw.querySelectorAll('button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        labState.datasetId = btn.dataset.ds;
+        labState.rows = JSON.parse(JSON.stringify(DATASETS[labState.datasetId].rows));
+        labState.rocFrom = 0;
+        labState.rocTo = labState.rows.length - 1;
+        labState.selectedPieIdx = 0;
+        sw.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+        renderLab();
+      });
+    });
+
+    $('chart-type-switcher').querySelectorAll('button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        labState.chartType = btn.dataset.chart;
+        $('chart-type-switcher').querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+        renderLab();
+      });
+    });
+
+    $('btn-truncate-axis').addEventListener('click', () => {
+      labState.truncateAxis = !labState.truncateAxis;
+      renderLab();
+    });
+    $('btn-show-roc').addEventListener('click', () => {
+      labState.showRoc = !labState.showRoc;
+      renderLab();
+    });
+    $('btn-show-series2').addEventListener('click', () => {
+      labState.showSeries2 = !labState.showSeries2;
+      renderLab();
+    });
+    $('btn-reset-dataset').addEventListener('click', () => {
+      labState.rows = JSON.parse(JSON.stringify(DATASETS[labState.datasetId].rows));
+      labState.rocFrom = 0;
+      labState.rocTo = labState.rows.length - 1;
+      renderLab();
+    });
+    $('roc-from').addEventListener('change', (e) => { labState.rocFrom = Number(e.target.value); renderLab(); });
+    $('roc-to').addEventListener('change', (e) => { labState.rocTo = Number(e.target.value); renderLab(); });
+
+    $('lab-main-svg').addEventListener('click', (e) => {
+      if (labState.chartType !== 'pie') return;
+      const target = e.target.closest('[data-idx]');
+      if (target) {
+        labState.selectedPieIdx = Number(target.dataset.idx);
+        renderLab();
+      }
+    });
+  }
+
+  function renderLab() {
+    const ds = DATASETS[labState.datasetId];
+    const stats = computeStats(labState.rows);
+
+    $('lab-chart-title').textContent = ds.title;
+    $('lab-unit-badge').textContent = ds.unit;
+    $('lab-total-badge').innerHTML = `סה"כ ${ltr('N = ' + stats.N)}`;
+
+    const btnTrunc = $('btn-truncate-axis');
+    btnTrunc.classList.toggle('active', labState.truncateAxis);
+    btnTrunc.setAttribute('aria-pressed', String(labState.truncateAxis));
+    btnTrunc.style.display = labState.chartType === 'pie' ? 'none' : 'inline-flex';
+
+    const btnRoc = $('btn-show-roc');
+    btnRoc.classList.toggle('active', labState.showRoc);
+    btnRoc.setAttribute('aria-pressed', String(labState.showRoc));
+    btnRoc.style.display = labState.chartType === 'pie' ? 'none' : 'inline-flex';
+
+    const btnS2 = $('btn-show-series2');
+    btnS2.classList.toggle('active', labState.showSeries2);
+    btnS2.setAttribute('aria-pressed', String(labState.showSeries2));
+    btnS2.style.display = ds.hasSeries2 && labState.chartType !== 'pie' ? 'inline-flex' : 'none';
+
+    const frame = $('lab-chart-frame');
+    frame.classList.toggle('misleading', labState.truncateAxis && labState.chartType !== 'pie');
+
+    const labels = labState.rows.map((r) => r.label);
+    const s1 = labState.rows.map((r) => r.s1);
+    const s2 = ds.hasSeries2 ? labState.rows.map((r) => r.s2) : null;
+    const roc = labState.showRoc && labState.chartType !== 'pie' ? { from: labState.rocFrom, to: labState.rocTo } : null;
+
+    if (labState.chartType === 'bar') {
+      renderBarChart($('lab-main-svg'), { labels, s1, s2, showS2: labState.showSeries2, truncate: labState.truncateAxis, roc, unit: ds.unit, highlightIndices: ds.id === 'grades' ? stats.medRowIndices : null });
+    } else if (labState.chartType === 'line') {
+      renderLineChart($('lab-main-svg'), { labels, s1, s2, showS2: labState.showSeries2, truncate: labState.truncateAxis, roc, unit: ds.unit });
+    } else {
+      renderPieChart($('lab-main-svg'), {
+        items: labState.rows.map((r, i) => ({ label: r.label, value: r.s1, color: COLORS[i % COLORS.length] })),
+        selectedIdx: labState.selectedPieIdx
+      });
+    }
+
+    // Legend
+    if (labState.chartType === 'pie') {
+      $('lab-legend').innerHTML = `<span class="leg-item">לחצו על גזרה או שורה בטבלה כדי לבחון את ההמרה לכמות, אחוז וזווית.</span>`;
+    } else {
+      let leg = `<span class="leg-item"><span class="leg-swatch" style="background:#175676"></span>${esc(ds.series1Name)}</span>`;
+      if (ds.hasSeries2 && labState.showSeries2) {
+        leg += `<span class="leg-item"><span class="leg-swatch" style="background:#b84d24"></span>${esc(ds.series2Name)}</span>`;
+      }
+      if (labState.showRoc) {
+        leg += `<span class="leg-item"><span class="leg-swatch" style="background:#236647"></span>קצב שינוי (${esc(ds.series1Name)})</span>`;
+      }
+      $('lab-legend').innerHTML = leg;
+    }
+
+    // Pie detail strip
+    const pieStrip = $('pie-detail-strip');
+    if (labState.chartType === 'pie' && stats.N > 0) {
+      const idx = Math.max(0, Math.min(labState.rows.length - 1, labState.selectedPieIdx));
+      const row = labState.rows[idx];
+      const pct = stats.percents[idx];
+      const deg = stats.angles[idx];
+      pieStrip.style.display = 'flex';
+      pieStrip.innerHTML = `<span>גזרה נבחרת: <strong>${esc(row.label)}</strong></span>`
+        + `<span>${ltr(`${row.s1} / ${stats.N} × 100% = ${fmt(pct, 1)}%`)}</span>`
+        + `<span>זווית: ${ltr(`${fmt(pct, 1)}% × 3.6 = ${fmt(deg, 1)}°`)}</span>`;
+    } else {
+      pieStrip.style.display = 'none';
+    }
+
+    // Truncated axis warning
+    const warnBox = $('axis-warning-box');
+    if (labState.truncateAxis && labState.chartType !== 'pie') {
+      const actualMin = Math.min(...s1);
+      const actualMax = Math.max(...s1);
+      const realRatio = actualMin > 0 ? actualMax / actualMin : 0;
+      warnBox.style.display = 'block';
+      warnBox.innerHTML = `<strong>זהירות — ציר ${ltr('Y')} קטוע!</strong> הציר אינו מתחיל מ-${ltr('0')}, ולכן הפערים נראים גדולים בהרבה מהמציאות. `
+        + (actualMin > 0
+          ? `לדוגמה, הערך המרבי ${ltr(actualMax)} גדול מהערך המזערי ${ltr(actualMin)} רק פי ${ltr(fmt(realRatio, 2))}, למרות שבגרף הקטוע העמודה עשויה להיראות גבוהה פי כמה!`
+          : `תמיד בדקו היכן מתחיל ציר ${ltr('Y')} לפני שמסיקים מסקנות חזותיות בבגרות.`);
+    } else {
+      warnBox.style.display = 'none';
+    }
+
+    // Rate of change bar
+    const rocCtrl = $('roc-controls');
+    if (labState.chartType !== 'pie' && labState.showRoc) {
+      rocCtrl.style.display = 'flex';
+      $('roc-from').innerHTML = labels.map((l, i) => `<option value="${i}"${i === labState.rocFrom ? ' selected' : ''}>${esc(l)}</option>`).join('');
+      $('roc-to').innerHTML = labels.map((l, i) => `<option value="${i}"${i === labState.rocTo ? ' selected' : ''}>${esc(l)}</option>`).join('');
+      const v1 = s1[labState.rocFrom], v2 = s1[labState.rocTo];
+      const diff = v2 - v1;
+      const pct = v1 > 0 ? (diff / v1) * 100 : null;
+      const verb = diff > 0 ? 'עלייה' : diff < 0 ? 'ירידה' : 'ללא שינוי';
+      $('roc-result').innerHTML = `${verb}: ${ltr((diff >= 0 ? '+' : '') + fmt(diff, 0))}`
+        + (pct !== null ? ` (${ltr((pct >= 0 ? '+' : '') + fmt(pct, 1) + '%')})` : '');
+    } else {
+      rocCtrl.style.display = 'none';
+    }
+
+    // Editable frequency table
+    let thead = `<thead><tr><th>${esc(ds.xLabel)}</th><th>ערך (${ltr('x')})</th><th>שכיחות / סדרה א׳ (${ltr('f')})</th><th>מצטברת (${ltr('F')})</th><th>אחוז</th><th>זווית</th></tr></thead>`;
+    let tbody = '<tbody>';
+    labState.rows.forEach((r, i) => {
+      const isMed = stats.medRowIndices.includes(i);
+      const isMode = stats.N > 0 && r.s1 === stats.maxFreq;
+      const isSel = labState.chartType === 'pie' && i === labState.selectedPieIdx;
+      tbody += `<tr class="${isMed ? 'is-median ' : ''}${isMode ? 'is-mode ' : ''}${isSel ? 'is-selected' : ''}" data-row-idx="${i}">`;
+      tbody += `<td><strong>${esc(r.label)}</strong>${isMode ? ' <span class="badge b-accent">שכיח</span>' : ''}</td>`;
+      tbody += `<td>${ltr(r.xVal)}</td>`;
+      tbody += `<td><div class="stepper"><button class="step-mini" data-act="dec" data-i="${i}" aria-label="הפחת ${esc(r.label)}">−</button><span class="step-val">${r.s1}</span><button class="step-mini" data-act="inc" data-i="${i}" aria-label="הוסף ${esc(r.label)}">+</button></div></td>`;
+      tbody += `<td>${ltr(stats.cum[i] ?? 0)}</td>`;
+      tbody += `<td>${ltr(fmt(stats.percents[i], 1) + '%')}</td>`;
+      tbody += `<td>${ltr(fmt(stats.angles[i], 0) + '°')}</td>`;
+      tbody += `</tr>`;
+    });
+    tbody += `</tbody><tfoot><tr><td>סה"כ</td><td>—</td><td>${ltr(stats.N)}</td><td>${ltr(stats.N)}</td><td>${ltr('100%')}</td><td>${ltr('360°')}</td></tr></tfoot>`;
+    const tbl = $('lab-freq-table');
+    tbl.innerHTML = thead + tbody;
+    tbl.querySelectorAll('.step-mini').forEach((b) => {
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const i = Number(b.dataset.i);
+        const delta = b.dataset.act === 'inc' ? ds.step : -ds.step;
+        labState.rows[i].s1 = Math.max(ds.min, Math.min(ds.max, labState.rows[i].s1 + delta));
+        renderLab();
+      });
+    });
+    tbl.querySelectorAll('tbody tr').forEach((tr) => {
+      tr.addEventListener('click', () => {
+        if (labState.chartType === 'pie') {
+          labState.selectedPieIdx = Number(tr.dataset.rowIdx);
+          renderLab();
+        }
+      });
+    });
+
+    // KPI grid
+    const modeStr = stats.N === 0 ? '—' : stats.modes.join(', ');
+    $('lab-kpi-grid').innerHTML = `
+      <div class="kpi k-primary"><div class="kpi-lbl">ממוצע משוקלל</div><div class="kpi-val">${ltr(fmt(stats.wMean, 1))}</div></div>
+      <div class="kpi k-accent"><div class="kpi-lbl">ממוצע פשוט</div><div class="kpi-val">${ltr(fmt(stats.sMean, 1))}</div></div>
+      <div class="kpi k-success"><div class="kpi-lbl">חציון</div><div class="kpi-val">${ltr(fmt(stats.median, 1))}</div></div>
+      <div class="kpi k-warn"><div class="kpi-lbl">שכיח</div><div class="kpi-val" style="font-size:1rem;">${esc(modeStr)}</div></div>
+      <div class="kpi k-primary"><div class="kpi-lbl">טווח (${ltr('max-min')})</div><div class="kpi-val">${ltr(fmt(stats.range, 0))}</div></div>
+      <div class="kpi k-success"><div class="kpi-lbl">סכום משקלות (${ltr('N')})</div><div class="kpi-val">${ltr(stats.N)}</div></div>
+    `;
+
+    // Balance Beam
+    renderBalanceBeam($('lab-balance-svg'), labState.rows, stats);
+    const gap = stats.wMean - stats.sMean;
+    $('balance-gap-badge').innerHTML = `פער: ${ltr((gap >= 0 ? '+' : '') + fmt(gap, 1))}`;
+    if (stats.N > 0) {
+      const terms = labState.rows.filter((r) => r.s1 > 0).map((r) => `${r.xVal}·${r.s1}`).join(' + ');
+      $('balance-formula').innerHTML = `נוסחת ממוצע משוקלל: ${frac(terms, String(stats.N))} = ${ltr(fmt(stats.wMean, 2))} &nbsp;|&nbsp; ממוצע פשוט של הערכים השונים: ${ltr(fmt(stats.sMean, 2))}`;
+    } else {
+      $('balance-formula').textContent = 'אין נתונים לחישוב ממוצע.';
+    }
+
+    // Insight & Median strip
+    $('lab-insight-box').innerHTML = stats.N > 0
+      ? (Math.abs(gap) < 0.2
+        ? `השכיחויות מאוזנות יחסית, ולכן הממוצע המשוקלל (${ltr(fmt(stats.wMean, 1))}) כמעט זהה לממוצע הפשוט (${ltr(fmt(stats.sMean, 1))}).`
+        : gap > 0
+          ? `משקל גדול יותר מרוכז בערכים הגבוהים, ולכן הממוצע המשוקלל (${ltr(fmt(stats.wMean, 1))}) <strong>גבוה</strong> מהממוצע הפשוט (${ltr(fmt(stats.sMean, 1))}) ב-${ltr(fmt(gap, 1))}.`
+          : `משקל גדול יותר מרוכז בערכים הנמוכים, ולכן הממוצע המשוקלל (${ltr(fmt(stats.wMean, 1))}) <strong>נמוך</strong> מהממוצע הפשוט (${ltr(fmt(stats.sMean, 1))}) ב-${ltr(fmt(Math.abs(gap), 1))}.`)
+      : 'העלו לפחות שכיחות אחת כדי לראות ניתוח בזמן אמת.';
+
+    renderMedianStrip($('lab-median-svg'), labState.rows, stats);
+    if (stats.N > 0) {
+      if (stats.N % 2 === 1) {
+        $('lab-median-text').innerHTML = `מכיוון ש-${ltr(`N = ${stats.N}`)} אי-זוגי, החציון נמצא במיקום ${ltr(`(${stats.N} + 1) / 2 = ${stats.medPos[0]}`)}. `
+          + `בטור השכיחות המצטברת מחפשים את השורה הראשונה שבה ${ltr(`F ≥ ${stats.medPos[0]}`)} — לכן החציון הוא ${ltr(fmt(stats.median, 1))}.`;
+      } else {
+        $('lab-median-text').innerHTML = `מכיוון ש-${ltr(`N = ${stats.N}`)} זוגי, החציון הוא ממוצע שני הערכים האמצעיים במיקומים ${ltr(stats.medPos[0])} ו-${ltr(stats.medPos[1])}. `
+          + `בטור המצטבר מאתרים את שני המיקומים ומקבלים חציון ${ltr(fmt(stats.median, 1))}.`;
+      }
+    } else {
+      $('lab-median-text').textContent = 'אין נתונים להצגת החציון.';
+    }
+  }
+
+  /* ---------- Guided Steps ---------- */
+  const GUIDE_SCENARIOS = [
+    {
+      id: 'roc',
+      num: 'תרחיש 1',
+      title: 'קצב שינוי וציר מטעה',
+      steps: [
+        {
+          title: 'שלב 1: קריאת נתונים מגרף מרובה סדרות',
+          body: `בשאלון 172 ו-371 חשוב לקרוא במדויק מה המקרא, מה היחידות, ואיזו סדרה מייצגת כל עמודה/קו. כאן מוצג מספר נוסעי תחבורה ציבורית (באלפים) בשנים ${ltr('2021–2024')}.`,
+          formula: `בשנת 2021: ${ltr('80')} אלף &nbsp;|&nbsp; בשנת 2024: ${ltr('100')} אלף`,
+          caption: 'ציר Y מתחיל באפס — פרופורציה אמיתית.',
+          draw: (svg, extra) => renderBarChart(svg, { labels: ['2021', '2022', '2023', '2024'], s1: [80, 84, 92, 100], s2: [60, 62, 68, 72], showS2: true, truncate: extra, roc: null, unit: 'אלפי נוסעים' }),
+          toggleLabel: 'השווה לציר Y קטוע'
+        },
+        {
+          title: 'שלב 2: שינוי מוחלט מול שינוי יחסי (באחוזים)',
+          body: `העלייה המוחלטת בין ${ltr('2021')} ל-${ltr('2024')} היא ${ltr('100 - 80 = 20')} אלף נוסעים. כדי למצוא את <strong>קצב השינוי באחוזים</strong>, מחלקים תמיד בערך <strong>ההתחלתי</strong> (השנה המוקדמת יותר)!`,
+          formula: `${frac('100 - 80', '80')} × 100% = ${frac('20', '80')} × 100% = ${ltr('+25%')}`,
+          caption: 'החץ הירוק מסמן את השינוי בין שתי התקופות.',
+          draw: (svg, extra) => renderBarChart(svg, { labels: ['2021', '2022', '2023', '2024'], s1: [80, 84, 92, 100], s2: null, showS2: false, truncate: extra, roc: { from: 0, to: 3 }, unit: 'אלפי נוסעים' }),
+          toggleLabel: 'השווה לציר Y קטוע'
+        },
+        {
+          title: 'שלב 3: באיזו שנה הייתה העלייה החדה ביותר?',
+          body: `נשווה שנה-אחר-שנה: בין ${ltr('2021–2022')} עלייה של ${ltr('4')} (${ltr('+5%')}), בין ${ltr('2022–2023')} עלייה של ${ltr('8')} (${ltr('+9.5%')}), ובין ${ltr('2023–2024')} עלייה של ${ltr('8')} (${ltr('+8.7%')}). שימו לב: אותו שינוי מוחלט (${ltr('+8')}) נותן אחוז שונה כי הבסיס השתנה!`,
+          formula: `2022→2023: ${ltr('8/84 ≈ 9.5%')} &nbsp;|&nbsp; 2023→2024: ${ltr('8/92 ≈ 8.7%')}`,
+          caption: 'המקטע הירוק מדגיש את שיא קצב הצמיחה היחסי.',
+          draw: (svg, extra) => renderLineChart(svg, { labels: ['2021', '2022', '2023', '2024'], s1: [80, 84, 92, 100], s2: null, showS2: false, truncate: extra, roc: { from: 1, to: 2 }, unit: 'אלפי נוסעים' }),
+          toggleLabel: 'השווה לציר Y קטוע'
+        },
+        {
+          title: 'שלב 4: זיהוי גרף מטעה בבגרות',
+          body: `אם עיתון מציג את אותם נתונים כשציר ${ltr('Y')} מתחיל מ-${ltr('75')} במקום ${ltr('0')}, העמודה של ${ltr('2024')} נראית גבוהה פי ${ltr('5')} מהעמודה של ${ltr('2021')} — למרות שבמציאות מדובר בעלייה של ${ltr('25%')} בלבד! לחצו על הכפתור כדי להחזיר לאפס ולראות את ההבדל.`,
+          formula: `אשליה ויזואלית: ${ltr('25/5 = ×5')} &nbsp;|&nbsp; מציאות: ${ltr('100/80 = ×1.25')}`,
+          caption: 'השוו בין המראה הקטוע לאמיתי.',
+          warn: true,
+          defaultExtra: true,
+          draw: (svg, extra) => renderBarChart(svg, { labels: ['2021', '2022', '2023', '2024'], s1: [80, 84, 92, 100], s2: null, showS2: false, truncate: extra, roc: { from: 0, to: 3 }, unit: 'אלפי נוסעים' }),
+          toggleLabel: 'ציר Y קטוע (פעיל)'
+        }
+      ]
+    },
+    {
+      id: 'weighted',
+      num: 'תרחיש 2',
+      title: 'ממוצע משוקלל מטבלה',
+      steps: [
+        {
+          title: 'שלב 1: למה אסור לעשות ממוצע פשוט?',
+          body: `בסקר משמרות, ${ltr('2')} עובדים עבדו ${ltr('4')} שעות, ${ltr('3')} עובדים עבדו ${ltr('6')} שעות, ו-${ltr('15')} עובדים עבדו ${ltr('8')} שעות. ממוצע פשוט של ${ltr('4, 6, 8')} נותן ${ltr('6')} שעות — אבל רוב מוחלט של העובדים עבד ${ltr('8')} שעות!`,
+          formula: `ממוצע פשוט שגוי: ${frac('4 + 6 + 8', '3')} = ${ltr('6')}`,
+          caption: 'משקל העמודה 8 שעות גדול פי 5 מהאחרות.',
+          draw: (svg) => renderBalanceBeam(svg, [{ label: '4', xVal: 4, s1: 2 }, { label: '6', xVal: 6, s1: 3 }, { label: '8', xVal: 8, s1: 15 }], computeStats([{ label: '4', xVal: 4, s1: 2 }, { label: '6', xVal: 6, s1: 3 }, { label: '8', xVal: 8, s1: 15 }]))
+        },
+        {
+          title: 'שלב 2: כופלים כל ערך בשכיחותו',
+          body: `מחשבים את התרומה הכוללת (סה"כ שעות העבודה של כולם): כופלים כל ערך ${ltr('x')} במספר העובדים ${ltr('f')} שקיבלו אותו.`,
+          formula: `${ltr('4×2 = 8')}, &nbsp; ${ltr('6×3 = 18')}, &nbsp; ${ltr('8×15 = 120')}`,
+          caption: 'סה"כ 146 שעות עבודה מצטברות.',
+          draw: (svg) => renderBarChart(svg, { labels: ['4 ש׳ (×2)', '6 ש׳ (×3)', '8 ש׳ (×15)'], s1: [8, 18, 120], s2: null, showS2: false, truncate: false, roc: null, unit: 'תרומה לסכום (x·f)' })
+        },
+        {
+          title: 'שלב 3: מחלקים בסך השכיחויות (ולא במספר השורות!)',
+          body: `הטעות הנפוצה ביותר בבגרות היא לחלק ב-${ltr('3')} (מספר השורות) במקום ב-${ltr('N = 2 + 3 + 15 = 20')} (מספר העובדים הכולל).`,
+          formula: `${frac('8 + 18 + 120', '2 + 3 + 15')} = ${frac('146', '20')} = ${ltr('7.3')} שעות`,
+          caption: 'נקודת האיזון נמשכת ימינה קרוב ל-8.',
+          draw: (svg) => renderBalanceBeam(svg, [{ label: '4', xVal: 4, s1: 2 }, { label: '6', xVal: 6, s1: 3 }, { label: '8', xVal: 8, s1: 15 }], computeStats([{ label: '4', xVal: 4, s1: 2 }, { label: '6', xVal: 6, s1: 3 }, { label: '8', xVal: 8, s1: 15 }]))
+        },
+        {
+          title: 'שלב 4: בדיקת היגיון מהירה',
+          body: `ממוצע משוקלל <strong>חייב</strong> להימצא בין הערך המינימלי (${ltr('4')}) לערך המקסימלי (${ltr('8')}), ולהיות קרוב יותר לערך בעל המשקל הכבד ביותר (${ltr('8')}). כאן ${ltr('7.3')} הגיוני ומדויק!`,
+          formula: `${ltr('4 ≤ 7.3 ≤ 8')} &nbsp;|&nbsp; קרוב ל-${ltr('8')} כי ${ltr('75%')} מהעובדים ב-${ltr('8')}`,
+          caption: 'ממוצע משוקלל = מרכז הכובד האמיתי.',
+          draw: (svg) => renderPieChart(svg, { items: [{ label: '4 שעות', value: 2 }, { label: '6 שעות', value: 3 }, { label: '8 שעות', value: 15 }], selectedIdx: 2 })
+        }
+      ]
+    },
+    {
+      id: 'median',
+      num: 'תרחיש 3',
+      title: 'חציון בטבלה מצטברת',
+      steps: [
+        {
+          title: 'שלב 1: בונים טור שכיחות מצטברת',
+          body: `כדי למצוא חציון לא כותבים את כל הנתונים בשורה ארוכה! מוסיפים טור <strong>מצטברת (${ltr('F')})</strong> שסוכם את השכיחויות מהערך הקטן לגדול. נניח ציונים: ${ltr('70 (4)')}, ${ltr('80 (6)')}, ${ltr('90 (7)')}, ${ltr('100 (3)')}.`,
+          formula: `${ltr('F')}: ${ltr('4 → 10 → 17 → 20')} &nbsp;(סה"כ ${ltr('N = 20')})`,
+          caption: 'כל קטע בסרגל מראה את המקומות של כל ציון.',
+          draw: (svg) => renderMedianStrip(svg, [{ label: '70', xVal: 70, s1: 4 }, { label: '80', xVal: 80, s1: 6 }, { label: '90', xVal: 90, s1: 7 }, { label: '100', xVal: 100, s1: 3 }], computeStats([{ label: '70', xVal: 70, s1: 4 }, { label: '80', xVal: 80, s1: 6 }, { label: '90', xVal: 90, s1: 7 }, { label: '100', xVal: 100, s1: 3 }]))
+        },
+        {
+          title: 'שלב 2: מוצאים את המיקום המרכזי',
+          body: `כאשר ${ltr('N = 20')} (זוגי), יש <strong>שני</strong> מקומות אמצעיים: המקום ה-${ltr('20/2 = 10')} והמקום ה-${ltr('10 + 1 = 11')}. (כאשר ${ltr('N')} אי-זוגי, יש מקום יחיד: ${ltr('(N + 1)/2')}).`,
+          formula: `מיקומי החציון: מקום ${ltr('10')} ומקום ${ltr('11')}`,
+          caption: 'שני המשולשים הכתומים מסמנים בדיוק את הגבול בין 80 ל-90!',
+          draw: (svg) => renderMedianStrip(svg, [{ label: '70', xVal: 70, s1: 4 }, { label: '80', xVal: 80, s1: 6 }, { label: '90', xVal: 90, s1: 7 }, { label: '100', xVal: 100, s1: 3 }], computeStats([{ label: '70', xVal: 70, s1: 4 }, { label: '80', xVal: 80, s1: 6 }, { label: '90', xVal: 90, s1: 7 }, { label: '100', xVal: 100, s1: 3 }]))
+        },
+        {
+          title: 'שלב 3: ממצעים במקרה גבולי!',
+          body: `המקום ה-${ltr('10')} הוא האחרון בשורה של ${ltr('80')} (כי ${ltr('F = 10')}), והמקום ה-${ltr('11')} הוא הראשון בשורה של ${ltr('90')} (כי ${ltr('F = 17')}). לכן עושים ממוצע של שני הציונים!`,
+          formula: `חציון = ${frac('80 + 90', '2')} = ${ltr('85')}`,
+          caption: 'מקרה קלאסי בבגרות שבו החציון אינו מופיע בטבלה!',
+          warn: true,
+          draw: (svg) => renderBarChart(svg, { labels: ['70', '80', '90', '100'], s1: [4, 6, 7, 3], s2: null, showS2: false, truncate: false, roc: null, unit: 'תלמידים', highlightIndices: [1, 2] })
+        },
+        {
+          title: 'שלב 4: מה קורה כשמוסיפים תלמיד אחד (N אי-זוגי)?',
+          body: `אם מצטרף עוד תלמיד שקיבל ${ltr('90')}, אז ${ltr('N = 21')}. עכשיו יש מיקום יחיד: ${ltr('(21 + 1)/2 = 11')}. הוא נופל בתוך שורת ${ltr('90')} (${ltr('F = 18')}), ולכן החציון קופץ ל-${ltr('90')}!`,
+          formula: `${ltr('N = 21')} → מיקום ${ltr('11')} → חציון = ${ltr('90')}`,
+          caption: 'מיקום 11 שייך כולו לקטע הירוק (90).',
+          draw: (svg) => renderMedianStrip(svg, [{ label: '70', xVal: 70, s1: 4 }, { label: '80', xVal: 80, s1: 6 }, { label: '90', xVal: 90, s1: 8 }, { label: '100', xVal: 100, s1: 3 }], computeStats([{ label: '70', xVal: 70, s1: 4 }, { label: '80', xVal: 80, s1: 6 }, { label: '90', xVal: 90, s1: 8 }, { label: '100', xVal: 100, s1: 3 }]))
+        }
+      ]
+    },
+    {
+      id: 'pie',
+      num: 'תרחיש 4',
+      title: 'עוגה ↔ אחוזים, זוויות וכמויות',
+      steps: [
+        {
+          title: 'שלב 1: המעגל השלם = 100% = 360°',
+          body: `כל גזרה בדיאגרמת עוגה מייצגת את אותו חלק יחסי מתוך הסך-הכול, מתוך האחוזים ומתוך המעלות. שימו לב לקשר הזהב: כל ${ltr('1%')} שווה בדיוק ${ltr('3.6°')}!`,
+          formula: `${frac('f', 'N')} = ${frac('p', '100%')} = ${frac('α', '360°')} &nbsp;|&nbsp; ${ltr('α = 3.6 × p')}`,
+          caption: 'חלוקת תקציב עירייה: חינוך 40%, תרבות 25%, תחבורה 20%, אחר 15%.',
+          draw: (svg) => renderPieChart(svg, { items: [{ label: 'חינוך', value: 40 }, { label: 'תרבות', value: 25 }, { label: 'תחבורה', value: 20 }, { label: 'אחר', value: 15 }], selectedIdx: 0 })
+        },
+        {
+          title: 'שלב 2: מאחוז לזווית מרכזית',
+          body: `גזרת ה<strong>חינוך</strong> תופסת ${ltr('40%')} מהתקציב. נכפול ב-${ltr('3.6')} כדי לקבל את הזווית המרכזית שלה:`,
+          formula: `${ltr('40% × 3.6 = 144°')} &nbsp;(בדיקה: ${ltr('0.40 × 360° = 144°')})`,
+          caption: 'זווית של 90° תמיד שווה לרבע (25%) מהעוגה!',
+          draw: (svg) => renderPieChart(svg, { items: [{ label: 'חינוך', value: 40 }, { label: 'תרבות', value: 25 }, { label: 'תחבורה', value: 20 }, { label: 'אחר', value: 15 }], selectedIdx: 1 })
+        },
+        {
+          title: 'שלב 3: למצוא את השלם (N) מתוך גזרה אחת',
+          body: `נתון שתקציב ה<strong>תחבורה</strong> (${ltr('20%')}, או ${ltr('72°')}) הוא ${ltr('60')} מיליון ש"ח. כמה הוא כל התקציב? מחלקים את הכמות בחלק היחסי!`,
+          formula: `${ltr('N')} = ${frac('60', '0.20')} = ${ltr('300')} מיליון ש"ח`,
+          caption: '60 מיליון = חמישית מהעוגה כולה.',
+          draw: (svg) => renderPieChart(svg, { items: [{ label: 'חינוך', value: 120 }, { label: 'תרבות', value: 75 }, { label: 'תחבורה', value: 60 }, { label: 'אחר', value: 45 }], selectedIdx: 2, hideValues: false })
+        },
+        {
+          title: 'שלב 4: חישוב כמות של גזרה אחרת',
+          body: `לאחר שמצאנו שכל התקציב הוא ${ltr('300')} מיליון ש"ח, נחשב בקלות כמה הוקצה ל<strong>חינוך</strong> (${ltr('40%')}):`,
+          formula: `${ltr('0.40 × 300 = 120')} מיליון ש"ח`,
+          caption: 'תמיד ודאו שסכום כל הכמויות מחזיר את N.',
+          draw: (svg) => renderPieChart(svg, { items: [{ label: 'חינוך (120)', value: 120 }, { label: 'תרבות (75)', value: 75 }, { label: 'תחבורה (60)', value: 60 }, { label: 'אחר (45)', value: 45 }], selectedIdx: 0 })
+        }
+      ]
+    }
+  ];
+
+  const guideState = { scenIdx: 0, stepIdx: 0, extra: false };
+
+  function initGuide() {
+    renderGuide();
+    $('guide-prev').addEventListener('click', () => {
+      if (guideState.stepIdx > 0) {
+        guideState.stepIdx--;
+        guideState.extra = Boolean(GUIDE_SCENARIOS[guideState.scenIdx].steps[guideState.stepIdx].defaultExtra);
+        renderGuide();
+      }
+    });
+    $('guide-next').addEventListener('click', () => {
+      const steps = GUIDE_SCENARIOS[guideState.scenIdx].steps;
+      if (guideState.stepIdx < steps.length - 1) {
+        guideState.stepIdx++;
+        guideState.extra = Boolean(steps[guideState.stepIdx].defaultExtra);
+        renderGuide();
+      }
+    });
+    $('guide-extra-toggle').addEventListener('click', () => {
+      guideState.extra = !guideState.extra;
+      renderGuide();
+    });
+  }
+
+  function renderGuide() {
+    const bar = $('guide-scenarios');
+    bar.innerHTML = GUIDE_SCENARIOS.map((sc, i) =>
+      `<button class="scen-btn${i === guideState.scenIdx ? ' active' : ''}" data-sc="${i}"><span class="sc-num">${sc.num}</span><span class="sc-title">${esc(sc.title)}</span></button>`
+    ).join('');
+    bar.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        guideState.scenIdx = Number(b.dataset.sc);
+        guideState.stepIdx = 0;
+        guideState.extra = Boolean(GUIDE_SCENARIOS[guideState.scenIdx].steps[0].defaultExtra);
+        renderGuide();
+      });
+    });
+
+    const scen = GUIDE_SCENARIOS[guideState.scenIdx];
+    const step = scen.steps[guideState.stepIdx];
+    $('guide-viz-title').textContent = scen.title;
+    $('guide-step-badge').textContent = `שלב ${guideState.stepIdx + 1} מתוך ${scen.steps.length}`;
+    $('guide-viz-caption').textContent = step.caption || '';
+
+    const extraBtn = $('guide-extra-toggle');
+    if (step.toggleLabel) {
+      extraBtn.style.display = 'inline-flex';
+      extraBtn.classList.toggle('active', guideState.extra);
+      extraBtn.innerHTML = `<span class="dot"></span>${esc(step.toggleLabel)}`;
+    } else {
+      extraBtn.style.display = 'none';
+    }
+
+    $('guide-svg-frame').classList.toggle('misleading', Boolean(step.toggleLabel && guideState.extra));
+    step.draw($('guide-svg'), guideState.extra);
+
+    const dots = $('guide-step-dots');
+    dots.innerHTML = scen.steps.map((_, i) =>
+      `<button class="step-dot${i === guideState.stepIdx ? ' active' : i < guideState.stepIdx ? ' done' : ''}" data-st="${i}">${i + 1}</button>`
+    ).join('');
+    dots.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        guideState.stepIdx = Number(b.dataset.st);
+        guideState.extra = Boolean(scen.steps[guideState.stepIdx].defaultExtra);
+        renderGuide();
+      });
+    });
+
+    $('guide-step-content').innerHTML = `
+      <div class="step-box${step.warn ? ' warn-box' : ''}">
+        <h3>${esc(step.title)}</h3>
+        <p style="margin:0;font-size:0.93rem;line-height:1.6;">${step.body}</p>
+        <div class="formula-strip">${step.formula}</div>
+      </div>
+    `;
+    $('guide-prev').disabled = guideState.stepIdx === 0;
+    $('guide-next').disabled = guideState.stepIdx === scen.steps.length - 1;
+  }
+
+  /* ---------- Practice Generators ---------- */
+  function genQuestion(level) {
+    if (level === 'basic') {
+      const kind = randInt(0, 4);
+      if (kind === 0) {
+        // Simple percent change
+        const pairs = [[50, 60, 20], [80, 100, 25], [40, 50, 25], [100, 85, -15], [60, 45, -25], [50, 75, 50], [80, 64, -20]];
+        const [a, b, pct] = pick(pairs);
+        const vals = [Math.round(a * 0.9), a, Math.round((a + b) / 2), b];
+        const verb = pct >= 0 ? 'עלה' : 'ירד';
+        return {
+          topic: 'קצב שינוי באחוזים',
+          type: 'numeric',
+          unit: '%',
+          answer: Math.abs(pct),
+          tol: 0.1,
+          prompt: `לפי גרף העמודות, בכמה אחוזים <strong>${verb}</strong> מספר המבקרים משנת ${ltr('2021')} לשנת ${ltr('2024')}? (הזינו מספר חיובי)`,
+          hint: `חשבו את ההפרש ${ltr(`|${b} - ${a}|`)} וחלקו בערך ההתחלתי (${ltr(a)}), ואז כפלו ב-${ltr('100')}.`,
+          steps: [
+            `ערך התחלתי ב-${ltr('2021')}: ${ltr(a)}, ערך סופי ב-${ltr('2024')}: ${ltr(b)}.`,
+            `השינוי המוחלט: ${ltr(`|${b} - ${a}| = ${Math.abs(b - a)}`)}.`,
+            `שינוי באחוזים: ${frac(Math.abs(b - a), a)} × 100% = ${ltr(Math.abs(pct) + '%')}.`
+          ],
+          draw: (svg) => renderBarChart(svg, { labels: ['2021', '2022', '2023', '2024'], s1: vals, showS2: false, truncate: false, roc: { from: 1, to: 3 }, unit: 'מבקרים' })
+        };
+      }
+      if (kind === 1) {
+        // Pie percent <-> angle
+        const choices = [[25, 90], [20, 72], [15, 54], [30, 108], [35, 126], [40, 144], [10, 36]];
+        const [p, deg] = pick(choices);
+        const rem1 = Math.floor((100 - p) * 0.55);
+        const rem2 = 100 - p - rem1;
+        return {
+          topic: 'דיאגרמת עוגה: אחוז לזווית',
+          type: 'numeric',
+          unit: '°',
+          answer: deg,
+          tol: 0.1,
+          prompt: `בדיאגרמת העוגה, הקטגוריה "ספורט" מהווה ${ltr(p + '%')} מהתלמידים. מהי הזווית המרכזית של הגזרה במעלות?`,
+          hint: `כל המעגל הוא ${ltr('360°')}. הכפילו את האחוז ב-${ltr('3.6')} (או חשבו ${ltr(`${p}/100 × 360`)})`,
+          steps: [
+            `מעגל שלם שווה ל-${ltr('100%')} וגם ל-${ltr('360°')}.`,
+            `לכן כל ${ltr('1%')} שווה ${ltr('360 / 100 = 3.6°')}.`,
+            `זווית הגזרה: ${ltr(`${p} × 3.6 = ${deg}°`)}.`
+          ],
+          draw: (svg) => renderPieChart(svg, { items: [{ label: 'ספורט', value: p }, { label: 'מוזיקה', value: rem1 }, { label: 'אחר', value: rem2 }], selectedIdx: 0, hideAngles: true })
+        };
+      }
+      if (kind === 2) {
+        // Mode & range from frequency table
+        const xs = [10, 20, 30, 40];
+        const freqs = shuffle([2, 5, 9, 4]);
+        const maxF = Math.max(...freqs);
+        const modeVal = xs[freqs.indexOf(maxF)];
+        return {
+          topic: 'שכיח מטבלת שכיחויות',
+          type: 'numeric',
+          unit: '',
+          answer: modeVal,
+          tol: 0,
+          prompt: `בטבלת השכיחויות שלפניכם מוצג מספר הנקודות במשחק. מהו ה<strong>שכיח</strong>?`,
+          hint: `היזהרו! השכיח הוא הערך ${ltr('x')} שלו השכיחות הגבוהה ביותר — לא השכיחות עצמה.`,
+          steps: [
+            `מחפשים את השכיחות הגבוהה ביותר בטור ${ltr('f')}: ${ltr(maxF)}.`,
+            `הערך המתאים לשכיחות ${ltr(maxF)} הוא ${ltr(modeVal)}.`,
+            `לכן השכיח הוא ${ltr(modeVal)}.`
+          ],
+          tableHtml: buildQTable(['ניקוד (x)', 'מס׳ שחקנים (f)'], xs.map((x, i) => [x, freqs[i]])),
+          draw: (svg) => renderBarChart(svg, { labels: xs.map(String), s1: freqs, showS2: false, truncate: false, roc: null, unit: 'שחקנים' })
+        };
+      }
+      if (kind === 3) {
+        // Read gap in multi-series bar
+        const yrs = ['2021', '2022', '2023', '2024'];
+        const s1 = [randInt(20, 45), randInt(35, 65), randInt(40, 75), randInt(55, 95)];
+        const s2 = [randInt(25, 50), randInt(25, 55), randInt(30, 60), randInt(30, 65)];
+        const idx = randInt(0, 3);
+        const diff = Math.abs(s1[idx] - s2[idx]);
+        return {
+          topic: 'קריאת גרף מרובה סדרות',
+          type: 'numeric',
+          unit: '',
+          answer: diff,
+          tol: 0,
+          prompt: `מהו ההפרש המוחלט בין סדרה א׳ (כחול) לסדרה ב׳ (כתום) בשנת ${ltr(yrs[idx])}?`,
+          hint: `קראו את גובה שתי העמודות מעל שנת ${ltr(yrs[idx])} וחסרו את הקטנה מהגדולה.`,
+          steps: [
+            `בשנת ${ltr(yrs[idx])}: סדרה א׳ = ${ltr(s1[idx])}, סדרה ב׳ = ${ltr(s2[idx])}.`,
+            `ההפרש המוחלט: ${ltr(`|${s1[idx]} - ${s2[idx]}| = ${diff}`)}.`
+          ],
+          draw: (svg) => renderBarChart(svg, { labels: yrs, s1, s2, showS2: true, truncate: false, roc: null, unit: 'יחידות', highlightIndices: [idx] })
+        };
+      }
+      // Clean simple weighted mean (3 rows)
+      const xs = [60, 80, 100];
+      const f1 = pick([1, 2, 3]);
+      const f3 = pick([1, 2, 3]);
+      const f2 = randInt(1, 4);
+      const N = f1 + f2 + f3;
+      const sum = xs[0] * f1 + xs[1] * f2 + xs[2] * f3;
+      const wm = sum / N;
+      const wRounded = Math.round(wm * 10) / 10;
+      return {
+        topic: 'ממוצע משוקלל (בסיסי)',
+        type: 'numeric',
+        unit: '',
+        answer: wRounded,
+        tol: 0.15,
+        prompt: `חשבו את ה<strong>ממוצע המשוקלל</strong> של הציונים בטבלה (ניתן לעגל לספרה אחת אחרי הנקודה).`,
+        hint: `כפלו כל ציון בשכיחותו, חברו את המכפלות וחלקו בסך התלמידים (${ltr(N)}).`,
+        steps: [
+          `סכום משוקלל: ${ltr(`60·${f1} + 80·${f2} + 100·${f3} = ${sum}`)}.`,
+          `סך התלמידים: ${ltr(`${f1} + ${f2} + ${f3} = ${N}`)}.`,
+          `ממוצע משוקלל: ${frac(sum, N)} = ${ltr(fmt(wm, 2))}.`
+        ],
+        tableHtml: buildQTable(['ציון (x)', 'תלמידים (f)'], xs.map((x, i) => [x, [f1, f2, f3][i]])),
+        draw: (svg) => renderBalanceBeam(svg, xs.map((x, i) => ({ label: String(x), xVal: x, s1: [f1, f2, f3][i] })), computeStats(xs.map((x, i) => ({ label: String(x), xVal: x, s1: [f1, f2, f3][i] }))))
+      };
+    }
+
+    if (level === 'advanced') {
+      const kind = randInt(0, 4);
+      if (kind === 0) {
+        // Median from frequency table (including even boundary!)
+        const xs = [60, 70, 80, 90, 100];
+        let freqs;
+        if (Math.random() < 0.55) {
+          // Force even boundary median between two rows
+          const left = randInt(3, 6);
+          const f1 = randInt(1, left - 1);
+          const f2 = left - f1;
+          const f3 = randInt(1, 3);
+          const f4 = Math.max(1, left - f3);
+          freqs = [f1, f2, f3, f4, 0].slice(0, 4);
+          xs.pop();
+        } else {
+          freqs = [randInt(1, 4), randInt(2, 5), randInt(2, 6), randInt(1, 4), randInt(1, 3)];
+        }
+        const rows = xs.map((x, i) => ({ label: String(x), xVal: x, s1: freqs[i] }));
+        const st = computeStats(rows);
+        return {
+          topic: 'חציון מטבלת שכיחויות מצטברת',
+          type: 'numeric',
+          unit: '',
+          answer: st.median,
+          tol: 0.05,
+          prompt: `מצאו את ה<strong>חציון</strong> של הציונים לפי טבלת השכיחויות שלפניכם.`,
+          hint: `חשבו את סך הנתונים ${ltr(`N = ${st.N}`)} ובנו טור שכיחות מצטברת. אם ${ltr('N')} זוגי — ממוצע של שני המקומות האמצעיים!`,
+          steps: [
+            `שכיחות מצטברת: ${ltr(st.cum.join(' → '))}, סך הנתונים ${ltr(`N = ${st.N}`)}.`,
+            st.N % 2 === 1
+              ? `מאחר ש-${ltr('N')} אי-זוגי, המיקום המרכזי הוא ${ltr(`(${st.N}+1)/2 = ${st.medPos[0]}`)}.`
+              : `מאחר ש-${ltr('N')} זוגי, המיקומים האמצעיים הם ${ltr(st.medPos[0])} ו-${ltr(st.medPos[1])}.`,
+            `החציון המתקבל הוא ${ltr(fmt(st.median, 1))}.`
+          ],
+          tableHtml: buildQTable(['ציון (x)', 'תלמידים (f)'], rows.map((r) => [r.xVal, r.s1])),
+          draw: (svg) => renderBarChart(svg, { labels: rows.map((r) => r.label), s1: freqs, showS2: false, truncate: false, roc: null, unit: 'תלמידים' })
+        };
+      }
+      if (kind === 1) {
+        // Weighted average 4 rows clean integer/0.5
+        const xs = [1, 2, 3, 4];
+        let freqs = [2, 3, 3, 2], sum = 25, N = 10;
+        for (let tries = 0; tries < 40; tries++) {
+          freqs = [randInt(1, 5), randInt(2, 6), randInt(2, 6), randInt(1, 5)];
+          N = freqs.reduce((a, b) => a + b, 0);
+          sum = xs.reduce((a, x, i) => a + x * freqs[i], 0);
+          if (Number.isInteger((sum * 2) / N)) break;
+        }
+        const wm = sum / N;
+        const rows = xs.map((x, i) => ({ label: String(x), xVal: x, s1: freqs[i] }));
+        return {
+          topic: 'ממוצע משוקלל מטבלת שכיחויות',
+          type: 'numeric',
+          unit: 'ילדים',
+          answer: wm,
+          tol: 0.1,
+          prompt: `הטבלה מתארת מספר ילדים במשפחות בבניין. מהו מספר הילדים ה<strong>ממוצע</strong> למשפחה?`,
+          hint: `חשבו ${ltr('Σ(x · f)')} וחלקו ב-${ltr(`N = ${N}`)}.`,
+          steps: [
+            `סכום הילדים הכולל: ${ltr(xs.map((x, i) => `${x}·${freqs[i]}`).join(' + ') + ' = ' + sum)}.`,
+            `סך המשפחות: ${ltr(N)}.`,
+            `ממוצע: ${frac(sum, N)} = ${ltr(fmt(wm, 2))} ילדים.`
+          ],
+          tableHtml: buildQTable(['ילדים במשפחה (x)', 'משפחות (f)'], rows.map((r) => [r.xVal, r.s1])),
+          draw: (svg) => renderBalanceBeam(svg, rows, computeStats(rows))
+        };
+      }
+      if (kind === 2) {
+        // Find total N from one pie sector's angle & count
+        const configs = [
+          { deg: 72, pct: 20, mult: 5 },
+          { deg: 90, pct: 25, mult: 4 },
+          { deg: 54, pct: 15, mult: 20 / 3 },
+          { deg: 108, pct: 30, mult: 10 / 3 },
+          { deg: 144, pct: 40, mult: 2.5 }
+        ];
+        const c = pick(configs);
+        const total = c.deg === 54 || c.deg === 108 ? pick([120, 180, 240, 300]) : pick([80, 120, 160, 200, 240]);
+        const count = Math.round((c.pct / 100) * total);
+        return {
+          topic: 'דיאגרמת עוגה: מציאת הסך-הכול',
+          type: 'numeric',
+          unit: 'משתתפים',
+          answer: total,
+          tol: 0.1,
+          prompt: `הזווית המרכזית של קבוצת "רוכבי אופניים" היא ${ltr(c.deg + '°')}, ומספרם ${ltr(count)} משתתפים. כמה משתתפים יש בסקר <strong>כולו</strong>?`,
+          hint: `מצאו איזה חלק מהמעגל מהווה הזווית ${frac(c.deg + '°', '360°')} וחלקו את ${ltr(count)} בחלק זה.`,
+          steps: [
+            `החלק היחסי: ${frac(c.deg + '°', '360°')} = ${ltr(c.pct + '%')}.`,
+            `כלומר ${ltr(`${c.pct}%`)} שווים ל-${ltr(count)} משתתפים.`,
+            `הסך-הכול: ${frac(count, fmt(c.pct / 100, 2))} = ${ltr(total)} משתתפים.`
+          ],
+          draw: (svg) => renderPieChart(svg, { items: [{ label: 'אופניים', value: c.pct }, { label: 'רכבת', value: 35 }, { label: 'אוטובוס', value: 65 - c.pct }], selectedIdx: 0, hideValues: true })
+        };
+      }
+      if (kind === 3) {
+        // Year with largest gap in multi-series line
+        const yrs = ['2020', '2021', '2022', '2023', '2024'];
+        const s1 = [40, 52, 68, 74, 90];
+        const s2 = [38, 48, 50, 62, 60];
+        const bump = randInt(0, 4);
+        s1[bump] += 22;
+        const gaps = s1.map((v, i) => Math.abs(v - s2[i]));
+        const maxGap = Math.max(...gaps);
+        const bestYr = yrs[gaps.indexOf(maxGap)];
+        const opts = shuffle(yrs.slice(0, 4).includes(bestYr) ? yrs.slice(0, 4) : [bestYr, yrs[0], yrs[1], yrs[2]]);
+        return {
+          topic: 'השוואת סדרות בגרף קווי',
+          type: 'mcq',
+          options: opts.map((y) => ({ label: `שנת ${ltr(y)}`, value: y })),
+          answer: bestYr,
+          prompt: `באיזו שנה היה <strong>ההפרש הגדול ביותר</strong> בין שתי הסדרות שבגרף?`,
+          hint: `בדקו את המרחק האנכי בין שני הקווים בכל אחת מהשנים.`,
+          steps: [
+            `נחשב את ההפרשים בכל שנה: ${ltr(yrs.map((y, i) => `${y}: ${gaps[i]}`).join(' | '))}.`,
+            `ההפרש המרבי הוא ${ltr(maxGap)}, והוא מתקבל בשנת ${ltr(bestYr)}.`
+          ],
+          draw: (svg) => renderLineChart(svg, { labels: yrs, s1, s2, showS2: true, truncate: false, roc: null, unit: 'מדד מכירות' })
+        };
+      }
+      // Percent change rounded to 1 decimal
+      const a = pick([40, 50, 60, 80, 120]);
+      const delta = pick([10, 12, 15, 18, 24]);
+      const isUp = Math.random() < 0.6;
+      const b = isUp ? a + delta : Math.max(10, a - delta);
+      const pct = ((b - a) / a) * 100;
+      return {
+        topic: 'קצב שינוי (חיובי/שלילי)',
+        type: 'numeric',
+        unit: '%',
+        answer: Math.round(pct * 10) / 10,
+        tol: 0.25,
+        prompt: `חשבו את <strong>שיעור השינוי באחוזים</strong> משנת ${ltr('2022')} לשנת ${ltr('2024')} (עם סימן מינוס בירידה, עד ספרה אחרי הנקודה).`,
+        hint: `הנוסחה: ${frac('חדש − ישן', 'ישן')} × 100%.`,
+        steps: [
+          `ב-${ltr('2022')}: ${ltr(a)}, ב-${ltr('2024')}: ${ltr(b)}.`,
+          `${frac(`${b} - ${a}`, a)} × 100% = ${frac(b - a, a)} × 100% = ${ltr(fmt(pct, 1) + '%')}.`
+        ],
+        draw: (svg) => renderLineChart(svg, { labels: ['2021', '2022', '2023', '2024'], s1: [a + 5, a, Math.round((a + b) / 2), b], showS2: false, truncate: false, roc: { from: 1, to: 3 }, unit: 'יחידות' })
+      };
+    }
+
+    // CHALLENGE
+    const kind = randInt(0, 3);
+    if (kind === 0) {
+      // Missing frequency x given target weighted average
+      const targetMean = pick([75, 80, 85]);
+      const x1 = 60, x2 = 80, x3 = 100;
+      const f1 = pick([2, 3, 4]);
+      const f2 = pick([4, 5, 6]);
+      // Solve (x1*f1 + x2*f2 + x3*f3) / (f1+f2+f3) = targetMean
+      // => f3 * (x3 - targetMean) = targetMean*(f1+f2) - (x1*f1 + x2*f2)
+      const rhs = targetMean * (f1 + f2) - (x1 * f1 + x2 * f2);
+      const denom = x3 - targetMean;
+      let f3 = rhs / denom;
+      let actualMean = targetMean;
+      if (!Number.isInteger(f3) || f3 < 1) {
+        f3 = randInt(2, 6);
+        actualMean = (x1 * f1 + x2 * f2 + x3 * f3) / (f1 + f2 + f3);
+      }
+      const rows = [{ label: '60', xVal: 60, s1: f1 }, { label: '80', xVal: 80, s1: f2 }, { label: '100', xVal: 100, s1: f3 }];
+      return {
+        topic: 'מציאת שכיחות חסרה מממוצע משוקלל',
+        type: 'numeric',
+        unit: 'תלמידים',
+        answer: f3,
+        tol: 0.05,
+        prompt: `נתון שהממוצע המשוקלל של הציונים בטבלה הוא ${ltr(fmt(actualMean, 2))}. מצאו את מספר התלמידים החסר (${ltr('k')}) שקיבלו ציון ${ltr('100')}.`,
+        hint: `רשמו משוואה: ${frac(`${x1}·${f1} + ${x2}·${f2} + 100k`, `${f1 + f2} + k`)} = ${ltr(fmt(actualMean, 2))} ובודדו את ${ltr('k')}.`,
+        steps: [
+          `סכום המוכרים: ${ltr(`${x1}·${f1} + ${x2}·${f2} = ${x1 * f1 + x2 * f2}`)}, סכום שכיחויות מוכרות: ${ltr(f1 + f2)}.`,
+          `משוואה: ${ltr(`${x1 * f1 + x2 * f2} + 100k = ${fmt(actualMean, 2)}(${f1 + f2} + k)`)}.`,
+          `פתרון המשוואה נותן ${ltr(`k = ${f3}`)}.`
+        ],
+        tableHtml: buildQTable(['ציון (x)', 'תלמידים (f)'], [['60', f1], ['80', f2], ['100', 'k']]),
+        draw: (svg) => renderBalanceBeam(svg, rows.map((r, i) => i === 2 ? { label: '100', xVal: 100, s1: 2 } : r), computeStats(rows))
+      };
+    }
+    if (kind === 1) {
+      // Misleading truncated axis true percent increase
+      const base = pick([80, 100, 120, 200]);
+      const pct = pick([10, 15, 20, 25]);
+      const end = Math.round(base * (1 + pct / 100));
+      const vals = [base, Math.round(base + (end - base) * 0.4), Math.round(base + (end - base) * 0.7), end];
+      const decoy = Math.round((end - (base - 4)) / 4 * 100 - 100);
+      const opts = shuffle([
+        { label: `עלייה אמיתית של ${ltr(pct + '%')} בלבד (ציר ${ltr('Y')} קטוע)`, value: 'true' },
+        { label: `פי ${ltr('4')} — עלייה של ${ltr('300%')}`, value: 'w1' },
+        { label: `עלייה של ${ltr((pct * 2) + '%')} בגלל שיפוע הקו`, value: 'w2' },
+        { label: `ירידה יחסית של ${ltr(pct + '%')}`, value: 'w3' }
+      ]);
+      return {
+        topic: 'אתגר אוריינות: חשיפת גרף מטעה',
+        type: 'mcq',
+        options: opts,
+        answer: 'true',
+        prompt: `חברה פרסמה את הגרף שלפניכם כדי להראות "זינוק דרמטי במכירות". איזו טענה נכונה מתמטית?`,
+        hint: `בדקו היכן מתחיל ציר ה-${ltr('Y')}! חשבו את אחוז העלייה האמיתי מהשנה הראשונה לאחרונה.`,
+        steps: [
+          `ציר ${ltr('Y')} בגרף קטוע ואינו מתחיל ב-${ltr('0')}, ולכן הגרף יוצר אשליה של זינוק ענק.`,
+          `במציאות, המכירות עלו מ-${ltr(base)} ל-${ltr(end)}.`,
+          `קצב השינוי האמיתי: ${frac(end - base, base)} × 100% = ${ltr(pct + '%')}.`
+        ],
+        misleading: true,
+        draw: (svg) => renderBarChart(svg, { labels: ['Q1', 'Q2', 'Q3', 'Q4'], s1: vals, showS2: false, truncate: true, roc: null, unit: 'אלפי ש"ח' })
+      };
+    }
+    if (kind === 2) {
+      // Multi-step pie: find count of sector B from sector A's angle/count
+      const total = pick([180, 240, 300, 360]);
+      const aDeg = pick([72, 90, 108]);
+      const bPct = pick([20, 30, 35]);
+      const aPct = Math.round((aDeg / 360) * 100);
+      const aCount = Math.round((aPct / 100) * total);
+      const bCount = Math.round((bPct / 100) * total);
+      return {
+        topic: 'דיאגרמת עוגה דו-שלבית',
+        type: 'numeric',
+        unit: '',
+        answer: bCount,
+        tol: 0.1,
+        prompt: `בדיאגרמת העוגה, גזרת "א׳" היא ${ltr(aDeg + '°')} וכוללת ${ltr(aCount)} תלמידים. גזרת "ב׳" מהווה ${ltr(bPct + '%')} מהתלמידים. כמה תלמידים בגזרת "ב׳"?`,
+        hint: `שלב 1: מצאו את סך התלמידים ${ltr('N')} מתוך גזרה א׳. שלב 2: חשבו ${ltr(bPct + '%')} מתוך ${ltr('N')}.`,
+        steps: [
+          `חלקה של גזרה א׳: ${frac(aDeg + '°', '360°')} = ${ltr(aPct + '%')}.`,
+          `סך התלמידים בסקר: ${ltr('N')} = ${frac(aCount, fmt(aPct / 100, 2))} = ${ltr(total)}.`,
+          `תלמידים בגזרה ב׳: ${ltr(`${fmt(bPct / 100, 2)} × ${total} = ${bCount}`)}.`
+        ],
+        draw: (svg) => renderPieChart(svg, { items: [{ label: 'גזרה א׳', value: aPct }, { label: 'גזרה ב׳', value: bPct }, { label: 'אחר', value: 100 - aPct - bPct }], selectedIdx: 1, hideValues: true })
+      };
+    }
+    // Median shift after adding students
+    const xs = [60, 70, 80, 90];
+    const freqs = [2, 3, 2, 1]; // N=8, pos 4,5 -> both in 70 (cum: 2,5,7,8) -> median 70
+    const addHigh = pick([3, 4]); // N=11 -> pos 6 -> 80; N=12 -> pos 6,7 -> 80
+    const newRows = xs.map((x, i) => ({ label: String(x), xVal: x, s1: i === 3 ? freqs[i] + addHigh : freqs[i] }));
+    const newSt = computeStats(newRows);
+    return {
+      topic: 'שינוי חציון לאחר הוספת נתונים',
+      type: 'numeric',
+      unit: '',
+      answer: newSt.median,
+      tol: 0.05,
+      prompt: `החציון המקורי של הציונים בטבלה הוא ${ltr('70')}. הצטרפו עוד ${ltr(addHigh)} תלמידים שקיבלו ציון ${ltr('90')}. מה יהיה ה<strong>חציון החדש</strong>?`,
+      hint: `הוסיפו ${ltr(addHigh)} לשכיחות של ${ltr('90')}, חשבו מחדש את ${ltr('N')} ואת המיקום המרכזי בטור המצטבר.`,
+      steps: [
+        `שכיחויות חדשות: ${ltr(newRows.map((r) => `${r.xVal}:${r.s1}`).join(', '))}.`,
+        `שכיחות מצטברת חדשה: ${ltr(newSt.cum.join(' → '))}, סה"כ ${ltr(`N = ${newSt.N}`)}.`,
+        `מיקום חציון: ${ltr(newSt.medPos.join(' ו-'))}, ולכן החציון החדש הוא ${ltr(fmt(newSt.median, 1))}.`
+      ],
+      tableHtml: buildQTable(['ציון (x)', 'תלמידים לפני ההוספה (f)'], xs.map((x, i) => [x, freqs[i]])),
+      draw: (svg) => renderBarChart(svg, { labels: xs.map(String), s1: freqs, showS2: false, truncate: false, roc: null, unit: 'תלמידים' })
+    };
+  }
+
+  function buildQTable(headers, rows) {
+    let h = `<div class="table-wrap"><table class="data-tbl"><thead><tr>${headers.map((t) => `<th>${esc(t)}</th>`).join('')}</tr></thead><tbody>`;
+    rows.forEach((r) => { h += `<tr>${r.map((c) => `<td>${ltr(c)}</td>`).join('')}</tr>`; });
+    return h + '</tbody></table></div>';
+  }
+
+  /* ---------- Practice Controller ---------- */
+  const qState = {
+    level: 'basic',
+    current: null,
+    selectedOpt: null,
+    answered: false,
+    score: 0,
+    streak: 0,
+    solved: 0,
+    correct: 0
+  };
+
+  function initPractice() {
+    $('level-switcher').querySelectorAll('button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        qState.level = btn.dataset.level;
+        $('level-switcher').querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+        loadNewQuestion();
+      });
+    });
+    $('btn-check').addEventListener('click', checkAnswer);
+    $('btn-hint').addEventListener('click', () => {
+      if (!qState.current) return;
+      const box = $('q-hint-box');
+      box.style.display = 'block';
+      box.innerHTML = `<strong>רמז:</strong> ${qState.current.hint}`;
+    });
+    $('btn-solution').addEventListener('click', showSolution);
+    $('btn-next').addEventListener('click', loadNewQuestion);
+    $('btn-reset-score').addEventListener('click', () => {
+      qState.score = 0; qState.streak = 0; qState.solved = 0; qState.correct = 0;
+      updateScoreStrip();
+      loadNewQuestion();
+    });
+    $('q-num-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !qState.answered) checkAnswer();
+    });
+    loadNewQuestion();
+  }
+
+  function loadNewQuestion() {
+    qState.current = genQuestion(qState.level);
+    qState.selectedOpt = null;
+    qState.answered = false;
+    const q = qState.current;
+
+    const lvlNames = { basic: 'בסיסי', advanced: 'מתקדם', challenge: 'אתגר' };
+    $('q-level-badge').textContent = lvlNames[qState.level];
+    $('q-topic-label').textContent = q.topic;
+    $('q-prompt').innerHTML = q.prompt;
+    $('q-table-container').innerHTML = q.tableHtml || '';
+    $('q-svg-frame').classList.toggle('misleading', Boolean(q.misleading));
+    q.draw($('q-svg'));
+
+    $('q-hint-box').style.display = 'none';
+    $('q-feedback-box').style.display = 'none';
+    $('q-solution-box').style.display = 'none';
+    $('btn-check').disabled = false;
+
+    if (q.type === 'numeric') {
+      $('q-numeric-area').style.display = 'block';
+      $('q-mcq-area').style.display = 'none';
+      $('q-num-input').value = '';
+      $('q-num-input').disabled = false;
+      $('q-input-unit').textContent = q.unit || '';
+    } else {
+      $('q-numeric-area').style.display = 'none';
+      const mcq = $('q-mcq-area');
+      mcq.style.display = 'grid';
+      mcq.innerHTML = q.options.map((o) =>
+        `<button class="opt-btn" data-val="${esc(o.value)}">${o.label}</button>`
+      ).join('');
+      mcq.querySelectorAll('button').forEach((b) => {
+        b.addEventListener('click', () => {
+          if (qState.answered) return;
+          qState.selectedOpt = b.dataset.val;
+          mcq.querySelectorAll('button').forEach((x) => x.classList.toggle('selected', x === b));
+        });
+      });
+    }
+  }
+
+  function checkAnswer() {
+    const q = qState.current;
+    if (!q || qState.answered) return;
+    let isCorrect = false;
+    if (q.type === 'numeric') {
+      const raw = $('q-num-input').value.trim().replace(',', '.').replace('%', '').replace('°', '');
+      if (raw === '' || Number.isNaN(Number(raw))) {
+        const fb = $('q-feedback-box');
+        fb.style.display = 'block';
+        fb.className = 'callout c-warn';
+        fb.textContent = 'הזינו ערך מספרי תקין לפני הבדיקה.';
+        return;
+      }
+      const userVal = Number(raw);
+      isCorrect = Math.abs(userVal - q.answer) <= (q.tol ?? 0.05);
+      $('q-num-input').disabled = true;
+    } else {
+      if (qState.selectedOpt === null) {
+        const fb = $('q-feedback-box');
+        fb.style.display = 'block';
+        fb.className = 'callout c-warn';
+        fb.textContent = 'בחרו אחת מהאפשרויות לפני הבדיקה.';
+        return;
+      }
+      isCorrect = qState.selectedOpt === String(q.answer);
+      $('q-mcq-area').querySelectorAll('button').forEach((b) => {
+        b.disabled = true;
+        if (b.dataset.val === String(q.answer)) b.classList.add('correct');
+        else if (b.dataset.val === qState.selectedOpt && !isCorrect) b.classList.add('wrong');
+      });
+    }
+
+    qState.answered = true;
+    qState.solved++;
+    $('btn-check').disabled = true;
+    const fb = $('q-feedback-box');
+    fb.style.display = 'block';
+    if (isCorrect) {
+      const pts = qState.level === 'basic' ? 10 : qState.level === 'advanced' ? 15 : 25;
+      qState.score += pts;
+      qState.streak++;
+      qState.correct++;
+      fb.className = 'callout c-success';
+      fb.innerHTML = `<strong>מעולה! תשובה נכונה!</strong> (+${ltr(pts)} נקודות)`;
+    } else {
+      qState.streak = 0;
+      fb.className = 'callout c-danger';
+      fb.innerHTML = q.type === 'numeric'
+        ? `<strong>לא מדויק.</strong> התשובה הנכונה היא ${ltr(fmt(q.answer, 2) + (q.unit ? ' ' + q.unit : ''))}. לחצו על "פתרון מלא" כדי לראות את הדרך.`
+        : `<strong>לא מדויק.</strong> האפשרות הנכונה סומנה בירוק. לחצו על "פתרון מלא" להסבר.`;
+    }
+    updateScoreStrip();
+  }
+
+  function showSolution() {
+    const q = qState.current;
+    if (!q) return;
+    const box = $('q-solution-box');
+    box.style.display = 'block';
+    box.innerHTML = `<strong>פתרון מלא שלב-אחר-שלב:</strong><ol>${q.steps.map((s) => `<li>${s}</li>`).join('')}</ol>`;
+  }
+
+  function updateScoreStrip() {
+    $('stat-score').textContent = String(qState.score);
+    $('stat-streak').textContent = String(qState.streak);
+    $('stat-solved').textContent = `${qState.correct}/${qState.solved}`;
+  }
+
+  /* ---------- Tabs ---------- */
+  function initTabs() {
+    const btns = document.querySelectorAll('.tab-btn');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        btns.forEach((b) => {
+          const act = b === btn;
+          b.classList.toggle('active', act);
+          b.setAttribute('aria-selected', String(act));
+        });
+        document.querySelectorAll('.mode-panel').forEach((p) => p.classList.remove('active'));
+        $('panel-' + target).classList.add('active');
+      });
+    });
+  }
+
+  /* ---------- Boot ---------- */
+  initTabs();
+  initLabControls();
+  renderLab();
+  initGuide();
+  initPractice();
+})();
+</script>
+</body>
+</html>

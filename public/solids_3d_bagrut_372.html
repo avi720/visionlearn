@@ -1,0 +1,3228 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>גופים במרחב 3D – תיבה, קובייה, גליל, מנסרה ופירמידה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="/vl-embed.js"></script>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #fffdf9;
+      --tint: #ede8dc;
+      --ink: #1d2428;
+      --ink-soft: #3c464d;
+      --muted: #5a656d;
+      --border: #ded8cc;
+      --border-strong: #c7bfb0;
+      --primary: #175676;
+      --primary-hover: #11435d;
+      --primary-soft: #e8f1f5;
+      --accent: #b84d24;
+      --accent-soft: #f9ebe5;
+      --success: #236647;
+      --success-soft: #e6f2ec;
+      --danger: #a33628;
+      --danger-soft: #f9e9e7;
+      --warn: #a16207;
+      --warn-soft: #fbf3e1;
+      --water: #0e7490;
+      --water-soft: #e0f4f9;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(29, 36, 40, 0.05), 0 6px 18px rgba(29, 36, 40, 0.04);
+    }
+
+    html.large-text { font-size: 18px; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Heebo", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: "Rubik", "Heebo", system-ui, sans-serif;
+      margin: 0;
+    }
+
+    button, input, select { font-family: inherit; }
+
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: "Rubik", "Heebo", sans-serif;
+    }
+
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px 36px;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 243, 236, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      margin: 0 -16px 16px;
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .standalone-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #0e3d56);
+      color: #fffdf9;
+      display: grid;
+      place-items: center;
+      font-family: "Rubik", sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 1.15rem; font-weight: 800; line-height: 1.2; color: var(--ink); }
+    .brand-sub { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+
+    /* Embedded VisionLearn mode */
+    html.vl-embedded .standalone-brand { display: none !important; }
+    html.vl-embedded .app-header {
+      position: static;
+      background: transparent;
+      border-bottom: none;
+      backdrop-filter: none;
+      padding: 4px 0 12px;
+      margin: 0;
+    }
+    html.vl-embedded .header-inner { justify-content: center; }
+    html.vl-embedded .app-shell { padding: 4px 6px 20px; }
+
+    /* Top 3 Mode Tabs */
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 14px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      min-height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .mode-tab:hover { color: var(--ink); background: rgba(255, 253, 249, 0.7); }
+    .mode-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .mode-panel { display: none; }
+    .mode-panel.active { display: block; animation: fadeUp 0.18s ease; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Solid & Scenario Selector Pills */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .solid-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      min-height: 40px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .solid-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .solid-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fffdf9;
+      box-shadow: 0 3px 10px rgba(23, 86, 118, 0.22);
+    }
+
+    .solid-pill.compare-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 3px 10px rgba(184, 77, 36, 0.24);
+    }
+
+    .pill-sep {
+      width: 1px;
+      height: 26px;
+      background: var(--border-strong);
+      margin: 0 2px;
+    }
+
+    /* Main 2-column responsive layout */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .lab-grid { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; align-items: stretch; }
+      .mode-tabs { justify-content: center; }
+      .mode-tab { flex: 1; text-align: center; padding: 8px 8px; font-size: 0.83rem; }
+      .pill-sep { display: none; }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .card + .card { margin-top: 12px; }
+    .stage-card { padding: 14px; }
+
+    .card-title {
+      font-family: "Rubik", "Heebo", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge.accent { background: var(--accent-soft); color: var(--accent); }
+    .badge.success { background: var(--success-soft); color: var(--success); }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); }
+    .badge.water { background: var(--water-soft); color: var(--water); }
+
+    /* 3D Canvas Stage */
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 300px;
+      max-height: 500px;
+      background: radial-gradient(circle at 50% 26%, #ffffff 0%, #f2ede2 100%);
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .canvas-wrap:active { cursor: grabbing; }
+
+    .canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .canvas-chip {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(29, 36, 40, 0.06);
+    }
+
+    .canvas-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(29, 36, 40, 0.72);
+      color: #fffdf9;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .cam-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .cam-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .btn-sm {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 6px 11px;
+      min-height: 40px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .btn-sm:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .btn-sm.active { background: var(--ink); border-color: var(--ink); color: #fffdf9; }
+
+    /* Overlay Toggles */
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .toggle-grid { grid-template-columns: 1fr; }
+    }
+
+    .toggle-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-soft);
+      border-radius: 10px;
+      padding: 8px 10px;
+      min-height: 42px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.14s ease;
+    }
+
+    .toggle-btn:hover { border-color: var(--primary); }
+    .toggle-btn.on {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .toggle-dot {
+      width: 30px;
+      height: 18px;
+      border-radius: 999px;
+      background: #cbc4b6;
+      position: relative;
+      transition: background 0.16s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-dot::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fffdf9;
+      transition: transform 0.16s ease;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .toggle-btn.on .toggle-dot { background: var(--primary); }
+    .toggle-btn.on .toggle-dot::after { transform: translateX(-12px); }
+
+    /* Sliders */
+    .slider-block { margin-bottom: 12px; }
+    .slider-block:last-child { margin-bottom: 0; }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--ink-soft);
+    }
+
+    .slider-val {
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 9px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .slider-val.water { color: var(--water); background: var(--water-soft); }
+    .slider-val.accent { color: var(--accent); background: var(--accent-soft); }
+
+    input[type="range"] {
+      width: 100%;
+      height: 36px;
+      margin: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    input[type="range"].water-slider { accent-color: var(--water); }
+    input[type="range"].accent-slider { accent-color: var(--accent); }
+
+    /* Sub-mode toggle inside control card */
+    .seg-bar {
+      display: flex;
+      gap: 5px;
+      background: var(--tint);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-weight: 700;
+      font-size: 0.81rem;
+      padding: 6px 8px;
+      min-height: 40px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .metric-box {
+      background: #f8f5ee;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+    }
+
+    .metric-box.accent-box {
+      background: var(--accent-soft);
+      border-color: #e6c6b9;
+    }
+
+    .metric-box.water-box {
+      background: var(--water-soft);
+      border-color: #b4dfec;
+    }
+
+    .metric-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .metric-value {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .metric-formula {
+      font-size: 0.74rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .metric-box.accent-box .metric-formula { color: var(--accent); }
+    .metric-box.water-box .metric-formula { color: var(--water); }
+
+    /* Unit conversion strip */
+    .unit-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--warn-soft);
+      border: 1px solid #e7d19d;
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.83rem;
+      color: #5c3a04;
+      margin-top: 10px;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      border: 1px solid var(--border);
+      background: #f8f5ee;
+      margin-top: 10px;
+    }
+
+    .callout.info { background: var(--primary-soft); border-color: #bdd6e2; color: #0e3d56; }
+    .callout.success { background: var(--success-soft); border-color: #b8dac9; color: #164430; }
+    .callout.danger { background: var(--danger-soft); border-color: #e6bdb7; color: #712117; }
+    .callout.warn { background: var(--warn-soft); border-color: #e7d19d; color: #674106; }
+
+    /* Compare progress bar */
+    .cap-bar-wrap {
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      height: 18px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .cap-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0e7490, #22a6c7);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .cap-bar-fill.overflow { background: linear-gradient(90deg, var(--danger), #d95d39); }
+
+    /* Guide Steps */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 11px 13px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: right;
+      width: 100%;
+      color: var(--ink);
+    }
+
+    .step-card:hover { border-color: var(--primary); }
+    .step-card.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 2px 8px rgba(23, 86, 118, 0.12);
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--tint);
+      color: var(--ink-soft);
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .step-card.active .step-num {
+      background: var(--primary);
+      color: #fffdf9;
+    }
+
+    .step-body {
+      margin-top: 6px;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    .step-eq {
+      margin-top: 6px;
+      background: rgba(255, 253, 249, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.88rem;
+    }
+
+    /* Practice */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-pill {
+      background: #f8f5ee;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .stat-num { font-family: "Rubik", sans-serif; font-size: 1.15rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+
+    .q-prompt {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.6;
+      margin: 8px 0 12px;
+    }
+
+    .q-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .q-input {
+      flex: 1;
+      min-width: 150px;
+      min-height: 44px;
+      border: 2px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      direction: ltr;
+      text-align: center;
+      background: #fffdf9;
+      color: var(--ink);
+    }
+
+    .q-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(23, 86, 118, 0.14);
+    }
+
+    .unit-tag {
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-primary, .btn-secondary {
+      border-radius: 10px;
+      min-height: 42px;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .btn-primary {
+      border: none;
+      background: var(--primary);
+      color: #fffdf9;
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-soft);
+    }
+
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+    .sol-steps {
+      margin-top: 10px;
+      border-right: 3px solid var(--primary);
+      padding-right: 12px;
+      font-size: 0.86rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="standalone-brand">
+          <div class="brand-icon">3D</div>
+          <div>
+            <h1 class="brand-title">גופים במרחב 3D – תיבה, קובייה, גליל, מנסרה ופירמידה</h1>
+            <div class="brand-sub">שאלון 372 (התמצאות במרחב) וכיתה ח׳ | מעבדת ראייה מרחבית, נפח, מילוי מים ופיתגורס במרחב</div>
+          </div>
+        </div>
+        <nav class="mode-tabs" role="tablist" aria-label="מצבי עבודה">
+          <button type="button" class="mode-tab active" data-tab="lab" role="tab" aria-selected="true">מעבדה ויזואלית</button>
+          <button type="button" class="mode-tab" data-tab="guide" role="tab" aria-selected="false">מדריך שלב-אחר-שלב</button>
+          <button type="button" class="mode-tab" data-tab="practice" role="tab" aria-selected="false">תרגול ואתגר</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===================== TAB 1: VISUAL LAB ===================== -->
+    <main id="panel-lab" class="mode-panel active">
+      <div class="pill-row" id="solidSelector">
+        <button type="button" class="solid-pill active" data-solid="cube">קובייה</button>
+        <button type="button" class="solid-pill" data-solid="box">תיבה</button>
+        <button type="button" class="solid-pill" data-solid="cylinder">גליל</button>
+        <button type="button" class="solid-pill" data-solid="prism">מנסרה משולשת ישרה</button>
+        <button type="button" class="solid-pill" data-solid="pyramid">פירמידה מרובעת ישרה</button>
+        <span class="pill-sep" aria-hidden="true"></span>
+        <button type="button" class="solid-pill compare-btn" id="compareToggleBtn">השוואת שני גופים</button>
+      </div>
+
+      <div class="lab-grid">
+        <!-- 3D Viewport -->
+        <section class="card stage-card">
+          <div class="canvas-wrap" id="labCanvasWrap">
+            <canvas id="labCanvas"></canvas>
+            <div class="canvas-chip" id="labCanvasBadge">קובייה</div>
+            <div class="canvas-hint">גררו לסיבוב 360° • גלילה לזום</div>
+          </div>
+
+          <div class="cam-bar">
+            <div class="cam-group" aria-label="זוויות צפייה">
+              <button type="button" class="btn-sm active" data-cam-target="lab" data-preset="iso">איזומטרי</button>
+              <button type="button" class="btn-sm" data-cam-target="lab" data-preset="top">מבט על</button>
+              <button type="button" class="btn-sm" data-cam-target="lab" data-preset="front">חזית</button>
+              <button type="button" class="btn-sm" data-cam-target="lab" data-preset="side">צד</button>
+            </div>
+            <div class="cam-group" aria-label="זום">
+              <button type="button" class="btn-sm" data-zoom-target="lab" data-zoom="1.15" title="התקרב">+</button>
+              <button type="button" class="btn-sm" data-zoom-target="lab" data-zoom="0.87" title="התרחק">−</button>
+              <button type="button" class="btn-sm" data-zoom-target="lab" data-zoom="reset">איפוס</button>
+            </div>
+          </div>
+
+          <div class="toggle-grid">
+            <button type="button" class="toggle-btn" id="toggleXray">
+              <span>שקיפות (רנטגן)</span>
+              <span class="toggle-dot"></span>
+            </button>
+            <button type="button" class="toggle-btn on" id="toggleTri">
+              <span>משולש אלכסון / גובה פנימי</span>
+              <span class="toggle-dot"></span>
+            </button>
+            <button type="button" class="toggle-btn on" id="toggleLabels">
+              <span>מידות ונוסחאות</span>
+              <span class="toggle-dot"></span>
+            </button>
+          </div>
+
+          <div class="legend-row" id="labLegend">
+            <span class="legend-item"><span class="swatch" style="background:#236647"></span>בסיסים</span>
+            <span class="legend-item"><span class="swatch" style="background:#175676"></span>מעטפת</span>
+            <span class="legend-item"><span class="swatch" style="background:#b84d24"></span>אלכסון / משולש פנימי</span>
+            <span class="legend-item"><span class="swatch" style="background:#0e7490"></span>מפלס מים</span>
+          </div>
+        </section>
+
+        <!-- Controls & Live Readouts -->
+        <aside>
+          <!-- Normal Single-Solid Controls -->
+          <div id="singleControls">
+            <div class="card">
+              <div class="card-title">
+                <span>ממדי הגוף</span>
+                <span class="badge" id="dimSummaryBadge">סנטימטר (ס"מ)</span>
+              </div>
+              <div id="dimSliders"></div>
+
+              <!-- Pyramid orientation toggle (only visible for pyramid) -->
+              <div id="pyramidModeWrap" class="hidden" style="margin-top:10px;">
+                <div class="metric-label" style="margin-bottom:5px;">אופן הצבת הפירמידה בעת מילוי מים:</div>
+                <div class="seg-bar">
+                  <button type="button" class="seg-btn active" data-pyr-orient="upright">עומדת על הבסיס (קטומה)</button>
+                  <button type="button" class="seg-btn" data-pyr-orient="inverted">הפוכה – מהקודקוד</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span>סימולציית מילוי מים</span>
+                <span class="badge water" id="fillBadge">0%</span>
+              </div>
+              <div class="slider-block">
+                <div class="slider-head">
+                  <span id="fillSliderLabel">גובה מפלס המים (<span class="math-ltr">0%–100%</span>)</span>
+                  <span class="slider-val water math-ltr" id="fillHeightVal">0 ס"מ</span>
+                </div>
+                <input type="range" id="fillSlider" class="water-slider" min="0" max="100" step="1" value="0">
+              </div>
+              <div id="fillDetails"></div>
+            </div>
+
+            <div class="card" id="metricsCard">
+              <div class="card-title">
+                <span>תוצאות ונוסחאות חיות</span>
+                <span class="badge accent" id="solidTypeBadge">קובייה</span>
+              </div>
+              <div class="metrics-grid" id="metricsGrid"></div>
+              <div class="unit-strip" id="unitStrip"></div>
+            </div>
+          </div>
+
+          <!-- Compare Two Solids Controls -->
+          <div id="compareControls" class="hidden">
+            <div class="card">
+              <div class="card-title">
+                <span>השוואת שני גופים במרחב</span>
+                <span class="badge accent">3D כפול</span>
+              </div>
+              <div class="seg-bar">
+                <button type="button" class="seg-btn active" data-cmp-mode="pyr3">פירמידה vs מנסרה (<span class="math-ltr">3:1</span>)</button>
+                <button type="button" class="seg-btn" data-cmp-mode="pour">העברת מים: תיבה → גליל</button>
+              </div>
+              <div id="compareControlsBody"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span>המרת יחידות נפח וקיבולת</span>
+                <span class="badge warn">חשוב לבגרות</span>
+              </div>
+              <div class="unit-strip" style="margin-top:0;">
+                <span><span class="math-ltr">1 ליטר = 1,000 סמ"ק = 1 דצמ"ק</span></span>
+                <span><span class="math-ltr">1 מ"ל = 1 סמ"ק</span></span>
+              </div>
+              <div id="compareResultBox"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- ===================== TAB 2: STEP-BY-STEP GUIDE ===================== -->
+    <main id="panel-guide" class="mode-panel">
+      <div class="pill-row" id="scenarioSelector">
+        <button type="button" class="solid-pill active" data-scenario="boxDiag">1. תיבה: אלכסון מרחבי ונפח</button>
+        <button type="button" class="solid-pill" data-scenario="cylCap">2. גליל: שטח פנים וליטרים</button>
+        <button type="button" class="solid-pill" data-scenario="boxToCyl">3. העברת מים: תיבה ← גליל</button>
+        <button type="button" class="solid-pill" data-scenario="pyrSlant">4. פירמידה: גובה פאה ושטח פנים</button>
+      </div>
+
+      <div class="lab-grid">
+        <section class="card stage-card">
+          <div class="canvas-wrap" id="guideCanvasWrap">
+            <canvas id="guideCanvas"></canvas>
+            <div class="canvas-chip" id="guideCanvasBadge">תרחיש 1</div>
+            <div class="canvas-hint">לחצו על שלב להדגשה במרחב</div>
+          </div>
+          <div class="cam-bar">
+            <div class="cam-group">
+              <button type="button" class="btn-sm active" data-cam-target="guide" data-preset="iso">איזומטרי</button>
+              <button type="button" class="btn-sm" data-cam-target="guide" data-preset="top">מבט על</button>
+              <button type="button" class="btn-sm" data-cam-target="guide" data-preset="front">חזית</button>
+              <button type="button" class="btn-sm" data-cam-target="guide" data-preset="side">צד</button>
+            </div>
+            <div class="cam-group">
+              <button type="button" class="btn-sm" id="guidePrevStep">→ שלב קודם</button>
+              <button type="button" class="btn-sm" id="guideNextStep">שלב הבא ←</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="card">
+          <div class="card-title">
+            <span id="guideTitle">אלכסון מרחבי ונפח בתיבה</span>
+            <span class="badge" id="guideStepBadge">שלב 1 מתוך 4</span>
+          </div>
+          <p id="guideProblem" style="margin:0 0 12px; font-size:0.9rem; color:var(--ink-soft);"></p>
+          <div class="step-list" id="guideStepList"></div>
+          <div class="callout info" id="guideTip"></div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- ===================== TAB 3: PRACTICE & CHALLENGE ===================== -->
+    <main id="panel-practice" class="mode-panel">
+      <div class="pill-row" id="diffSelector">
+        <button type="button" class="solid-pill active" data-diff="basic">בסיסי</button>
+        <button type="button" class="solid-pill" data-diff="advanced">מתקדם</button>
+        <button type="button" class="solid-pill" data-diff="challenge">אתגר</button>
+      </div>
+
+      <div class="lab-grid">
+        <section class="card stage-card">
+          <div class="canvas-wrap" id="pracCanvasWrap">
+            <canvas id="pracCanvas"></canvas>
+            <div class="canvas-chip" id="pracCanvasBadge">שאלה אינטראקטיבית</div>
+            <div class="canvas-hint">ניתן לסובב את הגוף כדי לחקור!</div>
+          </div>
+          <div class="cam-bar">
+            <div class="cam-group">
+              <button type="button" class="btn-sm active" data-cam-target="prac" data-preset="iso">איזומטרי</button>
+              <button type="button" class="btn-sm" data-cam-target="prac" data-preset="top">מבט על</button>
+              <button type="button" class="btn-sm" data-cam-target="prac" data-preset="front">חזית</button>
+              <button type="button" class="btn-sm" data-cam-target="prac" data-preset="side">צד</button>
+            </div>
+            <div class="cam-group">
+              <button type="button" class="btn-sm" id="pracXrayBtn">שקיפות (רנטגן)</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="card">
+          <div class="stats-bar">
+            <div class="stat-pill">
+              <div class="stat-num math-ltr" id="statScore">0</div>
+              <div class="stat-lbl">ניקוד</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-num math-ltr" id="statCorrect">0</div>
+              <div class="stat-lbl">תשובות נכונות</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-num math-ltr" id="statStreak">0</div>
+              <div class="stat-lbl">רצף 🔥</div>
+            </div>
+          </div>
+
+          <div class="card-title">
+            <span id="qCategoryBadge" class="badge">בסיסי</span>
+            <span class="unit-tag" id="qToleranceNote"></span>
+          </div>
+
+          <div class="q-prompt" id="qPrompt"></div>
+
+          <div class="q-input-row">
+            <input type="text" id="qInput" class="q-input" inputmode="decimal" placeholder="הקלידו תשובה מספרית..." aria-label="תשובה מספרית">
+            <span class="unit-tag math-ltr" id="qUnit"></span>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="qCheckBtn">בדיקה</button>
+            <button type="button" class="btn-secondary" id="qHintBtn">רמז</button>
+            <button type="button" class="btn-secondary" id="qSolBtn">פתרון מלא</button>
+            <button type="button" class="btn-secondary" id="qNextBtn">שאלה הבאה ←</button>
+          </div>
+
+          <div id="qHintBox" class="callout warn hidden"></div>
+          <div id="qFeedbackBox" class="callout hidden"></div>
+          <div id="qSolutionBox" class="sol-steps hidden"></div>
+
+          <div class="unit-strip">
+            <span>תזכורת: <span class="math-ltr">1 ליטר = 1,000 סמ"ק</span></span>
+            <span><span class="math-ltr">π ≈ 3.14</span></span>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const $ = id => document.getElementById(id);
+    const PI = Math.PI;
+    const TWO_PI = Math.PI * 2;
+
+    /* =========================================================================
+     * 1. PURE 3D VECTOR MATH & FORMATTING HELPERS
+     * ========================================================================= */
+    const vAdd = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+    const vSub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+    const vScale = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+    const vMid = (a, b) => [(a[0] + b[0]) * 0.5, (a[1] + b[1]) * 0.5, (a[2] + b[2]) * 0.5];
+    const vDot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const vCross = (a, b) => [
+      a[1] * b[2] - a[2] * b[1],
+      a[2] * b[0] - a[0] * b[2],
+      a[0] * b[1] - a[1] * b[0]
+    ];
+    const vNorm = a => {
+      const l = Math.hypot(a[0], a[1], a[2]) || 1;
+      return [a[0] / l, a[1] / l, a[2] / l];
+    };
+
+    function fmt(n, digits = 2) {
+      if (!Number.isFinite(n)) return '—';
+      const abs = Math.abs(n);
+      if (Math.abs(n - Math.round(n)) < 1e-6) return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      const p = Math.pow(10, digits);
+      const rounded = Math.round(n * p) / p;
+      const parts = String(rounded).split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return abs < 1e-9 ? '0' : parts.join('.');
+    }
+
+    const fmtPlain = (n, digits = 2) => {
+      const p = Math.pow(10, digits);
+      const r = Math.round(n * p) / p;
+      return Math.abs(r - Math.round(r)) < 1e-6 ? String(Math.round(r)) : String(r);
+    };
+
+    const mSpan = text => `<span class="math-ltr">${text}</span>`;
+
+    function hexRgb(hex) {
+      const h = hex.replace('#', '');
+      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    }
+
+    function shade(hex, f, a = 1) {
+      const [r, g, b] = hexRgb(hex);
+      const clamp = v => Math.max(0, Math.min(255, Math.round(v * f)));
+      return a >= 0.999
+        ? `rgb(${clamp(r)},${clamp(g)},${clamp(b)})`
+        : `rgba(${clamp(r)},${clamp(g)},${clamp(b)},${a.toFixed(3)})`;
+    }
+
+    /* =========================================================================
+     * 2. EXACT GEOMETRY METRICS FOR ALL 5 SOLIDS
+     * ========================================================================= */
+    function computeMetrics(solid, p) {
+      if (solid === 'cube') {
+        const a = p.a;
+        const dFace = a * Math.SQRT2;
+        const dSpace = a * Math.sqrt(3);
+        const sBase = a * a;
+        const sLat = 4 * a * a;
+        const sTotal = 6 * a * a;
+        const vol = a * a * a;
+        return { solid, a, dFace, dSpace, h: a, sBase, sLat, sTotal, vol, liters: vol / 1000 };
+      }
+      if (solid === 'box') {
+        const { a, b, c } = p;
+        const dBase = Math.hypot(a, b);
+        const dSpace = Math.hypot(a, b, c);
+        const sBase = a * b;
+        const sLat = 2 * (a + b) * c;
+        const sTotal = 2 * (a * b + a * c + b * c);
+        const vol = a * b * c;
+        return { solid, a, b, c, h: c, dBase, dSpace, sBase, sLat, sTotal, vol, liters: vol / 1000 };
+      }
+      if (solid === 'cylinder') {
+        const { r, h } = p;
+        const circ = TWO_PI * r;
+        const sBase = PI * r * r;
+        const sLat = circ * h;
+        const sTotal = 2 * sBase + sLat;
+        const vol = sBase * h;
+        return { solid, r, h, circ, sBase, sLat, sTotal, vol, liters: vol / 1000 };
+      }
+      if (solid === 'prism') {
+        const { a, b, h } = p;
+        const c = Math.hypot(a, b);
+        const sBase = (a * b) / 2;
+        const perim = a + b + c;
+        const sLat = perim * h;
+        const sTotal = 2 * sBase + sLat;
+        const vol = sBase * h;
+        return { solid, a, b, c, h, perim, sBase, sLat, sTotal, vol, liters: vol / 1000 };
+      }
+      // right square pyramid
+      const { a, h } = p;
+      const halfA = a / 2;
+      const hSide = Math.hypot(halfA, h);
+      const latEdge = Math.hypot(halfA * Math.SQRT2, h);
+      const dBase = a * Math.SQRT2;
+      const sBase = a * a;
+      const sTri = (a * hSide) / 2;
+      const sLat = 4 * sTri;
+      const sTotal = sBase + sLat;
+      const vol = (sBase * h) / 3;
+      return { solid, a, h, halfA, hSide, latEdge, dBase, sBase, sTri, sLat, sTotal, vol, liters: vol / 1000 };
+    }
+
+    function computeLiquidMetrics(solid, p, m, frac, pyrOrient = 'upright') {
+      const u = Math.max(0, Math.min(1, frac));
+      const hFill = m.h * u;
+      if (solid === 'pyramid') {
+        if (pyrOrient === 'inverted') {
+          const volFrac = u * u * u;
+          return { u, hFill, volFrac, volFill: m.vol * volFrac, liters: (m.vol * volFrac) / 1000, aTop: m.a * u };
+        }
+        // Standing upright on square base -> water fills bottom frustum!
+        // Empty upper similar pyramid has linear scale (1 - u) and volume (1 - u)^3
+        const volFrac = 1 - Math.pow(1 - u, 3);
+        const aTop = m.a * (1 - u);
+        // Equivalent exact frustum formula: (hFill/3) * (a^2 + a*aTop + aTop^2)
+        const volFill = (hFill / 3) * (m.a * m.a + m.a * aTop + aTop * aTop);
+        return { u, hFill, volFrac, volFill, liters: volFill / 1000, aTop };
+      }
+      const volFill = m.vol * u;
+      return { u, hFill, volFrac: u, volFill, liters: volFill / 1000 };
+    }
+
+    /* =========================================================================
+     * 3. ZERO-DEPENDENCY 3D CANVAS ENGINE (PAINTER'S + HIDDEN EDGES + WATER)
+     * ========================================================================= */
+    const CAM_PRESETS = {
+      iso:   { yaw: -0.62, pitch: 0.42, zoom: 1.0 },
+      top:   { yaw:  0.0,  pitch: 1.32, zoom: 1.05 },
+      front: { yaw:  0.0,  pitch: 0.05, zoom: 1.02 },
+      side:  { yaw: -1.57, pitch: 0.08, zoom: 1.02 }
+    };
+
+    const COL = {
+      base:  '#236647',
+      lat1:  '#175676',
+      lat2:  '#266f94',
+      lat3:  '#3a7f9c',
+      tri:   '#b84d24',
+      tri2:  '#c86b17',
+      water: '#0e7490',
+      waterTop: '#3fb5d3',
+      ink:   '#1d2428'
+    };
+
+    function rotPoint(p, center, cosY, sinY, cosP, sinP) {
+      const dx = p[0] - center[0];
+      const dy = p[1] - center[1];
+      const dz = p[2] - center[2];
+      const x1 = dx * cosY - dz * sinY;
+      const z1 = dx * sinY + dz * cosY;
+      const y2 = dy * cosP - z1 * sinP;
+      const z2 = dy * sinP + z1 * cosP;
+      return [x1, y2, z2];
+    }
+
+    function rotVec(v, cosY, sinY, cosP, sinP) {
+      const x1 = v[0] * cosY - v[2] * sinY;
+      const z1 = v[0] * sinY + v[2] * cosY;
+      const y2 = v[1] * cosP - z1 * sinP;
+      const z2 = v[1] * sinP + z1 * cosP;
+      return [x1, y2, z2];
+    }
+
+    function createScene() {
+      return {
+        faces: [],    // { pts, color, alpha, stroke?, lw?, group?, isSmooth?, isWater?, waterTop?, noOutline?, doubleSided?, normal? }
+        edges: [],    // { p0, p1, color, lw, dashed?, f0?, f1?, forceFront?, onTop? }
+        overlays: [], // { pts, fill?, stroke, lw, dashed?, onTop? } (3D glowing triangles)
+        markers: [],  // { pts, color, lw, onTop? } (right-angle markers, water ripples)
+        labels: [],   // { p, text, color, bg? }
+        points: [],   // { p, color, r, text? }
+        groundY: 0,
+        groundR: 6,
+        allPts: []
+      };
+    }
+
+    function rightAngleMarker(corner, dirA, dirB, size, color = '#b84d24', lw = 2.2) {
+      const uA = vNorm(dirA);
+      const uB = vNorm(dirB);
+      const p1 = vAdd(corner, vScale(uA, size));
+      const p2 = vAdd(p1, vScale(uB, size));
+      const p3 = vAdd(corner, vScale(uB, size));
+      return { pts: [p1, p2, p3], color, lw, onTop: true };
+    }
+
+    function pushPolySolidFaces(scene, faceDefs, ox, oz, baseAlpha, strokeCol, isWater = false) {
+      const startIdx = scene.faces.length;
+      const shift = pt => [pt[0] + ox, pt[1], pt[2] + oz];
+      faceDefs.forEach(fd => {
+        const pts = fd.pts.map(shift);
+        scene.faces.push({
+          pts,
+          color: fd.color,
+          alpha: fd.alpha !== undefined ? fd.alpha : baseAlpha,
+          stroke: strokeCol,
+          lw: fd.lw || 0.7,
+          isWater,
+          waterTop: Boolean(fd.waterTop),
+          doubleSided: Boolean(fd.doubleSided)
+        });
+      });
+      return startIdx;
+    }
+
+    function addSolidToScene(scene, spec) {
+      const {
+        solid, params, ox = 0, oz = 0,
+        xray = false, showTri = true, showLabels = true,
+        fillFrac = 0, pyrOrient = 'upright',
+        labelOverrides = null, highlight = null, waterOnly = false
+      } = spec;
+
+      const m = computeMetrics(solid, params);
+      const shift = p => [p[0] + ox, p[1], p[2] + oz];
+      const hasWater = fillFrac > 0.005;
+      const alphaOf = (role) => {
+        if (xray) {
+          if (highlight === role) return 0.42;
+          return 0.16;
+        }
+        if (hasWater) return role === 'base' ? 0.18 : 0.15;
+        if (highlight) {
+          if (highlight === role) return 0.90;
+          if (highlight === 'bases' && role === 'base') return 0.90;
+          if (highlight === 'lateral' && role === 'lateral') return 0.88;
+          return 0.20;
+        }
+        if (showTri) return 0.40;
+        return 0.93;
+      };
+      const edgeInk = xray ? 'rgba(29,36,40,0.72)' : '#1d2428';
+
+      // ---------- CUBE / BOX ----------
+      if (solid === 'cube' || solid === 'box') {
+        const a = solid === 'cube' ? params.a : params.a;
+        const b = solid === 'cube' ? params.a : params.b;
+        const c = solid === 'cube' ? params.a : params.c;
+        const ha = a / 2, hb = b / 2;
+
+        const A = [-ha, 0,  hb], B = [ha, 0,  hb], C = [ha, 0, -hb], D = [-ha, 0, -hb];
+        const A1 = [-ha, c, hb], B1 = [ha, c, hb], C1 = [ha, c, -hb], D1 = [-ha, c, -hb];
+        [A, B, C, D, A1, B1, C1, D1].forEach(pt => scene.allPts.push(shift(pt)));
+
+        if (!waterOnly) {
+          // 0:bottom, 1:top, 2:front, 3:right, 4:back, 5:left (all outward CCW normals)
+          const f0 = pushPolySolidFaces(scene, [
+            { pts: [A, D, C, B],    color: COL.base, alpha: alphaOf('base') },
+            { pts: [A1, B1, C1, D1], color: COL.base, alpha: alphaOf('base') },
+            { pts: [A, B, B1, A1],   color: COL.lat1, alpha: alphaOf('lateral') },
+            { pts: [B, C, C1, B1],   color: COL.lat2, alpha: alphaOf('lateral') },
+            { pts: [C, D, D1, C1],   color: COL.lat1, alpha: alphaOf('lateral') },
+            { pts: [D, A, A1, D1],   color: COL.lat2, alpha: alphaOf('lateral') }
+          ], ox, oz, 0.5, null, false);
+
+          const eList = [
+            [A, B, f0+0, f0+2], [B, C, f0+0, f0+3], [C, D, f0+0, f0+4], [D, A, f0+0, f0+5],
+            [A1, B1, f0+1, f0+2], [B1, C1, f0+1, f0+3], [C1, D1, f0+1, f0+4], [D1, A1, f0+1, f0+5],
+            [A, A1, f0+2, f0+5], [B, B1, f0+2, f0+3], [C, C1, f0+3, f0+4], [D, D1, f0+4, f0+5]
+          ];
+          eList.forEach(([p0, p1, fi0, fi1]) => {
+            scene.edges.push({ p0: shift(p0), p1: shift(p1), color: edgeInk, lw: 1.85, f0: fi0, f1: fi1, xray });
+          });
+        }
+
+        // Liquid inside box/cube
+        if (hasWater) {
+          const fy = c * Math.min(1, fillFrac);
+          const Aw = [-ha + 0.04, 0.02, hb - 0.04], Bw = [ha - 0.04, 0.02, hb - 0.04];
+          const Cw = [ha - 0.04, 0.02, -hb + 0.04], Dw = [-ha + 0.04, 0.02, -hb + 0.04];
+          const At = [-ha + 0.04, fy, hb - 0.04], Bt = [ha - 0.04, fy, hb - 0.04];
+          const Ct = [ha - 0.04, fy, -hb + 0.04], Dt = [-ha + 0.04, fy, -hb + 0.04];
+          pushPolySolidFaces(scene, [
+            { pts: [Aw, Dw, Cw, Bw], color: '#0c5c73', alpha: 0.72 },
+            { pts: [Aw, Bw, Bt, At], color: COL.water, alpha: 0.66 },
+            { pts: [Bw, Cw, Ct, Bt], color: '#0a637c', alpha: 0.68 },
+            { pts: [Cw, Dw, Dt, Ct], color: '#0c5c73', alpha: 0.64 },
+            { pts: [Dw, Aw, At, Dt], color: '#0a637c', alpha: 0.66 },
+            { pts: [At, Bt, Ct, Dt], color: COL.waterTop, alpha: 0.80, waterTop: true }
+          ], ox, oz, 0.7, 'rgba(7,74,94,0.35)', true);
+          scene.markers.push({ pts: [shift(At), shift(Bt), shift(Ct), shift(Dt), shift(At)], color: 'rgba(255,255,255,0.75)', lw: 1.4 });
+        }
+
+        // Internal triangles (base diagonal + space diagonal!)
+        const showBaseTri = showTri && (!highlight || highlight === 'baseTri' || highlight === 'spaceTri' || highlight === 'all');
+        const showSpaceTri = showTri && (!highlight || highlight === 'spaceTri' || highlight === 'all');
+        if (highlight === 'baseTri') {
+          scene.overlays.push({ pts: [shift(A), shift(B), shift(C)], fill: 'rgba(200,107,23,0.28)', stroke: COL.tri2, lw: 2.5, onTop: true });
+          scene.markers.push(rightAngleMarker(shift(B), [-1, 0, 0], [0, 0, -1], Math.min(a, b) * 0.16, COL.tri2));
+        } else if (showBaseTri || showSpaceTri) {
+          if (showBaseTri) {
+            scene.overlays.push({ pts: [shift(A), shift(B), shift(C)], fill: 'rgba(200,107,23,0.16)', stroke: COL.tri2, lw: 1.8, dashed: true, onTop: true });
+            scene.markers.push(rightAngleMarker(shift(B), [-1, 0, 0], [0, 0, -1], Math.min(a, b) * 0.15, COL.tri2, 2));
+          }
+          if (showSpaceTri) {
+            scene.overlays.push({ pts: [shift(A), shift(C), shift(C1)], fill: 'rgba(184,77,36,0.26)', stroke: COL.tri, lw: 2.8, onTop: true });
+            scene.edges.push({ p0: shift(A), p1: shift(C1), color: COL.tri, lw: 3.2, forceFront: true, onTop: true });
+            scene.markers.push(rightAngleMarker(shift(C), vSub(A, C), [0, 1, 0], Math.min(a, b, c) * 0.16, COL.tri, 2.4));
+            scene.points.push({ p: shift(A), color: COL.tri, r: 4 }, { p: shift(C1), color: COL.tri, r: 4 });
+          }
+        }
+
+        if (showLabels) {
+          const lb = labelOverrides || (solid === 'cube'
+            ? { a: `a=${fmt(a)}`, b: null, c: `a=${fmt(a)}`, dBase: showTri ? `d=${fmt(m.dFace)}` : null, dSpace: showTri ? `D=${fmt(m.dSpace)}` : null }
+            : { a: `a=${fmt(a)}`, b: `b=${fmt(b)}`, c: `c=${fmt(c)}`, dBase: showTri ? `d=${fmt(m.dBase)}` : null, dSpace: showTri ? `D=${fmt(m.dSpace)}` : null });
+          if (lb.a) scene.labels.push({ p: shift([0, -0.15, hb + 0.55]), text: lb.a, color: COL.lat1 });
+          if (lb.b) scene.labels.push({ p: shift([ha + 0.55, -0.15, 0]), text: lb.b, color: COL.lat2 });
+          if (lb.c) scene.labels.push({ p: shift([-ha - 0.55, c / 2, hb]), text: lb.c, color: COL.base });
+          if (lb.dBase && (showBaseTri || highlight === 'baseTri')) scene.labels.push({ p: shift([0.2, 0.25, -0.15]), text: lb.dBase, color: COL.tri2 });
+          if (lb.dSpace && showSpaceTri) scene.labels.push({ p: shift([0.2, c * 0.58, 0.1]), text: lb.dSpace, color: COL.tri });
+        }
+        return m;
+      }
+
+      // ---------- RIGHT CYLINDER (32-SEGMENT SMOOTH MESH) ----------
+      if (solid === 'cylinder') {
+        const { r, h } = params;
+        const N = 32;
+        const botRing = [], topRing = [];
+        for (let i = 0; i < N; i++) {
+          const ang = (i / N) * TWO_PI;
+          const x = r * Math.cos(ang);
+          const z = r * Math.sin(ang);
+          botRing.push([x, 0, z]);
+          topRing.push([x, h, z]);
+          scene.allPts.push(shift([x, 0, z]), shift([x, h, z]));
+        }
+
+        if (!waterOnly) {
+          // Bottom & top discs
+          scene.faces.push({
+            pts: botRing.slice().reverse().map(shift),
+            color: COL.base, alpha: alphaOf('base'), stroke: null
+          });
+          scene.faces.push({
+            pts: topRing.map(shift),
+            color: COL.base, alpha: alphaOf('base'), stroke: null
+          });
+          // Side quads (outward CCW: angle increases from +X toward +Z, Wait: cross((cos(a2)-cos(a1),0,sin(a2)-sin(a1)), (0,1,0)):
+          // tangent T = (-sin a, 0, cos a), up U = (0,1,0) -> T x U = (-cos a, 0, -sin a) INWARD! So reverse order!)
+          for (let i = 0; i < N; i++) {
+            const j = (i + 1) % N;
+            scene.faces.push({
+              pts: [botRing[j], botRing[i], topRing[i], topRing[j]].map(shift),
+              color: COL.lat1,
+              alpha: alphaOf('lateral'),
+              stroke: null,
+              isSmooth: true,
+              cylSeg: true,
+              cylAng: ((i + 0.5) / N) * TWO_PI
+            });
+          }
+          // Crisp ring edges (drawn dynamically solid/dashed by angle in renderer via ringSpec!)
+          scene.cylShells = scene.cylShells || [];
+          scene.cylShells.push({ ox, oz, r, h, N, xray, color: edgeInk, lw: 1.9 });
+        }
+
+        if (hasWater) {
+          const fy = h * Math.min(1, fillFrac);
+          const rw = Math.max(0.1, r - 0.05);
+          const wb = [], wt = [];
+          for (let i = 0; i < N; i++) {
+            const ang = (i / N) * TWO_PI;
+            wb.push([rw * Math.cos(ang), 0.02, rw * Math.sin(ang)]);
+            wt.push([rw * Math.cos(ang), fy, rw * Math.sin(ang)]);
+          }
+          scene.faces.push({ pts: wb.slice().reverse().map(shift), color: '#0c5c73', alpha: 0.7, stroke: null, isWater: true });
+          for (let i = 0; i < N; i++) {
+            const j = (i + 1) % N;
+            scene.faces.push({
+              pts: [wb[j], wb[i], wt[i], wt[j]].map(shift),
+              color: COL.water, alpha: 0.66, stroke: null, isWater: true, isSmooth: true
+            });
+          }
+          scene.faces.push({ pts: wt.map(shift), color: COL.waterTop, alpha: 0.84, stroke: 'rgba(255,255,255,0.55)', lw: 1.2, isWater: true, waterTop: true });
+          // Water surface crisp shimmer rim
+          scene.markers.push({ pts: [...wt.map(shift), shift(wt[0])], color: 'rgba(255,255,255,0.8)', lw: 1.5 });
+        }
+
+        // Internal radius + height right triangle
+        if (showTri || highlight === 'radius' || highlight === 'height') {
+          const O = [0, 0, 0], Ot = [0, h, 0], E = [r, 0, 0], Et = [r, h, 0];
+          scene.edges.push(
+            { p0: shift(O), p1: shift(Ot), color: COL.tri, lw: 2.8, dashed: true, forceFront: true, onTop: true },
+            { p0: shift(O), p1: shift(E),  color: COL.tri2, lw: 3, forceFront: true, onTop: true },
+            { p0: shift(Ot), p1: shift(Et), color: COL.tri2, lw: 2.2, forceFront: true, onTop: true }
+          );
+          if (showTri) {
+            scene.overlays.push({ pts: [shift(O), shift(E), shift(Ot)], fill: 'rgba(184,77,36,0.18)', stroke: COL.tri, lw: 1.8, dashed: true, onTop: true });
+          }
+          scene.markers.push(rightAngleMarker(shift(O), [1, 0, 0], [0, 1, 0], Math.min(r, h) * 0.22, COL.tri, 2.2));
+          scene.points.push({ p: shift(O), color: COL.tri, r: 3.5 }, { p: shift(Ot), color: COL.tri, r: 3.5 });
+        }
+
+        if (showLabels) {
+          const lb = labelOverrides || { r: `r=${fmt(r)}`, h: `h=${fmt(h)}` };
+          if (lb.r) scene.labels.push({ p: shift([r * 0.52, 0.25, 0.25]), text: lb.r, color: COL.tri2 });
+          if (lb.h) scene.labels.push({ p: shift([-0.3, h * 0.52, 0]), text: lb.h, color: COL.tri });
+          if (lb.hw && hasWater) scene.labels.push({ p: shift([r + 0.65, h * fillFrac * 0.55, 0]), text: lb.hw, color: COL.water });
+        }
+        return m;
+      }
+
+      // ---------- RIGHT TRIANGULAR PRISM ----------
+      if (solid === 'prism') {
+        const { a, b, h } = params;
+        // Right triangle base with right angle at A
+        const A = [-a / 2, 0,  b / 2], B = [a / 2, 0, b / 2], C = [-a / 2, 0, -b / 2];
+        const A1 = [A[0], h, A[2]], B1 = [B[0], h, B[2]], C1 = [C[0], h, C[2]];
+        [A, B, C, A1, B1, C1].forEach(pt => scene.allPts.push(shift(pt)));
+
+        if (!waterOnly) {
+          const f0 = pushPolySolidFaces(scene, [
+            { pts: [A, C, B],      color: COL.base, alpha: alphaOf('base') },
+            { pts: [A1, B1, C1],   color: COL.base, alpha: alphaOf('base') },
+            { pts: [A, B, B1, A1], color: COL.lat1, alpha: alphaOf('lateral') },
+            { pts: [C, A, A1, C1], color: COL.lat2, alpha: alphaOf('lateral') },
+            { pts: [B, C, C1, B1], color: COL.lat3, alpha: alphaOf('lateral') }
+          ], ox, oz, 0.5, null, false);
+
+          [
+            [A, B, f0+0, f0+2], [A, C, f0+0, f0+3], [B, C, f0+0, f0+4],
+            [A1, B1, f0+1, f0+2], [A1, C1, f0+1, f0+3], [B1, C1, f0+1, f0+4],
+            [A, A1, f0+2, f0+3], [B, B1, f0+2, f0+4], [C, C1, f0+3, f0+4]
+          ].forEach(([p0, p1, fi0, fi1]) => {
+            scene.edges.push({ p0: shift(p0), p1: shift(p1), color: edgeInk, lw: 1.9, f0: fi0, f1: fi1, xray });
+          });
+        }
+
+        const rSz = Math.min(a, b) * 0.18;
+        scene.markers.push(
+          rightAngleMarker(shift(A), [1, 0, 0], [0, 0, -1], rSz, COL.tri, 2.2),
+          rightAngleMarker(shift(A1), [1, 0, 0], [0, 0, -1], rSz, COL.tri, 2.2)
+        );
+
+        if (hasWater) {
+          const fy = h * Math.min(1, fillFrac);
+          const Aw = [A[0]+0.03, 0.02, A[2]-0.03], Bw = [B[0]-0.03, 0.02, B[2]-0.03], Cw = [C[0]+0.03, 0.02, C[2]+0.03];
+          const At = [Aw[0], fy, Aw[2]], Bt = [Bw[0], fy, Bw[2]], Ct = [Cw[0], fy, Cw[2]];
+          pushPolySolidFaces(scene, [
+            { pts: [Aw, Cw, Bw],      color: '#0c5c73', alpha: 0.72 },
+            { pts: [Aw, Bw, Bt, At],  color: COL.water, alpha: 0.66 },
+            { pts: [Cw, Aw, At, Ct],  color: '#0a637c', alpha: 0.68 },
+            { pts: [Bw, Cw, Ct, Bt],  color: '#0d7f9c', alpha: 0.64 },
+            { pts: [At, Bt, Ct],      color: COL.waterTop, alpha: 0.84, waterTop: true }
+          ], ox, oz, 0.7, 'rgba(7,74,94,0.35)', true);
+          scene.markers.push({ pts: [shift(At), shift(Bt), shift(Ct), shift(At)], color: 'rgba(255,255,255,0.78)', lw: 1.4 });
+        }
+
+        if (showTri) {
+          // Highlight hypotenuse + vertical right triangle along base leg a
+          scene.overlays.push({ pts: [shift(A), shift(B), shift(C)], fill: 'rgba(184,77,36,0.18)', stroke: COL.tri, lw: 2.3, onTop: true });
+          scene.edges.push({ p0: shift(B), p1: shift(C), color: COL.tri, lw: 3.1, forceFront: true, onTop: true });
+          scene.edges.push({ p0: shift(A), p1: shift(A1), color: COL.tri2, lw: 3.0, forceFront: true, onTop: true });
+        }
+
+        if (showLabels) {
+          const lb = labelOverrides || { a: `a=${fmt(a)}`, b: `b=${fmt(b)}`, c: `c=${fmt(m.c)}`, h: `H=${fmt(h)}` };
+          if (lb.a) scene.labels.push({ p: shift([0, -0.15, b / 2 + 0.55]), text: lb.a, color: COL.lat1 });
+          if (lb.b) scene.labels.push({ p: shift([-a / 2 - 0.6, -0.15, 0]), text: lb.b, color: COL.lat2 });
+          if (lb.c) scene.labels.push({ p: shift([0.45, h + 0.2, -0.35]), text: lb.c, color: COL.tri });
+          if (lb.h) scene.labels.push({ p: shift([a / 2 + 0.55, h / 2, b / 2 + 0.2]), text: lb.h, color: COL.tri2 });
+        }
+        return m;
+      }
+
+      // ---------- RIGHT SQUARE PYRAMID ----------
+      if (solid === 'pyramid') {
+        const { a, h } = params;
+        const ha = a / 2;
+        const inv = pyrOrient === 'inverted';
+        // Upright: square base at y=0, apex S at y=h
+        // Inverted: apex S at y=0, square base at y=h
+        const yB = inv ? h : 0;
+        const yS = inv ? 0 : h;
+
+        const A = [-ha, yB,  ha], B = [ha, yB,  ha], C = [ha, yB, -ha], D = [-ha, yB, -ha];
+        const S = [0, yS, 0];
+        const O = [0, yB, 0];
+        const M = [0, yB, ha]; // midpoint of front edge AB
+        [A, B, C, D, S].forEach(pt => scene.allPts.push(shift(pt)));
+
+        if (!waterOnly) {
+          // Check outward normals!
+          // Upright: base down [A,D,C,B]; front [A,B,S]: (B-A)x(S-A)=(a,0,0)x(ha,h,-ha)=(0,ah,a^2)->+Y,+Z outward!
+          // Inverted: base up [A,B,C,D]; front [A,S,B]: (S-A)x(B-A)=(ha,-h,-ha)x(a,0,0)=(0,-ah,a^2)->-Y,+Z outward!
+          const faceDefs = inv ? [
+            { pts: [A, B, C, D], color: COL.base, alpha: alphaOf('base') },
+            { pts: [A, S, B],    color: COL.lat1, alpha: alphaOf('lateral') },
+            { pts: [B, S, C],    color: COL.lat2, alpha: alphaOf('lateral') },
+            { pts: [C, S, D],    color: COL.lat1, alpha: alphaOf('lateral') },
+            { pts: [D, S, A],    color: COL.lat2, alpha: alphaOf('lateral') }
+          ] : [
+            { pts: [A, D, C, B], color: COL.base, alpha: alphaOf('base') },
+            { pts: [A, B, S],    color: COL.lat1, alpha: alphaOf('lateral') },
+            { pts: [B, C, S],    color: COL.lat2, alpha: alphaOf('lateral') },
+            { pts: [C, D, S],    color: COL.lat1, alpha: alphaOf('lateral') },
+            { pts: [D, A, S],    color: COL.lat2, alpha: alphaOf('lateral') }
+          ];
+          const f0 = pushPolySolidFaces(scene, faceDefs, ox, oz, 0.5, null, false);
+          [
+            [A, B, f0+0, f0+1], [B, C, f0+0, f0+2], [C, D, f0+0, f0+3], [D, A, f0+0, f0+4],
+            [A, S, f0+4, f0+1], [B, S, f0+1, f0+2], [C, S, f0+2, f0+3], [D, S, f0+3, f0+4]
+          ].forEach(([p0, p1, fi0, fi1]) => {
+            scene.edges.push({ p0: shift(p0), p1: shift(p1), color: edgeInk, lw: 1.9, f0: fi0, f1: fi1, xray });
+          });
+        }
+
+        // Liquid fill inside pyramid (exact frustum when upright, similar apex pyramid when inverted!)
+        if (hasWater) {
+          const u = Math.min(1, fillFrac);
+          if (inv) {
+            const fy = h * u;
+            const hw = ha * u - 0.02;
+            const At = [-hw, fy, hw], Bt = [hw, fy, hw], Ct = [hw, fy, -hw], Dt = [-hw, fy, -hw];
+            const Sw = [0, 0.02, 0];
+            pushPolySolidFaces(scene, [
+              { pts: [At, Sw, Bt], color: COL.water, alpha: 0.68 },
+              { pts: [Bt, Sw, Ct], color: '#0a637c', alpha: 0.70 },
+              { pts: [Ct, Sw, Dt], color: '#0c5c73', alpha: 0.66 },
+              { pts: [Dt, Sw, At], color: '#0a637c', alpha: 0.68 },
+              { pts: [At, Bt, Ct, Dt], color: COL.waterTop, alpha: 0.85, waterTop: true }
+            ], ox, oz, 0.7, 'rgba(7,74,94,0.35)', true);
+            scene.markers.push({ pts: [shift(At), shift(Bt), shift(Ct), shift(Dt), shift(At)], color: 'rgba(255,255,255,0.8)', lw: 1.4 });
+          } else {
+            const fy = h * u;
+            const hw = ha * (1 - u);
+            const pad = 0.025;
+            const hb = Math.max(0.05, ha - pad);
+            const ht = Math.max(0.01, hw * (hb / ha));
+            const Ab = [-hb, 0.02, hb], Bb = [hb, 0.02, hb], Cb = [hb, 0.02, -hb], Db = [-hb, 0.02, -hb];
+            const At = [-ht, fy, ht], Bt = [ht, fy, ht], Ct = [ht, fy, -ht], Dt = [-ht, fy, -ht];
+            pushPolySolidFaces(scene, [
+              { pts: [Ab, Db, Cb, Bb], color: '#0c5c73', alpha: 0.72 },
+              { pts: [Ab, Bb, Bt, At], color: COL.water, alpha: 0.66 },
+              { pts: [Bb, Cb, Ct, Bt], color: '#0a637c', alpha: 0.68 },
+              { pts: [Cb, Db, Dt, Ct], color: '#0c5c73', alpha: 0.64 },
+              { pts: [Db, Ab, At, Dt], color: '#0a637c', alpha: 0.66 },
+              { pts: [At, Bt, Ct, Dt], color: COL.waterTop, alpha: 0.85, waterTop: true }
+            ], ox, oz, 0.7, 'rgba(7,74,94,0.35)', true);
+            scene.markers.push({ pts: [shift(At), shift(Bt), shift(Ct), shift(Dt), shift(At)], color: 'rgba(255,255,255,0.8)', lw: 1.4 });
+          }
+        }
+
+        // Glowing internal right triangle (O, M, S) -> legs (a/2, h) and hypotenuse h_side!
+        if (showTri || highlight === 'tri' || highlight === 'slant') {
+          scene.overlays.push({ pts: [shift(O), shift(M), shift(S)], fill: 'rgba(184,77,36,0.28)', stroke: COL.tri, lw: 2.8, onTop: true });
+          scene.edges.push(
+            { p0: shift(O), p1: shift(S), color: COL.tri, lw: 3.1, forceFront: true, onTop: true },
+            { p0: shift(O), p1: shift(M), color: COL.tri2, lw: 2.8, forceFront: true, onTop: true },
+            { p0: shift(M), p1: shift(S), color: '#d93d18', lw: 3.3, forceFront: true, onTop: true }
+          );
+          const dirY = inv ? [0, -1, 0] : [0, 1, 0];
+          scene.markers.push(rightAngleMarker(shift(O), [0, 0, 1], dirY, Math.min(ha, h) * 0.25, COL.tri, 2.3));
+          // Right-angle marker at M on front triangular face (between edge AB and slant height MS!)
+          scene.markers.push(rightAngleMarker(shift(M), [1, 0, 0], vSub(S, M), Math.min(ha, m.hSide) * 0.22, '#9a2f12', 2.1));
+          scene.points.push({ p: shift(O), color: COL.tri, r: 4 }, { p: shift(M), color: COL.tri2, r: 3.5 }, { p: shift(S), color: COL.tri, r: 4 });
+        }
+
+        if (showLabels) {
+          const lb = labelOverrides || {
+            a: `a=${fmt(a)}`,
+            h: showTri ? `h=${fmt(h)}` : null,
+            halfA: showTri ? `a/2=${fmt(ha)}` : null,
+            hSide: showTri ? `h_צ=${fmt(m.hSide)}` : null
+          };
+          if (lb.a) scene.labels.push({ p: shift([-ha * 0.55, yB + (inv ? 0.35 : -0.25), ha + 0.55]), text: lb.a, color: COL.lat1 });
+          if (lb.h) scene.labels.push({ p: shift([-0.55, h * 0.48, -0.2]), text: lb.h, color: COL.tri });
+          if (lb.halfA) scene.labels.push({ p: shift([0.45, yB + (inv ? 0.2 : 0.15), ha * 0.52]), text: lb.halfA, color: COL.tri2 });
+          if (lb.hSide) scene.labels.push({ p: shift([0.65, h * 0.52, ha * 0.56 + 0.35]), text: lb.hSide, color: '#9a2f12' });
+        }
+        return m;
+      }
+
+      return m;
+    }
+
+    /* =========================================================================
+     * 4. CANVAS VIEWPORT CONTROLLER (POINTER DRAG, WHEEL, LERP PRESETS)
+     * ========================================================================= */
+    function createViewport(canvasId, wrapId, sceneBuilder) {
+      const canvas = $(canvasId);
+      const wrap = $(wrapId);
+      const ctx = canvas.getContext('2d');
+      const cam = { yaw: -0.62, pitch: 0.42, zoom: 1.0, tYaw: -0.62, tPitch: 0.42, tZoom: 1.0 };
+      let animId = 0;
+      let dragging = false;
+      let lastX = 0, lastY = 0;
+      let dpr = 1;
+
+      function resize() {
+        const rect = wrap.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        render();
+      }
+
+      function setPreset(name) {
+        const pr = CAM_PRESETS[name];
+        if (!pr) return;
+        cam.tYaw = pr.yaw;
+        cam.tPitch = pr.pitch;
+        cam.tZoom = pr.zoom;
+        startAnim();
+      }
+
+      function zoomBy(factor) {
+        if (factor === 'reset') {
+          setPreset('iso');
+          return;
+        }
+        cam.tZoom = Math.max(0.55, Math.min(2.15, cam.tZoom * factor));
+        startAnim();
+      }
+
+      function startAnim() {
+        if (animId) return;
+        const step = () => {
+          const dy = cam.tYaw - cam.yaw;
+          const dp = cam.tPitch - cam.pitch;
+          const dz = cam.tZoom - cam.zoom;
+          cam.yaw += dy * 0.2;
+          cam.pitch += dp * 0.2;
+          cam.zoom += dz * 0.2;
+          render();
+          if (Math.abs(dy) > 0.002 || Math.abs(dp) > 0.002 || Math.abs(dz) > 0.002) {
+            animId = requestAnimationFrame(step);
+          } else {
+            cam.yaw = cam.tYaw;
+            cam.pitch = cam.tPitch;
+            cam.zoom = cam.tZoom;
+            animId = 0;
+            render();
+          }
+        };
+        animId = requestAnimationFrame(step);
+      }
+
+      function render() {
+        const w = canvas.width / dpr;
+        const h = canvas.height / dpr;
+        if (w < 10 || h < 10) return;
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+
+        const scene = sceneBuilder();
+        if (!scene || !scene.allPts.length) {
+          ctx.restore();
+          return;
+        }
+
+        // Compute bounding center & radius for auto-framing
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
+        for (const p of scene.allPts) {
+          if (p[0] < minX) minX = p[0]; if (p[0] > maxX) maxX = p[0];
+          if (p[1] < minY) minY = p[1]; if (p[1] > maxY) maxY = p[1];
+          if (p[2] < minZ) minZ = p[2]; if (p[2] > maxZ) maxZ = p[2];
+        }
+        const center = [(minX + maxX) * 0.5, (minY + maxY) * 0.5, (minZ + maxZ) * 0.5];
+        let maxR = 1;
+        for (const p of scene.allPts) {
+          const r = Math.hypot(p[0] - center[0], p[1] - center[1], p[2] - center[2]);
+          if (r > maxR) maxR = r;
+        }
+
+        const cosY = Math.cos(cam.yaw), sinY = Math.sin(cam.yaw);
+        const cosP = Math.cos(cam.pitch), sinP = Math.sin(cam.pitch);
+        const camDist = maxR * 4.5;
+        const baseScale = (Math.min(w, h) * 0.36 * cam.zoom) / maxR;
+        const cx = w * 0.5;
+        const cy = h * 0.52;
+
+        const proj = (pt) => {
+          const rc = rotPoint(pt, center, cosY, sinY, cosP, sinP);
+          const persp = camDist / Math.max(0.5, camDist - rc[2]);
+          return { x: cx + rc[0] * baseScale * persp, y: cy - rc[1] * baseScale * persp, z: rc[2], rc };
+        };
+
+        // Ground shadow disc & soft reference crosshairs
+        const gx = center[0], gz = center[2];
+        const gr = Math.max(maxX - minX, maxZ - minZ) * 0.62;
+        ctx.save();
+        ctx.beginPath();
+        for (let i = 0; i <= 40; i++) {
+          const a = (i / 40) * TWO_PI;
+          const gp = proj([gx + gr * Math.cos(a), -0.04, gz + gr * Math.sin(a)]);
+          if (i === 0) ctx.moveTo(gp.x, gp.y); else ctx.lineTo(gp.x, gp.y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(29,36,40,0.045)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(29,36,40,0.08)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+
+        // Precompute face visibility & depth for Painter's algorithm
+        const lightDir = vNorm([-0.35, 0.72, 0.60]);
+        const faceFront = new Array(scene.faces.length).fill(true);
+        const drawItems = [];
+
+        scene.faces.forEach((f, idx) => {
+          const pPts = f.pts.map(proj);
+          let zSum = 0;
+          for (const pp of pPts) zSum += pp.z;
+          const zAvg = zSum / pPts.length;
+
+          const e1 = vSub(f.pts[1], f.pts[0]);
+          const e2 = vSub(f.pts[2], f.pts[0]);
+          const nWorld = vNorm(vCross(e1, e2));
+          const nCam = rotVec(nWorld, cosY, sinY, cosP, sinP);
+
+          // Perspective-accurate centroid-to-camera check
+          let cX = 0, cY = 0, cZ = 0;
+          for (const pp of pPts) { cX += pp.rc[0]; cY += pp.rc[1]; cZ += pp.rc[2]; }
+          const invLen = 1 / pPts.length;
+          const toCam = [-cX * invLen, -cY * invLen, camDist - cZ * invLen];
+          const facing = vDot(nCam, toCam);
+          faceFront[idx] = facing >= 0;
+
+          let diff = vDot(nCam, lightDir);
+          if (f.doubleSided && facing < 0) diff = -diff;
+          // Smooth directional shading
+          const shadeF = f.waterTop ? (0.94 + Math.max(0, diff) * 0.14) : (0.70 + Math.max(-0.2, diff) * 0.42);
+          // Slight front/back alpha softening so back faces never overwhelm front faces
+          const alpha = (facing < 0 && !f.isWater) ? Math.min(f.alpha, f.alpha * 0.65) : f.alpha;
+
+          // Bias water slightly behind outer front faces when overlapping is close, and back faces behind front
+          const zSort = zAvg + (f.isWater ? -0.02 : 0) + (f.waterTop ? 0.04 : 0);
+          drawItems.push({ z: zSort, pPts, color: shade(f.color, shadeF, alpha), stroke: f.stroke, lw: f.lw || 0.8, isSmooth: f.isSmooth, waterTop: f.waterTop });
+        });
+
+        // Sort back-to-front (smaller z is farther away)
+        drawItems.sort((a, b) => a.z - b.z);
+
+        for (const it of drawItems) {
+          ctx.beginPath();
+          it.pPts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+          ctx.closePath();
+          ctx.fillStyle = it.color;
+          ctx.fill();
+          if (it.stroke) {
+            ctx.strokeStyle = it.stroke;
+            ctx.lineWidth = it.lw;
+            ctx.stroke();
+          } else if (it.isSmooth) {
+            // Eliminate anti-aliasing hairline seams between adjacent cylinder quads
+            ctx.strokeStyle = it.color;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+          // Specular gloss ellipse on top of water surface
+          if (it.waterTop && it.pPts.length >= 4) {
+            let sx = 0, sy = 0;
+            it.pPts.forEach(p => { sx += p.x; sy += p.y; });
+            sx /= it.pPts.length; sy /= it.pPts.length;
+            ctx.save();
+            ctx.beginPath();
+            ctx.ellipse(sx - 6, sy - 2, 12, 4.5, -0.25, 0, TWO_PI);
+            ctx.fillStyle = 'rgba(255,255,255,0.28)';
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        // Draw cylinder rims & horizon silhouette edges dynamically!
+        if (scene.cylShells) {
+          scene.cylShells.forEach(cs => {
+            const { ox, oz, r, h, N, xray: cxray, color, lw } = cs;
+            for (const ringY of [0, h]) {
+              for (let i = 0; i < N; i++) {
+                const a0 = (i / N) * TWO_PI;
+                const a1 = ((i + 1) / N) * TWO_PI;
+                const am = (a0 + a1) * 0.5;
+                const nCam = rotVec([Math.cos(am), 0, Math.sin(am)], cosY, sinY, cosP, sinP);
+                const isTopRing = ringY === h;
+                const capFront = rotVec([0, isTopRing ? 1 : -1, 0], cosY, sinY, cosP, sinP)[2] >= 0;
+                const visible = capFront || nCam[2] >= 0;
+                const p0 = proj([ox + r * Math.cos(a0), ringY, oz + r * Math.sin(a0)]);
+                const p1 = proj([ox + r * Math.cos(a1), ringY, oz + r * Math.sin(a1)]);
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(p0.x, p0.y);
+                ctx.lineTo(p1.x, p1.y);
+                if (visible) {
+                  ctx.strokeStyle = color;
+                  ctx.lineWidth = lw;
+                } else {
+                  ctx.strokeStyle = cxray ? 'rgba(29,36,40,0.45)' : 'rgba(29,36,40,0.28)';
+                  ctx.lineWidth = 1.2;
+                  ctx.setLineDash([4, 4]);
+                }
+                ctx.stroke();
+                ctx.restore();
+              }
+            }
+            // Silhouette left/right vertical tangent lines in camera X!
+            let minSX = Infinity, maxSX = -Infinity, leftAng = 0, rightAng = 0;
+            for (let i = 0; i < N * 2; i++) {
+              const a = (i / (N * 2)) * TWO_PI;
+              const p = proj([ox + r * Math.cos(a), 0, oz + r * Math.sin(a)]);
+              if (p.x < minSX) { minSX = p.x; leftAng = a; }
+              if (p.x > maxSX) { maxSX = p.x; rightAng = a; }
+            }
+            [leftAng, rightAng].forEach(ang => {
+              const pb = proj([ox + r * Math.cos(ang), 0, oz + r * Math.sin(ang)]);
+              const pt = proj([ox + r * Math.cos(ang), h, oz + r * Math.sin(ang)]);
+              ctx.save();
+              ctx.beginPath();
+              ctx.moveTo(pb.x, pb.y);
+              ctx.lineTo(pt.x, pt.y);
+              ctx.strokeStyle = color;
+              ctx.lineWidth = lw;
+              ctx.stroke();
+              ctx.restore();
+            });
+          });
+        }
+
+        // Draw polyhedron structural edges (crisp solid for front edges, dashed for hidden back edges!)
+        for (const e of scene.edges) {
+          if (e.onTop) continue;
+          const isFront = e.forceFront || (e.f0 !== undefined && (faceFront[e.f0] || faceFront[e.f1]));
+          const p0 = proj(e.p0);
+          const p1 = proj(e.p1);
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          if (isFront) {
+            ctx.strokeStyle = e.color;
+            ctx.lineWidth = e.lw;
+            ctx.lineCap = 'round';
+            if (e.dashed) ctx.setLineDash([5, 4]);
+          } else {
+            ctx.strokeStyle = e.xray ? 'rgba(29,36,40,0.52)' : 'rgba(29,36,40,0.28)';
+            ctx.lineWidth = 1.25;
+            ctx.setLineDash([5, 5]);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Draw glowing 3D internal highlight triangles
+        for (const ov of scene.overlays) {
+          const pts = ov.pts.map(proj);
+          ctx.save();
+          ctx.beginPath();
+          pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+          ctx.closePath();
+          if (ov.fill) { ctx.fillStyle = ov.fill; ctx.fill(); }
+          ctx.strokeStyle = ov.stroke;
+          ctx.lineWidth = ov.lw;
+          ctx.lineJoin = 'round';
+          if (ov.dashed) ctx.setLineDash([6, 4]);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Draw onTop highlighted edges
+        for (const e of scene.edges) {
+          if (!e.onTop) continue;
+          const p0 = proj(e.p0), p1 = proj(e.p1);
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.strokeStyle = e.color;
+          ctx.lineWidth = e.lw;
+          ctx.lineCap = 'round';
+          if (e.dashed) ctx.setLineDash([5, 4]);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Draw markers (right-angle squares, meniscus rims)
+        for (const mk of scene.markers) {
+          const pts = mk.pts.map(proj);
+          ctx.save();
+          ctx.beginPath();
+          pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+          ctx.strokeStyle = mk.color;
+          ctx.lineWidth = mk.lw;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Draw highlighted vertices
+        for (const v of scene.points) {
+          const pp = proj(v.p);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(pp.x, pp.y, v.r, 0, TWO_PI);
+          ctx.fillStyle = v.color;
+          ctx.fill();
+          ctx.strokeStyle = '#fffdf9';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Draw crisp rounded pill labels in LTR
+        for (const lb of scene.labels) {
+          const pp = proj(lb.p);
+          ctx.save();
+          ctx.direction = 'ltr';
+          ctx.font = '700 12.5px Rubik, Heebo, sans-serif';
+          const tw = ctx.measureText(lb.text).width;
+          const pw = tw + 12, ph = 21;
+          const lx = pp.x - pw * 0.5;
+          const ly = pp.y - ph * 0.5;
+          ctx.fillStyle = lb.bg || 'rgba(255,253,249,0.93)';
+          ctx.strokeStyle = 'rgba(29,36,40,0.16)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(lx, ly, pw, ph, 7);
+          else ctx.rect(lx, ly, pw, ph);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = lb.color || '#1d2428';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(lb.text, pp.x, pp.y + 0.5);
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      // Pointer & touch 360° drag
+      wrap.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        wrap.setPointerCapture(e.pointerId);
+        if (animId) { cancelAnimationFrame(animId); animId = 0; }
+      });
+
+      wrap.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        cam.yaw -= dx * 0.009;
+        cam.pitch = Math.max(-1.38, Math.min(1.38, cam.pitch + dy * 0.008));
+        cam.tYaw = cam.yaw;
+        cam.tPitch = cam.pitch;
+        render();
+      });
+
+      const stopDrag = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        try { wrap.releasePointerCapture(e.pointerId); } catch {}
+      };
+      wrap.addEventListener('pointerup', stopDrag);
+      wrap.addEventListener('pointercancel', stopDrag);
+
+      wrap.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.09 : 0.92;
+        cam.tZoom = Math.max(0.55, Math.min(2.15, cam.tZoom * factor));
+        cam.zoom = cam.tZoom;
+        render();
+      }, { passive: false });
+
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(resize).observe(wrap);
+      }
+      window.addEventListener('resize', resize);
+
+      return { resize, render, setPreset, zoomBy, cam };
+    }
+
+    /* =========================================================================
+     * 5. STATE FOR VISUAL LAB
+     * ========================================================================= */
+    const SOLID_META = {
+      cube:     { name: 'קובייה', sliders: [{ key: 'a', label: 'אורך מקצוע (a)', min: 2, max: 12, step: 0.5 }] },
+      box:      { name: 'תיבה', sliders: [
+        { key: 'a', label: 'אורך (a)', min: 2, max: 14, step: 0.5 },
+        { key: 'b', label: 'רוחב (b)', min: 2, max: 14, step: 0.5 },
+        { key: 'c', label: 'גובה (c)', min: 2, max: 14, step: 0.5 }
+      ]},
+      cylinder: { name: 'גליל ישר', sliders: [
+        { key: 'r', label: 'רדיוס בסיס (r)', min: 1.5, max: 8, step: 0.5 },
+        { key: 'h', label: 'גובה (h)', min: 3, max: 16, step: 0.5 }
+      ]},
+      prism:    { name: 'מנסרה משולשת ישרה', sliders: [
+        { key: 'a', label: 'ניצב ראשון (a)', min: 3, max: 12, step: 0.5 },
+        { key: 'b', label: 'ניצב שני (b)', min: 3, max: 12, step: 0.5 },
+        { key: 'h', label: 'גובה המנסרה (H)', min: 3, max: 16, step: 0.5 }
+      ]},
+      pyramid:  { name: 'פירמידה מרובעת ישרה', sliders: [
+        { key: 'a', label: 'צלע הבסיס (a)', min: 3, max: 14, step: 0.5 },
+        { key: 'h', label: 'גובה הפירמידה (h)', min: 3, max: 16, step: 0.5 }
+      ]}
+    };
+
+    const labState = {
+      solid: 'cube',
+      params: {
+        cube:     { a: 8 },
+        box:      { a: 12, b: 9, c: 8 },
+        cylinder: { r: 5, h: 12 },
+        prism:    { a: 6, b: 8, h: 10 },
+        pyramid:  { a: 10, h: 12 }
+      },
+      xray: false,
+      showTri: true,
+      showLabels: true,
+      fillPct: 0,
+      pyrOrient: 'upright',
+      compare: false,
+      cmpMode: 'pyr3', // 'pyr3' | 'pour'
+      cmpPyrCount: 1.0, // 0..3 pyramids poured into prism
+      cmpPourPct: 50,   // 0..100 % transferred from box to cylinder
+      cmpBox: { a: 10, b: 10, c: 10, hWater: 8 },
+      cmpCyl: { r: 5, h: 15 }
+    };
+
+    const labVP = createViewport('labCanvas', 'labCanvasWrap', () => {
+      const sc = createScene();
+      if (labState.compare) {
+        if (labState.cmpMode === 'pyr3') {
+          const a = 8, h = 11;
+          const poured = Math.max(0, Math.min(3, labState.cmpPyrCount));
+          const prismFrac = poured / 3;
+          // Source pyramid shows remaining portion of the current pour (1->0 cycle)
+          const pyrFrac = poured >= 3 ? 0 : (1 - (poured - Math.floor(poured)));
+          addSolidToScene(sc, {
+            solid: 'pyramid', params: { a, h }, ox: -6.2, oz: 0,
+            xray: labState.xray, showTri: false, showLabels: labState.showLabels,
+            fillFrac: pyrFrac, pyrOrient: 'upright',
+            labelOverrides: { a: `a=${a}`, h: `h=${h}` }
+          });
+          addSolidToScene(sc, {
+            solid: 'box', params: { a, b: a, c: h }, ox: 6.2, oz: 0,
+            xray: labState.xray, showTri: false, showLabels: labState.showLabels,
+            fillFrac: prismFrac,
+            labelOverrides: { a: `a=${a}`, b: `a=${a}`, c: `h=${h}` }
+          });
+          if (labState.showLabels) {
+            sc.labels.push(
+              { p: [-6.2, h + 1.4, 0], text: `פירמידה: V/3`, color: COL.accent, bg: '#f9ebe5' },
+              { p: [6.2, h + 1.4, 0], text: `מנסרה: V (${Math.round(prismFrac * 100)}%)`, color: COL.water, bg: '#e0f4f9' }
+            );
+          }
+        } else {
+          const bx = labState.cmpBox;
+          const cy = labState.cmpCyl;
+          const vTotalWater = bx.a * bx.b * bx.hWater;
+          const transferFrac = labState.cmpPourPct / 100;
+          const vMoved = vTotalWater * transferFrac;
+          const vLeft = vTotalWater - vMoved;
+          const hBoxLeft = vLeft / (bx.a * bx.b);
+          const hCylWater = vMoved / (PI * cy.r * cy.r);
+          addSolidToScene(sc, {
+            solid: 'box', params: { a: bx.a, b: bx.b, c: bx.c }, ox: -8.2, oz: 0,
+            xray: labState.xray, showTri: false, showLabels: labState.showLabels,
+            fillFrac: hBoxLeft / bx.c,
+            labelOverrides: { a: `${bx.a}`, b: `${bx.b}`, c: `c=${bx.c}` }
+          });
+          addSolidToScene(sc, {
+            solid: 'cylinder', params: { r: cy.r, h: cy.h }, ox: 8.2, oz: 0,
+            xray: labState.xray, showTri: false, showLabels: labState.showLabels,
+            fillFrac: Math.min(1, hCylWater / cy.h),
+            labelOverrides: { r: `r=${cy.r}`, h: `H=${cy.h}`, hw: `${fmt(Math.min(cy.h, hCylWater))} ס"מ` }
+          });
+          if (labState.showLabels) {
+            sc.labels.push(
+              { p: [-8.2, bx.c + 1.6, 0], text: `תיבה: ${fmt(vLeft / 1000, 2)} ליטר`, color: COL.lat1 },
+              { p: [8.2, cy.h + 1.6, 0], text: `גליל: ${fmt(vMoved / 1000, 2)} ליטר`, color: COL.water }
+            );
+          }
+        }
+        return sc;
+      }
+
+      const p = labState.params[labState.solid];
+      addSolidToScene(sc, {
+        solid: labState.solid,
+        params: p,
+        xray: labState.xray,
+        showTri: labState.showTri,
+        showLabels: labState.showLabels,
+        fillFrac: labState.fillPct / 100,
+        pyrOrient: labState.pyrOrient
+      });
+      return sc;
+    });
+
+    function buildLabSliders() {
+      const meta = SOLID_META[labState.solid];
+      const p = labState.params[labState.solid];
+      const box = $('dimSliders');
+      box.innerHTML = meta.sliders.map(s => `
+        <div class="slider-block">
+          <div class="slider-head">
+            <span>${s.label}</span>
+            <span class="slider-val math-ltr" id="sv-${s.key}">${fmt(p[s.key], 1)} ס"מ</span>
+          </div>
+          <input type="range" data-dim-key="${s.key}" min="${s.min}" max="${s.max}" step="${s.step}" value="${p[s.key]}">
+        </div>
+      `).join('');
+
+      box.querySelectorAll('input[data-dim-key]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const k = inp.dataset.dimKey;
+          labState.params[labState.solid][k] = parseFloat(inp.value);
+          $(`sv-${k}`).textContent = `${fmt(parseFloat(inp.value), 1)} ס"מ`;
+          updateLabReadouts();
+          labVP.render();
+        });
+      });
+
+      $('pyramidModeWrap').classList.toggle('hidden', labState.solid !== 'pyramid');
+    }
+
+    function updateLabReadouts() {
+      if (labState.compare) {
+        $('labCanvasBadge').textContent = labState.cmpMode === 'pyr3'
+          ? 'השוואה: פירמידה vs מנסרה (3:1)'
+          : 'השוואה: העברת מים מתיבה לגליל';
+        renderCompareControls();
+        return;
+      }
+
+      const s = labState.solid;
+      const p = labState.params[s];
+      const m = computeMetrics(s, p);
+      const liq = computeLiquidMetrics(s, p, m, labState.fillPct / 100, labState.pyrOrient);
+      const meta = SOLID_META[s];
+
+      $('labCanvasBadge').textContent = meta.name;
+      $('solidTypeBadge').textContent = meta.name;
+      $('fillBadge').textContent = `${labState.fillPct}% גובה`;
+      $('fillHeightVal').textContent = `${fmt(liq.hFill, 2)} ס"מ`;
+
+      // Fill details readout (with exact pyramid frustum vs apex similarity note!)
+      let fillHtml = '';
+      if (labState.fillPct > 0) {
+        if (s === 'pyramid') {
+          if (labState.pyrOrient === 'upright') {
+            fillHtml = `
+              <div class="callout info" style="margin-top:6px;">
+                <strong>שימו לב (פירמידה עומדת – קטומה):</strong>
+                גובה המים הוא <span class="math-ltr">${fmt(liq.u * 100, 0)}%</span> מהגובה,
+                אך נפח המים הוא <strong><span class="math-ltr">${fmt(liq.volFrac * 100, 1)}%</span></strong> מהפירמידה
+                (<span class="math-ltr">${fmt(liq.volFill, 1)} סמ"ק = ${fmt(liq.liters, 3)} ליטר</span>)!
+                <div style="font-size:0.79rem; margin-top:4px; color:var(--ink-soft);">
+                  למה? החלק הריק למעלה הוא פירמידה דומה ביחס <span class="math-ltr">1 − h<sub>fill</sub>/h = ${fmt(1 - liq.u, 2)}</span>,
+                  ולכן נפחו <span class="math-ltr">V · (1 − u)³ = ${fmt(Math.pow(1 - liq.u, 3) * 100, 1)}%</span>,
+                  ונפח המים בתחתית הוא <span class="math-ltr">V · (1 − (1 − u)³)</span>.
+                </div>
+              </div>`;
+          } else {
+            fillHtml = `
+              <div class="callout warn" style="margin-top:6px;">
+                <strong>פירמידה הפוכה (חוק הדמיון!):</strong>
+                יחס הגבהים <span class="math-ltr">h<sub>fill</sub> / h = ${fmt(liq.u, 2)}</span>,
+                לכן יחס הנפחים בשלישית:
+                <span class="math-ltr">V<sub>fill</sub> / V = (${fmt(liq.u, 2)})³ = ${fmt(liq.volFrac * 100, 1)}%</span>
+                (<span class="math-ltr">${fmt(liq.volFill, 1)} סמ"ק = ${fmt(liq.liters, 3)} ליטר</span>)!
+              </div>`;
+          }
+        } else {
+          fillHtml = `
+            <div class="callout info" style="margin-top:6px;">
+              נפח המים בתוך הגוף: <strong><span class="math-ltr">${fmt(liq.volFill, 1)} סמ"ק = ${fmt(liq.liters, 3)} ליטר</span></strong>
+              (בגופים ישרים אחידים, יחס הנפח זהה ליחס הגובה: <span class="math-ltr">${labState.fillPct}%</span>).
+            </div>`;
+        }
+      }
+      $('fillDetails').innerHTML = fillHtml;
+
+      // Live metrics grid
+      const cards = [];
+      const showF = labState.showLabels;
+      if (s === 'cube') {
+        cards.push(
+          { l: 'נפח הקובייה', v: `${fmt(m.vol, 1)} סמ"ק`, f: showF ? 'V = a³' : '', cls: 'water-box' },
+          { l: 'שטח פנים כולל', v: `${fmt(m.sTotal, 1)} סמ"ר`, f: showF ? 'S = 6a²' : '' },
+          { l: 'אלכסון פאה', v: `${fmt(m.dFace, 2)} ס"מ`, f: showF ? 'd = a√2' : '', cls: 'accent-box' },
+          { l: 'אלכסון מרחבי', v: `${fmt(m.dSpace, 2)} ס"מ`, f: showF ? 'D = a√3' : '', cls: 'accent-box' }
+        );
+      } else if (s === 'box') {
+        cards.push(
+          { l: 'נפח התיבה', v: `${fmt(m.vol, 1)} סמ"ק`, f: showF ? 'V = a · b · c' : '', cls: 'water-box' },
+          { l: 'שטח פנים כולל', v: `${fmt(m.sTotal, 1)} סמ"ר`, f: showF ? '2(ab + ac + bc)' : '' },
+          { l: 'אלכסון הבסיס', v: `${fmt(m.dBase, 2)} ס"מ`, f: showF ? 'd = √(a² + b²)' : '', cls: 'accent-box' },
+          { l: 'אלכסון מרחבי', v: `${fmt(m.dSpace, 2)} ס"מ`, f: showF ? 'D = √(a² + b² + c²)' : '', cls: 'accent-box' },
+          { l: 'שטח בסיס', v: `${fmt(m.sBase, 1)} סמ"ר`, f: showF ? 'S_base = a · b' : '' },
+          { l: 'שטח מעטפת', v: `${fmt(m.sLat, 1)} סמ"ר`, f: showF ? '2(a + b) · c' : '' }
+        );
+      } else if (s === 'cylinder') {
+        cards.push(
+          { l: 'נפח הגליל', v: `${fmt(m.vol, 1)} סמ"ק`, f: showF ? `V = πr²h ≈ ${fmt(m.r*m.r*m.h, 1)}π` : '', cls: 'water-box' },
+          { l: 'שטח פנים כולל', v: `${fmt(m.sTotal, 1)} סמ"ר`, f: showF ? '2πr² + 2πrh' : '' },
+          { l: 'שטח בסיס', v: `${fmt(m.sBase, 1)} סמ"ר`, f: showF ? `πr² = ${fmt(m.r*m.r, 1)}π` : '' },
+          { l: 'שטח מעטפת (תווית)', v: `${fmt(m.sLat, 1)} סמ"ר`, f: showF ? `2πrh = ${fmt(2*m.r*m.h, 1)}π` : '', cls: 'accent-box' },
+          { l: 'היקף הבסיס', v: `${fmt(m.circ, 2)} ס"מ`, f: showF ? `2πr = ${fmt(2*m.r, 1)}π` : '' },
+          { l: 'קיבולת בליטרים', v: `${fmt(m.liters, 3)} ליטר`, f: showF ? 'V ÷ 1,000' : '', cls: 'water-box' }
+        );
+      } else if (s === 'prism') {
+        cards.push(
+          { l: 'נפח המנסרה', v: `${fmt(m.vol, 1)} סמ"ק`, f: showF ? 'V = S_base · H' : '', cls: 'water-box' },
+          { l: 'שטח פנים כולל', v: `${fmt(m.sTotal, 1)} סמ"ר`, f: showF ? '2·S_base + P·H' : '' },
+          { l: 'שטח בסיס משולש', v: `${fmt(m.sBase, 1)} סמ"ר`, f: showF ? '(a · b) / 2' : '' },
+          { l: 'יתר הבסיס (c)', v: `${fmt(m.c, 2)} ס"מ`, f: showF ? 'c = √(a² + b²)' : '', cls: 'accent-box' },
+          { l: 'היקף הבסיס', v: `${fmt(m.perim, 2)} ס"מ`, f: showF ? 'a + b + c' : '' },
+          { l: 'שטח מעטפת', v: `${fmt(m.sLat, 1)} סמ"ר`, f: showF ? '(a + b + c) · H' : '' }
+        );
+      } else {
+        cards.push(
+          { l: 'נפח הפירמידה', v: `${fmt(m.vol, 1)} סמ"ק`, f: showF ? 'V = (1/3) · a² · h' : '', cls: 'water-box' },
+          { l: 'גובה פאה צדדית', v: `${fmt(m.hSide, 2)} ס"מ`, f: showF ? 'h_צ = √((a/2)² + h²)' : '', cls: 'accent-box' },
+          { l: 'שטח בסיס', v: `${fmt(m.sBase, 1)} סמ"ר`, f: showF ? 'S_base = a²' : '' },
+          { l: 'שטח פאה צדדית אחת', v: `${fmt(m.sTri, 1)} סמ"ר`, f: showF ? '(a · h_צ) / 2' : '' },
+          { l: 'שטח מעטפת (4 פאות)', v: `${fmt(m.sLat, 1)} סמ"ר`, f: showF ? '2 · a · h_צ' : '' },
+          { l: 'שטח פנים כולל', v: `${fmt(m.sTotal, 1)} סמ"ר`, f: showF ? 'a² + 2 · a · h_צ' : '', cls: 'accent-box' }
+        );
+      }
+
+      $('metricsGrid').innerHTML = cards.map(c => `
+        <div class="metric-box ${c.cls || ''}">
+          <div class="metric-label">${c.l}</div>
+          <div class="metric-value math-ltr">${c.v}</div>
+          ${c.f ? `<div class="metric-formula math-ltr">${c.f}</div>` : ''}
+        </div>
+      `).join('');
+
+      $('unitStrip').innerHTML = `
+        <span>המרת יחידות: <span class="math-ltr">1 ליטר = 1,000 סמ"ק = 1 דצמ"ק</span></span>
+        <strong><span class="math-ltr">${fmt(m.vol, 1)} סמ"ק = ${fmt(m.liters, 3)} ליטר</span></strong>
+      `;
+    }
+
+    function renderCompareControls() {
+      const body = $('compareControlsBody');
+      const resBox = $('compareResultBox');
+
+      if (labState.cmpMode === 'pyr3') {
+        const a = 8, h = 11;
+        const vPrism = a * a * h;
+        const vPyr = vPrism / 3;
+        const pct = Math.min(100, (labState.cmpPyrCount / 3) * 100);
+        body.innerHTML = `
+          <p style="margin:0 0 10px; font-size:0.86rem; color:var(--ink-soft);">
+            לפירמידה ולמנסרה שלפניכם אותו בסיס (<span class="math-ltr">${a}×${a}</span> ס"מ) ואותו גובה (<span class="math-ltr">${h}</span> ס"מ).
+            גררו כדי למזוג עד <strong>3 פירמידות מלאות</strong> אל תוך המנסרה:
+          </p>
+          <div class="slider-block">
+            <div class="slider-head">
+              <span>מספר פירמידות שנשפכו</span>
+              <span class="slider-val accent math-ltr" id="cmpPyrVal">${fmt(labState.cmpPyrCount, 2)} / 3</span>
+            </div>
+            <input type="range" id="cmpPyrSlider" class="accent-slider" min="0" max="3" step="0.05" value="${labState.cmpPyrCount}">
+          </div>
+          <div class="btn-row" style="margin-top:6px;">
+            <button type="button" class="btn-sm" data-set-pyr="0">ריק (0)</button>
+            <button type="button" class="btn-sm" data-set-pyr="1">פירמידה 1 (33%)</button>
+            <button type="button" class="btn-sm" data-set-pyr="2">2 פירמידות (67%)</button>
+            <button type="button" class="btn-sm" data-set-pyr="3">3 פירמידות (100%)</button>
+          </div>
+        `;
+        resBox.innerHTML = `
+          <div class="cap-bar-wrap"><div class="cap-bar-fill" style="width:${pct}%"></div></div>
+          <div class="metrics-grid">
+            <div class="metric-box accent-box">
+              <div class="metric-label">נפח פירמידה אחת</div>
+              <div class="metric-value math-ltr">${fmt(vPyr, 1)} סמ"ק</div>
+              <div class="metric-formula math-ltr">V = (1/3) · S · h</div>
+            </div>
+            <div class="metric-box water-box">
+              <div class="metric-label">נפח המנסרה</div>
+              <div class="metric-value math-ltr">${fmt(vPrism, 1)} סמ"ק</div>
+              <div class="metric-formula math-ltr">V = S · h = 3 · V_pyr</div>
+            </div>
+          </div>
+          <div class="callout success">
+            בדיוק <strong>3 פירמידות מלאות</strong> ממלאות מנסרה בעלת אותו בסיס ואותו גובה — לכן נוסחת נפח פירמידה כוללת את המקדם <span class="math-ltr">1/3</span>!
+          </div>
+        `;
+        $('cmpPyrSlider').addEventListener('input', e => {
+          labState.cmpPyrCount = parseFloat(e.target.value);
+          $('cmpPyrVal').textContent = `${fmt(labState.cmpPyrCount, 2)} / 3`;
+          const p = Math.min(100, (labState.cmpPyrCount / 3) * 100);
+          resBox.querySelector('.cap-bar-fill').style.width = `${p}%`;
+          labVP.render();
+        });
+        body.querySelectorAll('[data-set-pyr]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            labState.cmpPyrCount = parseFloat(btn.dataset.setPyr);
+            renderCompareControls();
+            labVP.render();
+          });
+        });
+      } else {
+        const bx = labState.cmpBox;
+        const cy = labState.cmpCyl;
+        const vTotal = bx.a * bx.b * bx.hWater;
+        const vMoved = vTotal * (labState.cmpPourPct / 100);
+        const hCyl = vMoved / (PI * cy.r * cy.r);
+        const cylCap = PI * cy.r * cy.r * cy.h;
+        const overflow = hCyl > cy.h + 1e-4;
+        const fillPct = Math.min(100, (hCyl / cy.h) * 100);
+
+        body.innerHTML = `
+          <div class="slider-block">
+            <div class="slider-head">
+              <span>אחוז המים שמועברים מהתיבה לגליל</span>
+              <span class="slider-val water math-ltr" id="cmpPourVal">${labState.cmpPourPct}%</span>
+            </div>
+            <input type="range" id="cmpPourSlider" class="water-slider" min="0" max="100" step="1" value="${labState.cmpPourPct}">
+          </div>
+          <div class="slider-block">
+            <div class="slider-head">
+              <span>גובה מים התחלתי בתיבה (<span class="math-ltr">${bx.a}×${bx.b}×${bx.c}</span>)</span>
+              <span class="slider-val math-ltr" id="cmpBoxHVal">${bx.hWater} ס"מ</span>
+            </div>
+            <input type="range" id="cmpBoxH" min="2" max="10" step="0.5" value="${bx.hWater}">
+          </div>
+          <div class="slider-block">
+            <div class="slider-head">
+              <span>רדיוס הגליל הקולט (גובה <span class="math-ltr">${cy.h} ס"מ</span>)</span>
+              <span class="slider-val accent math-ltr" id="cmpCylRVal">${cy.r} ס"מ</span>
+            </div>
+            <input type="range" id="cmpCylR" class="accent-slider" min="3.5" max="8" step="0.5" value="${cy.r}">
+          </div>
+        `;
+        resBox.innerHTML = `
+          <div class="cap-bar-wrap"><div class="cap-bar-fill ${overflow ? 'overflow' : ''}" style="width:${fillPct}%"></div></div>
+          <div class="metrics-grid">
+            <div class="metric-box water-box">
+              <div class="metric-label">נפח מים שהועבר</div>
+              <div class="metric-value math-ltr">${fmt(vMoved, 1)} סמ"ק</div>
+              <div class="metric-formula math-ltr">${fmt(vMoved / 1000, 3)} ליטר</div>
+            </div>
+            <div class="metric-box ${overflow ? 'accent-box' : ''}">
+              <div class="metric-label">גובה המים בגליל</div>
+              <div class="metric-value math-ltr">${fmt(hCyl, 2)} ס"מ</div>
+              <div class="metric-formula math-ltr">h = V ÷ (πr²)</div>
+            </div>
+          </div>
+          <div class="callout ${overflow ? 'danger' : 'info'}">
+            ${overflow
+              ? `<strong>המים עולים על גדות הגליל!</strong> קיבולת הגליל היא רק <span class="math-ltr">${fmt(cylCap, 1)} סמ"ק</span>, ולכן נדרש גליל גבוה או רחב יותר.`
+              : `חישוב: <span class="math-ltr">h = ${fmt(vMoved, 0)} ÷ (π · ${cy.r}²) = ${fmt(hCyl, 2)} ס"מ</span> מתוך גובה <span class="math-ltr">${cy.h} ס"מ</span>.`}
+          </div>
+        `;
+        $('cmpPourSlider').addEventListener('input', e => {
+          labState.cmpPourPct = parseInt(e.target.value, 10);
+          renderCompareControls();
+          labVP.render();
+        });
+        $('cmpBoxH').addEventListener('input', e => {
+          labState.cmpBox.hWater = parseFloat(e.target.value);
+          renderCompareControls();
+          labVP.render();
+        });
+        $('cmpCylR').addEventListener('input', e => {
+          labState.cmpCyl.r = parseFloat(e.target.value);
+          renderCompareControls();
+          labVP.render();
+        });
+      }
+    }
+
+    /* =========================================================================
+     * 6. TAB 2: STEP-BY-STEP BAGRUT-372 SCENARIOS
+     * ========================================================================= */
+    const SCENARIOS = {
+      boxDiag: {
+        title: 'תיבה: אלכסון מרחבי ונפח',
+        problem: 'נתונה תיבה שממדיה: אורך <span class="math-ltr">a = 12 ס"מ</span>, רוחב <span class="math-ltr">b = 9 ס"מ</span>, גובה <span class="math-ltr">c = 8 ס"מ</span>. מצאו את האלכסון המרחבי, הנפח ושטח הפנים.',
+        tip: 'טריק לבגרות: פתרו את האלכסון המרחבי בשני משולשי פיתגורס — קודם בבסיס, ואז אנכית! או ישירות: <span class="math-ltr">D = √(a² + b² + c²)</span>.',
+        steps: [
+          {
+            head: 'זיהוי ממדי הבסיס והתיבה',
+            body: 'בסיס התיבה הוא מלבן במידות <span class="math-ltr">12×9 ס"מ</span> וגובה התיבה <span class="math-ltr">8 ס"מ</span>.',
+            eq: 'S_base = 12 · 9 = 108 סמ"ר',
+            scene: { solid: 'box', params: { a: 12, b: 9, c: 8 }, xray: false, showTri: false, highlight: 'bases', cam: 'iso' }
+          },
+          {
+            head: 'אלכסון הבסיס (משולש ישר-זווית כתום)',
+            body: 'במלבן הבסיס נוצר משולש ישר-זווית שניצביו <span class="math-ltr">12</span> ו־<span class="math-ltr">9</span>. נחשב את היתר (שלשה פיתגורית <span class="math-ltr">3-4-5 × 3</span>):',
+            eq: 'd = √(12² + 9²) = √(144 + 81) = √225 = 15 ס"מ',
+            scene: { solid: 'box', params: { a: 12, b: 9, c: 8 }, xray: true, showTri: true, highlight: 'baseTri', cam: 'top' }
+          },
+          {
+            head: 'אלכסון מרחבי (משולש פנימי אדום)',
+            body: 'אלכסון הבסיס <span class="math-ltr">d = 15</span> מאונך לגובה <span class="math-ltr">c = 8</span>. משפט פיתגורס נותן את האלכסון המרחבי:',
+            eq: 'D = √(15² + 8²) = √(225 + 64) = √289 = 17 ס"מ',
+            scene: { solid: 'box', params: { a: 12, b: 9, c: 8 }, xray: true, showTri: true, highlight: 'spaceTri', cam: 'iso' }
+          },
+          {
+            head: 'חישוב נפח, ליטרים ושטח פנים כולל',
+            body: 'הנפח הוא מכפלת שלושת הממדים, ושטח הפנים הוא סכום 3 זוגות של פאות חופפות:',
+            eq: 'V = 12·9·8 = 864 סמ"ק (0.864 ל׳) | S = 2(108+96+72) = 552 סמ"ר',
+            scene: { solid: 'box', params: { a: 12, b: 9, c: 8 }, xray: false, showTri: false, fillFrac: 1, cam: 'iso' }
+          }
+        ]
+      },
+      cylCap: {
+        title: 'גליל: שטח פנים וקיבולת בליטרים',
+        problem: 'לגליל ישר רדיוס בסיס <span class="math-ltr">r = 5 ס"מ</span> וגובה <span class="math-ltr">h = 14 ס"מ</span>. חשבו את נפחו בליטרים, שטח המעטפת ושטח הפנים הכולל.',
+        tip: 'שימו לב להבדל בשאלון 372: "שטח תווית/גליל פתוח" = מעטפת בלבד (<span class="math-ltr">2πrh</span>), ואילו "קופסה סגורה" כוללת שני בסיסים (<span class="math-ltr">2πr² + 2πrh</span>)!',
+        steps: [
+          {
+            head: 'שטח בסיס הגליל (עיגול)',
+            body: 'בסיס הגליל הוא עיגול ברדיוס <span class="math-ltr">r = 5 ס"מ</span>.',
+            eq: 'S_base = πr² = π · 5² = 25π ≈ 78.54 סמ"ר',
+            scene: { solid: 'cylinder', params: { r: 5, h: 14 }, xray: true, showTri: true, highlight: 'bases', cam: 'iso' }
+          },
+          {
+            head: 'נפח הגליל והמרה לליטרים',
+            body: 'נכפול את שטח הבסיס בגובה ונחלק ב־<span class="math-ltr">1,000</span> כדי להמיר מסמ"ק לליטר:',
+            eq: 'V = 25π · 14 = 350π ≈ 1,099.56 סמ"ק ≈ 1.1 ליטר',
+            scene: { solid: 'cylinder', params: { r: 5, h: 14 }, xray: false, showTri: false, fillFrac: 1, cam: 'iso' }
+          },
+          {
+            head: 'שטח המעטפת (פתיחה למלבן)',
+            body: 'אם פורסים את מעטפת הגליל מתקבל מלבן שרוחבו היקף הבסיס (<span class="math-ltr">2πr</span>) וגובהו <span class="math-ltr">h</span>:',
+            eq: 'S_lat = 2πrh = 2 · π · 5 · 14 = 140π ≈ 439.82 סמ"ר',
+            scene: { solid: 'cylinder', params: { r: 5, h: 14 }, xray: false, showTri: false, highlight: 'lateral', cam: 'front' }
+          },
+          {
+            head: 'שטח פנים כולל + בדיקת גובה של 1 ליטר',
+            body: 'נוסיף שני בסיסים למעטפת. ואם נשפוך לגליל בדיוק <span class="math-ltr">1 ליטר (1,000 סמ"ק)</span>:',
+            eq: 'S = 140π + 50π = 190π ≈ 596.90 סמ"ר | h(1L) = 1000÷(25π) ≈ 12.73 ס"מ',
+            scene: { solid: 'cylinder', params: { r: 5, h: 14 }, xray: false, showTri: true, fillFrac: 1000 / (25 * PI * 14), cam: 'iso' }
+          }
+        ]
+      },
+      boxToCyl: {
+        title: 'העברת מים: תיבה ← גליל',
+        problem: 'מיכל בצורת תיבה שבסיסה <span class="math-ltr">15×10 ס"מ</span> וגובהה <span class="math-ltr">10 ס"מ</span> מכיל מים בגובה <span class="math-ltr">6 ס"מ</span>. שופכים את כל המים לגליל ריק שרדיוסו <span class="math-ltr">5 ס"מ</span> וגובהו <span class="math-ltr">15 ס"מ</span>. מה יהיה גובה המים בגליל?',
+        tip: 'הסוד בשאלות העברת מים: <strong>הנפח נשמר!</strong> (<span class="math-ltr">V_water</span> זהה בשני הכלים).',
+        steps: [
+          {
+            head: 'נפח המים שנמצא בתיבה',
+            body: 'שימו לב להכפיל ב<strong>גובה המים</strong> (<span class="math-ltr">6 ס"מ</span>) ולא בגובה המלא של המיכל (<span class="math-ltr">10 ס"מ</span>)!',
+            eq: 'V_water = 15 · 10 · 6 = 900 סמ"ק = 0.9 ליטר',
+            scene: { dual: true, boxFrac: 0.6, cylFrac: 0, cam: 'iso' }
+          },
+          {
+            head: 'שטח הבסיס של הגליל הקולט',
+            body: 'רדיוס הגליל <span class="math-ltr">r = 5 ס"מ</span>, לכן שטח בסיסו:',
+            eq: 'S_cyl = π · 5² = 25π ≈ 78.54 סמ"ר',
+            scene: { dual: true, boxFrac: 0.6, cylFrac: 0, cam: 'iso' }
+          },
+          {
+            head: 'מזיגת כל המים אל הגליל',
+            body: 'מעבירים <span class="math-ltr">900 סמ"ק</span> מהתיבה לגליל. משווים את נפח המים לנוסחת נפח הגליל:',
+            eq: 'πr² · h = 900  ⇒  25π · h = 900',
+            scene: { dual: true, boxFrac: 0.3, cylFrac: (450 / (25 * PI)) / 15, cam: 'iso' }
+          },
+          {
+            head: 'מציאת גובה המים הסופי בגליל',
+            body: 'נחלק ב־<span class="math-ltr">25π</span>. התוצאה קטנה מ־<span class="math-ltr">15 ס"מ</span>, לכן המים לא גולשים!',
+            eq: 'h = 900 ÷ (25π) = 36 ÷ π ≈ 11.46 ס"מ',
+            scene: { dual: true, boxFrac: 0, cylFrac: (900 / (25 * PI)) / 15, cam: 'iso' }
+          }
+        ]
+      },
+      pyrSlant: {
+        title: 'פירמידה מרובעת: גובה פאה ושטח פנים',
+        problem: 'נתונה פירמידה מרובעת ישרה שצלע בסיסה <span class="math-ltr">a = 10 ס"מ</span> וגובהה <span class="math-ltr">h = 12 ס"מ</span>. מצאו את גובה הפאה הצדדית, שטח הפנים הכולל והנפח.',
+        tip: 'הטעות הנפוצה ביותר בבגרות: לשכוח לחלק את <span class="math-ltr">a</span> ב־<span class="math-ltr">2</span>! הניצב בבסיס המשולש הפנימי הוא <span class="math-ltr">a/2</span> ולא <span class="math-ltr">a</span>!',
+        steps: [
+          {
+            head: 'בסיס הפירמידה הריבועי',
+            body: 'בסיס הפירמידה הוא ריבוע שצלעו <span class="math-ltr">a = 10 ס"מ</span>. מרכזו <span class="math-ltr">O</span> נמצא במרחק <span class="math-ltr">a/2 = 5 ס"מ</span> מכל צלע.',
+            eq: 'S_base = 10² = 100 סמ"ר  |  a/2 = 5 ס"מ',
+            scene: { solid: 'pyramid', params: { a: 10, h: 12 }, xray: true, showTri: false, highlight: 'bases', cam: 'top' }
+          },
+          {
+            head: 'משולש פיתגורס הפנימי למציאת גובה פאה',
+            body: 'בתוך הפירמידה נוצר משולש ישר-זווית שניצביו <span class="math-ltr">h = 12</span> ו־<span class="math-ltr">a/2 = 5</span> (שלשה פיתגורית <span class="math-ltr">5-12-13</span>!):',
+            eq: 'h_צ = √(5² + 12²) = √(25 + 144) = √169 = 13 ס"מ',
+            scene: { solid: 'pyramid', params: { a: 10, h: 12 }, xray: true, showTri: true, cam: 'side' }
+          },
+          {
+            head: 'שטח פאה צדדית אחת ושטח המעטפת',
+            body: 'כל אחת מ־<span class="math-ltr">4</span> הפאות הצדדיות היא משולש שווה-שוקיים שבסיסו <span class="math-ltr">10</span> וגובהו <span class="math-ltr">13</span>:',
+            eq: 'S_tri = (10 · 13) ÷ 2 = 65 סמ"ר  ⇒  S_lat = 4 · 65 = 260 סמ"ר',
+            scene: { solid: 'pyramid', params: { a: 10, h: 12 }, xray: false, showTri: true, highlight: 'lateral', cam: 'front' }
+          },
+          {
+            head: 'שטח פנים כולל ונפח הפירמידה',
+            body: 'שטח פנים = בסיס + מעטפת. לנפח משתמשים ב<strong>גובה הפירמידה</strong> (<span class="math-ltr">h = 12</span>), לא בגובה הפאה!',
+            eq: 'S_total = 100 + 260 = 360 סמ"ר  |  V = (1/3)·100·12 = 400 סמ"ק',
+            scene: { solid: 'pyramid', params: { a: 10, h: 12 }, xray: true, showTri: true, fillFrac: 1, cam: 'iso' }
+          }
+        ]
+      }
+    };
+
+    const guideState = { scenario: 'boxDiag', step: 0 };
+
+    const guideVP = createViewport('guideCanvas', 'guideCanvasWrap', () => {
+      const sc = createScene();
+      const scen = SCENARIOS[guideState.scenario];
+      const st = scen.steps[guideState.step];
+      if (st.scene.dual) {
+        addSolidToScene(sc, {
+          solid: 'box', params: { a: 15, b: 10, c: 10 }, ox: -11, oz: 0,
+          xray: true, showTri: false, showLabels: true, fillFrac: st.scene.boxFrac,
+          labelOverrides: { a: '15', b: '10', c: '10' }
+        });
+        addSolidToScene(sc, {
+          solid: 'cylinder', params: { r: 5, h: 15 }, ox: 10.5, oz: 0,
+          xray: true, showTri: false, showLabels: true, fillFrac: st.scene.cylFrac,
+          labelOverrides: { r: 'r=5', h: 'H=15', hw: st.scene.cylFrac > 0.7 ? '11.46 ס"מ' : null }
+        });
+        sc.labels.push(
+          { p: [-11, 12.2, 0], text: `מים בתיבה: ${fmt(st.scene.boxFrac * 1500, 0)} סמ"ק`, color: COL.lat1 },
+          { p: [10.5, 17, 0], text: `מים בגליל: ${fmt(st.scene.cylFrac * 25 * PI * 15, 0)} סמ"ק`, color: COL.water }
+        );
+      } else {
+        addSolidToScene(sc, {
+          solid: st.scene.solid,
+          params: st.scene.params,
+          xray: Boolean(st.scene.xray),
+          showTri: Boolean(st.scene.showTri),
+          showLabels: true,
+          fillFrac: st.scene.fillFrac || 0,
+          highlight: st.scene.highlight || null
+        });
+      }
+      return sc;
+    });
+
+    function renderGuide() {
+      const scen = SCENARIOS[guideState.scenario];
+      $('guideTitle').textContent = scen.title;
+      $('guideProblem').innerHTML = scen.problem;
+      $('guideTip').innerHTML = `<strong>טיפ זהב:</strong> ${scen.tip}`;
+      $('guideStepBadge').textContent = `שלב ${guideState.step + 1} מתוך ${scen.steps.length}`;
+      $('guideCanvasBadge').textContent = scen.title;
+
+      $('guideStepList').innerHTML = scen.steps.map((st, i) => `
+        <button type="button" class="step-card ${i === guideState.step ? 'active' : ''}" data-step="${i}">
+          <div class="step-head">
+            <span class="step-num math-ltr">${i + 1}</span>
+            <span>${st.head}</span>
+          </div>
+          <div class="step-body">${st.body}</div>
+          <div class="step-eq math-ltr">${st.eq}</div>
+        </button>
+      `).join('');
+
+      $('guideStepList').querySelectorAll('.step-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          guideState.step = parseInt(btn.dataset.step, 10);
+          renderGuide();
+          guideVP.setPreset(scen.steps[guideState.step].scene.cam || 'iso');
+        });
+      });
+
+      guideVP.render();
+    }
+
+    /* =========================================================================
+     * 7. TAB 3: PRACTICE & CHALLENGE (LIVE 3D PER QUESTION, NO SPOILERS!)
+     * ========================================================================= */
+    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+    function genQuestion(diff, lastType) {
+      const builders = {
+        basic: [
+          () => {
+            const a = pick([3, 4, 5, 6, 7, 8]);
+            const ans = a * a * a;
+            return {
+              type: 'cube_vol', unit: 'סמ"ק', tol: 0.05, ans,
+              solid: 'cube', params: { a }, labels: { a: `a=${a}`, c: `a=${a}` }, showTri: false,
+              prompt: `חשבו את <strong>נפח הקובייה</strong> שצלעה ${mSpan(`a = ${a} ס"מ`)}.`,
+              hint: `נפח קובייה מחושב לפי ${mSpan('V = a³ = a · a · a')}.`,
+              sol: [`${mSpan(`V = ${a}³ = ${a} · ${a} · ${a} = ${ans} סמ"ק`)}`]
+            };
+          },
+          () => {
+            const a = pick([3, 4, 5, 6, 7]);
+            const ans = 6 * a * a;
+            return {
+              type: 'cube_sa', unit: 'סמ"ר', tol: 0.05, ans,
+              solid: 'cube', params: { a }, labels: { a: `a=${a}`, c: `a=${a}` }, showTri: false,
+              prompt: `חשבו את <strong>שטח הפנים הכולל</strong> של קובייה שצלעה ${mSpan(`a = ${a} ס"מ`)}.`,
+              hint: `לקובייה יש ${mSpan('6')} פאות ריבועיות חופפות, שטח כל אחת ${mSpan('a²')}.`,
+              sol: [`שטח פאה: ${mSpan(`${a}² = ${a * a} סמ"ר`)}`, `סה"כ 6 פאות: ${mSpan(`S = 6 · ${a * a} = ${ans} סמ"ר`)}`]
+            };
+          },
+          () => {
+            const [a, b, c] = pick([[6, 4, 5], [8, 5, 3], [10, 4, 6], [7, 4, 5], [9, 5, 4]]);
+            const ans = a * b * c;
+            return {
+              type: 'box_vol', unit: 'סמ"ק', tol: 0.05, ans,
+              solid: 'box', params: { a, b, c }, labels: { a: `a=${a}`, b: `b=${b}`, c: `c=${c}` }, showTri: false,
+              prompt: `מצאו את <strong>נפח התיבה</strong> שממדיה ${mSpan(`${a} ס"מ`)}, ${mSpan(`${b} ס"מ`)} ו־${mSpan(`${c} ס"מ`)}.`,
+              hint: `נפח תיבה הוא מכפלת שלושת הממדים: ${mSpan('V = a · b · c')}.`,
+              sol: [`${mSpan(`V = ${a} · ${b} · ${c} = ${ans} סמ"ק`)}`]
+            };
+          },
+          () => {
+            const [a, b, c] = pick([[6, 4, 5], [8, 5, 3], [10, 4, 3], [7, 3, 4]]);
+            const ans = 2 * (a * b + a * c + b * c);
+            return {
+              type: 'box_sa', unit: 'סמ"ר', tol: 0.05, ans,
+              solid: 'box', params: { a, b, c }, labels: { a: `a=${a}`, b: `b=${b}`, c: `c=${c}` }, showTri: false,
+              prompt: `מצאו את <strong>שטח הפנים הכולל</strong> של תיבה שממדיה ${mSpan(`a=${a}`)}, ${mSpan(`b=${b}`)}, ${mSpan(`c=${c}`)} ס"מ.`,
+              hint: `שטח הפנים הוא ${mSpan('S = 2(ab + ac + bc)')}.`,
+              sol: [
+                `זוגות פאות: ${mSpan(`ab=${a*b}`)}, ${mSpan(`ac=${a*c}`)}, ${mSpan(`bc=${b*c}`)}`,
+                `${mSpan(`S = 2(${a*b} + ${a*c} + ${b*c}) = 2 · ${a*b+a*c+b*c} = ${ans} סמ"ר`)}`
+              ]
+            };
+          },
+          () => {
+            const [r, h] = pick([[3, 10], [4, 5], [5, 8], [2, 10], [4, 10]]);
+            const ans = PI * r * r * h;
+            return {
+              type: 'cyl_vol', unit: 'סמ"ק', tol: Math.max(2, ans * 0.02), ans, tolNote: 'דיוק לפי π ≈ 3.14',
+              solid: 'cylinder', params: { r, h }, labels: { r: `r=${r}`, h: `h=${h}` }, showTri: true,
+              prompt: `חשבו את <strong>נפח הגליל הישר</strong> שרדיוסו ${mSpan(`r = ${r} ס"מ`)} וגובהו ${mSpan(`h = ${h} ס"מ`)}.`,
+              hint: `נוסחת נפח גליל: ${mSpan('V = π · r² · h')} (אפשר להציב ${mSpan('π ≈ 3.14')}).`,
+              sol: [
+                `שטח בסיס: ${mSpan(`π · ${r}² = ${r*r}π ≈ ${fmt(PI*r*r, 2)} סמ"ר`)}`,
+                `נפח: ${mSpan(`V = ${r*r}π · ${h} = ${r*r*h}π ≈ ${fmt(ans, 2)} סמ"ק`)}`
+              ]
+            };
+          },
+          () => {
+            const [a, b, h] = pick([[6, 4, 10], [6, 8, 5], [5, 4, 9], [8, 3, 7]]);
+            const sB = (a * b) / 2;
+            const ans = sB * h;
+            return {
+              type: 'prism_vol', unit: 'סמ"ק', tol: 0.05, ans,
+              solid: 'prism', params: { a, b, h }, labels: { a: `a=${a}`, b: `b=${b}`, h: `H=${h}` }, showTri: false,
+              prompt: `מצאו את <strong>נפח המנסרה המשולשת הישרה</strong> שניצבי בסיסה ${mSpan(`${a}`)} ו־${mSpan(`${b} ס"מ`)} וגובהה ${mSpan(`H = ${h} ס"מ`)}.`,
+              hint: `חשבו קודם את שטח המשולש ישר-הזווית בבסיס: ${mSpan('S_base = (a · b) / 2')}, ואז הכפילו ב־${mSpan('H')}.`,
+              sol: [
+                `שטח בסיס: ${mSpan(`(${a} · ${b}) / 2 = ${sB} סמ"ר`)}`,
+                `נפח: ${mSpan(`V = ${sB} · ${h} = ${ans} סמ"ק`)}`
+              ]
+            };
+          },
+          () => {
+            const [a, h] = pick([[6, 5], [6, 8], [9, 7], [6, 10], [8, 9], [10, 6]]);
+            const ans = (a * a * h) / 3;
+            return {
+              type: 'pyr_vol', unit: 'סמ"ק', tol: 0.1, ans,
+              solid: 'pyramid', params: { a, h }, labels: { a: `a=${a}`, h: `h=${h}` }, showTri: true,
+              prompt: `חשבו את <strong>נפח הפירמידה המרובעת הישרה</strong> שצלע בסיסה ${mSpan(`a = ${a} ס"מ`)} וגובהה ${mSpan(`h = ${h} ס"מ`)}.`,
+              hint: `אל תשכחו לחלק ב־${mSpan('3')}! הנוסחה: ${mSpan('V = (1/3) · a² · h')}.`,
+              sol: [
+                `שטח בסיס: ${mSpan(`${a}² = ${a * a} סמ"ר`)}`,
+                `נפח: ${mSpan(`V = (1/3) · ${a * a} · ${h} = ${fmt(ans, 2)} סמ"ק`)}`
+              ]
+            };
+          }
+        ],
+        advanced: [
+          () => {
+            const [a, b, c, dB, D] = pick([
+              [12, 9, 8, 15, 17],
+              [4, 3, 12, 5, 13],
+              [2, 6, 9, Math.hypot(2, 6), 11],
+              [3, 6, 6, Math.hypot(3, 6), 9]
+            ]);
+            return {
+              type: 'box_diag', unit: 'ס"מ', tol: 0.05, ans: D,
+              solid: 'box', params: { a, b, c }, labels: { a: `a=${a}`, b: `b=${b}`, c: `c=${c}`, dSpace: 'D=?' }, showTri: true, xray: true,
+              prompt: `חשבו את אורך <strong>האלכסון המרחבי (${mSpan('D')})</strong> של התיבה שצלעותיה ${mSpan(`${a}, ${b}, ${c} ס"מ`)}.`,
+              hint: `היעזרו במשפט פיתגורס במרחב: ${mSpan('D = √(a² + b² + c²)')}.`,
+              sol: [
+                `${mSpan(`D² = ${a}² + ${b}² + ${c}² = ${a*a} + ${b*b} + ${c*c} = ${D*D}`)}`,
+                `${mSpan(`D = √${D*D} = ${D} ס"מ`)}`
+              ]
+            };
+          },
+          () => {
+            const a = pick([4, 5, 6, 8, 10]);
+            const ans = a * Math.sqrt(3);
+            return {
+              type: 'cube_diag', unit: 'ס"מ', tol: 0.08, ans, tolNote: 'דיוק של 2 ספרות אחרי הנקודה',
+              solid: 'cube', params: { a }, labels: { a: `a=${a}`, c: `a=${a}`, dSpace: 'D=?' }, showTri: true, xray: true,
+              prompt: `מצאו את אורך <strong>האלכסון המרחבי</strong> של קובייה שצלעה ${mSpan(`a = ${a} ס"מ`)}.`,
+              hint: `בקובייה: ${mSpan('D = √(a² + a² + a²) = a√3')}.`,
+              sol: [`${mSpan(`D = ${a} · √3 ≈ ${fmt(ans, 2)} ס"מ`)}`]
+            };
+          },
+          () => {
+            const [r, h] = pick([[5, 14], [10, 8], [6, 12], [5, 20], [8, 10]]);
+            const vol = PI * r * r * h;
+            const ans = vol / 1000;
+            return {
+              type: 'cyl_liters', unit: 'ליטר', tol: 0.04, ans, tolNote: 'דיוק של 2 ספרות (π ≈ 3.14)',
+              solid: 'cylinder', params: { r, h }, labels: { r: `r=${r}`, h: `h=${h}` }, fillFrac: 1, showTri: true,
+              prompt: `כמה <strong>ליטרים</strong> של מים יכול להכיל מיכל גלילי מלא שרדיוסו ${mSpan(`r = ${r} ס"מ`)} וגובהו ${mSpan(`h = ${h} ס"מ`)}?`,
+              hint: `חשבו נפח בסמ"ק (${mSpan('πr²h')}) וחלקו ב־${mSpan('1,000')} כדי לקבל ליטרים!`,
+              sol: [
+                `נפח: ${mSpan(`V = π · ${r}² · ${h} = ${r*r*h}π ≈ ${fmt(vol, 1)} סמ"ק`)}`,
+                `המרה לליטרים: ${mSpan(`${fmt(vol, 1)} ÷ 1,000 ≈ ${fmt(ans, 2)} ליטר`)}`
+              ]
+            };
+          },
+          () => {
+            const [r, h] = pick([[4, 10], [5, 12], [6, 8], [3, 15]]);
+            const ans = TWO_PI * r * h;
+            return {
+              type: 'cyl_lat', unit: 'סמ"ר', tol: Math.max(1.5, ans * 0.02), ans, tolNote: 'דיוק לפי π ≈ 3.14',
+              solid: 'cylinder', params: { r, h }, labels: { r: `r=${r}`, h: `h=${h}` }, showTri: false,
+              prompt: `רוצים להדביק תווית על <strong>מעטפת בלבד</strong> של קופסת שימורים גלילית (<span class="math-ltr">r = ${r}, h = ${h} ס"מ</span>). מהו שטח התווית?`,
+              hint: `מעטפת גליל לא כוללת בסיסים! הנוסחה: ${mSpan('S_lat = 2πrh')}.`,
+              sol: [`${mSpan(`S_lat = 2 · π · ${r} · ${h} = ${2*r*h}π ≈ ${fmt(ans, 2)} סמ"ר`)}`]
+            };
+          },
+          () => {
+            const [a, b, c, h] = pick([[3, 4, 5, 10], [6, 8, 10, 5], [5, 12, 13, 4], [6, 8, 10, 8]]);
+            const sBase = (a * b) / 2;
+            const sLat = (a + b + c) * h;
+            const ans = 2 * sBase + sLat;
+            return {
+              type: 'prism_sa', unit: 'סמ"ר', tol: 0.05, ans,
+              solid: 'prism', params: { a, b, h }, labels: { a: `a=${a}`, b: `b=${b}`, c: 'c=?', h: `H=${h}` }, showTri: true,
+              prompt: `מצאו את <strong>שטח הפנים הכולל</strong> של מנסרה משולשת ישרה שניצבי בסיסה ${mSpan(`${a}`)} ו־${mSpan(`${b} ס"מ`)} וגובהה ${mSpan(`H = ${h} ס"מ`)}.`,
+              hint: `מצאו קודם את היתר ${mSpan('c = √(a² + b²)')}, ואז חברו את שני הבסיסים ושלושת המלבנים במעטפת.`,
+              sol: [
+                `יתר הבסיס: ${mSpan(`c = √(${a}² + ${b}²) = ${c} ס"מ`)}`,
+                `שני בסיסים: ${mSpan(`2 · (${a}·${b}/2) = ${2 * sBase} סמ"ר`)}`,
+                `מעטפת: ${mSpan(`(${a}+${b}+${c}) · ${h} = ${sLat} סמ"ר`)}`,
+                `סה"כ: ${mSpan(`S = ${2*sBase} + ${sLat} = ${ans} סמ"ר`)}`
+              ]
+            };
+          },
+          () => {
+            const [a, h, hs] = pick([[6, 4, 5], [10, 12, 13], [12, 8, 10], [16, 15, 17], [18, 12, 15]]);
+            return {
+              type: 'pyr_slant', unit: 'ס"מ', tol: 0.05, ans: hs,
+              solid: 'pyramid', params: { a, h }, labels: { a: `a=${a}`, h: `h=${h}`, halfA: `a/2=${a/2}`, hSide: 'h_צ=?' }, showTri: true, xray: true,
+              prompt: `בפירמידה מרובעת ישרה צלע הבסיס ${mSpan(`a = ${a} ס"מ`)} והגובה ${mSpan(`h = ${h} ס"מ`)}. חשבו את <strong>גובה הפאה הצדדית (${mSpan('h_צ')})</strong>.`,
+              hint: `במשולש הפנימי האדום הניצבים הם ${mSpan('a/2')} ו־${mSpan('h')}. הפעילו משפט פיתגורס!`,
+              sol: [
+                `מחצית צלע הבסיס: ${mSpan(`a/2 = ${a/2} ס"מ`)}`,
+                `${mSpan(`h_צ = √(${a/2}² + ${h}²) = √(${(a/2)**2 + h*h}) = ${hs} ס"מ`)}`
+              ]
+            };
+          },
+          () => {
+            const [a, h, hs] = pick([[6, 4, 5], [10, 12, 13], [12, 8, 10]]);
+            const sB = a * a;
+            const sL = 2 * a * hs;
+            const ans = sB + sL;
+            return {
+              type: 'pyr_sa', unit: 'סמ"ר', tol: 0.05, ans,
+              solid: 'pyramid', params: { a, h }, labels: { a: `a=${a}`, h: `h=${h}`, hSide: 'h_צ=?' }, showTri: true, xray: true,
+              prompt: `מצאו את <strong>שטח הפנים הכולל</strong> של פירמידה מרובעת ישרה שצלע בסיסה ${mSpan(`a = ${a} ס"מ`)} וגובהה ${mSpan(`h = ${h} ס"מ`)}.`,
+              hint: `מצאו קודם את גובה הפאה הצדדית (${mSpan('h_צ')}) בעזרת פיתגורס, ואז ${mSpan('S = a² + 4·(a·h_צ/2)')}.`,
+              sol: [
+                `גובה פאה: ${mSpan(`h_צ = √(${a/2}² + ${h}²) = ${hs} ס"מ`)}`,
+                `שטח בסיס: ${mSpan(`${a}² = ${sB} סמ"ר`)}`,
+                `שטח מעטפת (4 משולשים): ${mSpan(`4 · (${a}·${hs}/2) = ${sL} סמ"ר`)}`,
+                `סה"כ: ${mSpan(`S = ${sB} + ${sL} = ${ans} סמ"ר`)}`
+              ]
+            };
+          }
+        ],
+        challenge: [
+          () => {
+            const [ba, bb, bh, hw, cr] = pick([
+              [12, 10, 10, 6, 4],
+              [15, 10, 10, 6, 5],
+              [10, 10, 12, 9, 5],
+              [14, 10, 10, 5, 4]
+            ]);
+            const vW = ba * bb * hw;
+            const ans = vW / (PI * cr * cr);
+            return {
+              type: 'pour_box_cyl', unit: 'ס"מ', tol: Math.max(0.2, ans * 0.025), ans, tolNote: 'דיוק של 2 ספרות (π ≈ 3.14)',
+              dual: { box: { a: ba, b: bb, c: bh, frac: hw / bh }, cyl: { r: cr, h: Math.max(16, Math.ceil(ans + 2)), frac: 0.45 } },
+              prompt: `מיכל תיבה (${mSpan(`${ba}×${bb}×${bh} ס"מ`)}) מלא במים עד גובה ${mSpan(`${hw} ס"מ`)}. שופכים את כל המים לגליל ריק שרדיוסו ${mSpan(`r = ${cr} ס"מ`)}. מה יהיה <strong>גובה המים בגליל</strong>?`,
+              hint: `נפח המים נשמר! חשבו ${mSpan('V = a · b · h_water')} וחלקו בשטח בסיס הגליל ${mSpan('π · r²')}.`,
+              sol: [
+                `נפח המים: ${mSpan(`V = ${ba} · ${bb} · ${hw} = ${vW} סמ"ק`)}`,
+                `שטח בסיס הגליל: ${mSpan(`π · ${cr}² = ${cr*cr}π ≈ ${fmt(PI*cr*cr, 2)} סמ"ר`)}`,
+                `גובה המים בגליל: ${mSpan(`h = ${vW} ÷ (${cr*cr}π) ≈ ${fmt(ans, 2)} ס"מ`)}`
+              ]
+            };
+          },
+          () => {
+            const [r, liters] = pick([[5, 1.57], [10, 3.14], [5, 0.785], [4, 1.005]]);
+            const vol = liters * 1000;
+            const ans = vol / (PI * r * r);
+            return {
+              type: 'cyl_rev_h', unit: 'ס"מ', tol: 0.25, ans, tolNote: 'דיוק של 2 ספרות (π ≈ 3.14)',
+              solid: 'cylinder', params: { r, h: Math.max(8, Math.round(ans)) }, labels: { r: `r=${r}`, h: 'h=?' }, fillFrac: 1, showTri: true,
+              prompt: `למיכל גלילי רדיוס בסיס ${mSpan(`r = ${r} ס"מ`)} והוא מכיל בדיוק ${mSpan(`${liters} ליטר`)} כשהוא מלא. מצאו את <strong>גובה המיכל</strong>.`,
+              hint: `המירו קודם ליטרים לסמ"ק (${mSpan('× 1,000')}), ואז ${mSpan('h = V ÷ (πr²)')}.`,
+              sol: [
+                `המרה לסמ"ק: ${mSpan(`${liters} · 1,000 = ${vol} סמ"ק`)}`,
+                `שטח בסיס: ${mSpan(`π · ${r}² ≈ ${fmt(PI*r*r, 2)} סמ"ר`)}`,
+                `גובה: ${mSpan(`h = ${vol} ÷ ${fmt(PI*r*r, 2)} ≈ ${fmt(ans, 2)} ס"מ`)}`
+              ]
+            };
+          },
+          () => {
+            const [a, h, hs] = pick([[10, 12, 13], [12, 8, 10], [6, 4, 5], [16, 15, 17]]);
+            const ans = (a * a * h) / 3;
+            return {
+              type: 'pyr_rev_vol', unit: 'סמ"ק', tol: 0.1, ans,
+              solid: 'pyramid', params: { a, h }, labels: { a: `a=${a}`, h: 'h=?', halfA: `a/2=${a/2}`, hSide: `h_צ=${hs}` }, showTri: true, xray: true,
+              prompt: `בפירמידה מרובעת ישרה צלע הבסיס ${mSpan(`a = ${a} ס"מ`)} וגובה הפאה הצדדית הוא ${mSpan(`h_צ = ${hs} ס"מ`)}. חשבו את <strong>נפח הפירמידה</strong>.`,
+              hint: `מצאו קודם את גובה הפירמידה ${mSpan('h')} באמצעות משפט פיתגורס (${mSpan('h = √(h_צ² − (a/2)²)')}), ואז חשבו ${mSpan('V = (1/3)a²h')}.`,
+              sol: [
+                `גובה הפירמידה: ${mSpan(`h = √(${hs}² − ${a/2}²) = √(${hs*hs - (a/2)**2}) = ${h} ס"מ`)}`,
+                `נפח: ${mSpan(`V = (1/3) · ${a}² · ${h} = ${fmt(ans, 2)} סמ"ק`)}`
+              ]
+            };
+          },
+          () => {
+            const [a, b, c, liters] = pick([[20, 10, 15, 1.8], [15, 10, 12, 1.2], [25, 8, 14, 2.0]]);
+            const vW = liters * 1000;
+            const ans = vW / (a * b);
+            return {
+              type: 'box_water_h', unit: 'ס"מ', tol: 0.05, ans,
+              solid: 'box', params: { a: a/2, b: b/2, c: c/2 }, labels: { a: `a=${a}`, b: `b=${b}`, c: `c=${c}` }, fillFrac: ans / c, showTri: false,
+              prompt: `שפכו ${mSpan(`${liters} ליטר`)} מים לאקווריום תיבתי ריק שבסיסו ${mSpan(`${a}×${b} ס"מ`)} וגובהו ${mSpan(`${c} ס"מ`)}. מה יהיה <strong>גובה המים</strong> באקווריום?`,
+              hint: `המירו ${mSpan(`${liters} ליטר`)} לסמ"ק וחלקו בשטח הבסיס (${mSpan('a · b')}).`,
+              sol: [
+                `נפח מים: ${mSpan(`${liters} · 1,000 = ${vW} סמ"ק`)}`,
+                `שטח בסיס: ${mSpan(`${a} · ${b} = ${a*b} סמ"ר`)}`,
+                `גובה המים: ${mSpan(`h = ${vW} ÷ ${a*b} = ${fmt(ans, 2)} ס"מ`)}`
+              ]
+            };
+          },
+          () => {
+            const [a, h] = pick([[6, 12], [9, 10], [10, 9], [12, 6]]);
+            const vPrism = a * a * h;
+            const vPyr = vPrism / 3;
+            const ans = vPrism - vPyr;
+            return {
+              type: 'pyr_prism_rem', unit: 'סמ"ק', tol: 0.1, ans,
+              dualPyr: { a, h },
+              prompt: `ממלאים במים פירמידה מרובעת (<span class="math-ltr">a = ${a}, h = ${h} ס"מ</span>) ושופכים אותה פעם אחת אל מנסרה ריבועית ריקה בעלת <strong>אותו בסיס ואותו גובה</strong>. מהו <strong>הנפח הריק שנותר</strong> במנסרה?`,
+              hint: `הפירמידה ממלאת ${mSpan('1/3')} מנפח המנסרה, ולכן נותרים ${mSpan('2/3')} ריקים!`,
+              sol: [
+                `נפח המנסרה: ${mSpan(`${a}² · ${h} = ${vPrism} סמ"ק`)}`,
+                `נפח הפירמידה (נשפך): ${mSpan(`${vPrism} ÷ 3 = ${fmt(vPyr, 1)} סמ"ק`)}`,
+                `הנפח הריק שנותר: ${mSpan(`${vPrism} − ${fmt(vPyr, 1)} = ${fmt(ans, 1)} סמ"ק`)}`
+              ]
+            };
+          }
+        ]
+      };
+
+      const pool = builders[diff];
+      let q;
+      for (let tries = 0; tries < 10; tries++) {
+        q = pick(pool)();
+        if (q.type !== lastType) break;
+      }
+      q.diff = diff;
+      return q;
+    }
+
+    const pracState = {
+      diff: 'basic',
+      q: null,
+      lastType: '',
+      score: 0,
+      correct: 0,
+      streak: 0,
+      answered: false,
+      xray: false
+    };
+
+    const pracVP = createViewport('pracCanvas', 'pracCanvasWrap', () => {
+      const sc = createScene();
+      const q = pracState.q;
+      if (!q) return sc;
+      if (q.dual) {
+        addSolidToScene(sc, {
+          solid: 'box', params: { a: q.dual.box.a, b: q.dual.box.b, c: q.dual.box.c }, ox: -Math.max(9, q.dual.box.a * 0.8), oz: 0,
+          xray: pracState.xray, showTri: false, showLabels: true, fillFrac: q.dual.box.frac,
+          labelOverrides: { a: `${q.dual.box.a}`, b: `${q.dual.box.b}`, c: `${q.dual.box.c}` }
+        });
+        addSolidToScene(sc, {
+          solid: 'cylinder', params: { r: q.dual.cyl.r, h: q.dual.cyl.h }, ox: Math.max(8, q.dual.cyl.r * 1.6), oz: 0,
+          xray: pracState.xray, showTri: false, showLabels: true, fillFrac: q.dual.cyl.frac,
+          labelOverrides: { r: `r=${q.dual.cyl.r}`, h: 'h=?' }
+        });
+      } else if (q.dualPyr) {
+        const { a, h } = q.dualPyr;
+        addSolidToScene(sc, {
+          solid: 'pyramid', params: { a, h }, ox: -a * 0.85, oz: 0,
+          xray: pracState.xray, showTri: false, showLabels: true, fillFrac: 1,
+          labelOverrides: { a: `a=${a}`, h: `h=${h}` }
+        });
+        addSolidToScene(sc, {
+          solid: 'box', params: { a, b: a, c: h }, ox: a * 0.85, oz: 0,
+          xray: pracState.xray, showTri: false, showLabels: true, fillFrac: 1 / 3,
+          labelOverrides: { a: `a=${a}`, b: `a=${a}`, c: `h=${h}` }
+        });
+      } else {
+        addSolidToScene(sc, {
+          solid: q.solid,
+          params: q.params,
+          xray: pracState.xray || Boolean(q.xray),
+          showTri: Boolean(q.showTri),
+          showLabels: true,
+          fillFrac: q.fillFrac || 0,
+          labelOverrides: q.labels
+        });
+      }
+      return sc;
+    });
+
+    function loadNewQuestion() {
+      pracState.q = genQuestion(pracState.diff, pracState.lastType);
+      pracState.lastType = pracState.q.type;
+      pracState.answered = false;
+      const diffNames = { basic: 'בסיסי', advanced: 'מתקדם', challenge: 'אתגר בגרות 372' };
+      $('qCategoryBadge').textContent = diffNames[pracState.diff];
+      $('qToleranceNote').textContent = pracState.q.tolNote || '';
+      $('qPrompt').innerHTML = pracState.q.prompt;
+      $('qUnit').textContent = pracState.q.unit;
+      $('qInput').value = '';
+      $('qInput').disabled = false;
+      $('qHintBox').classList.add('hidden');
+      $('qFeedbackBox').classList.add('hidden');
+      $('qSolutionBox').classList.add('hidden');
+      const badgeMap = {
+        cube: 'קובייה', box: 'תיבה', cylinder: 'גליל ישר', prism: 'מנסרה משולשת', pyramid: 'פירמידה מרובעת'
+      };
+      $('pracCanvasBadge').textContent = pracState.q.dual
+        ? 'העברת מים: תיבה → גליל'
+        : pracState.q.dualPyr
+          ? 'פירמידה vs מנסרה'
+          : badgeMap[pracState.q.solid] || 'שאלה';
+      pracVP.setPreset('iso');
+    }
+
+    function checkAnswer() {
+      if (!pracState.q) return;
+      const raw = $('qInput').value.trim().replace(/,/g, '.').replace(/\s+/g, '');
+      const val = parseFloat(raw);
+      const fb = $('qFeedbackBox');
+      if (!raw || !Number.isFinite(val)) {
+        fb.className = 'callout warn';
+        fb.innerHTML = 'אנא הקלידו ערך מספרי תקין (אפשר להשתמש בנקודה עשרונית).';
+        fb.classList.remove('hidden');
+        return;
+      }
+      const ok = Math.abs(val - pracState.q.ans) <= pracState.q.tol;
+      if (ok) {
+        if (!pracState.answered) {
+          pracState.correct += 1;
+          pracState.streak += 1;
+          const pts = pracState.diff === 'challenge' ? 20 : pracState.diff === 'advanced' ? 15 : 10;
+          pracState.score += pts + Math.min(10, (pracState.streak - 1) * 2);
+          pracState.answered = true;
+        }
+        fb.className = 'callout success';
+        fb.innerHTML = `<strong>מעולה! תשובה מדויקת!</strong> התוצאה הנכונה היא ${mSpan(`${fmt(pracState.q.ans, 2)} ${pracState.q.unit}`)}.`;
+      } else {
+        pracState.streak = 0;
+        fb.className = 'callout danger';
+        fb.innerHTML = `לא מדויק הפעם (${mSpan(`${fmt(val, 2)}`)}) — נסו שוב או לחצו על <strong>רמז</strong> / <strong>פתרון מלא</strong>!`;
+      }
+      fb.classList.remove('hidden');
+      $('statScore').textContent = pracState.score;
+      $('statCorrect').textContent = pracState.correct;
+      $('statStreak').textContent = pracState.streak;
+    }
+
+    /* =========================================================================
+     * 8. WIRE UP UI EVENTS
+     * ========================================================================= */
+    const viewports = { lab: labVP, guide: guideVP, prac: pracVP };
+
+    // Top 3 Mode Tabs
+    document.querySelectorAll('.mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.mode-tab').forEach(b => {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+        });
+        document.querySelectorAll('.mode-panel').forEach(p => {
+          p.classList.toggle('active', p.id === `panel-${target}`);
+        });
+        // Resize newly visible canvas on next frame
+        requestAnimationFrame(() => viewports[target].resize());
+      });
+    });
+
+    // Camera presets & zoom buttons
+    document.querySelectorAll('[data-cam-target][data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.camTarget;
+        document.querySelectorAll(`[data-cam-target="${t}"][data-preset]`).forEach(b => b.classList.toggle('active', b === btn));
+        viewports[t].setPreset(btn.dataset.preset);
+      });
+    });
+
+    document.querySelectorAll('[data-zoom-target]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.zoomTarget;
+        viewports[t].zoomBy(btn.dataset.zoom === 'reset' ? 'reset' : parseFloat(btn.dataset.zoom));
+      });
+    });
+
+    // Lab Solid Switcher + Compare button
+    document.querySelectorAll('#solidSelector .solid-pill[data-solid]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        labState.compare = false;
+        labState.solid = btn.dataset.solid;
+        document.querySelectorAll('#solidSelector .solid-pill[data-solid]').forEach(b => b.classList.toggle('active', b === btn));
+        $('compareToggleBtn').classList.remove('active');
+        $('singleControls').classList.remove('hidden');
+        $('compareControls').classList.add('hidden');
+        buildLabSliders();
+        updateLabReadouts();
+        labVP.setPreset('iso');
+      });
+    });
+
+    $('compareToggleBtn').addEventListener('click', () => {
+      labState.compare = !labState.compare;
+      $('compareToggleBtn').classList.toggle('active', labState.compare);
+      document.querySelectorAll('#solidSelector .solid-pill[data-solid]').forEach(b => {
+        b.classList.toggle('active', !labState.compare && b.dataset.solid === labState.solid);
+      });
+      $('singleControls').classList.toggle('hidden', labState.compare);
+      $('compareControls').classList.toggle('hidden', !labState.compare);
+      updateLabReadouts();
+      labVP.setPreset('iso');
+    });
+
+    // Compare mode segmented buttons
+    document.querySelectorAll('[data-cmp-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        labState.cmpMode = btn.dataset.cmpMode;
+        document.querySelectorAll('[data-cmp-mode]').forEach(b => b.classList.toggle('active', b === btn));
+        updateLabReadouts();
+        labVP.setPreset('iso');
+      });
+    });
+
+    // Pyramid orientation toggle (upright frustum vs inverted similarity!)
+    document.querySelectorAll('[data-pyr-orient]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        labState.pyrOrient = btn.dataset.pyrOrient;
+        document.querySelectorAll('[data-pyr-orient]').forEach(b => b.classList.toggle('active', b === btn));
+        if (labState.fillPct === 0) {
+          labState.fillPct = 50;
+          $('fillSlider').value = '50';
+        }
+        updateLabReadouts();
+        labVP.render();
+      });
+    });
+
+    // Lab Overlay Toggles
+    const bindToggle = (id, key) => {
+      $(id).addEventListener('click', () => {
+        labState[key] = !labState[key];
+        $(id).classList.toggle('on', labState[key]);
+        updateLabReadouts();
+        labVP.render();
+      });
+    };
+    bindToggle('toggleXray', 'xray');
+    bindToggle('toggleTri', 'showTri');
+    bindToggle('toggleLabels', 'showLabels');
+
+    // Water fill slider
+    $('fillSlider').addEventListener('input', e => {
+      labState.fillPct = parseInt(e.target.value, 10);
+      updateLabReadouts();
+      labVP.render();
+    });
+
+    // Guide Scenario Selector & Step nav
+    document.querySelectorAll('#scenarioSelector .solid-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        guideState.scenario = btn.dataset.scenario;
+        guideState.step = 0;
+        document.querySelectorAll('#scenarioSelector .solid-pill').forEach(b => b.classList.toggle('active', b === btn));
+        renderGuide();
+        guideVP.setPreset(SCENARIOS[guideState.scenario].steps[0].scene.cam || 'iso');
+      });
+    });
+
+    $('guidePrevStep').addEventListener('click', () => {
+      if (guideState.step > 0) {
+        guideState.step--;
+        renderGuide();
+        guideVP.setPreset(SCENARIOS[guideState.scenario].steps[guideState.step].scene.cam || 'iso');
+      }
+    });
+
+    $('guideNextStep').addEventListener('click', () => {
+      const len = SCENARIOS[guideState.scenario].steps.length;
+      if (guideState.step < len - 1) {
+        guideState.step++;
+        renderGuide();
+        guideVP.setPreset(SCENARIOS[guideState.scenario].steps[guideState.step].scene.cam || 'iso');
+      }
+    });
+
+    // Practice Difficulty Selector & Buttons
+    document.querySelectorAll('#diffSelector .solid-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pracState.diff = btn.dataset.diff;
+        document.querySelectorAll('#diffSelector .solid-pill').forEach(b => b.classList.toggle('active', b === btn));
+        loadNewQuestion();
+      });
+    });
+
+    $('pracXrayBtn').addEventListener('click', () => {
+      pracState.xray = !pracState.xray;
+      $('pracXrayBtn').classList.toggle('active', pracState.xray);
+      pracVP.render();
+    });
+
+    $('qCheckBtn').addEventListener('click', checkAnswer);
+    $('qInput').addEventListener('keydown', e => { if (e.key === 'Enter') checkAnswer(); });
+    $('qHintBtn').addEventListener('click', () => {
+      if (!pracState.q) return;
+      $('qHintBox').innerHTML = `<strong>רמז:</strong> ${pracState.q.hint}`;
+      $('qHintBox').classList.remove('hidden');
+    });
+    $('qSolBtn').addEventListener('click', () => {
+      if (!pracState.q) return;
+      $('qSolutionBox').innerHTML = pracState.q.sol.map((ln, i) => `<div><strong>${i + 1}.</strong> ${ln}</div>`).join('');
+      $('qSolutionBox').classList.remove('hidden');
+    });
+    $('qNextBtn').addEventListener('click', loadNewQuestion);
+
+    // Expose read-only math self-check helper for verification without side effects
+    window.__SOLIDS_CHECK__ = { computeMetrics, computeLiquidMetrics, genQuestion };
+
+    // Initial boot
+    buildLabSliders();
+    updateLabReadouts();
+    renderGuide();
+    loadNewQuestion();
+    requestAnimationFrame(() => labVP.resize());
+  })();
+  </script>
+</body>
+</html>
