@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>חוקי חזקות מתקדמים, שורשים וכתיב מדעי (כיתה ט׳ רמה א׳)</title>
+  <script src="/vl-embed.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#f6f3ec; --card:#ffffff; --tint:#efece4; --text:#16191d; --text-secondary:#434a54; --muted:#666e78;
+      --border:rgba(22,25,29,0.1); --border-strong:rgba(22,25,29,0.18);
+      --primary:#175676; --primary-hover:#12445e; --primary-soft:#eaf1f5; --accent-exam:#b84d24;
+      --success:#236647; --success-soft:#e8f3ed; --danger:#b84d24; --danger-soft:#f9ede7;
+      --warning:#b45309; --warning-soft:#fdf6e7; --radius:16px;
+      --shadow:0 1px 2px rgba(22,25,29,0.04), 0 4px 14px rgba(22,25,29,0.04);
+    }
+    *, *::before, *::after { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html { font-size:16px; }
+    html.large-text { font-size:18px; }
+    body { margin:0; font-family:'Heebo',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; overflow-x:hidden; }
+    html.vl-embedded body { background:transparent; }
+    h1,h2,h3,h4,.card-title { font-family:'Rubik','Heebo',sans-serif; margin:0; line-height:1.25; }
+    button,input,select { font-family:inherit; font-size:inherit; }
+    button { cursor:pointer; }
+    .math-ltr { direction:ltr; unicode-bidi:isolate; display:inline-block; font-family:'Rubik',sans-serif; font-variant-numeric:tabular-nums; white-space:nowrap; vertical-align:middle; }
+    .hidden { display:none !important; }
+
+    .frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 3px; line-height:1.12; font-size:0.92em; }
+    .frac .fnum { padding:0 5px 2px; border-bottom:1.8px solid currentColor; width:100%; text-align:center; }
+    .frac .fden { padding:2px 5px 0; width:100%; text-align:center; }
+    sup { font-size:0.72em; line-height:0; vertical-align:super; }
+
+    header { background:rgba(246,243,236,0.95); border-bottom:1px solid var(--border); padding:12px 16px; position:sticky; top:0; z-index:30; backdrop-filter:blur(8px); }
+    html.vl-embedded header { position:static; background:transparent; border-bottom:none; padding:4px 0 10px; backdrop-filter:none; }
+    .header-inner { max-width:1240px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    html.vl-embedded .standalone-brand { display:none; }
+    html.vl-embedded .header-inner { justify-content:center; }
+    .standalone-brand { display:flex; align-items:center; gap:11px; }
+    .brand-badge { width:44px; height:42px; border-radius:12px; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Rubik',sans-serif; font-weight:800; font-size:0.86rem; flex-shrink:0; direction:ltr; }
+    .standalone-brand h1 { font-size:1.08rem; font-weight:800; }
+    .standalone-brand p { margin:2px 0 0; font-size:0.8rem; color:var(--muted); }
+
+    .mode-tabs { display:flex; gap:5px; background:var(--tint); padding:4px; border-radius:13px; border:1px solid var(--border); flex-wrap:wrap; }
+    .tab-btn { border:none; background:transparent; color:var(--text-secondary); font-weight:700; font-size:0.9rem; padding:8px 16px; min-height:40px; border-radius:9px; transition:all 0.15s ease; }
+    .tab-btn:hover { color:var(--text); background:rgba(255,255,255,0.55); }
+    .tab-btn.active { background:var(--text); color:#fff; box-shadow:var(--shadow); }
+
+    main { max-width:1240px; margin:16px auto 32px; padding:0 14px; }
+    html.vl-embedded main { margin:4px auto 18px; padding:0 4px; }
+    .tab-panel { display:none; }
+    .tab-panel.active { display:block; }
+    .lab-grid { display:grid; grid-template-columns:1.15fr 1fr; gap:16px; align-items:start; }
+    @media (max-width:920px) { .lab-grid { grid-template-columns:1fr; } }
+
+    .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); }
+    .card-title { font-size:1.02rem; font-weight:800; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    .sub-pill-bar,.preset-row,.overlay-row { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+    .preset-row { margin-top:8px; margin-bottom:0; }
+
+    .pill-btn { border:1px solid var(--border-strong); background:var(--card); color:var(--text-secondary); border-radius:999px; padding:7px 14px; min-height:40px; font-size:0.86rem; font-weight:700; transition:all 0.14s ease; }
+    .pill-btn:hover { border-color:var(--primary); color:var(--primary); }
+    .pill-btn.active { background:var(--primary); border-color:var(--primary); color:#fff; }
+    .pill-btn.exam.active { background:var(--accent-exam); border-color:var(--accent-exam); }
+    .pill-btn.soft { background:var(--tint); border-color:var(--border); font-size:0.82rem; padding:6px 12px; min-height:40px; }
+    .pill-btn.soft.active { background:var(--primary-soft); border-color:var(--primary); color:var(--primary); }
+    .pill-btn.chk.active { background:var(--warning-soft); border-color:var(--warning); color:var(--warning); }
+
+    .btn { border:1px solid var(--border-strong); background:var(--card); color:var(--text); border-radius:10px; padding:8px 14px; min-height:40px; font-weight:700; font-size:0.88rem; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+    .btn:hover { background:var(--tint); }
+    .btn:disabled { opacity:0.45; cursor:not-allowed; }
+    .btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+    .btn-primary:hover { background:var(--primary-hover); }
+
+    .stage-box { position:relative; background:#fbfaf6; border:1px solid var(--border); border-radius:13px; padding:10px; overflow:hidden; }
+    .stage-box svg { display:block; width:100%; height:auto; user-select:none; }
+    .stage-box + .stage-box { margin-top:10px; }
+    .stage-cap { font-size:0.8rem; color:var(--muted); margin-top:8px; text-align:center; }
+
+    .control-group { background:var(--tint); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:11px; }
+    .slider-row { margin-bottom:10px; }
+    .slider-row:last-child { margin-bottom:0; }
+    .slider-head { display:flex; justify-content:space-between; align-items:center; font-size:0.88rem; font-weight:700; margin-bottom:4px; gap:8px; }
+    .val-chip { background:var(--card); border:1px solid var(--border-strong); border-radius:8px; padding:2px 9px; font-size:0.84rem; font-weight:800; color:var(--primary); }
+    .val-chip.exam { color:var(--accent-exam); }
+    .val-chip.success { color:var(--success); }
+
+    input[type="range"] { -webkit-appearance:none; appearance:none; width:100%; height:10px; border-radius:999px; background:#d8d3c8; outline:none; touch-action:none; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance:none; width:24px; height:24px; border-radius:50%; background:var(--primary); border:3px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,0.22); cursor:pointer; }
+    input[type="range"].accent::-webkit-slider-thumb { background:var(--accent-exam); }
+    input[type="range"].green::-webkit-slider-thumb { background:var(--success); }
+    input[type="range"]::-moz-range-thumb { width:24px; height:24px; border-radius:50%; background:var(--primary); border:3px solid #fff; cursor:pointer; }
+
+    .result-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; }
+    .result-grid.two { grid-template-columns:repeat(2,1fr); }
+    @media (max-width:520px) { .result-grid, .result-grid.two { grid-template-columns:1fr; } }
+    .stat-tile { background:var(--bg); border:1px solid var(--border); border-radius:11px; padding:9px 10px; text-align:center; }
+    .stat-tile .lbl { font-size:0.74rem; color:var(--muted); font-weight:700; }
+    .stat-tile .num { font-size:0.98rem; font-weight:800; margin-top:3px; word-break:break-word; }
+    .stat-tile.primary { background:var(--primary-soft); border-color:rgba(23,86,118,0.25); }
+    .stat-tile.primary .num { color:var(--primary); }
+    .stat-tile.success { background:var(--success-soft); border-color:rgba(35,102,71,0.25); }
+    .stat-tile.success .num { color:var(--success); }
+    .stat-tile.danger { background:var(--danger-soft); border-color:rgba(184,77,36,0.28); }
+    .stat-tile.danger .num { color:var(--danger); }
+
+    .eq-box { background:#fbfaf6; border:1.5px dashed var(--border-strong); border-radius:11px; padding:11px 13px; margin-top:10px; font-size:0.96rem; line-height:1.95; text-align:center; overflow-x:auto; }
+    .step-card { background:#fbfaf6; border:1px solid var(--border); border-right:4px solid var(--primary); border-radius:10px; padding:9px 12px; margin-top:8px; font-size:0.91rem; line-height:1.7; }
+    .step-card.danger { border-right-color:var(--danger); background:var(--danger-soft); }
+    .step-card.success { border-right-color:var(--success); background:var(--success-soft); }
+    .step-card .st-head { font-size:0.78rem; font-weight:800; color:var(--muted); margin-bottom:2px; }
+    .step-card.success .st-head { color:var(--success); }
+
+    .callout { border-radius:12px; padding:11px 13px; font-size:0.9rem; margin-top:11px; border:1px solid var(--border); background:var(--primary-soft); line-height:1.65; }
+    .callout.warn { background:var(--warning-soft); border-color:rgba(180,83,9,0.28); }
+    .callout.danger { background:var(--danger-soft); border-color:rgba(184,77,36,0.28); }
+    .callout.success { background:var(--success-soft); border-color:rgba(35,102,71,0.28); }
+    .callout strong { color:var(--primary); }
+    .callout.warn strong { color:var(--warning); }
+    .callout.danger strong { color:var(--danger); }
+    .callout.success strong { color:var(--success); }
+
+    .ladder-tbl { width:100%; border-collapse:collapse; margin-top:8px; font-size:0.86rem; }
+    .ladder-tbl th, .ladder-tbl td { border-bottom:1px solid var(--border); padding:6px 8px; text-align:center; }
+    .ladder-tbl th { font-size:0.78rem; color:var(--muted); background:var(--tint); }
+    .ladder-tbl tr.zero td { background:var(--success-soft); font-weight:800; color:var(--success); }
+    .ladder-tbl tr.neg td { background:var(--primary-soft); }
+
+    .sci-calc { background:var(--tint); border:1px solid var(--border); border-radius:12px; padding:11px; margin-top:11px; }
+    .sci-row { display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:center; direction:ltr; margin-top:8px; }
+    .sci-row input, .sci-row select { width:62px; min-height:38px; border-radius:8px; border:1px solid var(--border-strong); background:#fff; text-align:center; font-family:'Rubik',sans-serif; font-weight:700; }
+    .sci-row select { width:52px; }
+
+    .guide-list { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+    .step-nav { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:16px; padding-top:12px; border-top:1px solid var(--border); }
+    .bullet-list { margin:8px 0 0; padding:0 20px 0 0; display:flex; flex-direction:column; gap:6px; font-size:0.92rem; }
+
+    .quiz-meta { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+    .stats-row { display:flex; gap:8px; flex-wrap:wrap; }
+    .mini-stat { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:6px 12px; font-size:0.84rem; font-weight:700; display:inline-flex; gap:6px; align-items:center; }
+    .q-dots { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+    .q-dot { width:40px; height:40px; border-radius:11px; border:1px solid var(--border-strong); background:var(--card); font-weight:800; color:var(--text-secondary); }
+    .q-dot.active { border-color:var(--primary); background:var(--primary-soft); color:var(--primary); }
+    .q-dot.ok { background:var(--success); border-color:var(--success); color:#fff; }
+    .q-dot.bad { background:var(--danger); border-color:var(--danger); color:#fff; }
+    .q-badge { display:inline-block; background:var(--primary-soft); color:var(--primary); border-radius:999px; padding:3px 11px; font-size:0.78rem; font-weight:800; margin-bottom:8px; }
+    .q-prompt { font-size:1.04rem; font-weight:700; margin-bottom:14px; line-height:1.75; }
+    .options-grid { display:grid; grid-template-columns:1fr; gap:8px; }
+    .opt-btn { width:100%; text-align:right; border:1.5px solid var(--border-strong); background:var(--card); border-radius:12px; padding:11px 14px; min-height:46px; font-weight:700; font-size:0.95rem; color:var(--text); display:flex; align-items:center; justify-content:space-between; gap:10px; transition:all 0.14s; }
+    .opt-btn:hover:not(:disabled) { border-color:var(--primary); background:var(--primary-soft); }
+    .opt-btn.correct { border-color:var(--success); background:var(--success-soft); color:var(--success); }
+    .opt-btn.wrong { border-color:var(--danger); background:var(--danger-soft); color:var(--danger); }
+    .opt-btn .opt-key { background:var(--tint); color:var(--muted); width:26px; height:26px; border-radius:7px; display:inline-flex; align-items:center; justify-content:center; font-size:0.8rem; flex-shrink:0; }
+    .q-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .sol-box { background:#fbfaf6; border:1px solid var(--border-strong); border-radius:12px; padding:12px 14px; margin-top:12px; font-size:0.9rem; line-height:1.75; }
+    .sol-box h4 { font-size:0.92rem; color:var(--primary); margin-bottom:6px; }
+    .legend-row { display:flex; flex-wrap:wrap; gap:10px; font-size:0.8rem; color:var(--text-secondary); margin-top:9px; justify-content:center; }
+    .lg-dot { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:middle; margin-left:4px; border:1px solid rgba(0,0,0,0.18); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="standalone-brand">
+        <div class="brand-badge">a⁻ⁿ</div>
+        <div>
+          <h1>חוקי חזקות מתקדמים, שורשים וכתיב מדעי</h1>
+          <p>מעבדה אינטראקטיבית • כיתה ט׳ רמה א׳</p>
+        </div>
+      </div>
+      <nav class="mode-tabs" role="tablist" aria-label="מצבי למידה">
+        <button class="tab-btn active" data-tab="lab" role="tab" aria-selected="true">מעבדה ויזואלית</button>
+        <button class="tab-btn" data-tab="guide" role="tab" aria-selected="false">מדריך שלב-אחר-שלב</button>
+        <button class="tab-btn" data-tab="practice" role="tab" aria-selected="false">תרגול ואתגר</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: INTERACTIVE LAB -->
+    <section id="tab-lab" class="tab-panel active">
+      <div class="sub-pill-bar" id="lab-sub-bar">
+        <button class="pill-btn active" data-lab="laws">חוקי חזקות ו-a⁰ / a⁻ⁿ</button>
+        <button class="pill-btn" data-lab="simplify">המרה למעריכים חיוביים</button>
+        <button class="pill-btn" data-lab="roots">שורשים ורציונליזציה</button>
+        <button class="pill-btn" data-lab="sci">כתיב מדעי a × 10ⁿ</button>
+      </div>
+      <div class="lab-grid">
+        <div class="card">
+          <div class="card-title">
+            <span id="lab-visual-title">מעבדת חוקי חזקות</span>
+            <span class="val-chip" id="lab-visual-chip">ויזואליזציה חיה</span>
+          </div>
+          <div id="lab-svg-host"></div>
+          <div class="legend-row" id="lab-legend"></div>
+          <div class="stage-cap" id="lab-stage-cap"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">
+            <span id="lab-ctrl-title">בחרו חוק ושנו ערכים</span>
+          </div>
+          <div id="lab-ctrl-host"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: STEP-BY-STEP GUIDE -->
+    <section id="tab-guide" class="tab-panel">
+      <div class="guide-list" id="guide-pills"></div>
+      <div class="lab-grid">
+        <div class="card">
+          <div class="card-title">
+            <span id="guide-vis-title">תרשים עזר</span>
+            <span class="val-chip" id="guide-step-chip">שלב 1 מתוך 6</span>
+          </div>
+          <div class="stage-box" id="guide-svg-host"></div>
+        </div>
+        <div class="card">
+          <h2 id="guide-heading" style="font-size:1.14rem; margin-bottom:10px;"></h2>
+          <div id="guide-content"></div>
+          <div class="step-nav">
+            <button class="btn" id="guide-prev">→ השלב הקודם</button>
+            <button class="btn btn-primary" id="guide-next">השלב הבא ←</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PRACTICE & CHALLENGE -->
+    <section id="tab-practice" class="tab-panel">
+      <div class="quiz-meta">
+        <div class="sub-pill-bar" style="margin-bottom:0;" id="diff-bar">
+          <button class="pill-btn active" data-diff="basic">בסיסי</button>
+          <button class="pill-btn" data-diff="advanced">מתקדם</button>
+          <button class="pill-btn exam" data-diff="challenge">אתגר</button>
+        </div>
+        <div class="stats-row">
+          <div class="mini-stat">ניקוד: <span id="stat-score">0</span></div>
+          <div class="mini-stat">רצף: <span id="stat-streak">0</span></div>
+          <div class="mini-stat">דיוק: <span id="stat-acc">0%</span></div>
+        </div>
+      </div>
+      <div class="q-dots" id="q-dots"></div>
+      <div class="lab-grid">
+        <div class="card">
+          <div class="card-title">
+            <span>ייצוג ויזואלי לשאלה</span>
+            <span class="val-chip" id="q-topic-chip">חוקי חזקות</span>
+          </div>
+          <div class="stage-box" id="q-svg-host"></div>
+          <div class="stage-cap" id="q-svg-cap"></div>
+        </div>
+        <div class="card">
+          <span class="q-badge" id="q-badge">שאלה 1 מתוך 5</span>
+          <div class="q-prompt" id="q-prompt"></div>
+          <div id="q-answer-area"></div>
+          <div class="q-actions">
+            <button class="btn" id="btn-hint">רמז</button>
+            <button class="btn" id="btn-solution">פתרון מלא</button>
+            <button class="btn btn-primary" id="btn-next-q">שאלה הבאה ←</button>
+          </div>
+          <div id="q-hint-box" class="callout warn hidden"></div>
+          <div id="q-feedback" class="callout hidden"></div>
+          <div id="q-solution-box" class="sol-box hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ===== Utilities & Helpers ===== */
+    const $ = id => document.getElementById(id);
+    const ltr = s => `<span class="math-ltr">${s}</span>`;
+    const frac = (n, d) => `<span class="frac"><span class="fnum">${n}</span><span class="fden">${d}</span></span>`;
+    const mFrac = (n, d) => ltr(frac(n, d));
+    const sup = (b, e) => `${b}<sup>${e}</sup>`;
+    const mStr = n => n < 0 ? `−${Math.abs(n)}` : String(n);
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const supUni = n => {
+      const map = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+      return String(n).split('').map(ch => map[ch] || ch).join('');
+    };
+    const fmtDec = (val, maxD = 4) => {
+      if (!Number.isFinite(val)) return '—';
+      const r = Math.round(val * 10 ** maxD) / 10 ** maxD;
+      return String(r).replace(/\.?0+$/, '');
+    };
+    const svgTxt = (x, y, txt, opts = {}) => {
+      const { size = 14, fill = '#16191d', weight = 700, anchor = 'middle', ltrMode = true, base = 'central' } = opts;
+      const d = ltrMode ? ' direction="ltr" unicode-bidi="isolate"' : '';
+      return `<text x="${x}" y="${y}" text-anchor="${anchor}" dominant-baseline="${base}" font-family="${ltrMode ? 'Rubik,sans-serif' : 'Heebo,sans-serif'}" font-size="${size}" font-weight="${weight}" fill="${fill}"${d}>${txt}</text>`;
+    };
+    const sliderHtml = (id, label, val, min, max, step, chip, cls = '') => `
+      <div class="slider-row">
+        <div class="slider-head"><span>${label}</span><span class="val-chip ${cls}">${chip}</span></div>
+        <input type="range" id="${id}" class="${cls}" min="${min}" max="${max}" step="${step}" value="${val}">
+      </div>`;
+    const tileHtml = (lbl, val, cls = '') => `<div class="stat-tile ${cls}"><div class="lbl">${lbl}</div><div class="num">${val}</div></div>`;
+
+    const C = {
+      blue: '#eaf1f5', blueS: '#175676',
+      green: '#e8f3ed', greenS: '#236647',
+      red: '#f9ede7', redS: '#b84d24',
+      amber: '#fdf6e7', amberS: '#b45309',
+      ink: '#16191d', muted: '#666e78', paper: '#fbfaf6'
+    };
+
+    /* Prime & largest square factoring */
+    function splitRadical(n) {
+      let k = 1;
+      for (let i = Math.floor(Math.sqrt(n)); i >= 2; i--) {
+        if (n % (i * i) === 0) { k = i; break; }
+      }
+      return { k, r: n / (k * k) };
+    }
+    function primeFactors(n) {
+      const f = [];
+      let x = n, d = 2;
+      while (d * d <= x) {
+        while (x % d === 0) { f.push(d); x /= d; }
+        d++;
+      }
+      if (x > 1) f.push(x);
+      return f;
+    }
+
+    /* ===== State ===== */
+    const state = {
+      activeTab: 'lab',
+      activeLab: 'laws',
+      laws: { mode: 'ladder', a: 2, m: 3, n: 2, showNegTrap: false },
+      simp: { idx: 0, step: 1 },
+      roots: { mode: 'prod', num: 72, legA: 3, legB: 4, ratIdx: 0, ratStep: 1 },
+      sci: { a: 7.5, n: -6, cA1: 4, cN1: 5, cA2: 3, cN2: 2, cOp: 'mul' },
+      guideIdx: 0,
+      diff: 'basic', qIdx: 0, score: 0, streak: 0, attempts: 0, correctCount: 0, qState: {}
+    };
+
+    /* =====================================================================
+       LAB 1: VISUAL LAWS OF EXPONENTS & DIVIDING-BY-a LADDER
+       ===================================================================== */
+    function renderLawSVG(mode, a, m, n, showNegTrap) {
+      const W = 540, H = 350;
+      let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="חוקי חזקות ויזואליים">`;
+      s += `<rect x="0" y="0" width="${W}" height="${H}" rx="10" fill="${C.paper}"/>`;
+
+      if (mode === 'prod') {
+        s += svgTxt(W / 2, 32, `a${supUni(m)} · a${supUni(n)} = a${supUni(m + n)}`, { size: 20, fill: C.ink });
+        const tot = m + n, tw = Math.min(48, Math.floor(420 / tot) - 6), gap = 6;
+        const startX = Math.round((W - (tot * tw + (tot - 1) * gap + 20)) / 2);
+        for (let i = 0; i < m; i++) {
+          const x = startX + i * (tw + gap);
+          s += `<rect x="${x}" y="112" width="${tw}" height="56" rx="8" fill="${C.blue}" stroke="${C.blueS}" stroke-width="2"/>`;
+          s += svgTxt(x + tw / 2, 140, String(a), { size: 19, fill: C.blueS });
+        }
+        s += svgTxt(startX + m * (tw + gap) + 4, 140, '·', { size: 30, fill: C.ink });
+        for (let j = 0; j < n; j++) {
+          const x = startX + (m + j) * (tw + gap) + 18;
+          s += `<rect x="${x}" y="112" width="${tw}" height="56" rx="8" fill="${C.amber}" stroke="${C.amberS}" stroke-width="2"/>`;
+          s += svgTxt(x + tw / 2, 140, String(a), { size: 19, fill: C.amberS });
+        }
+        const mW = m * tw + (m - 1) * gap;
+        const nX = startX + m * (tw + gap) + 18, nW = n * tw + (n - 1) * gap;
+        s += `<line x1="${startX}" y1="186" x2="${startX + mW}" y2="186" stroke="${C.blueS}" stroke-width="2.5"/>`;
+        s += svgTxt(startX + mW / 2, 204, `${m} גורמים`, { ltrMode: false, size: 13, fill: C.blueS });
+        s += `<line x1="${nX}" y1="186" x2="${nX + nW}" y2="186" stroke="${C.amberS}" stroke-width="2.5"/>`;
+        s += svgTxt(nX + nW / 2, 204, `${n} גורמים`, { ltrMode: false, size: 13, fill: C.amberS });
+        s += `<rect x="56" y="250" width="428" height="46" rx="10" fill="${C.green}" stroke="${C.greenS}" stroke-width="1.6"/>`;
+        s += svgTxt(W / 2, 273, `סה״כ: ${m} + ${n} = ${tot} גורמים ← ${a}${supUni(tot)} = ${(a ** tot).toLocaleString()}`, { ltrMode: false, size: 14.5, fill: C.greenS });
+      } else if (mode === 'quot') {
+        s += svgTxt(W / 2, 32, `a${supUni(m)} / a${supUni(n)} = a${supUni(m - n)}`, { size: 20, fill: C.ink });
+        const maxC = Math.max(m, n), minC = Math.min(m, n);
+        const tw = Math.min(54, Math.floor(390 / maxC) - 8), gap = 8;
+        const startX = Math.round((W - (maxC * tw + (maxC - 1) * gap)) / 2);
+        // Numerator
+        for (let i = 0; i < m; i++) {
+          const x = startX + i * (tw + gap), canc = i < minC;
+          s += `<rect x="${x}" y="86" width="${tw}" height="52" rx="8" fill="${canc ? '#f1efe9' : C.green}" stroke="${canc ? '#94a3b8' : C.greenS}" stroke-width="2"/>`;
+          s += svgTxt(x + tw / 2, 112, String(a), { size: 19, fill: canc ? '#64748b' : C.greenS });
+          if (canc) s += `<line x1="${x + 6}" y1="132" x2="${x + tw - 6}" y2="92" stroke="${C.redS}" stroke-width="3"/>`;
+        }
+        if (m <= n) s += svgTxt(startX + maxC * (tw + gap) + 18, 112, '· 1', { size: 16, fill: C.greenS });
+        s += `<line x1="68" y1="158" x2="472" y2="158" stroke="${C.ink}" stroke-width="3"/>`;
+        // Denominator
+        for (let j = 0; j < n; j++) {
+          const x = startX + j * (tw + gap), canc = j < minC;
+          s += `<rect x="${x}" y="176" width="${tw}" height="52" rx="8" fill="${canc ? '#f1efe9' : C.red}" stroke="${canc ? '#94a3b8' : C.redS}" stroke-width="2"/>`;
+          s += svgTxt(x + tw / 2, 202, String(a), { size: 19, fill: canc ? '#64748b' : C.redS });
+          if (canc) s += `<line x1="${x + 6}" y1="222" x2="${x + tw - 6}" y2="182" stroke="${C.redS}" stroke-width="3"/>`;
+        }
+        const diff = m - n;
+        const msg = diff > 0 ? `נשארים ${diff} במונה: ${a}${supUni(diff)} = ${a ** diff}`
+          : diff === 0 ? `הכול הצטמצם! נשאר 1 ← לכן ${a}⁰ = 1!`
+          : `נשארים ${-diff} במכנה: ${a}${supUni(diff)} = 1 / ${a}${supUni(-diff)} = 1/${a ** (-diff)}`;
+        s += `<rect x="46" y="264" width="448" height="46" rx="10" fill="${diff < 0 ? C.amber : C.green}" stroke="${diff < 0 ? C.amberS : C.greenS}" stroke-width="1.6"/>`;
+        s += svgTxt(W / 2, 287, msg, { ltrMode: false, size: 14, fill: diff < 0 ? C.amberS : C.greenS });
+      } else if (mode === 'pow') {
+        s += svgTxt(W / 2, 32, `(a${supUni(m)})${supUni(n)} = a${supUni(m * n)}`, { size: 20, fill: C.ink });
+        const tw = Math.min(58, Math.floor(380 / m) - 8), th = Math.min(44, Math.floor(180 / n) - 6);
+        const startX = Math.round((W - (m * tw + (m - 1) * 8)) / 2), startY = 82;
+        for (let r = 0; r < n; r++) {
+          s += `<rect x="${startX - 8}" y="${startY + r * (th + 8) - 4}" width="${m * tw + (m - 1) * 8 + 16}" height="${th + 8}" rx="10" fill="${C.blue}" fill-opacity="0.5" stroke="${C.blueS}" stroke-width="1.4" stroke-dasharray="4,3"/>`;
+          for (let c = 0; c < m; c++) {
+            const x = startX + c * (tw + 8), y = startY + r * (th + 8);
+            s += `<rect x="${x}" y="${y}" width="${tw}" height="${th}" rx="7" fill="#fff" stroke="${C.blueS}" stroke-width="1.8"/>`;
+            s += svgTxt(x + tw / 2, y + th / 2, String(a), { size: 17, fill: C.blueS });
+          }
+        }
+        s += `<rect x="52" y="294" width="436" height="38" rx="9" fill="${C.green}" stroke="${C.greenS}" stroke-width="1.5"/>`;
+        s += svgTxt(W / 2, 313, `${n} קבוצות × ${m} גורמים = ${m * n} ← ${a}${supUni(m * n)}`, { ltrMode: false, size: 14.5, fill: C.greenS });
+      } else if (mode === 'dist') {
+        s += svgTxt(W / 2, 32, `(a · b)${supUni(n)} = a${supUni(n)} · b${supUni(n)}`, { size: 20, fill: C.ink });
+        const pw = Math.min(82, Math.floor(430 / n) - 10), startX = Math.round((W - (n * pw + (n - 1) * 10)) / 2);
+        for (let i = 0; i < n; i++) {
+          const x = startX + i * (pw + 10);
+          s += `<rect x="${x}" y="76" width="${pw}" height="46" rx="9" fill="#fff" stroke="${C.ink}" stroke-width="1.6"/>`;
+          s += svgTxt(x + pw / 2, 99, '(a · b)', { size: 15, fill: C.ink });
+          s += svgTxt(x + pw / 2, 146, '↓', { size: 18, fill: C.muted });
+          s += `<rect x="${x}" y="168" width="${pw}" height="38" rx="7" fill="${C.blue}" stroke="${C.blueS}" stroke-width="1.8"/>`;
+          s += svgTxt(x + pw / 2, 187, 'a', { size: 16, fill: C.blueS });
+          s += `<rect x="${x}" y="216" width="${pw}" height="38" rx="7" fill="${C.red}" stroke="${C.redS}" stroke-width="1.8"/>`;
+          s += svgTxt(x + pw / 2, 235, 'b', { size: 16, fill: C.redS });
+        }
+        s += `<rect x="46" y="282" width="448" height="44" rx="10" fill="${C.green}" stroke="${C.greenS}" stroke-width="1.5"/>`;
+        s += svgTxt(W / 2, 304, `מסדרים מחדש: ${n} פעמים a וגם ${n} פעמים b ← a${supUni(n)} · b${supUni(n)}`, { ltrMode: false, size: 13.5, fill: C.greenS });
+      } else {
+        // Descending dividing-by-a ladder proving a^0 = 1 and a^(-n) = 1/a^n
+        s += svgTxt(W / 2, 24, `דפוס החלוקה ב-${a}: למה ${a}⁰ = 1 ו-${a}⁻ⁿ = 1/${a}ⁿ?`, { ltrMode: false, size: 14.5, fill: C.ink });
+        const exps = [3, 2, 1, 0, -1, -2, -3];
+        const maxVal = a ** 3;
+        exps.forEach((e, idx) => {
+          const y = 52 + idx * 41;
+          const val = a ** e;
+          const isZero = e === 0, isNeg = e < 0;
+          const barW = Math.max(4, Math.round((val / maxVal) * 200));
+          s += `<rect x="28" y="${y}" width="444" height="33" rx="8" fill="${isZero ? C.green : isNeg ? C.blue : '#fff'}" stroke="${isZero ? C.greenS : isNeg ? C.blueS : 'rgba(0,0,0,0.12)'}" stroke-width="${isZero ? 2.2 : 1.2}"/>`;
+          s += svgTxt(78, y + 16.5, `${a}${supUni(e)}`, { size: 16, fill: isZero ? C.greenS : isNeg ? C.blueS : C.ink });
+          const txtVal = e >= 0 ? String(val) : `1/${a ** (-e)} (${fmtDec(val, 3)})`;
+          s += svgTxt(164, y + 16.5, `= ${txtVal}`, { size: 13.2, fill: isZero ? C.greenS : C.ink, anchor: 'start' });
+          // visual bar on right
+          s += `<rect x="276" y="${y + 10}" width="${barW}" height="13" rx="4" fill="${isZero ? C.greenS : isNeg ? C.amberS : C.blueS}"/>`;
+          if (idx < exps.length - 1) {
+            s += `<path d="M 484 ${y + 16} Q 512 ${y + 36} 484 ${y + 56}" fill="none" stroke="${C.redS}" stroke-width="1.8"/>`;
+            s += svgTxt(516, y + 36, `÷${a}`, { size: 11, fill: C.redS });
+          }
+        });
+      }
+      s += `</svg>`;
+      return s;
+    }
+
+    function renderLabLaws() {
+      const st = state.laws;
+      $('lab-visual-title').textContent = 'מעבדת חוקי חזקות';
+      $('lab-visual-chip').textContent = st.mode === 'ladder' ? `בסיס a = ${st.a}` : st.mode === 'prod' ? 'כפל חזקות' : st.mode === 'quot' ? 'חילוק חזקות' : st.mode === 'pow' ? 'חזקת חזקה' : 'חזקת מכפלה';
+      $('lab-svg-host').innerHTML = `<div class="stage-box">${renderLawSVG(st.mode, st.a, st.m, st.n, st.showNegTrap)}</div>`;
+      $('lab-legend').innerHTML = st.mode === 'ladder'
+        ? `<span><i class="lg-dot" style="background:${C.green};border-color:${C.greenS}"></i>a⁰ = 1</span>
+           <span><i class="lg-dot" style="background:${C.blue};border-color:${C.blueS}"></i>a⁻ⁿ = שבר חיובי!</span>`
+        : '';
+      $('lab-stage-cap').textContent = st.mode === 'ladder' ? 'בכל ירידה של 1 במעריך מחלקים את התוצאה בבסיס a — ולכן המעריך השלילי הוא הופכי ולא שלילי!' : 'ראו איך החוק נובע ישירות מהגדרה של כפל חוזר וצמצום.';
+
+      const exps = [3, 2, 1, 0, -1, -2, -3];
+      const trapBox = st.showNegTrap
+        ? `<div class="callout danger"><strong>מלכודת סימן חשובה!</strong><br>
+           • ${ltr(`−${st.a}² = −(${st.a}·${st.a}) = <strong>−${st.a ** 2}</strong>`)} (המינוס בחוץ!)<br>
+           • ${ltr(`(−${st.a})² = (−${st.a})·(−${st.a}) = <strong>+${st.a ** 2}</strong>`)} (המינוס בתוך הסוגריים!)<br>
+           • ${ltr(`${st.a}⁻² =`)} ${mFrac('1', `${st.a}²`)} = ${mFrac('1', `${st.a ** 2}`)} &gt; 0 (מעריך שלילי <strong>אינו</strong> הופך את המספר לשלילי!).</div>`
+        : '';
+
+      const controls = `
+        <div class="sub-pill-bar">
+          <button class="pill-btn soft ${st.mode === 'ladder' ? 'active' : ''}" data-lm="ladder">${ltr('a⁰, a⁻ⁿ')}</button>
+          <button class="pill-btn soft ${st.mode === 'prod' ? 'active' : ''}" data-lm="prod">${ltr('aᵐ·aⁿ')}</button>
+          <button class="pill-btn soft ${st.mode === 'quot' ? 'active' : ''}" data-lm="quot">${ltr('aᵐ/aⁿ')}</button>
+          <button class="pill-btn soft ${st.mode === 'pow' ? 'active' : ''}" data-lm="pow">${ltr('(aᵐ)ⁿ')}</button>
+          <button class="pill-btn soft ${st.mode === 'dist' ? 'active' : ''}" data-lm="dist">${ltr('(ab)ⁿ')}</button>
+        </div>
+        <div class="control-group">
+          ${sliderHtml('sl-la', `בסיס ${ltr('a')}`, st.a, 2, 5, 1, ltr(st.a))}
+          ${(st.mode === 'prod' || st.mode === 'quot' || st.mode === 'pow') ? sliderHtml('sl-lm', `מעריך ${ltr('m')}`, st.m, 1, st.mode === 'pow' ? 4 : 5, 1, ltr(st.m), 'accent') : ''}
+          ${(st.mode !== 'ladder') ? sliderHtml('sl-ln', `מעריך ${ltr('n')}`, st.n, 1, st.mode === 'pow' ? 4 : 5, 1, ltr(st.n), 'green') : ''}
+        </div>
+        <div class="overlay-row">
+          <button class="pill-btn chk ${st.showNegTrap ? 'active' : ''}" id="btn-neg-trap">${st.showNegTrap ? '✓ הסתר מלכודת סימן' : 'הצג מלכודת −aⁿ מול (−a)ⁿ'}</button>
+        </div>
+        ${st.mode === 'ladder' ? `
+          <table class="ladder-tbl">
+            <thead><tr><th>חזקה</th><th>ערך שבר</th><th>עשרוני</th><th>מעבר</th></tr></thead>
+            <tbody>${exps.map(e => `<tr class="${e === 0 ? 'zero' : e < 0 ? 'neg' : ''}">
+              <td>${ltr(sup(st.a, e))}</td>
+              <td>${e >= 0 ? ltr(st.a ** e) : mFrac('1', `${st.a ** (-e)}`)}</td>
+              <td>${ltr(fmtDec(st.a ** e, 4))}</td>
+              <td>${e === 3 ? '—' : ltr(`÷ ${st.a}`)}</td>
+            </tr>`).join('')}</tbody>
+          </table>`
+        : `<div class="eq-box">${
+            st.mode === 'prod' ? ltr(`${sup(st.a, st.m)} · ${sup(st.a, st.n)} = ${sup(st.a, st.m + st.n)} = ${(st.a ** (st.m + st.n)).toLocaleString()}`)
+            : st.mode === 'quot' ? `${mFrac(sup(st.a, st.m), sup(st.a, st.n))} = ${ltr(sup(st.a, st.m - st.n))}` + (st.m < st.n ? ` = ${mFrac('1', sup(st.a, st.n - st.m))}` : '')
+            : st.mode === 'pow' ? ltr(`(${sup(st.a, st.m)})${supUni(st.n)} = ${sup(st.a, st.m * st.n)}`)
+            : ltr(`(a · b)${supUni(st.n)} = ${sup('a', st.n)} · ${sup('b', st.n)}`)
+          }</div>
+          <div class="callout success"><strong>שימו לב:</strong> חוקי החזקות פועלים עבור כל מעריך שלם — חיובי, אפס או שלילי! ${ltr('a ≠ 0')}.</div>`}
+        ${trapBox}`;
+
+      $('lab-ctrl-title').textContent = 'בקרת בסיס ומעריכים';
+      $('lab-ctrl-host').innerHTML = controls;
+
+      document.querySelectorAll('[data-lm]').forEach(b => b.onclick = () => {
+        st.mode = b.dataset.lm;
+        if (st.mode === 'pow') { st.m = Math.min(st.m, 4); st.n = Math.min(st.n, 4); }
+        renderLabLaws();
+      });
+      $('sl-la').oninput = e => { st.a = +e.target.value; renderLabLaws(); };
+      if ($('sl-lm')) $('sl-lm').oninput = e => { st.m = +e.target.value; renderLabLaws(); };
+      if ($('sl-ln')) $('sl-ln').oninput = e => { st.n = +e.target.value; renderLabLaws(); };
+      $('btn-neg-trap').onclick = () => { st.showNegTrap = !st.showNegTrap; renderLabLaws(); };
+    }
+
+    /* =====================================================================
+       LAB 2: STEP-BY-STEP POSITIVE-EXPONENT SIMPLIFIER
+       ===================================================================== */
+    const SIMP_EX = [
+      {
+        title: '(2x³y⁻²)² / (4x⁻²y⁴)',
+        html: mFrac(`(2x³y⁻²)²`, `4x⁻²y⁴`),
+        dom: 'x ≠ 0, y ≠ 0',
+        vizTop: ['4', 'x⁶', 'y⁻⁴ → למטה'],
+        vizBot: ['4', 'x⁻² → למעלה', 'y⁴'],
+        finalHtml: mFrac('x⁸', 'y⁸'),
+        steps: [
+          ['העלאת מונה בחזקת 2', `מחלקים את החזקה לכל גורם: ${ltr('(2)² · (x³)² · (y⁻²)² = 4x⁶y⁻⁴')}.`],
+          ['הפיכת מעריכים שליליים (חציית קו השבר)', `${ltr('y⁻⁴')} יורד למכנה כ-${ltr('y⁴')}, ו-${ltr('x⁻²')} עולה למונה כ-${ltr('x²')}: ${mFrac('4 · x⁶ · x²', '4 · y⁴ · y⁴')}`],
+          ['צמצום ואיסוף מעריכים', `מצמצמים 4 עם 4, מחברים חזקות: ${mFrac('<strong>x⁸</strong>', '<strong>y⁸</strong>')} (ל-${ltr('x, y ≠ 0')}).`]
+        ]
+      },
+      {
+        title: '(3a⁻²b³)⁻¹ · (6a⁴b⁻²)',
+        html: ltr(`(3a⁻²b³)⁻¹ · (6a⁴b⁻²)`),
+        dom: 'a ≠ 0, b ≠ 0',
+        vizTop: ['a²', '6a⁴'],
+        vizBot: ['3b³', 'b²'],
+        finalHtml: mFrac('2a⁶', 'b⁵'),
+        steps: [
+          ['פתיחת החזקה החיצונית −1', `כופלים כל מעריך ב-(−1): ${ltr('3⁻¹ · a² · b⁻³ · 6 · a⁴ · b⁻²')}.`],
+          ['סידור מעריכים שליליים במכנה', `${mFrac('6 · a² · a⁴', '3 · b³ · b²')} — שימו לב ש-3 עובר למכנה עם מעריך +1!`],
+          ['צמצום וחיבור מעריכים', `${ltr('6 ÷ 3 = 2')}, ${ltr('a²·a⁴ = a⁶')}, ${ltr('b³·b² = b⁵')} ← ${mFrac('<strong>2a⁶</strong>', '<strong>b⁵</strong>')}.`]
+        ]
+      },
+      {
+        title: '(x²y⁻¹ / (xy⁻³))⁻²',
+        html: ltr(`(${frac('x²y⁻¹', 'xy⁻³')})⁻²`),
+        dom: 'x ≠ 0, y ≠ 0',
+        vizTop: ['x⁻¹', 'y⁻²'],
+        vizBot: ['1'],
+        finalHtml: mFrac('1', 'x²y⁴'),
+        steps: [
+          ['צמצום בתוך הסוגריים קודם!', `${ltr('x²/x = x¹')}, ו-${ltr('y⁻¹/y⁻³ = y⁻¹⁻⁽⁻³⁾ = y²')}. מקבלים ${ltr('(xy²)⁻²')}.`],
+          ['החלת החזקה החיצונית −2', `${ltr('x⁻² · y⁻⁴')}`],
+          ['מעבר למעריכים חיוביים', `מעבירים את שניהם למכנה: ${mFrac('<strong>1</strong>', '<strong>x²y⁴</strong>')}.`]
+        ]
+      },
+      {
+        title: '5⁰ + 2⁻³ − (−3)⁻²',
+        html: ltr(`5⁰ + 2⁻³ − (−3)⁻²`),
+        dom: 'ביטוי מספרי',
+        vizTop: ['1', '1/8', '−1/9'],
+        vizBot: ['מכנה משותף: 72'],
+        finalHtml: mFrac('73', '72'),
+        steps: [
+          ['המרה לשברים חיוביים', `${ltr('5⁰ = 1')}, ${ltr('2⁻³ = 1/8')}, ו-${ltr('(−3)⁻² = 1/(−3)² = 1/9')}.`],
+          ['זהירות מהסימן!', `המעריך הזוגי הופך את ${ltr('(−3)²')} ל-+9, אך המינוס של החיסור נשאר בחוץ: ${ltr('1 + 1/8 − 1/9')}.`],
+          ['מכנה משותף 72', `${mFrac('72 + 9 − 8', '72')} = ${mFrac('<strong>73</strong>', '<strong>72</strong>')}.`]
+        ]
+      }
+    ];
+
+    function renderSimpSVG(ex, step) {
+      const W = 540, H = 290;
+      let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="מעבר למעריכים חיוביים">`;
+      s += `<rect x="0" y="0" width="${W}" height="${H}" rx="10" fill="${C.paper}"/>`;
+      s += svgTxt(W / 2, 28, ex.title, { size: 17, fill: C.ink });
+
+      // Fraction bar diagram showing sign flip
+      s += `<rect x="44" y="62" width="452" height="156" rx="14" fill="#fff" stroke="rgba(22,25,29,0.12)"/>`;
+      s += svgTxt(112, 82, 'מונה', { ltrMode: false, size: 12, fill: C.muted });
+      s += svgTxt(112, 198, 'מכנה', { ltrMode: false, size: 12, fill: C.muted });
+      s += `<line x1="72" y1="140" x2="468" y2="140" stroke="${C.ink}" stroke-width="3"/>`;
+
+      const topW = Math.min(130, Math.floor(330 / ex.vizTop.length));
+      ex.vizTop.forEach((t, i) => {
+        const neg = t.includes('⁻') || t.includes('↓');
+        const x = 148 + i * (topW + 10);
+        s += `<rect x="${x}" y="86" width="${topW}" height="38" rx="8" fill="${neg ? C.amber : C.blue}" stroke="${neg ? C.amberS : C.blueS}" stroke-width="1.8"/>`;
+        s += svgTxt(x + topW / 2, 105, t.replace(' → למטה', ''), { size: 13.5, fill: neg ? C.amberS : C.blueS });
+        if (neg && step >= 2) s += svgTxt(x + topW / 2, 134, '↓', { size: 16, fill: C.redS });
+      });
+
+      const botW = Math.min(130, Math.floor(330 / ex.vizBot.length));
+      ex.vizBot.forEach((t, i) => {
+        const neg = t.includes('⁻');
+        const x = 148 + i * (botW + 10);
+        s += `<rect x="${x}" y="156" width="${botW}" height="38" rx="8" fill="${neg ? C.red : C.green}" stroke="${neg ? C.redS : C.greenS}" stroke-width="1.8"/>`;
+        s += svgTxt(x + botW / 2, 175, t.replace(' → למעלה', ''), { size: 13.5, fill: neg ? C.redS : C.greenS });
+        if (neg && step >= 2) s += svgTxt(x + botW / 2, 146, '↑', { size: 16, fill: C.greenS });
+      });
+
+      s += `<rect x="44" y="234" width="452" height="38" rx="9" fill="${step >= 3 ? C.green : C.blue}" stroke="${step >= 3 ? C.greenS : C.blueS}" stroke-width="1.5"/>`;
+      s += svgTxt(W / 2, 253, step >= 3 ? 'התוצאה כתובה כולה עם מעריכים חיוביים! ✓' : 'כל גורם עם מעריך שלילי עובר לצד השני של קו השבר והסימן מתהפך', { ltrMode: false, size: 13, fill: step >= 3 ? C.greenS : C.blueS });
+      s += `</svg>`;
+      return s;
+    }
+
+    function renderLabSimplify() {
+      const st = state.simp, ex = SIMP_EX[st.idx];
+      $('lab-visual-title').textContent = 'מעלית המעריכים (למעריכים חיוביים)';
+      $('lab-visual-chip').textContent = ex.dom;
+      $('lab-svg-host').innerHTML = `<div class="stage-box">${renderSimpSVG(ex, st.step)}</div>`;
+      $('lab-legend').innerHTML = `<span><i class="lg-dot" style="background:${C.amber};border-color:${C.amberS}"></i>יורד למכנה</span><span><i class="lg-dot" style="background:${C.red};border-color:${C.redS}"></i>עולה למונה</span>`;
+      $('lab-stage-cap').textContent = 'זכרו: מעבירים את קו השבר רק לגורמים במכפלה (ולא למחוברים!).';
+
+      $('lab-ctrl-title').textContent = 'בחרו ביטוי וחשפו שלב אחר שלב';
+      $('lab-ctrl-host').innerHTML = `
+        <div class="preset-row" style="margin-bottom:10px;">
+          ${SIMP_EX.map((e, i) => `<button class="pill-btn soft ${i === st.idx ? 'active' : ''}" data-spx="${i}">${e.html}</button>`).join('')}
+        </div>
+        <div class="eq-box">${ex.html}${st.step >= 3 ? ` = ${ex.finalHtml}` : ''}</div>
+        ${ex.steps.slice(0, st.step).map((t, i) => `<div class="step-card ${i === 2 ? 'success' : ''}"><div class="st-head">${t[0]}</div>${t[1]}</div>`).join('')}
+        <div class="q-actions">
+          <button class="btn btn-primary" id="btn-sp-next" ${st.step >= 3 ? 'disabled' : ''}>שלב הבא ←</button>
+          <button class="btn" id="btn-sp-all">הראה הכול</button>
+        </div>`;
+
+      document.querySelectorAll('[data-spx]').forEach(b => b.onclick = () => { st.idx = +b.dataset.spx; st.step = 1; renderLabSimplify(); });
+      if ($('btn-sp-next')) $('btn-sp-next').onclick = () => { st.step = Math.min(3, st.step + 1); renderLabSimplify(); };
+      if ($('btn-sp-all')) $('btn-sp-all').onclick = () => { st.step = 3; renderLabSimplify(); };
+    }
+
+    /* =====================================================================
+       LAB 3: SQUARE ROOTS & RATIONALIZATION
+       ===================================================================== */
+    const RAT_EX = [
+      { label: '6 / √3', num: '6', den: '√3', mul: '√3', mid: '6√3 / 3', res: '2√3', isConj: false,
+        steps: [`כופלים מונה ומכנה ב-${ltr('√3')} (שזה בעצם כפל ב-1!).`, `במכנה: ${ltr('√3 · √3 = 3')} — מספר רציונלי!`, `מצמצמים: ${mFrac('6√3', '3')} = ${ltr('<strong>2√3</strong>')}.`] },
+      { label: '10 / √5', num: '10', den: '√5', mul: '√5', mid: '10√5 / 5', res: '2√5', isConj: false,
+        steps: [`כופלים מונה ומכנה ב-${ltr('√5')}.`, `במכנה מתקבל ${ltr('(√5)² = 5')}.`, `מצמצמים 10 עם 5: ${ltr('<strong>2√5</strong>')}.`] },
+      { label: '√3 / √2', num: '√3', den: '√2', mul: '√2', mid: '√6 / 2', res: '√6 / 2', isConj: false,
+        steps: [`כופלים מונה ומכנה ב-${ltr('√2')}.`, `מונה: ${ltr('√3 · √2 = √6')}. מכנה: ${ltr('√2 · √2 = 2')}.`, `תוצאה: ${mFrac('<strong>√6</strong>', '<strong>2</strong>')}.`] },
+      { label: '2 / (√5 − 1)', num: '2', den: '√5 − 1', mul: '√5 + 1', mid: '2(√5+1) / (5−1)', res: '(√5 + 1) / 2', isConj: true,
+        steps: [`אתגר! כופלים בצמוד ${ltr('(√5 + 1)')} כדי לנצל הפרש ריבועים!`, `במכנה: ${ltr('(√5−1)(√5+1) = 5 − 1 = 4')}.`, `מצמצמים 2 עם 4: ${mFrac('<strong>√5 + 1</strong>', '<strong>2</strong>')}.`] }
+    ];
+
+    function renderRootProdSVG(n) {
+      const { k, r } = splitRadical(n);
+      const W = 540, H = 300;
+      let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="פישוט שורש ריבועי">`;
+      s += `<rect x="0" y="0" width="${W}" height="${H}" rx="10" fill="${C.paper}"/>`;
+      s += svgTxt(W / 2, 30, `√${n} = √(${k * k} · ${r}) = ${k > 1 ? k : ''}${r > 1 ? `√${r}` : (k === 1 ? '1' : '')}`, { size: 20, fill: C.ink });
+
+      // Perfect square block k x k
+      const gSize = Math.min(132, Math.max(66, k * 24));
+      const x0 = 76, y0 = 76, cell = gSize / Math.max(1, k);
+      if (k > 1) {
+        for (let i = 0; i < k; i++) {
+          for (let j = 0; j < k; j++) {
+            s += `<rect x="${x0 + j * cell}" y="${y0 + i * cell}" width="${cell - 2}" height="${cell - 2}" rx="3" fill="${C.green}" stroke="${C.greenS}" stroke-width="1.2"/>`;
+          }
+        }
+        s += svgTxt(x0 + gSize / 2, y0 + gSize + 22, `ריבוע שלם ${k}×${k} = ${k * k}`, { ltrMode: false, size: 12.5, fill: C.greenS });
+        s += svgTxt(x0 + gSize / 2, y0 - 14, `יוצא מהשורש: ${k}`, { ltrMode: false, size: 13, fill: C.greenS });
+      } else {
+        s += `<rect x="${x0}" y="${y0}" width="110" height="110" rx="10" fill="#f1efe9" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,3"/>`;
+        s += svgTxt(x0 + 55, y0 + 46, 'אין גורם', { ltrMode: false, size: 12.5, fill: C.muted });
+        s += svgTxt(x0 + 55, y0 + 64, 'ריבועי שלם', { ltrMode: false, size: 12.5, fill: C.muted });
+      }
+
+      s += svgTxt(264, 142, '×', { size: 28, fill: C.ink });
+
+      // Remaining radical r
+      s += `<rect x="308" y="88" width="150" height="106" rx="12" fill="${r === 1 ? C.green : C.amber}" stroke="${r === 1 ? C.greenS : C.amberS}" stroke-width="2.2"/>`;
+      s += svgTxt(383, 134, r === 1 ? '√1 = 1' : `√${r}`, { size: 26, fill: r === 1 ? C.greenS : C.amberS });
+      s += svgTxt(383, 170, r === 1 ? 'שורש שלם!' : 'נשאר בתוך השורש', { ltrMode: false, size: 12, fill: r === 1 ? C.greenS : C.amberS });
+
+      const pf = primeFactors(n).join(' · ');
+      s += `<rect x="52" y="242" width="436" height="38" rx="9" fill="${C.blue}" stroke="${C.blueS}" stroke-width="1.4"/>`;
+      s += svgTxt(W / 2, 261, `פירוק לגורמים ראשוניים: ${n} = ${pf}`, { ltrMode: false, size: 13.5, fill: C.blueS });
+      s += `</svg>`;
+      return s;
+    }
+
+    function renderRootTrapSVG(a, b) {
+      const W = 540, H = 290;
+      const hyp = Math.sqrt(a * a + b * b);
+      const sum = a + b;
+      const scale = Math.min(28, 170 / Math.max(a, b));
+      const x0 = 96, y0 = 200;
+      let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="מלכודת סכום שורשים">`;
+      s += `<rect x="0" y="0" width="${W}" height="${H}" rx="10" fill="${C.paper}"/>`;
+      s += svgTxt(W / 2, 28, `מלכודת: √(a + b) ≠ √a + √b`, { size: 18, fill: C.redS });
+
+      // Right triangle illustrating Pythagorean distance < sum of legs!
+      const px = x0 + a * scale, py = y0 - b * scale;
+      s += `<polygon points="${x0},${y0} ${px},${y0} ${x0},${py}" fill="${C.blue}" stroke="${C.blueS}" stroke-width="2.5"/>`;
+      s += svgTxt((x0 + px) / 2, y0 + 20, `a = ${a}`, { size: 13.5, fill: C.blueS });
+      s += svgTxt(x0 - 30, (y0 + py) / 2, `b = ${b}`, { size: 13.5, fill: C.blueS });
+      s += svgTxt((px + x0) / 2 + 30, (y0 + py) / 2 - 12, `√(${a * a}+${b * b}) = ${fmtDec(hyp, 2)}`, { size: 13, fill: C.greenS });
+
+      // Comparison bars on right
+      const bx = 300, bwMax = 190;
+      s += svgTxt(bx, 86, '✓ הערך הנכון (יתר):', { ltrMode: false, size: 13, fill: C.greenS, anchor: 'start' });
+      s += `<rect x="${bx}" y="102" width="${Math.round((hyp / sum) * bwMax)}" height="28" rx="6" fill="${C.greenS}"/>`;
+      s += svgTxt(bx + Math.round((hyp / sum) * bwMax) + 8, 116, fmtDec(hyp, 2), { size: 13.5, fill: C.greenS, anchor: 'start' });
+
+      s += svgTxt(bx, 160, '✗ הטעות √a² + √b²:', { ltrMode: false, size: 13, fill: C.redS, anchor: 'start' });
+      s += `<rect x="${bx}" y="176" width="${bwMax}" height="28" rx="6" fill="${C.redS}"/>`;
+      s += svgTxt(bx + bwMax - 12, 190, String(sum), { size: 13.5, fill: '#fff', anchor: 'end' });
+
+      s += `<rect x="44" y="236" width="452" height="36" rx="9" fill="${C.amber}" stroke="${C.amberS}" stroke-width="1.5"/>`;
+      s += svgTxt(W / 2, 254, `בגלל אי-שוויון המשולש: √(${a * a} + ${b * b}) = ${fmtDec(hyp, 2)} < ${a} + ${b} = ${sum}`, { ltrMode: false, size: 13.5, fill: C.amberS });
+      s += `</svg>`;
+      return s;
+    }
+
+    function renderLabRoots() {
+      const st = state.roots;
+      const modeBar = `
+        <div class="sub-pill-bar">
+          <button class="pill-btn soft ${st.mode === 'prod' ? 'active' : ''}" data-rm="prod">${ltr('√(ab) = √a·√b')}</button>
+          <button class="pill-btn soft ${st.mode === 'trap' ? 'active' : ''}" data-rm="trap">מלכודת החיבור</button>
+          <button class="pill-btn soft ${st.mode === 'rat' ? 'active' : ''}" data-rm="rat">רציונליזציה</button>
+        </div>`;
+
+      let svg = '', cap = '', ctrl = '';
+      if (st.mode === 'prod') {
+        const { k, r } = splitRadical(st.num);
+        const simpTxt = r === 1 ? String(k) : (k === 1 ? `√${r}` : `${k}√${r}`);
+        $('lab-visual-title').textContent = 'פישוט שורש ריבועי';
+        $('lab-visual-chip').textContent = `√${st.num} = ${simpTxt}`;
+        svg = renderRootProdSVG(st.num);
+        cap = 'מוציאים החוצה את הגורם הריבועי הגדול ביותר — כל השאר נשאר מתחת לשורש!';
+        ctrl = `${modeBar}
+          <div class="control-group">
+            ${sliderHtml('sl-rn', `המספר מתחת לשורש ${ltr('n')}`, st.num, 2, 144, 1, ltr(`√${st.num}`))}
+          </div>
+          <div class="preset-row" style="margin-bottom:10px;">
+            ${[12, 18, 48, 50, 72, 75, 98, 108].map(v => `<button class="pill-btn soft ${st.num === v ? 'active' : ''}" data-rn="${v}">${ltr(`√${v}`)}</button>`).join('')}
+          </div>
+          <div class="eq-box">${ltr(`√${st.num} = √(${k * k} · ${r}) = ${k} · √${r} = <strong>${simpTxt}</strong>`)}</div>
+          <div class="result-grid">
+            ${tileHtml('יוצא החוצה', ltr(k), 'success')}
+            ${tileHtml('נשאר בשורש', ltr(`√${r}`), 'primary')}
+            ${tileHtml('ערך מקורב', ltr(fmtDec(Math.sqrt(st.num), 3)), '')}
+          </div>`;
+      } else if (st.mode === 'trap') {
+        $('lab-visual-title').textContent = 'חוק שורש של מנה ומלכודת החיבור';
+        $('lab-visual-chip').textContent = '√(a+b) ≠ √a+√b';
+        svg = renderRootTrapSVG(st.legA, st.legB);
+        cap = 'לכפל וחילוק יש חוקי שורש — לחיבור וחיסור אסור לפצל שורש!';
+        ctrl = `${modeBar}
+          <div class="control-group">
+            ${sliderHtml('sl-ra', `ניצב ${ltr('a')} (כך ש-${ltr('a² = ' + st.legA ** 2)})`, st.legA, 1, 9, 1, ltr(st.legA))}
+            ${sliderHtml('sl-rb', `ניצב ${ltr('b')} (כך ש-${ltr('b² = ' + st.legB ** 2)})`, st.legB, 1, 12, 1, ltr(st.legB), 'accent')}
+          </div>
+          <div class="callout danger"><strong>אסור!</strong> ${ltr(`√(${st.legA ** 2} + ${st.legB ** 2}) ≠ √${st.legA ** 2} + √${st.legB ** 2}`)}!<br>
+            הנכון: ${ltr(`√${st.legA ** 2 + st.legB ** 2} ≈ ${fmtDec(Math.sqrt(st.legA ** 2 + st.legB ** 2), 2)}`)} | הטעות: ${ltr(`${st.legA + st.legB}`)}.</div>
+          <div class="callout success"><strong>מותר בכפל וחילוק:</strong> ${ltr('√(a/b) = ')}${mFrac('√a', '√b')}. לדוגמה: ${ltr('√(9/25) = ')}${mFrac('3', '5')}.</div>`;
+      } else {
+        const ex = RAT_EX[st.ratIdx];
+        $('lab-visual-title').textContent = 'רציונליזציה של מכנה';
+        $('lab-visual-chip').textContent = ex.isConj ? 'כפל בצמוד (אתגר)' : 'כפל ב-1 מיוחד';
+        svg = `<svg viewBox="0 0 540 260" role="img" aria-label="רציונליזציה של מכנה">
+          <rect x="0" y="0" width="540" height="260" rx="10" fill="${C.paper}"/>
+          ${svgTxt(94, 96, ex.num, { size: 22, fill: C.ink })}
+          <line x1="54" y1="122" x2="134" y2="122" stroke="${C.ink}" stroke-width="2.5"/>
+          ${svgTxt(94, 152, ex.den, { size: 19, fill: C.redS })}
+          ${svgTxt(164, 122, '×', { size: 26, fill: C.blueS })}
+          <rect x="184" y="66" width="98" height="114" rx="11" fill="${C.amber}" stroke="${C.amberS}" stroke-width="2"/>
+          ${svgTxt(233, 96, ex.mul, { size: 17, fill: C.amberS })}
+          <line x1="198" y1="122" x2="268" y2="122" stroke="${C.amberS}" stroke-width="2.2"/>
+          ${svgTxt(233, 150, ex.mul, { size: 17, fill: C.amberS })}
+          ${svgTxt(310, 122, '=', { size: 28, fill: C.ink })}
+          <rect x="332" y="66" width="176" height="114" rx="11" fill="${C.green}" stroke="${C.greenS}" stroke-width="2.2"/>
+          ${svgTxt(420, 122, st.ratStep >= 3 ? ex.res : (st.ratStep >= 2 ? ex.mid : '?'), { size: 18, fill: C.greenS })}
+          ${svgTxt(270, 222, 'כופלים בשבר שערכו 1 — הערך לא משתנה, רק השורש נעלם מהמכנה!', { ltrMode: false, size: 13.5, fill: C.muted })}
+        </svg>`;
+        cap = 'רציונליזציה מנקה את המכנה משורש אי-רציונלי.';
+        ctrl = `${modeBar}
+          <div class="preset-row" style="margin-bottom:10px;">
+            ${RAT_EX.map((e, i) => `<button class="pill-btn soft ${i === st.ratIdx ? 'active' : ''}" data-rtx="${i}">${ltr(e.label)}</button>`).join('')}
+          </div>
+          ${ex.steps.slice(0, st.ratStep).map((t, i) => `<div class="step-card ${i === 2 ? 'success' : ''}"><div class="st-head">שלב ${i + 1}</div>${t}</div>`).join('')}
+          <div class="q-actions">
+            <button class="btn btn-primary" id="btn-rt-next" ${st.ratStep >= 3 ? 'disabled' : ''}>שלב הבא ←</button>
+            <button class="btn" id="btn-rt-all">הראה הכול</button>
+          </div>`;
+      }
+
+      $('lab-svg-host').innerHTML = `<div class="stage-box">${svg}</div>`;
+      $('lab-legend').innerHTML = '';
+      $('lab-stage-cap').textContent = cap;
+      $('lab-ctrl-title').textContent = 'כלי חקירת שורשים';
+      $('lab-ctrl-host').innerHTML = ctrl;
+
+      document.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { st.mode = b.dataset.rm; renderLabRoots(); });
+      document.querySelectorAll('[data-rn]').forEach(b => b.onclick = () => { st.num = +b.dataset.rn; renderLabRoots(); });
+      document.querySelectorAll('[data-rtx]').forEach(b => b.onclick = () => { st.ratIdx = +b.dataset.rtx; st.ratStep = 1; renderLabRoots(); });
+      if ($('sl-rn')) $('sl-rn').oninput = e => { st.num = +e.target.value; renderLabRoots(); };
+      if ($('sl-ra')) $('sl-ra').oninput = e => { st.legA = +e.target.value; renderLabRoots(); };
+      if ($('sl-rb')) $('sl-rb').oninput = e => { st.legB = +e.target.value; renderLabRoots(); };
+      if ($('btn-rt-next')) $('btn-rt-next').onclick = () => { st.ratStep = Math.min(3, st.ratStep + 1); renderLabRoots(); };
+      if ($('btn-rt-all')) $('btn-rt-all').onclick = () => { st.ratStep = 3; renderLabRoots(); };
+    }
+
+    /* =====================================================================
+       LAB 4: SCIENTIFIC NOTATION (a × 10^n) MICRO/MACRO SCALE
+       ===================================================================== */
+    const SCALES = [
+      { label: 'אטום', exp: -10, a: 1.0, unit: 'מ׳' },
+      { label: 'נגיף', exp: -7, a: 1.2, unit: 'מ׳' },
+      { label: 'כדורית דם', exp: -6, a: 7.5, unit: 'מ׳' },
+      { label: 'שערה', exp: -5, a: 8.0, unit: 'מ׳' },
+      { label: 'נמלה', exp: -3, a: 5.0, unit: 'מ׳' },
+      { label: 'אדם', exp: 0, a: 1.7, unit: 'מ׳' },
+      { label: 'אוורסט', exp: 3, a: 8.8, unit: 'מ׳' },
+      { label: 'כדו״א', exp: 7, a: 1.3, unit: 'מ׳' },
+      { label: 'ארץ–שמש', exp: 11, a: 1.5, unit: 'מ׳' },
+      { label: 'שנת אור', exp: 15, a: 9.5, unit: 'מ׳' }
+    ];
+
+    function fmtExpanded(a, n) {
+      if (Math.abs(n) > 8) return `${a} × 10${supUni(n)} (${n > 0 ? 'אחרי הנקודה ' + n + ' ספרות' : Math.abs(n) - 1 + ' אפסים אחרי הנקודה העשרונית'})`;
+      const val = a * (10 ** n);
+      if (n >= 0) return Number(val.toFixed(2)).toLocaleString('en-US');
+      return val.toFixed(Math.abs(n) + 1).replace(/0+$/, '');
+    }
+
+    function renderSciRulerSVG(a, n) {
+      const W = 540, H = 225, xL = 36, xR = 504, yAxis = 136;
+      const logMin = -12, logMax = 16;
+      const logVal = clamp(n + Math.log10(a), logMin, logMax);
+      const mapX = lv => xL + ((lv - logMin) / (logMax - logMin)) * (xR - xL);
+
+      let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="סרגל לוגריתמי מיקרו ומאקרו">`;
+      s += `<rect x="0" y="0" width="${W}" height="${H}" rx="10" fill="${C.paper}"/>`;
+      s += svgTxt(W / 2, 26, 'סרגל קנה-מידה לוגריתמי (מטרים): מיקרו ← מאקרו', { ltrMode: false, size: 14, fill: C.ink });
+
+      // Gradient bar
+      s += `<defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0%" stop-color="#eaf1f5"/><stop offset="45%" stop-color="#e8f3ed"/><stop offset="100%" stop-color="#fdf6e7"/></linearGradient></defs>`;
+      s += `<rect x="${xL}" y="${yAxis - 10}" width="${xR - xL}" height="20" rx="10" fill="url(#sg)" stroke="rgba(22,25,29,0.16)"/>`;
+
+      for (let e = -12; e <= 16; e += 4) {
+        const px = mapX(e);
+        s += `<line x1="${px}" y1="${yAxis - 14}" x2="${px}" y2="${yAxis + 14}" stroke="#434a54" stroke-width="1.4"/>`;
+        s += svgTxt(px, yAxis + 30, `10${supUni(e)}`, { size: 11.5, fill: C.muted });
+      }
+      // Landmark pins
+      SCALES.forEach((sc, i) => {
+        if (i % 2 !== 0 && i !== 9 && i !== 5) return;
+        const px = mapX(sc.exp + Math.log10(sc.a));
+        const top = i % 4 === 0 ? 64 : 84;
+        s += `<line x1="${px}" y1="${top + 10}" x2="${px}" y2="${yAxis - 10}" stroke="rgba(22,25,29,0.22)" stroke-width="1" stroke-dasharray="3,2"/>`;
+        s += svgTxt(px, top, sc.label, { ltrMode: false, size: 10.5, fill: C.muted });
+      });
+
+      // Active marker
+      const mx = mapX(logVal);
+      s += `<line x1="${mx}" y1="48" x2="${mx}" y2="${yAxis + 10}" stroke="${C.redS}" stroke-width="2.6"/>`;
+      s += `<circle cx="${mx}" cy="${yAxis}" r="9" fill="${C.redS}" stroke="#fff" stroke-width="2.5"/>`;
+      s += `<rect x="${clamp(mx - 64, 16, W - 144)}" y="178" width="128" height="32" rx="8" fill="${C.redS}"/>`;
+      s += svgTxt(clamp(mx, 80, W - 80), 194, `${a.toFixed(1)} × 10${supUni(n)}`, { size: 13.5, fill: '#fff' });
+      s += `</svg>`;
+      return s;
+    }
+
+    function renderDecimalHopSVG(a, n) {
+      const W = 540, H = 128;
+      const hops = Math.abs(n);
+      const aStr = a.toFixed(1);
+      let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="הזזת הנקודה העשרונית">`;
+      s += `<rect x="0" y="0" width="${W}" height="${H}" rx="10" fill="${C.paper}"/>`;
+      if (hops === 0) {
+        s += svgTxt(W / 2, 64, `n = 0 ← הנקודה לא זזה: ${aStr}`, { ltrMode: false, size: 16, fill: C.greenS });
+      } else if (hops <= 7) {
+        const expStr = fmtExpanded(a, n);
+        s += svgTxt(W / 2, 26, `הזזת הנקודה ${hops} מקומות ${n > 0 ? 'ימינה (מספר גדול)' : 'שמאלה (מספר קטן)'}`, { ltrMode: false, size: 13, fill: n > 0 ? C.blueS : C.amberS });
+        s += svgTxt(W / 2, 64, `${aStr}  →  ${expStr}`, { size: hops >= 5 ? 16 : 20, fill: C.ink });
+        // Arc illustration
+        const count = Math.min(hops, 7);
+        const startX = W / 2 - (count * 26) / 2;
+        for (let i = 0; i < count; i++) {
+          const x1 = startX + i * 26, x2 = x1 + 26;
+          s += `<path d="M ${x1} 92 Q ${(x1 + x2) / 2} 112 ${x2} 92" fill="none" stroke="${n > 0 ? C.blueS : C.amberS}" stroke-width="2"/>`;
+        }
+      } else {
+        s += svgTxt(W / 2, 46, `החזקה |n| = ${hops} גדולה — בדיוק בשביל זה הומצא כתיב מדעי!`, { ltrMode: false, size: 14, fill: C.blueS });
+        s += svgTxt(W / 2, 84, `1 ≤ a < 10  →  ${aStr} × 10${supUni(n)}`, { size: 18, fill: C.ink });
+      }
+      s += `</svg>`;
+      return s;
+    }
+
+    function computeSciCalc(st) {
+      let rawA = st.cOp === 'mul' ? st.cA1 * st.cA2 : st.cA1 / st.cA2;
+      let rawN = st.cOp === 'mul' ? st.cN1 + st.cN2 : st.cN1 - st.cN2;
+      let normA = rawA, normN = rawN;
+      while (normA >= 10) { normA /= 10; normN++; }
+      while (normA < 1 && normA > 0) { normA *= 10; normN--; }
+      return { rawA: fmtDec(rawA, 3), rawN, normA: fmtDec(normA, 3), normN, adjusted: normN !== rawN };
+    }
+
+    function renderLabSci() {
+      const st = state.sci;
+      $('lab-visual-title').textContent = 'סרגל מיקרו ומאקרו — כתיב מדעי';
+      $('lab-visual-chip').textContent = `${st.a.toFixed(1)} × 10${supUni(st.n)}`;
+      $('lab-svg-host').innerHTML = `<div class="stage-box">${renderSciRulerSVG(st.a, st.n)}</div><div class="stage-box">${renderDecimalHopSVG(st.a, st.n)}</div>`;
+      $('lab-legend').innerHTML = '';
+      $('lab-stage-cap').textContent = 'בכתיב מדעי תקני תמיד מתקיים 1 ≤ a < 10 והמעריך n שלם.';
+
+      const calc = computeSciCalc(st);
+      $('lab-ctrl-title').textContent = 'שליטה במספר וחישוב בכתיב מדעי';
+      $('lab-ctrl-host').innerHTML = `
+        <div class="control-group">
+          ${sliderHtml('sl-sa', `מקדם ${ltr('a')} (חובה: ${ltr('1 ≤ a < 10')})`, st.a, 1.0, 9.9, 0.1, ltr(st.a.toFixed(1)))}
+          ${sliderHtml('sl-sn', `מעריך ${ltr('n')} (סדר גודל)`, st.n, -12, 15, 1, ltr(`10${supUni(st.n)}`), 'accent')}
+        </div>
+        <div class="preset-row" style="margin-bottom:10px;">
+          ${SCALES.map((sc, i) => `<button class="pill-btn soft ${Math.abs(st.a - sc.a) < 0.05 && st.n === sc.exp ? 'active' : ''}" data-sc="${i}">${sc.label}</button>`).join('')}
+        </div>
+        <div class="eq-box">${ltr(`${st.a.toFixed(1)} × 10${supUni(st.n)}`)}<br><small style="color:var(--muted)">כתיב עשרוני:</small> ${ltr(fmtExpanded(st.a, st.n))}</div>
+        <div class="sci-calc">
+          <div style="font-size:0.84rem;font-weight:800;color:var(--primary);text-align:center;">מחשבון כפל וחילוק בכתיב מדעי (עם נרמול אוטומטי!)</div>
+          <div class="sci-row">
+            <input id="sc-a1" type="number" step="0.1" min="0.1" max="9.9" value="${st.cA1}">×10^<input id="sc-n1" type="number" value="${st.cN1}">
+            <select id="sc-op"><option value="mul" ${st.cOp === 'mul' ? 'selected' : ''}>×</option><option value="div" ${st.cOp === 'div' ? 'selected' : ''}>÷</option></select>
+            <input id="sc-a2" type="number" step="0.1" min="0.1" max="9.9" value="${st.cA2}">×10^<input id="sc-n2" type="number" value="${st.cN2}">
+          </div>
+          <div class="eq-box" style="margin-top:8px;font-size:0.9rem;">
+            ${ltr(`${calc.rawA} × 10${supUni(calc.rawN)}`)} ${calc.adjusted ? ` → <strong style="color:var(--success)">${ltr(`${calc.normA} × 10${supUni(calc.normN)}`)}</strong><br><small style="color:var(--warning)">נורמל כי ${calc.rawA} לא היה בתחום [1, 10)!</small>` : ' ✓ כבר תקני!'}
+          </div>
+        </div>`;
+
+      $('sl-sa').oninput = e => { st.a = +e.target.value; renderLabSci(); };
+      $('sl-sn').oninput = e => { st.n = +e.target.value; renderLabSci(); };
+      document.querySelectorAll('[data-sc]').forEach(b => b.onclick = () => {
+        const sc = SCALES[+b.dataset.sc];
+        st.a = sc.a; st.n = sc.exp;
+        renderLabSci();
+      });
+      const bindCalc = () => {
+        st.cA1 = clamp(parseFloat($('sc-a1').value) || 1, 0.1, 9.9);
+        st.cN1 = clamp(parseInt($('sc-n1').value, 10) || 0, -20, 20);
+        st.cA2 = clamp(parseFloat($('sc-a2').value) || 1, 0.1, 9.9);
+        st.cN2 = clamp(parseInt($('sc-n2').value, 10) || 0, -20, 20);
+        st.cOp = $('sc-op').value;
+        renderLabSci();
+      };
+      ['sc-a1', 'sc-n1', 'sc-a2', 'sc-n2', 'sc-op'].forEach(id => { if ($(id)) $(id).onchange = bindCalc; });
+    }
+
+    function renderActiveLab() {
+      document.querySelectorAll('#lab-sub-bar .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.lab === state.activeLab));
+      if (state.activeLab === 'laws') renderLabLaws();
+      else if (state.activeLab === 'simplify') renderLabSimplify();
+      else if (state.activeLab === 'roots') renderLabRoots();
+      else renderLabSci();
+    }
+
+    /* =====================================================================
+       TAB 2: STEP-BY-STEP GUIDE (6 CHAPTERS)
+       ===================================================================== */
+    const GUIDE_STEPS = [
+      {
+        pill: '1. כפל, חילוק וחזקת חזקה', title: 'חוקי החזקות הבסיסיים עם מעריך שלם',
+        vis: () => renderLawSVG('prod', 2, 3, 2, false),
+        html: `<div class="eq-box">${ltr('aᵐ · aⁿ = aᵐ⁺ⁿ')} &nbsp;|&nbsp; ${mFrac('aᵐ', 'aⁿ')} = ${ltr('aᵐ⁻ⁿ')} &nbsp;|&nbsp; ${ltr('(aᵐ)ⁿ = aᵐ·ⁿ')}</div>
+          <ul class="bullet-list">
+            <li>כשכופלים חזקות עם <strong>אותו בסיס</strong> — מחברים מעריכים.</li>
+            <li>כשמחלקים חזקות עם אותו בסיס — מחסרים מעריכים (מונה פחות מכנה).</li>
+            <li>כשמעלים חזקה בחזקה — כופלים מעריכים.</li>
+          </ul>`
+      },
+      {
+        pill: '2. חזקת אפס ומעריך שלילי', title: 'למה a⁰ = 1 ולמה a⁻ⁿ = 1/aⁿ?',
+        vis: () => renderLawSVG('ladder', 2, 3, 2, false),
+        html: `<div class="eq-box">${ltr('a⁰ = 1')} &nbsp;&nbsp;|&nbsp;&nbsp; ${ltr('a⁻ⁿ = ')}${mFrac('1', 'aⁿ')} &nbsp;(${ltr('a ≠ 0')})</div>
+          <ul class="bullet-list">
+            <li>בכל ירידה של 1 במעריך מחלקים בבסיס ${ltr('a')}: ${ltr('2³=8 → 2²=4 → 2¹=2 → 2⁰=1 → 2⁻¹=½ → 2⁻²=¼')}.</li>
+            <li><strong>מלכודת!</strong> ${ltr('a⁻ⁿ')} הוא מספר <strong>חיובי</strong> (קטן מ-1 כאשר ${ltr('a>1')}), ולא מספר שלילי!</li>
+            <li><strong>הבחנת סוגריים:</strong> ${ltr('−2⁴ = −16')} לעומת ${ltr('(−2)⁴ = +16')}.</li>
+          </ul>`
+      },
+      {
+        pill: '3. מעבר למעריכים חיוביים', title: 'אסטרטגיית ״מעלית קו השבר״',
+        vis: () => renderSimpSVG(SIMP_EX[0], 3),
+        html: `<ol class="bullet-list">
+          <li>פותחים סוגריים בעזרת חוק ${ltr('(ab)ⁿ = aⁿbⁿ')} ו-${ltr('(aᵐ)ⁿ = aᵐⁿ')}.</li>
+          <li>כל גורם עם מעריך שלילי עובר לצד השני של קו השבר והמעריך הופך לחיובי.</li>
+          <li>מספרים/מקדמים עם חזקה (כמו ${ltr('3⁻¹')}) עוברים גם הם — ${ltr('3⁻¹ = ⅓')}!</li>
+          <li>מצמצמים מספרים ומאחדים חזקות של אותו בסיס.</li>
+        </ol>`
+      },
+      {
+        pill: '4. פישוט שורשים', title: 'חוקי כפל וחילוק של שורשים',
+        vis: () => renderRootProdSVG(72),
+        html: `<div class="eq-box">${ltr('√(a · b) = √a · √b')} &nbsp;|&nbsp; ${ltr('√(a / b) = ')}${mFrac('√a', '√b')}</div>
+          <ul class="bullet-list">
+            <li>כדי לפשט שורש, מוצאים את <strong>הגורם הריבועי הגדול ביותר</strong> בתוכו: ${ltr('√72 = √(36·2) = 6√2')}.</li>
+            <li>זכרו ריבועים שלמים: ${ltr('4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144')}.</li>
+            <li><strong>אסור:</strong> ${ltr('√(a + b) ≠ √a + √b')}!</li>
+          </ul>`
+      },
+      {
+        pill: '5. רציונליזציה של מכנה', title: 'סילוק שורש מהמכנה',
+        vis: () => renderRootTrapSVG(3, 4),
+        html: `<ul class="bullet-list">
+          <li>מכנה שמכיל ${ltr('√b')}: כופלים מונה ומכנה ב-${mFrac('√b', '√b')} (ששווה ל-1) ומקבלים מכנה ${ltr('b')}.</li>
+          <li>דוגמה: ${mFrac('6', '√3')} = ${mFrac('6√3', '3')} = ${ltr('2√3')}.</li>
+          <li>אתגר (הצמוד): למכנה ${ltr('√a − b')} כופלים ב-${ltr('√a + b')} לפי הפרש ריבועים!</li>
+        </ul>`
+      },
+      {
+        pill: '6. כתיב מדעי תקני', title: 'השוואת סדרי גודל (a × 10ⁿ)',
+        vis: () => renderSciRulerSVG(1.5, 11),
+        html: `<ul class="bullet-list">
+          <li>צורה תקנית: ${ltr('a × 10ⁿ')} כאשר ${ltr('1 ≤ a < 10')} ו-${ltr('n')} שלם.</li>
+          <li>מעריך <strong>חיובי</strong> = מספר גדול (נקודה זזה ימינה). מעריך <strong>שלילי</strong> = מספר קטן בין 0 ל-1 (נקודה זזה שמאלה).</li>
+          <li>בכפל/חילוק: מחשבים את ה-${ltr('a')}-ים בנפרד ואת ה-${ltr('10ⁿ')}-ים בנפרד, ואז <strong>מנרמלים</strong> אם יצאנו מטווח ${ltr('[1, 10)')}!</li>
+        </ul>`
+      }
+    ];
+
+    function renderGuide() {
+      const i = state.guideIdx, g = GUIDE_STEPS[i];
+      $('guide-pills').innerHTML = GUIDE_STEPS.map((st, idx) => `<button class="pill-btn ${idx === i ? 'active' : ''}" data-gi="${idx}">${st.pill}</button>`).join('');
+      $('guide-vis-title').textContent = g.pill;
+      $('guide-step-chip').textContent = `שלב ${i + 1} מתוך ${GUIDE_STEPS.length}`;
+      $('guide-svg-host').innerHTML = g.vis();
+      $('guide-heading').textContent = g.title;
+      $('guide-content').innerHTML = g.html;
+      $('guide-prev').disabled = i === 0;
+      $('guide-next').disabled = i === GUIDE_STEPS.length - 1;
+      document.querySelectorAll('[data-gi]').forEach(b => b.onclick = () => { state.guideIdx = +b.dataset.gi; renderGuide(); });
+    }
+
+    /* =====================================================================
+       TAB 3: PRACTICE & CHALLENGE (15 QUESTIONS)
+       ===================================================================== */
+    const QUESTIONS = {
+      basic: [
+        {
+          topic: 'כפל חזקות',
+          prompt: `פשטו לצורת חזקה אחת: ${ltr('3⁴ · 3⁻²')}`,
+          cap: 'אותו בסיס — מחברים את המעריכים (גם כשהמעריך שלילי!).',
+          svg: rev => `<svg viewBox="0 0 540 210"><rect x="0" y="0" width="540" height="210" rx="10" fill="${C.paper}"/>
+            ${svgTxt(270, 62, '3⁴ · 3⁻² = 3^(4 + (−2))', { size: 22, fill: C.blueS })}
+            <rect x="148" y="106" width="244" height="58" rx="12" fill="${C.green}" stroke="${C.greenS}" stroke-width="2"/>
+            ${svgTxt(270, 135, rev ? '3² = 9' : 'חשבו: 4 − 2 = ?', { ltrMode: rev, size: 22, fill: C.greenS })}</svg>`,
+          choices: [ltr('3² = 9'), ltr('3⁻⁸'), ltr('9² = 81'), ltr('3⁶')],
+          ans: 0,
+          hint: `חברו ${ltr('4 + (−2)')}.`,
+          sol: [`${ltr('3⁴ · 3⁻² = 3⁴⁻² = 3² = <strong>9</strong>')}.`]
+        },
+        {
+          topic: 'חזקת אפס',
+          prompt: `חשבו את ערך הביטוי: ${ltr('7⁰ + 2⁻³')}`,
+          cap: 'בנו את הפתרון בעזרת סולם החלוקה.',
+          svg: rev => renderLawSVG('ladder', 2, 1, 1, false),
+          choices: [mFrac('9', '8'), mFrac('1', '8'), ltr('−8'), ltr('−7')],
+          ans: 0,
+          hint: `${ltr('7⁰ = 1')} ו-${ltr('2⁻³ = 1/2³ = 1/8')}.`,
+          sol: [`${ltr('7⁰ = 1')}.`, `${ltr('2⁻³ = 1/8')}.`, `${ltr('1 + 1/8 = ')}${mFrac('<strong>9</strong>', '<strong>8</strong>')}.`]
+        },
+        {
+          topic: 'פישוט שורש',
+          prompt: `פשטו את השורש: ${ltr('√50')}`,
+          cap: 'פרקו את 50 למכפלה של ריבוע שלם ומספר נוסף.',
+          svg: rev => renderRootProdSVG(50),
+          choices: [ltr('5√2'), ltr('2√5'), ltr('25√2'), ltr('10√5')],
+          ans: 0,
+          hint: `${ltr('50 = 25 · 2')} ו-${ltr('√25 = 5')}.`,
+          sol: [`${ltr('√50 = √(25 · 2) = √25 · √2 = <strong>5√2</strong>')}.`]
+        },
+        {
+          topic: 'כתיב מדעי',
+          prompt: `רשמו את המספר ${ltr('0.00042')} בכתיב מדעי תקני:`,
+          cap: 'ספרו כמה מקומות הנקודה זזה ימינה עד שמתקבל 4.2.',
+          svg: rev => renderDecimalHopSVG(4.2, -4),
+          choices: [ltr('4.2 × 10⁻⁴'), ltr('42 × 10⁻⁵'), ltr('4.2 × 10⁴'), ltr('0.42 × 10⁻³')],
+          ans: 0,
+          hint: `המספר קטן מ-1 לכן המעריך שלילי, ו-${ltr('1 ≤ a < 10')}.`,
+          sol: [`מזיזים את הנקודה 4 מקומות ימינה לקבלת ${ltr('4.2')}.`, `לכן ${ltr('<strong>4.2 × 10⁻⁴</strong>')}.`]
+        },
+        {
+          topic: 'מלכודת סימן',
+          prompt: `חשבו: ${ltr('−4² + (−4)²')}`,
+          cap: 'שימו לב היכן נמצאים הסוגריים!',
+          svg: rev => `<svg viewBox="0 0 540 200"><rect x="0" y="0" width="540" height="200" rx="10" fill="${C.paper}"/>
+            <rect x="44" y="54" width="204" height="92" rx="12" fill="${C.red}" stroke="${C.redS}" stroke-width="2"/>
+            ${svgTxt(146, 86, '−4²', { size: 22, fill: C.redS })}
+            ${svgTxt(146, 122, rev ? '= −16' : 'המינוס בחוץ!', { ltrMode: rev, size: 17, fill: C.redS })}
+            <rect x="292" y="54" width="204" height="92" rx="12" fill="${C.green}" stroke="${C.greenS}" stroke-width="2"/>
+            ${svgTxt(394, 86, '(−4)²', { size: 22, fill: C.greenS })}
+            ${svgTxt(394, 122, rev ? '= +16' : 'המינוס בפנים!', { ltrMode: rev, size: 17, fill: C.greenS })}</svg>`,
+          choices: [ltr('0'), ltr('32'), ltr('−32'), ltr('16')],
+          ans: 0,
+          hint: `${ltr('−4² = −16')} ואילו ${ltr('(−4)² = +16')}.`,
+          sol: [`${ltr('−16 + 16 = <strong>0</strong>')}.`]
+        }
+      ],
+      advanced: [
+        {
+          topic: 'מעריכים חיוביים',
+          prompt: `פשטו עם מעריכים חיוביים בלבד: ${mFrac('(2x³y⁻²)²', '4x⁻²y⁴')}`,
+          cap: 'ראו במעלית המעריכים מה עולה ומה יורד!',
+          svg: rev => renderSimpSVG(SIMP_EX[0], rev ? 3 : 1),
+          choices: [mFrac('x⁸', 'y⁸'), mFrac('x⁴', 'y⁸'), mFrac('x⁸', '2y²'), mFrac('2x⁸', 'y⁸')],
+          ans: 0,
+          hint: `פתחו קודם את המונה ל-${ltr('4x⁶y⁻⁴')}.`,
+          sol: [`${mFrac('4x⁶y⁻⁴', '4x⁻²y⁴')} = ${mFrac('x⁶·x²', 'y⁴·y⁴')} = ${mFrac('<strong>x⁸</strong>', '<strong>y⁸</strong>')}.`]
+        },
+        {
+          topic: 'שורש של מנה',
+          prompt: `חשבו ופשטו: ${ltr('√(72 / 2)')} + ${ltr('√18')}`,
+          cap: 'צמצמו בתוך השורש הראשון ופישטו את השני.',
+          svg: rev => renderRootProdSVG(18),
+          choices: [ltr('6 + 3√2'), ltr('9√2'), ltr('6 + 9√2'), ltr('12')],
+          ans: 0,
+          hint: `${ltr('72 / 2 = 36')}, ו-${ltr('√18 = √(9·2)')}.`,
+          sol: [`${ltr('√36 = 6')}.`, `${ltr('√18 = 3√2')}.`, `תשובה: ${ltr('<strong>6 + 3√2</strong>')} (אי אפשר לחבר מספר שלם ושורש!).`]
+        },
+        {
+          topic: 'רציונליזציה',
+          prompt: `בצעו רציונליזציה וצמצמו: ${mFrac('10', '√5')}`,
+          cap: 'כפלו ב-√5 / √5 כדי לסלק את השורש מהמכנה.',
+          svg: rev => `<svg viewBox="0 0 540 200"><rect x="0" y="0" width="540" height="200" rx="10" fill="${C.paper}"/>
+            ${svgTxt(270, 80, rev ? '10√5 / 5 = 2√5' : '10 / √5 × (√5 / √5)', { size: 22, fill: C.blueS })}
+            ${svgTxt(270, 140, 'זכרו: √5 · √5 = 5', { ltrMode: false, size: 15, fill: C.greenS })}</svg>`,
+          choices: [ltr('2√5'), ltr('5√2'), ltr('10√5'), ltr('√5')],
+          ans: 0,
+          hint: `במכנה מתקבל 5, ואז מצמצמים 10 ÷ 5.`,
+          sol: [`${mFrac('10√5', '√5·√5')} = ${mFrac('10√5', '5')} = ${ltr('<strong>2√5</strong>')}.`]
+        },
+        {
+          topic: 'כפל בכתיב מדעי',
+          prompt: `חשבו וכתבו בכתיב מדעי תקני: ${ltr('(4 × 10⁵) · (3 × 10²)')}`,
+          cap: 'שימו לב לנרמול כשהמקדם יוצא גדול מ-10!',
+          svg: rev => renderSciRulerSVG(rev ? 1.2 : 4, rev ? 8 : 5),
+          choices: [ltr('1.2 × 10⁸'), ltr('12 × 10⁷'), ltr('1.2 × 10⁷'), ltr('7 × 10⁷')],
+          ans: 0,
+          hint: `${ltr('4·3 = 12')} ו-${ltr('10⁵·10² = 10⁷')} — אבל 12 אינו תקני!`,
+          sol: [`${ltr('12 × 10⁷ = (1.2 × 10¹) × 10⁷ = <strong>1.2 × 10⁸</strong>')}.`]
+        },
+        {
+          topic: 'מלכודת שורשים',
+          prompt: `מהו ערך ${ltr('√(9 + 16) − (√9 + √16)')}?`,
+          cap: 'השוו בין היתר לסכום הניצבים.',
+          svg: rev => renderRootTrapSVG(3, 4),
+          choices: [ltr('−2'), ltr('0'), ltr('2'), ltr('−4')],
+          ans: 0,
+          hint: `${ltr('√25 = 5')}, ו-${ltr('√9 + √16 = 3 + 4 = 7')}.`,
+          sol: [`${ltr('5 − 7 = <strong>−2</strong>')}. לכן אסור לפצל שורש של סכום!`]
+        }
+      ],
+      challenge: [
+        {
+          topic: 'משוואה מעריכית',
+          prompt: `פתרו את המשוואה: ${ltr('2³ˣ⁻¹ = ')}${mFrac('1', '16')}`,
+          cap: 'הפכו את שני האגפים לאותו בסיס 2.',
+          svg: rev => renderLawSVG('ladder', 2, 1, 1, false),
+          choices: [ltr('x = −1'), ltr('x = 1'), ltr('x = −2'), ltr('x = 5/3')],
+          ans: 0,
+          hint: `${ltr('1/16 = 1/2⁴ = 2⁻⁴')}.`,
+          sol: [`${ltr('2³ˣ⁻¹ = 2⁻⁴ ⇒ 3x − 1 = −4')}.`, `${ltr('3x = −3 ⇒ <strong>x = −1</strong>')}.`]
+        },
+        {
+          topic: 'ביטוי משולב',
+          prompt: `פשטו למעריכים חיוביים: ${ltr('(')}${mFrac('x²y⁻¹', 'xy⁻³')}${ltr(')⁻²')}`,
+          cap: 'מומלץ לצמצם קודם בתוך הסוגריים!',
+          svg: rev => renderSimpSVG(SIMP_EX[2], rev ? 3 : 1),
+          choices: [mFrac('1', 'x²y⁴'), mFrac('x²', 'y⁴'), mFrac('1', 'x²y⁸'), ltr('x²y⁴')],
+          ans: 0,
+          hint: `בפנים מתקבל ${ltr('xy²')}. העלו הכל בחזקת −2.`,
+          sol: [`${ltr('x²/x = x')}, ${ltr('y⁻¹/y⁻³ = y²')}.`, `${ltr('(xy²)⁻² = x⁻²y⁻⁴ = ')}${mFrac('<strong>1</strong>', '<strong>x²y⁴</strong>')}.`]
+        },
+        {
+          topic: 'חילוק בכתיב מדעי',
+          prompt: `חשבו וכתבו בכתיב מדעי תקני: ${mFrac('1.8 × 10⁻³', '6 × 10²')}`,
+          cap: 'חלקו מקדמים ומעריכים בנפרד, ואז נרמלו!',
+          svg: rev => renderSciRulerSVG(rev ? 3.0 : 1.8, rev ? -6 : -3),
+          choices: [ltr('3 × 10⁻⁶'), ltr('0.3 × 10⁻⁵'), ltr('3 × 10⁻⁵'), ltr('3 × 10⁻¹')],
+          ans: 0,
+          hint: `${ltr('1.8 / 6 = 0.3')}, ו-${ltr('10⁻³ / 10² = 10⁻⁵')}.`,
+          sol: [`${ltr('0.3 × 10⁻⁵ = (3 × 10⁻¹) × 10⁻⁵ = <strong>3 × 10⁻⁶</strong>')}.`]
+        },
+        {
+          topic: 'רציונליזציה בצמוד',
+          prompt: `בצעו רציונליזציה למכנה: ${mFrac('2', '√5 − 1')}`,
+          cap: 'כפלו בצמוד (√5 + 1) ונצלו הפרש ריבועים!',
+          svg: rev => `<svg viewBox="0 0 540 200"><rect x="0" y="0" width="540" height="200" rx="10" fill="${C.paper}"/>
+            ${svgTxt(270, 76, '(√5 − 1)(√5 + 1) = 5 − 1 = 4', { size: 19, fill: C.blueS })}
+            ${svgTxt(270, 134, rev ? '2(√5 + 1) / 4 = (√5 + 1) / 2' : 'כפלו מונה ומכנה ב- (√5 + 1)', { ltrMode: rev, size: 18, fill: C.greenS })}</svg>`,
+          choices: [mFrac('√5 + 1', '2'), mFrac('√5 − 1', '2'), ltr('√5 + 1'), mFrac('√5 + 1', '4')],
+          ans: 0,
+          hint: `במכנה מתקבל ${ltr('5 − 1 = 4')}. צמצמו 2 עם 4.`,
+          sol: [`${mFrac('2(√5 + 1)', '(√5 − 1)(√5 + 1)')} = ${mFrac('2(√5 + 1)', '4')} = ${mFrac('<strong>√5 + 1</strong>', '<strong>2</strong>')}.`]
+        },
+        {
+          topic: 'חיבור שורשים',
+          prompt: `פשטו: ${ltr('√72 − √18 + √8')}`,
+          cap: 'הוציאו גורם ריבועי מכל שורש כדי לגלות איברים דומים!',
+          svg: rev => renderRootProdSVG(72),
+          choices: [ltr('5√2'), ltr('√62'), ltr('7√2'), ltr('3√2')],
+          ans: 0,
+          hint: `כולם כפולות של ${ltr('√2')}!`,
+          sol: [`${ltr('√72 = 6√2')}, ${ltr('√18 = 3√2')}, ${ltr('√8 = 2√2')}.`, `${ltr('6√2 − 3√2 + 2√2 = <strong>5√2</strong>')}.`]
+        }
+      ]
+    };
+
+    function qKey() { return `${state.diff}-${state.qIdx}`; }
+    function getChoiceOrder(key, len) {
+      const orders = [
+        [2, 0, 3, 1],
+        [1, 3, 0, 2],
+        [3, 1, 2, 0],
+        [0, 2, 1, 3]
+      ];
+      let h = 0;
+      for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) % 997;
+      const p = orders[h % orders.length];
+      return p.length === len ? p : [...Array(len).keys()];
+    }
+    function getQS() {
+      const k = qKey();
+      if (!state.qState[k]) state.qState[k] = { solved: false, picked: null, hintOpen: false, solOpen: false, order: null };
+      return state.qState[k];
+    }
+    function updateQuizStats() {
+      $('stat-score').textContent = state.score;
+      $('stat-streak').textContent = state.streak;
+      $('stat-acc').textContent = state.attempts ? `${Math.round((state.correctCount / state.attempts) * 100)}%` : '0%';
+    }
+
+    function renderPractice() {
+      const list = QUESTIONS[state.diff], q = list[state.qIdx], qs = getQS();
+      if (!qs.order) qs.order = getChoiceOrder(qKey(), q.choices.length);
+      document.querySelectorAll('#diff-bar .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.diff === state.diff));
+      $('q-dots').innerHTML = list.map((_, i) => {
+        const st = state.qState[`${state.diff}-${i}`];
+        return `<button class="q-dot ${i === state.qIdx ? 'active' : ''} ${st && st.solved ? 'ok' : st && st.picked !== null ? 'bad' : ''}" data-qd="${i}">${i + 1}</button>`;
+      }).join('');
+      document.querySelectorAll('[data-qd]').forEach(b => b.onclick = () => { state.qIdx = +b.dataset.qd; renderPractice(); });
+
+      $('q-topic-chip').textContent = q.topic;
+      $('q-badge').textContent = `שאלה ${state.qIdx + 1} מתוך ${list.length}`;
+      $('q-prompt').innerHTML = q.prompt;
+      $('q-svg-host').innerHTML = q.svg(qs.solved || qs.solOpen);
+      $('q-svg-cap').textContent = q.cap;
+
+      const letters = ['א', 'ב', 'ג', 'ד'];
+      $('q-answer-area').innerHTML = `<div class="options-grid">${qs.order.map((origIdx, dispIdx) => {
+        const c = q.choices[origIdx];
+        const cls = qs.picked !== null ? (origIdx === q.ans ? 'correct' : origIdx === qs.picked ? 'wrong' : '') : '';
+        return `<button class="opt-btn ${cls}" data-opt="${origIdx}" ${qs.solved ? 'disabled' : ''}><span>${c}</span><span class="opt-key">${letters[dispIdx]}</span></button>`;
+      }).join('')}</div>`;
+      document.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => {
+        if (qs.solved) return;
+        const pick = +b.dataset.opt, first = qs.picked === null;
+        qs.picked = pick; state.attempts++;
+        if (pick === q.ans) {
+          qs.solved = true; state.correctCount++; state.streak++;
+          state.score += (state.diff === 'basic' ? 10 : state.diff === 'advanced' ? 15 : 20) - (first ? 0 : 3);
+        } else { state.streak = 0; }
+        updateQuizStats(); renderPractice();
+      });
+
+      const hb = $('q-hint-box'), fb = $('q-feedback'), sb = $('q-solution-box');
+      hb.classList.toggle('hidden', !qs.hintOpen);
+      hb.innerHTML = qs.hintOpen ? `<strong>רמז:</strong> ${q.hint}` : '';
+      if (qs.picked !== null) {
+        fb.classList.remove('hidden', 'success', 'danger');
+        fb.classList.add(qs.solved ? 'success' : 'danger');
+        fb.innerHTML = qs.solved ? `<strong>מעולה!</strong> תשובה מדויקת.` : `<strong>לא מדויק.</strong> בדקו שוב את חוקי המעריכים או השורשים (אפשר להיעזר ברמז).`;
+      } else fb.classList.add('hidden');
+      sb.classList.toggle('hidden', !qs.solOpen);
+      sb.innerHTML = qs.solOpen ? `<h4>פתרון מלא שלב-אחר-שלב</h4><ol class="bullet-list">${q.sol.map(s => `<li>${s}</li>`).join('')}</ol>` : '';
+      updateQuizStats();
+    }
+
+    /* ===== Event Wiring ===== */
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.onclick = () => {
+      state.activeTab = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${state.activeTab}`));
+      if (state.activeTab === 'lab') renderActiveLab();
+      else if (state.activeTab === 'guide') renderGuide();
+      else renderPractice();
+    });
+    document.querySelectorAll('#lab-sub-bar .pill-btn').forEach(btn => btn.onclick = () => {
+      state.activeLab = btn.dataset.lab;
+      renderActiveLab();
+    });
+    $('guide-prev').onclick = () => { if (state.guideIdx > 0) { state.guideIdx--; renderGuide(); } };
+    $('guide-next').onclick = () => { if (state.guideIdx < GUIDE_STEPS.length - 1) { state.guideIdx++; renderGuide(); } };
+    document.querySelectorAll('#diff-bar .pill-btn').forEach(b => b.onclick = () => {
+      state.diff = b.dataset.diff; state.qIdx = 0; renderPractice();
+    });
+    $('btn-hint').onclick = () => { getQS().hintOpen = true; renderPractice(); };
+    $('btn-solution').onclick = () => { getQS().solOpen = true; renderPractice(); };
+    $('btn-next-q').onclick = () => { state.qIdx = (state.qIdx + 1) % QUESTIONS[state.diff].length; renderPractice(); };
+
+    renderActiveLab();
+  })();
+  </script>
+</body>
+</html>

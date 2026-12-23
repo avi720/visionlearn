@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הסתברות דו-שלבית (עם וללא החזרה) ותכונות פונקציה · כיתה ט׳ &amp; 371</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="/vl-embed.js"></script>
+<style>
+:root{
+  --bg:#f6f3ec;--card:#ffffff;--tint:#efece4;--text:#16191d;--text-secondary:#434a54;--muted:#666e78;
+  --border:rgba(22,25,29,0.1);--border-strong:rgba(22,25,29,0.18);
+  --primary:#175676;--primary-hover:#12445e;--primary-soft:#eaf1f5;--accent-exam:#b84d24;
+  --success:#236647;--success-soft:#e8f3ed;--danger:#b84d24;--danger-soft:#f9ede7;
+  --warning:#b45309;--warning-soft:#fdf6e7;--radius:16px;
+  --shadow:0 1px 2px rgba(22,25,29,0.04),0 4px 14px rgba(22,25,29,0.04);
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{font-size:16px;}
+html.large-text{font-size:18px;}
+body{margin:0;font-family:'Heebo',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden;}
+html.vl-embedded body{background:transparent;}
+h1,h2,h3,h4,.card-title{font-family:'Rubik','Heebo',sans-serif;margin:0;line-height:1.25;}
+button,input{font-family:inherit;font-size:inherit;}
+button{cursor:pointer;}
+.math-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'Rubik',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.hidden{display:none!important;}
+header{background:rgba(246,243,236,0.95);border-bottom:1px solid var(--border);padding:12px 16px;position:sticky;top:0;z-index:30;backdrop-filter:blur(8px);}
+html.vl-embedded header{position:static;background:transparent;border-bottom:none;padding:4px 0 10px;backdrop-filter:none;}
+.header-inner{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;}
+html.vl-embedded .standalone-brand{display:none;}
+html.vl-embedded .header-inner{justify-content:center;}
+.standalone-brand{display:flex;align-items:center;gap:11px;}
+.brand-badge{width:42px;height:42px;border-radius:12px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Rubik',sans-serif;font-weight:800;font-size:.82rem;flex-shrink:0;direction:ltr;box-shadow:var(--shadow);}
+.standalone-brand h1{font-size:1.06rem;font-weight:800;}
+.standalone-brand p{margin:2px 0 0;font-size:.79rem;color:var(--muted);}
+.mode-tabs{display:flex;gap:5px;background:var(--tint);padding:4px;border-radius:13px;border:1px solid var(--border);flex-wrap:wrap;}
+.tab-btn{border:none;background:transparent;color:var(--text-secondary);font-weight:700;font-size:.9rem;padding:8px 16px;min-height:40px;border-radius:9px;transition:.15s ease;}
+.tab-btn:hover{color:var(--text);background:rgba(255,255,255,.58);}
+.tab-btn.active{background:var(--text);color:#fff;box-shadow:var(--shadow);}
+main{max-width:1240px;margin:16px auto 32px;padding:0 14px;}
+html.vl-embedded main{margin:4px auto 18px;padding:0 4px;}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+.lab-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start;}
+@media(max-width:920px){.lab-grid{grid-template-columns:1fr;}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:17px;box-shadow:var(--shadow);}
+.card-gap{margin-top:14px;}
+.card-title{font-size:1rem;font-weight:800;margin-bottom:11px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.sub-pill-bar,.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px;}
+.chip-row{margin-bottom:8px;}
+.pill-btn{border:1px solid var(--border-strong);background:var(--card);color:var(--text-secondary);border-radius:999px;padding:7px 14px;min-height:40px;font-size:.85rem;font-weight:700;transition:.14s ease;display:inline-flex;align-items:center;gap:5px;}
+.pill-btn:hover{border-color:var(--primary);color:var(--primary);}
+.pill-btn.active{background:var(--primary);border-color:var(--primary);color:#fff;}
+.pill-btn.exam.active{background:var(--accent-exam);border-color:var(--accent-exam);color:#fff;}
+.pill-btn.soft{background:var(--tint);border-color:var(--border);font-size:.8rem;padding:6px 11px;min-height:38px;}
+.pill-btn.soft.active{background:var(--primary-soft);border-color:var(--primary);color:var(--primary);}
+.pill-btn.toggle-on{background:var(--success-soft);border-color:var(--success);color:var(--success);}
+.pill-btn.warn-on{background:var(--warning-soft);border-color:var(--warning);color:var(--warning);}
+.pill-btn.danger-on{background:var(--danger-soft);border-color:var(--danger);color:var(--danger);}
+.btn{border:1px solid var(--border-strong);background:var(--card);color:var(--text);border-radius:10px;padding:8px 14px;min-height:40px;font-weight:700;font-size:.87rem;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .14s;}
+.btn:hover:not(:disabled){background:var(--tint);}
+.btn:disabled{opacity:.48;cursor:not-allowed;}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff;}
+.btn-primary:hover:not(:disabled){background:var(--primary-hover);}
+.stage-box{position:relative;background:#fbfaf6;border:1px solid var(--border);border-radius:13px;padding:9px;overflow:hidden;}
+.stage-box svg{display:block;width:100%;height:auto;user-select:none;}
+.stage-badge{display:inline-flex;align-items:center;gap:4px;background:var(--primary-soft);color:var(--primary);border:1px solid rgba(23,86,118,.2);border-radius:999px;padding:3px 10px;font-size:.77rem;font-weight:800;}
+.stage-badge.exam{background:var(--danger-soft);color:var(--accent-exam);border-color:rgba(184,77,36,.25);}
+.stage-badge.success{background:var(--success-soft);color:var(--success);border-color:rgba(35,102,71,.25);}
+.ctrl-box{background:var(--tint);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:11px;}
+.seg-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(22,25,29,.06);padding:4px;border-radius:11px;margin-bottom:9px;}
+.seg-btn{border:none;background:transparent;border-radius:8px;min-height:40px;padding:7px 10px;font-weight:700;font-size:.85rem;color:var(--text-secondary);transition:.14s;}
+.seg-btn.active{background:var(--card);color:var(--primary);box-shadow:0 1px 4px rgba(0,0,0,.08);}
+.seg-btn.active.without{color:var(--accent-exam);}
+.color-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);}
+.color-row:last-child{border-bottom:none;padding-bottom:0;}
+.color-lbl{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.89rem;}
+.swatch{width:15px;height:15px;border-radius:50%;display:inline-block;box-shadow:inset 0 -2px 3px rgba(0,0,0,.22);flex-shrink:0;}
+.stepper{display:flex;align-items:center;gap:6px;}
+.step-btn{width:40px;height:40px;border-radius:9px;border:1px solid var(--border-strong);background:var(--card);font-weight:800;font-size:1.05rem;color:var(--text);display:flex;align-items:center;justify-content:center;}
+.step-btn:hover:not(:disabled){background:var(--primary-soft);border-color:var(--primary);color:var(--primary);}
+.step-btn:disabled{opacity:.38;cursor:not-allowed;}
+.step-val{min-width:24px;text-align:center;font-family:'Rubik',sans-serif;font-weight:800;}
+.slider-head{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;font-weight:700;margin-bottom:5px;gap:8px;}
+.val-chip{background:var(--card);border:1px solid var(--border-strong);border-radius:8px;padding:2px 9px;font-size:.82rem;font-weight:800;color:var(--primary);}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:999px;background:#d8d3c8;outline:none;touch-action:none;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--primary);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.22);cursor:pointer;}
+input[type=range].accent::-webkit-slider-thumb{background:var(--accent-exam);}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--primary);border:3px solid #fff;cursor:pointer;}
+.sim-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;}
+.history-dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;min-height:26px;align-items:center;}
+.pair-chip{display:inline-flex;align-items:center;gap:3px;background:var(--card);border:1px solid var(--border-strong);border-radius:999px;padding:3px 7px;font-size:.73rem;font-weight:700;}
+.mini-dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0;}
+.prob-table-wrap{overflow-x:auto;margin-top:6px;}
+.prob-table{width:100%;border-collapse:separate;border-spacing:4px;font-size:.83rem;text-align:center;}
+.prob-table th{background:var(--tint);color:var(--text-secondary);border:1px solid var(--border);border-radius:9px;padding:7px 5px;font-weight:800;}
+.prob-table th.clickable{cursor:pointer;}
+.prob-table th.clickable:hover,.prob-table th.hi{background:var(--primary-soft);border-color:var(--primary);color:var(--primary);}
+.prob-table td{background:#fbfaf6;border:1.5px solid var(--border);border-radius:9px;padding:7px 4px;cursor:pointer;min-width:72px;transition:.13s;}
+.prob-table td:hover,.prob-table td.hi{background:var(--primary-soft);border-color:var(--primary);}
+.prob-table td.hi-or{background:var(--warning-soft);border-color:var(--warning);}
+.prob-table td.marg{background:var(--tint);border-color:var(--border-strong);font-weight:800;cursor:default;}
+.prob-table td.total{background:var(--success-soft);border-color:rgba(35,102,71,.35);color:var(--success);font-weight:800;cursor:default;}
+.cell-main{font-weight:800;font-size:.89rem;color:var(--text);}
+.cell-sub{font-size:.71rem;color:var(--muted);margin-top:2px;}
+.cell-emp{font-size:.69rem;color:var(--primary);font-weight:700;margin-top:1px;}
+.formula-box{background:#fbfaf6;border:1.5px dashed var(--border-strong);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.89rem;line-height:1.72;}
+.callout{border-radius:12px;padding:10px 12px;font-size:.88rem;margin-top:10px;border:1px solid var(--border);background:var(--primary-soft);line-height:1.58;}
+.callout.warn{background:var(--warning-soft);border-color:rgba(180,83,9,.28);}
+.callout.danger{background:var(--danger-soft);border-color:rgba(184,77,36,.28);}
+.callout.success{background:var(--success-soft);border-color:rgba(35,102,71,.28);}
+.callout strong{color:var(--primary);}
+.callout.warn strong{color:var(--warning);}
+.callout.danger strong{color:var(--danger);}
+.callout.success strong{color:var(--success);}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;}
+@media(max-width:520px){.stat-grid{grid-template-columns:1fr 1fr;}}
+.stat-tile{background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:8px;text-align:center;}
+.stat-tile .lbl{font-size:.72rem;color:var(--muted);font-weight:700;}
+.stat-tile .num{font-size:.94rem;font-weight:800;margin-top:2px;}
+.stat-tile.primary{background:var(--primary-soft);border-color:rgba(23,86,118,.22);}
+.stat-tile.primary .num{color:var(--primary);}
+.stat-tile.success{background:var(--success-soft);border-color:rgba(35,102,71,.24);}
+.stat-tile.success .num{color:var(--success);}
+.props-list{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
+.prop-row{display:grid;grid-template-columns:124px 1fr;gap:8px;align-items:center;background:#fbfaf6;border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-size:.86rem;}
+@media(max-width:460px){.prop-row{grid-template-columns:1fr;gap:2px;}}
+.prop-k{font-weight:800;color:var(--text-secondary);}
+.prop-v{font-weight:700;color:var(--text);}
+.legend-strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:.78rem;font-weight:700;color:var(--text-secondary);}
+.legend-item{display:inline-flex;align-items:center;gap:5px;}
+.step-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:13px;}
+.step-num-pill{border:1px solid var(--border-strong);background:var(--card);color:var(--text-secondary);border-radius:10px;padding:7px 12px;min-height:40px;font-weight:700;font-size:.83rem;}
+.step-num-pill.active{background:var(--primary);border-color:var(--primary);color:#fff;}
+.guide-list{margin:10px 0 0;padding:0 20px 0 0;display:flex;flex-direction:column;gap:7px;font-size:.92rem;}
+.step-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px;padding-top:11px;border-top:1px solid var(--border);}
+.quiz-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px;}
+.score-chips{display:flex;flex-wrap:wrap;gap:7px;}
+.mini-stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:6px 12px;font-size:.83rem;font-weight:700;display:inline-flex;gap:6px;}
+.mini-stat span{color:var(--primary);font-family:'Rubik',sans-serif;font-weight:800;}
+.q-dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px;}
+.q-dot{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--border-strong);background:var(--card);font-weight:800;font-size:.86rem;color:var(--text-secondary);}
+.q-dot.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+.q-dot.ok{background:var(--success-soft);color:var(--success);border-color:var(--success);}
+.q-dot.bad{background:var(--danger-soft);color:var(--danger);border-color:var(--danger);}
+.q-prompt{font-size:1.01rem;font-weight:700;line-height:1.6;margin:6px 0 11px;}
+.opts-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px;}
+@media(max-width:520px){.opts-grid{grid-template-columns:1fr;}}
+.opt-btn{border:1.5px solid var(--border-strong);background:var(--card);color:var(--text);border-radius:12px;padding:11px 12px;min-height:48px;font-weight:700;transition:.14s;text-align:center;}
+.opt-btn:hover:not(:disabled){border-color:var(--primary);background:var(--primary-soft);}
+.opt-btn.correct{background:var(--success-soft);border-color:var(--success);color:var(--success);}
+.opt-btn.wrong{background:var(--danger-soft);border-color:var(--danger);color:var(--danger);}
+.input-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;}
+.input-row input{flex:1 1 150px;min-height:44px;border:1.5px solid var(--border-strong);border-radius:11px;padding:6px 12px;font-family:'Rubik',sans-serif;font-weight:700;direction:ltr;text-align:center;background:#fff;}
+.input-row input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft);}
+.q-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.sol-box{margin-top:11px;background:#fbfaf6;border:1px solid var(--border-strong);border-right:4px solid var(--primary);border-radius:11px;padding:11px 13px;font-size:.89rem;line-height:1.7;}
+.sol-box h4{font-size:.89rem;color:var(--primary);margin-bottom:4px;}
+.tree-leaf-hit{cursor:pointer;}
+.tree-leaf-hit:hover rect{stroke-width:2.5;}
+.prob-bar-track{height:10px;border-radius:999px;background:rgba(22,25,29,.08);overflow:hidden;margin-top:4px;}
+.prob-bar-fill{height:100%;border-radius:999px;transition:width .25s ease;}
+.cmp-row{margin-top:7px;font-size:.8rem;}
+.cmp-head{display:flex;justify-content:space-between;font-weight:700;}
+.footer-note{margin-top:14px;text-align:center;font-size:.77rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="standalone-brand">
+      <div class="brand-badge">P(A∩B)</div>
+      <div>
+        <h1>הסתברות דו-שלבית (עם וללא החזרה) ותכונות פונקציה</h1>
+        <p>כיתה ט׳ ושאלון 371 · כד, עץ הסתברות, טבלה דו-ממדית וחקירת גרף</p>
+      </div>
+    </div>
+    <nav class="mode-tabs" role="tablist" aria-label="מצבי למידה">
+      <button class="tab-btn active" data-tab="lab" role="tab" aria-selected="true">מעבדה ויזואלית</button>
+      <button class="tab-btn" data-tab="guide" role="tab" aria-selected="false">מדריך שלב-אחר-שלב</button>
+      <button class="tab-btn" data-tab="practice" role="tab" aria-selected="false">תרגול ואתגר</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="tab-lab" class="tab-panel active">
+    <div class="sub-pill-bar" id="sublab-bar">
+      <button class="pill-btn active" data-sublab="prob">כד, עץ הסתברות וטבלה דו-ממדית</button>
+      <button class="pill-btn exam" data-sublab="func">קריאת תכונות פונקציה מגרף</button>
+    </div>
+
+    <div id="sublab-prob">
+      <div class="lab-grid">
+        <div>
+          <div class="card">
+            <div class="card-title">
+              <span>עץ הסתברות מסונכרן (דו-שלבי)</span>
+              <span class="stage-badge" id="tree-mode-badge">עם החזרה</span>
+            </div>
+            <div class="chip-row" id="event-filter-bar"></div>
+            <div class="stage-box"><div id="tree-svg-host"></div></div>
+            <div class="formula-box" id="prob-formula-box"></div>
+          </div>
+          <div class="card card-gap">
+            <div class="card-title">
+              <span>טבלת הסתברות דו-ממדית (חיתוך ושוליים)</span>
+              <span class="stage-badge success">סה״כ = <span class="math-ltr">1</span></span>
+            </div>
+            <p style="margin:0 0 7px;font-size:.83rem;color:var(--muted);">לחצו על כל תא, שורה או עמודה בטבלה כדי לסנכרן ולהדגיש את המסלול בעץ.</p>
+            <div class="prob-table-wrap" id="prob-table-host"></div>
+            <div class="callout" id="independence-callout"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>סימולציית כד וכדורים</span>
+            <span class="stage-badge" id="urn-total-badge">סה״כ <span class="math-ltr">N = 5</span></span>
+          </div>
+          <div class="ctrl-box">
+            <div class="seg-switch" role="group" aria-label="סוג שליפה">
+              <button class="seg-btn active" id="btn-mode-with">עם החזרה</button>
+              <button class="seg-btn without" id="btn-mode-without">ללא החזרה (N→N-1)</button>
+            </div>
+            <div id="color-controls"></div>
+            <div class="chip-row" style="margin-top:8px;margin-bottom:0;">
+              <button class="pill-btn soft" id="btn-preset-bal">מאוזן (3,3)</button>
+              <button class="pill-btn soft" id="btn-preset-asym">כד 3:2</button>
+              <button class="pill-btn soft" id="btn-preset-3col">3 צבעים (2,2,2)</button>
+              <button class="pill-btn soft" id="btn-toggle-3rd">+ ירוק</button>
+            </div>
+          </div>
+          <div class="stage-box"><div id="urn-svg-host"></div></div>
+          <div class="sim-actions">
+            <button class="btn btn-primary" id="btn-draw-1">שלוף זוג (1)</button>
+            <button class="btn" id="btn-draw-10">הגרל ×10</button>
+            <button class="btn" id="btn-draw-50">הגרל ×50</button>
+            <button class="btn" id="btn-draw-reset">איפוס</button>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-tile primary"><div class="lbl">זוגות שהוגרלו</div><div class="num math-ltr" id="sim-total">0</div></div>
+            <div class="stat-tile"><div class="lbl">תדירות יחסית</div><div class="num math-ltr" id="sim-emp-rate">—</div></div>
+            <div class="stat-tile success"><div class="lbl">תיאורטי</div><div class="num math-ltr" id="sim-theo-rate">—</div></div>
+          </div>
+          <div id="sim-compare-bars" style="margin-top:8px;"></div>
+          <div style="margin-top:9px;font-size:.79rem;font-weight:700;color:var(--muted);">הגרלות אחרונות (1 ← 2):</div>
+          <div class="history-dots" id="sim-history"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sublab-func" class="hidden">
+      <div class="lab-grid">
+        <div class="card">
+          <div class="card-title">
+            <span id="func-title">גרף פונקציה לא-קווית</span>
+            <span class="stage-badge exam math-ltr" id="func-eq-badge">f(x)</span>
+          </div>
+          <div class="chip-row" id="func-preset-bar"></div>
+          <div class="stage-box"><div id="func-svg-host"></div></div>
+          <div class="legend-strip">
+            <span class="legend-item"><span class="mini-dot" style="background:#236647"></span>עולה / חיובית</span>
+            <span class="legend-item"><span class="mini-dot" style="background:#b84d24"></span>יורדת / שלילית</span>
+            <span class="legend-item"><span class="mini-dot" style="background:#b45309"></span>קבועה / קיצון</span>
+            <span class="legend-item"><span class="mini-dot" style="background:#175676"></span>חיתוך ציר y</span>
+          </div>
+          <div class="chip-row" id="func-overlay-bar" style="margin-top:10px;margin-bottom:0;"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">
+            <span>חקירה חיה ותכונות מהגרף</span>
+            <span class="stage-badge" id="probe-state-badge">עולה</span>
+          </div>
+          <div class="ctrl-box">
+            <div class="slider-head">
+              <span>סמן בדיקה (<span class="math-ltr">x</span>)</span>
+              <span class="val-chip math-ltr" id="probe-coord-chip">(0, 0)</span>
+            </div>
+            <input type="range" id="func-probe-slider" min="-3" max="5" step="0.1" value="0">
+            <div class="slider-head" style="margin-top:11px;">
+              <span>הזזה אנכית (<span class="math-ltr">+k</span>)</span>
+              <span class="val-chip math-ltr" id="func-shift-chip">k = 0</span>
+            </div>
+            <input type="range" class="accent" id="func-shift-slider" min="-2" max="2" step="0.5" value="0">
+          </div>
+          <div class="props-list" id="func-props-list"></div>
+          <div class="callout warn" id="func-tip-callout"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-guide" class="tab-panel">
+    <div class="step-pills" id="guide-pills"></div>
+    <div class="lab-grid">
+      <div class="card">
+        <div class="card-title">
+          <span id="guide-svg-title">תרשים</span>
+          <span class="stage-badge" id="guide-step-badge">1 / 5</span>
+        </div>
+        <div class="stage-box"><div id="guide-svg-host"></div></div>
+      </div>
+      <div class="card">
+        <h2 id="guide-heading" style="font-size:1.15rem;font-weight:800;margin-bottom:8px;"></h2>
+        <p id="guide-intro" style="margin:0;color:var(--text-secondary);font-size:.94rem;"></p>
+        <ol class="guide-list" id="guide-points"></ol>
+        <div class="callout warn" id="guide-pitfall"></div>
+        <div class="step-nav">
+          <button class="btn" id="guide-prev">→ הקודם</button>
+          <button class="btn btn-primary" id="guide-next">הבא ←</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-practice" class="tab-panel">
+    <div class="quiz-top">
+      <div class="sub-pill-bar" id="quiz-level-bar" style="margin-bottom:0;">
+        <button class="pill-btn active" data-level="basic">בסיסי</button>
+        <button class="pill-btn" data-level="advanced">מתקדם</button>
+        <button class="pill-btn exam" data-level="challenge">אתגר</button>
+      </div>
+      <div class="score-chips">
+        <div class="mini-stat">ניקוד: <span id="q-score">0</span></div>
+        <div class="mini-stat">רצף: <span id="q-streak">0</span></div>
+        <div class="mini-stat">נענו: <span id="q-done">0/12</span></div>
+      </div>
+    </div>
+    <div class="q-dots" id="quiz-dots"></div>
+    <div class="lab-grid">
+      <div class="card">
+        <div class="card-title">
+          <span id="q-visual-title">תרשים לשאלה</span>
+          <span class="stage-badge" id="q-badge">בסיסי · 1</span>
+        </div>
+        <div class="stage-box"><div id="q-svg-host"></div></div>
+      </div>
+      <div class="card">
+        <div id="q-body"></div>
+        <div class="q-actions">
+          <button class="btn" id="btn-q-hint">רמז</button>
+          <button class="btn" id="btn-q-sol">פתרון מלא</button>
+          <button class="btn btn-primary" id="btn-q-next">שאלה הבאה ←</button>
+        </div>
+        <div id="q-hint-box" class="callout warn hidden"></div>
+        <div id="q-feedback-box" class="callout hidden"></div>
+        <div id="q-sol-box" class="sol-box hidden"></div>
+      </div>
+    </div>
+  </section>
+  <div class="footer-note">VisionLearn · כיתה ט׳ ושאלון 371 · חישובים מדויקים בשברים</div>
+</main>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const mltr=s=>`<span class="math-ltr">${s}</span>`;
+const gcd=(a,b)=>{a=Math.abs(Math.round(a));b=Math.abs(Math.round(b));while(b){const t=b;b=a%b;a=t;}return a||1;};
+const mkF=(n,d)=>{if(!d||!n)return{n:0,d:1};const g=gcd(n,d),s=d<0?-1:1;return{n:n*s/g,d:Math.abs(d)/g};};
+const addF=(a,b)=>mkF(a.n*b.d+b.n*a.d,a.d*b.d);
+const fmtF=(n,d)=>{const f=mkF(n,d);return f.d===1?`${f.n}`:`${f.n}/${f.d}`;};
+const fmtRaw=(n,d)=>n===0?'0':`${n}/${d}`;
+const fmtD=(v,p=2)=>{const r=Math.round(v*10**p)/10**p;return Object.is(r,-0)?'0':String(r);};
+const fmtPct=(n,d)=>`${fmtD((n/d)*100,1)}%`;
+const COLORS=[
+  {name:'כחול',pl:'כחולים',short:'כ׳',hex:'#175676',stroke:'#0f3c52'},
+  {name:'אדום',pl:'אדומים',short:'א׳',hex:'#b84d24',stroke:'#883515'},
+  {name:'ירוק',pl:'ירוקים',short:'י׳',hex:'#236647',stroke:'#17442f'}
+];
+const state={
+  tab:'lab',sublab:'prob',pMode:'with',use3rd:false,counts:[3,2,0],eventFilter:'same',
+  simCounts:{},simTotal:0,simHistory:[],lastDraw:null,
+  funcId:'parabola',funcShift:0,probeX:0,
+  overlays:{domain:false,intercepts:true,incdec:true,posneg:false,extrema:true},
+  guideIdx:0,qLevel:'basic',qIdx:0,qAnswers:{},score:0,streak:0
+};
+let clipSeq=0;
+const activeIdxs=()=>state.use3rd?[0,1,2]:[0,1];
+const totalMarbles=()=>activeIdxs().reduce((s,i)=>s+state.counts[i],0);
+
+function probModel(counts=state.counts,mode=state.pMode,use3rd=state.use3rd){
+  const idxs=use3rd?[0,1,2]:[0,1];
+  const N=idxs.reduce((s,i)=>s+counts[i],0);
+  const D2=mode==='with'?N:Math.max(1,N-1);
+  const pairs=[],rowSums={},colSums={};
+  idxs.forEach(i=>{rowSums[i]=mkF(0,1);colSums[i]=mkF(0,1);});
+  idxs.forEach(i=>idxs.forEach(j=>{
+    const c1=counts[i],c2=mode==='without'&&i===j?Math.max(0,counts[j]-1):counts[j];
+    const num=c1*c2,den=N*D2,f=mkF(num,den);
+    pairs.push({i,j,c1,N,c2,D2,num,den,f});
+    rowSums[i]=addF(rowSums[i],f);colSums[j]=addF(colSums[j],f);
+  }));
+  return{idxs,N,D2,pairs,rowSums,colSums};
+}
+function matchEv(p,f){
+  if(!f||f==='none')return false;
+  if(f==='same')return p.i===p.j;
+  if(f==='diff')return p.i!==p.j;
+  if(f==='both0')return p.i===0&&p.j===0;
+  if(f==='both1')return p.i===1&&p.j===1;
+  if(f==='atleast0')return p.i===0||p.j===0;
+  if(f==='exact1_0')return(p.i===0)!==(p.j===0);
+  if(f.startsWith('cell:')){const[,i,j]=f.split(':');return p.i===+i&&p.j===+j;}
+  if(f.startsWith('row:'))return p.i===+f.split(':')[1];
+  if(f.startsWith('col:'))return p.j===+f.split(':')[1];
+  return false;
+}
+
+function renderUrnSVG(counts,mode,lastDraw,use3rd=false){
+  const idxs=use3rd?[0,1,2]:[0,1],all=[];
+  idxs.forEach(ci=>{for(let k=0;k<counts[ci];k++)all.push(ci);});
+  const N=all.length,rem=mode==='without'&&lastDraw?lastDraw.i:-1;
+  const inside=[...all];if(rem>=0){const idx=inside.indexOf(rem);if(idx>=0)inside.splice(idx,1);}
+  const r=inside.length>12?12:15,cols=Math.min(5,Math.max(3,Math.ceil(Math.sqrt(inside.length*1.4)))),sp=r*2.28;
+  const balls=inside.map((ci,k)=>{
+    const row=Math.floor(k/cols),col=k%cols,rc=Math.min(cols,inside.length-row*cols);
+    const x=175-((rc-1)*sp)/2+col*sp,y=190-r-row*(r*2.1),c=COLORS[ci];
+    return`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c.hex}" stroke="${c.stroke}" stroke-width="1.5"/><circle cx="${(x-r*.32).toFixed(1)}" cy="${(y-r*.32).toFixed(1)}" r="${(r*.27).toFixed(1)}" fill="rgba(255,255,255,.46)"/>`;
+  }).join('');
+  const drawn=lastDraw?`<rect x="292" y="42" width="126" height="154" rx="14" fill="#fff" stroke="rgba(22,25,29,.12)" stroke-width="1.5"/>
+    <text x="355" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#434a54">השליפה האחרונה</text>
+    <circle cx="329" cy="106" r="18" fill="${COLORS[lastDraw.i].hex}" stroke="${COLORS[lastDraw.i].stroke}" stroke-width="2"/>
+    <text x="329" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#434a54">שליפה 1</text>
+    <text x="355" y="111" text-anchor="middle" font-size="14" font-weight="800" fill="#666e78">→</text>
+    <circle cx="381" cy="106" r="18" fill="${COLORS[lastDraw.j].hex}" stroke="${COLORS[lastDraw.j].stroke}" stroke-width="2"/>
+    <text x="381" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#434a54">שליפה 2</text>
+    <rect x="304" y="152" width="102" height="29" rx="8" fill="${mode==='with'?'#eaf1f5':'#f9ede7'}"/>
+    <text x="355" y="170" text-anchor="middle" font-size="10.5" font-weight="800" fill="${mode==='with'?'#175676':'#b84d24'}">${mode==='with'?`הוחזר (N=${N})`:`נותרו ${N-1} בכד`}</text>`
+    :`<rect x="292" y="56" width="126" height="126" rx="14" fill="#fff" stroke="rgba(22,25,29,.12)" stroke-dasharray="5 4" stroke-width="1.5"/>
+    <text x="355" y="109" text-anchor="middle" font-size="11.5" font-weight="700" fill="#666e78">לפני שליפה</text>
+    <text x="355" y="132" text-anchor="middle" font-size="12.5" font-weight="800" fill="${mode==='with'?'#175676':'#b84d24'}">${mode==='with'?`שלב 2: מכנה ${N}`:`שלב 2: מכנה ${Math.max(0,N-1)}`}</text>`;
+  const out=rem>=0?`<circle cx="62" cy="108" r="14" fill="${COLORS[rem].hex}" stroke="${COLORS[rem].stroke}" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="62" y="135" text-anchor="middle" font-size="10" font-weight="800" fill="#b84d24">הוצא החוצה</text>
+    <path d="M108 78 Q76 60 64 89" fill="none" stroke="#b84d24" stroke-width="1.8" stroke-dasharray="4 3"/>`:'';
+  return`<svg viewBox="0 0 432 218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="כד כדורים">
+    <ellipse cx="175" cy="202" rx="86" ry="8" fill="rgba(22,25,29,.08)"/>
+    <path d="M118 46V68Q92 92 92 142Q92 197 135 198H215Q258 197 258 142Q258 92 232 68V46" fill="rgba(234,241,245,.32)" stroke="#434a54" stroke-width="2.4" stroke-linejoin="round"/>
+    <ellipse cx="175" cy="46" rx="58" ry="10" fill="#fff" stroke="#434a54" stroke-width="2.2"/>
+    ${balls}<text x="175" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#16191d">בכד כעת: ${inside.length} מתוך ${N}</text>${out}${drawn}</svg>`;
+}
+
+function renderTreeSVG(model,filter,mode,interactive=true,simCounts=null,simTotal=0){
+  const k=model.idxs.length,leaves=model.pairs,gap=k===3?40:74,top=52,bot=28;
+  const H=top+(leaves.length-1)*gap+bot,x0=50,x1=224,x2=426,xb=442;
+  const ly={},my={};leaves.forEach((p,n)=>ly[`${p.i}:${p.j}`]=top+n*gap);
+  model.idxs.forEach(i=>{const ys=model.idxs.map(j=>ly[`${i}:${j}`]);my[i]=ys.reduce((a,b)=>a+b,0)/ys.length;});
+  const y0=(top+(leaves.length-1)*gap)/2,sel=leaves.filter(p=>matchEv(p,filter)),isOR=sel.length>1;
+  let out=`<svg viewBox="0 0 636 ${H}" xmlns="http://www.w3.org/2000/svg" dir="ltr" role="img" aria-label="עץ הסתברות">
+    <rect width="636" height="${H}" rx="10" fill="#fbfaf6"/>
+    <text x="${(x0+x1)/2}" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#434a54">שליפה 1 (מכנה ${model.N})</text>
+    <text x="${(x1+x2)/2}" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="${mode==='without'?'#b84d24':'#434a54'}">שליפה 2 (מכנה ${model.D2}${mode==='without'?' = N−1':''})</text>
+    <text x="534" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#434a54">כפל ענף (AND)</text>`;
+  model.idxs.forEach(i=>{
+    const c=COLORS[i],act=sel.some(p=>p.i===i),c1=leaves.find(p=>p.i===i).c1,mx=(x0+x1)/2,myy=(y0+my[i])/2;
+    out+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${my[i]}" stroke="${act?c.hex:'#9aa3ad'}" stroke-width="${act?3.8:2}" stroke-opacity="${act?1:.65}"/>
+      <g transform="translate(${mx},${myy})"><rect x="-25" y="-11" width="50" height="21" rx="6" fill="${act?'#fff':'#f6f3ec'}" stroke="${act?c.hex:'rgba(22,25,29,.2)'}" stroke-width="${act?2:1}"/>
+      <text y="3.5" text-anchor="middle" font-size="11" font-weight="800" fill="${act?c.hex:'#434a54'}" font-family="Rubik,sans-serif">${c1}/${model.N}</text></g>`;
+  });
+  leaves.forEach(p=>{
+    const y1=my[p.i],y2=ly[`${p.i}:${p.j}`],act=matchEv(p,filter),zb=p.num===0,same=mode==='without'&&p.i===p.j;
+    const ec=act?(isOR?'#b45309':'#175676'):(zb?'#cbd1d7':'#9aa3ad'),mx=x1+(x2-x1)*.52,myy=y1+(y2-y1)*.52;
+    const bh=k===3?30:38,by=y2-bh/2,emp=simCounts?simCounts[`${p.i}:${p.j}`]||0:null;
+    out+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ec}" stroke-width="${act?3.6:1.7}" ${zb?'stroke-dasharray="4 4"':''} stroke-opacity="${act?1:.65}"/>
+      <g transform="translate(${mx},${myy})"><rect x="-24" y="-10" width="48" height="19" rx="6" fill="${same?'#f9ede7':(act?'#fff':'#f6f3ec')}" stroke="${act?ec:(same?'#b84d24':'rgba(22,25,29,.18)')}" stroke-width="${act?1.8:1}"/>
+      <text y="3.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="${same?'#b84d24':(act?ec:'#434a54')}" font-family="Rubik,sans-serif">${p.c2}/${p.D2}</text></g>
+      <g ${interactive?`class="tree-leaf-hit" data-cell="${p.i}:${p.j}"`:''}>
+      <rect x="${xb}" y="${by}" width="180" height="${bh}" rx="9" fill="${act?(isOR?'#fdf6e7':'#eaf1f5'):'#fff'}" stroke="${act?(isOR?'#b45309':'#175676'):'rgba(22,25,29,.16)'}" stroke-width="${act?2.1:1.2}"/>
+      <circle cx="${xb+13}" cy="${y2}" r="5.5" fill="${COLORS[p.i].hex}"/><circle cx="${xb+26}" cy="${y2}" r="5.5" fill="${COLORS[p.j].hex}"/>
+      <text x="${xb+39}" y="${y2+(k===3?4:-1)}" font-size="${k===3?10:11}" font-weight="800" fill="#16191d" font-family="Rubik,sans-serif">${zb?'0 (בלתי אפשרי)':fmtF(p.num,p.den)}</text>
+      <text x="${xb+170}" y="${y2+4}" text-anchor="end" font-size="10" font-weight="700" fill="#666e78" font-family="Rubik,sans-serif">${emp!==null&&simTotal>0?`${emp}×`:fmtPct(p.num,p.den)}</text>
+      ${k===2?`<text x="${xb+39}" y="${y2+12}" font-size="9.3" fill="#666e78" font-family="Rubik,sans-serif">${fmtRaw(p.num,p.den)} · ${COLORS[p.i].short},${COLORS[p.j].short}</text>`:''}</g>`;
+  });
+  out+=`<circle cx="${x0}" cy="${y0}" r="17" fill="#16191d"/><text x="${x0}" y="${y0+3.5}" text-anchor="middle" font-size="9.8" font-weight="800" fill="#fff">התחלה</text>`;
+  model.idxs.forEach(i=>{
+    out+=`<circle cx="${x1}" cy="${my[i]}" r="${k===3?12.5:15.5}" fill="${COLORS[i].hex}" stroke="#fff" stroke-width="2.2"/><text x="${x1}" y="${my[i]+4}" text-anchor="middle" font-size="${k===3?9.5:11}" font-weight="800" fill="#fff">${COLORS[i].short}</text>`;
+  });
+  return out+'</svg>';
+}
+
+function renderProbLab(){
+  const m=probModel(),N=m.N;
+  $('urn-total-badge').innerHTML=`סה״כ ${mltr(`N = ${N}`)}`;
+  $('tree-mode-badge').className=`stage-badge ${state.pMode==='without'?'exam':''}`;
+  $('tree-mode-badge').innerHTML=state.pMode==='with'?`עם החזרה · מכנה ${mltr(N)}`:`ללא החזרה · מכנה ${mltr(`${N} → ${m.D2}`)}`;
+  $('btn-mode-with').classList.toggle('active',state.pMode==='with');
+  $('btn-mode-without').classList.toggle('active',state.pMode==='without');
+
+  const efs=[['same','אותו צבע (OR)'],['diff','שונים (OR)'],['both0','שניהם כחולים'],['both1','שניהם אדומים'],['atleast0','לפחות כחול'],['exact1_0','בדיוק כחול'],['none','נקה']];
+  $('event-filter-bar').innerHTML=efs.map(([id,lb])=>`<button class="pill-btn soft ${state.eventFilter===id?'active':''}" data-ef="${id}">${lb}</button>`).join('');
+  $('event-filter-bar').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.eventFilter=b.dataset.ef;renderProbLab();});
+
+  $('color-controls').innerHTML=activeIdxs().map(ci=>{
+    const c=COLORS[ci],minC=ci===2?1:0,canDec=state.counts[ci]>minC&&N>2,canInc=state.counts[ci]<(ci===2?4:6);
+    return`<div class="color-row"><div class="color-lbl"><span class="swatch" style="background:${c.hex}"></span>כדורים ${c.pl}</div>
+      <div class="stepper"><button class="step-btn" data-ci="${ci}" data-d="-1" ${canDec?'':'disabled'}>−</button><span class="step-val">${state.counts[ci]}</span><button class="step-btn" data-ci="${ci}" data-d="1" ${canInc?'':'disabled'}>+</button></div></div>`;
+  }).join('');
+  $('color-controls').querySelectorAll('.step-btn').forEach(b=>b.onclick=()=>{
+    const ci=+b.dataset.ci,d=+b.dataset.d;
+    state.counts[ci]=Math.max(ci===2?1:0,Math.min(ci===2?4:6,state.counts[ci]+d));
+    if(totalMarbles()<2)state.counts[ci]=Math.max(1,state.counts[ci]);
+    resetSim();
+  });
+  $('btn-toggle-3rd').textContent=state.use3rd?'− הסר ירוק':'+ ירוק';
+  $('btn-toggle-3rd').classList.toggle('active',state.use3rd);
+
+  $('urn-svg-host').innerHTML=renderUrnSVG(state.counts,state.pMode,state.lastDraw,state.use3rd);
+  $('tree-svg-host').innerHTML=renderTreeSVG(m,state.eventFilter,state.pMode,true,state.simCounts,state.simTotal);
+  $('tree-svg-host').querySelectorAll('.tree-leaf-hit').forEach(el=>el.onclick=()=>{state.eventFilter=`cell:${el.dataset.cell}`;renderProbLab();});
+
+  // 2D Table
+  const selCnt=m.pairs.filter(p=>matchEv(p,state.eventFilter)).length;
+  let tbl=`<table class="prob-table"><thead><tr><th style="font-size:.73rem;">1 ↓ / 2 →</th>`;
+  m.idxs.forEach(j=>tbl+=`<th class="clickable ${state.eventFilter===`col:${j}`?'hi':''}" data-col="${j}"><span class="mini-dot" style="background:${COLORS[j].hex}"></span> ${COLORS[j].name}</th>`);
+  tbl+=`<th>סה״כ שורה</th></tr></thead><tbody>`;
+  m.idxs.forEach(i=>{
+    tbl+=`<tr><th class="clickable ${state.eventFilter===`row:${i}`?'hi':''}" data-row="${i}"><span class="mini-dot" style="background:${COLORS[i].hex}"></span> ${COLORS[i].name}</th>`;
+    m.idxs.forEach(j=>{
+      const p=m.pairs.find(x=>x.i===i&&x.j===j),act=matchEv(p,state.eventFilter),emp=state.simCounts[`${i}:${j}`]||0;
+      tbl+=`<td class="${act?(selCnt>1?'hi-or':'hi'):''}" data-cell="${i}:${j}"><div class="cell-main math-ltr">${p.num?fmtF(p.num,p.den):'0'}</div><div class="cell-sub math-ltr">${fmtRaw(p.num,p.den)} · ${fmtPct(p.num,p.den)}</div>${state.simTotal?`<div class="cell-emp math-ltr">${emp}/${state.simTotal}</div>`:''}</td>`;
+    });
+    const rs=m.rowSums[i];
+    tbl+=`<td class="marg"><div class="cell-main math-ltr">${fmtF(rs.n,rs.d)}</div><div class="cell-sub math-ltr">${fmtPct(rs.n,rs.d)}</div></td></tr>`;
+  });
+  tbl+=`<tr><th>סה״כ עמודה</th>`;
+  m.idxs.forEach(j=>{const cs=m.colSums[j];tbl+=`<td class="marg"><div class="cell-main math-ltr">${fmtF(cs.n,cs.d)}</div><div class="cell-sub math-ltr">${fmtPct(cs.n,cs.d)}</div></td>`;});
+  $('prob-table-host').innerHTML=tbl+`<td class="total"><div class="cell-main math-ltr">1</div><div class="cell-sub math-ltr">100%</div></td></tr></tbody></table>`;
+  $('prob-table-host').querySelectorAll('td[data-cell]').forEach(td=>td.onclick=()=>{state.eventFilter=`cell:${td.dataset.cell}`;renderProbLab();});
+  $('prob-table-host').querySelectorAll('th[data-row]').forEach(th=>th.onclick=()=>{state.eventFilter=`row:${th.dataset.row}`;renderProbLab();});
+  $('prob-table-host').querySelectorAll('th[data-col]').forEach(th=>th.onclick=()=>{state.eventFilter=`col:${th.dataset.col}`;renderProbLab();});
+
+  // Formula & Simulation bars
+  const sel=m.pairs.filter(p=>matchEv(p,state.eventFilter));
+  if(!sel.length){
+    $('prob-formula-box').innerHTML=`בחרו מאורע או לחצו על עלה בעץ / תא בטבלה כדי לראות ${mltr('AND')} (כפל בענף) ו-${mltr('OR')} (חיבור ענפים).`;
+    $('sim-theo-rate').textContent='—';$('sim-emp-rate').textContent='—';$('sim-compare-bars').innerHTML='';
+  } else {
+    const tf=sel.reduce((a,p)=>addF(a,p.f),mkF(0,1)),rSum=sel.reduce((s,p)=>s+p.num,0),rDen=m.N*m.D2;
+    const eq=sel.slice(0,6).map(p=>mltr(`(${p.c1}/${p.N}·${p.c2}/${p.D2})`)).join(' <strong>+</strong> ')+(sel.length>6?` + … (${sel.length})`:'');
+    const comp=state.eventFilter==='atleast0'?`<div style="margin-top:4px;color:var(--success);font-weight:700;">מאורע משלים: ${mltr(`1 − ${fmtF(rDen-rSum,rDen)} = ${fmtF(tf.n,tf.d)}`)}</div>`:'';
+    $('prob-formula-box').innerHTML=`<div><strong>${sel.length===1?'כלל הכפל (AND — ענף בודד):':`כלל הכפל + החיבור (OR — ${sel.length} ענפים):`}</strong></div><div>${eq} = ${mltr(`${rSum}/${rDen}`)} = <strong style="color:var(--primary)">${mltr(`${fmtF(tf.n,tf.d)} ≈ ${fmtD(tf.n/tf.d,3)} (${fmtPct(tf.n,tf.d)})`)}</strong></div>${comp}`;
+    const theo=tf.n/tf.d;
+    $('sim-theo-rate').textContent=fmtPct(tf.n,tf.d);
+    if(state.simTotal>0){
+      const hits=sel.reduce((s,p)=>s+(state.simCounts[`${p.i}:${p.j}`]||0),0),emp=hits/state.simTotal;
+      $('sim-emp-rate').textContent=fmtPct(hits,state.simTotal);
+      $('sim-compare-bars').innerHTML=`<div class="cmp-row"><div class="cmp-head"><span>ניסויי (${mltr(`${hits}/${state.simTotal}`)})</span><span class="math-ltr">${fmtPct(hits,state.simTotal)}</span></div><div class="prob-bar-track"><div class="prob-bar-fill" style="width:${(emp*100).toFixed(1)}%;background:var(--primary)"></div></div></div>
+        <div class="cmp-row"><div class="cmp-head"><span>תיאורטי</span><span class="math-ltr">${fmtPct(tf.n,tf.d)}</span></div><div class="prob-bar-track"><div class="prob-bar-fill" style="width:${(theo*100).toFixed(1)}%;background:var(--success)"></div></div></div>`;
+    } else {$('sim-emp-rate').textContent='—';$('sim-compare-bars').innerHTML='';}
+  }
+  $('sim-total').textContent=String(state.simTotal);
+  $('sim-history').innerHTML=state.simHistory.length?state.simHistory.slice(0,14).map(h=>`<span class="pair-chip"><span class="mini-dot" style="background:${COLORS[h.i].hex}"></span>←<span class="mini-dot" style="background:${COLORS[h.j].hex}"></span></span>`).join(''):`<span style="font-size:.79rem;color:var(--muted);">לחצו ״שלוף זוג״ להתחלת ניסוי.</span>`;
+  $('independence-callout').className=`callout ${state.pMode==='without'?'danger':'success'}`;
+  $('independence-callout').innerHTML=state.pMode==='with'
+    ?`<strong>בלתי תלויים (עם החזרה):</strong> החזרת הכדור שומרת על אותו הרכב בדיוק בשלב 2: ${mltr('P(A∩B) = P(A)·P(B)')}.`
+    :`<strong>תלויים (ללא החזרה):</strong> המכנה יורד ${mltr('N → N−1')}, ובאותו הצבע המונה קטן ב-${mltr('1')}. שימו לב: סכומי העמודות (שליפה 2 בכלל) עדיין שווים ל-${mltr('c/N')}!`;
+}
+function runSim(times){
+  for(let t=0;t<times;t++){
+    const bag=[];activeIdxs().forEach(ci=>{for(let k=0;k<state.counts[ci];k++)bag.push(ci);});
+    if(bag.length<2)break;
+    const p1=Math.floor(Math.random()*bag.length),i=bag[p1];
+    if(state.pMode==='without')bag.splice(p1,1);
+    const j=bag[Math.floor(Math.random()*bag.length)],k=`${i}:${j}`;
+    state.simCounts[k]=(state.simCounts[k]||0)+1;state.simTotal++;state.lastDraw={i,j};state.simHistory.unshift({i,j});
+  }
+  if(state.simHistory.length>18)state.simHistory.length=18;
+  renderProbLab();
+}
+function resetSim(){state.simCounts={};state.simTotal=0;state.simHistory=[];state.lastDraw=null;renderProbLab();}
+
+/* ==================== FUNCTION LAB ==================== */
+const FUNCS={
+  parabola:{
+    name:'פרבולה סימטרית',xV:'x',yV:'y',dom:[-3,5],yR:[-4.5,8.5],
+    eq:k=>{const c=k-2;return`f(x) = 0.5(x−1)²${c===0?'':(c>0?` + ${c}`:` − ${Math.abs(c)}`)}`;},
+    fn:(x,k)=>0.5*(x-1)**2-2+k,slope:x=>x-1,
+    extrema:k=>[{x:1,y:-2+k,t:'מינימום מוחלט'}],
+    tip:'הזזה אנכית (k) משנה את נקודות האפס ואת החיוביות/שליליות, אבל לא משנה את תחומי העלייה/ירידה ואת ה-x של הקיצון!'
+  },
+  cubic:{
+    name:'פונקציה שלישית',xV:'x',yV:'y',dom:[-3,3],yR:[-6.5,7.5],
+    eq:k=>`f(x) = 0.25(x+2)(x−1)²${k===0?'':(k>0?` + ${k}`:` − ${Math.abs(k)}`)}`,
+    fn:(x,k)=>0.25*(x+2)*(x-1)**2+k,slope:x=>0.75*(x+1)*(x-1),
+    extrema:k=>[{x:-1,y:1+k,t:'מקסימום מקומי'},{x:1,y:k,t:'מינימום מקומי'}],
+    tip:'ב-k=0 הגרף משיק לציר x ב-(1,0): זו גם נקודת אפס וגם מינימום מקומי — הפונקציה אינה שלילית בסביבתה.'
+  },
+  piecewise:{
+    name:'פונקציה קטעית',xV:'x',yV:'y',dom:[-4,5],yR:[-4.5,4.5],
+    eq:k=>`קטעית ב-[−4, 5]${k===0?'':(k>0?` (+${k})`:` (${k})`)}`,
+    fn:(x,k)=>(x<=-2?2*x+6:x<=1?2:x<=3?-2*x+4:2*x-8)+k,
+    slope:x=>x<-2?2:x<1?0:x<3?-2:2,
+    extrema:k=>[{x:-2,y:2+k,t:'מקסימום'},{x:1,y:2+k,t:'מקסימום'},{x:3,y:-2+k,t:'מינימום'}],
+    tip:'בקטע 1 < x < 2 הגרף יורד אך עדיין חיובי (מעל ציר x). עלייה/ירידה = שיפוע; חיוביות/שליליות = מעל/מתחת לציר x!'
+  },
+  projectile:{
+    name:'כדור נזרק למעלה',xV:'t',yV:'h',dom:[0,5],yR:[-3,11.5],
+    eq:k=>`h(t) = −t² + 4t + ${5+k}`,
+    fn:(t,k)=>-t*t+4*t+5+k,slope:t=>-2*t+4,
+    extrema:k=>[{x:2,y:9+k,t:'גובה מרבי'}],
+    tip:'בבעיות תנועה: h(t)=0 הוא רגע הפגיעה בקרקע. ב-t=2 הכדור מגיע לשיא הגובה ועובר מעלייה לירידה.'
+  }
+};
+const cleanZ=v=>{const z=Math.abs(Math.round(v*2)/2-v)<.03?Math.round(v*2)/2:Number(v.toFixed(2));return Object.is(z,-0)?0:z;};
+function findZerosInfo(f,dom,k){
+  const[a,b]=dom,steps=400,dx=(b-a)/steps,pts=[],segs=[];
+  let flat=null,px=a,py=f(a,k);
+  for(let s=0;s<=steps;s++){
+    const cx=a+s*dx,cy=f(cx,k);
+    if(Math.abs(cy)<1e-3){if(!flat)flat={l:cx,r:cx};else flat.r=cx;}
+    else{
+      if(flat){if(flat.r-flat.l>.12)segs.push({l:cleanZ(flat.l),r:cleanZ(flat.r)});else pts.push(cleanZ((flat.l+flat.r)/2));flat=null;}
+      if(s>0&&py*cy<0){
+        let lo=px,hi=cx,flo=py;
+        for(let it=0;it<20;it++){const m=(lo+hi)/2,fm=f(m,k);if(flo*fm<=0)hi=m;else{lo=m;flo=fm;}}
+        pts.push(cleanZ((lo+hi)/2));
+      }
+    }
+    px=cx;py=cy;
+  }
+  if(flat){if(flat.r-flat.l>.12)segs.push({l:cleanZ(flat.l),r:cleanZ(flat.r)});else pts.push(cleanZ((flat.l+flat.r)/2));}
+  const uniq=[];pts.forEach(z=>{if(!uniq.some(u=>Math.abs(u-z)<.09))uniq.push(z);});
+  return{pts:uniq,segs};
+}
+function signInts(spec,k){
+  const zi=findZerosInfo(spec.fn,spec.dom,k);
+  const cuts=[spec.dom[0],...zi.pts,...zi.segs.flatMap(s=>[s.l,s.r]),spec.dom[1]].sort((a,b)=>a-b);
+  const pos=[],neg=[];
+  for(let i=0;i<cuts.length-1;i++){
+    const l=cuts[i],r=cuts[i+1];if(r-l<.04)continue;
+    const y=spec.fn((l+r)/2,k);
+    const lOp=l===spec.dom[0]&&Math.abs(spec.fn(l,k))>.05?'≤':'<';
+    const rOp=r===spec.dom[1]&&Math.abs(spec.fn(r,k))>.05?'≤':'<';
+    const lb=`${fmtD(l,2)} ${lOp} ${spec.xV} ${rOp} ${fmtD(r,2)}`;
+    if(y>.02)pos.push(lb);else if(y<-.02)neg.push(lb);
+  }
+  return{pos,neg,zi};
+}
+function monoInts(spec){
+  const[a,b]=spec.dom,steps=360,dx=(b-a)/steps,segs=[];let cur=null;
+  for(let s=0;s<steps;s++){
+    const sl=spec.slope(a+(s+.5)*dx),t=Math.abs(sl)<.04?'const':sl>0?'inc':'dec';
+    if(!cur||cur.t!==t){if(cur)segs.push(cur);cur={t,l:a+s*dx,r:a+(s+1)*dx};}else cur.r=a+(s+1)*dx;
+  }
+  if(cur)segs.push(cur);
+  const snap=v=>Math.abs(Math.round(v)-v)<.05?Math.round(v):Number(v.toFixed(1));
+  return segs.map(s=>({t:s.t,l:snap(s.l),r:snap(s.r)})).filter(s=>s.r-s.l>.08);
+}
+function renderFuncSVG(spec,k,ov,probeX=null,W=560,H=350){
+  const[xMin,xMax]=spec.dom,[yMin,yMax]=spec.yR,pL=44,pR=24,pT=24,pB=38,pW=W-pL-pR,pH=H-pT-pB;
+  const xP=(xMax-xMin)*.08,vx0=xMin-xP,vx1=xMax+xP;
+  const sx=x=>pL+((x-vx0)/(vx1-vx0))*pW,sy=y=>pT+((yMax-y)/(yMax-yMin))*pH;
+  const y0=Math.max(pT,Math.min(pT+pH,sy(0))),x0=Math.max(pL,Math.min(pL+pW,sx(0))),cid=`fc${++clipSeq}`;
+  let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" dir="ltr" role="img" aria-label="גרף פונקציה">
+    <defs><clipPath id="${cid}"><rect x="${pL}" y="${pT}" width="${pW}" height="${pH}"/></clipPath></defs>
+    <rect width="${W}" height="${H}" rx="10" fill="#fbfaf6"/>`;
+  for(let gx=Math.ceil(vx0);gx<=Math.floor(vx1);gx++){
+    s+=`<line x1="${sx(gx).toFixed(1)}" y1="${pT}" x2="${sx(gx).toFixed(1)}" y2="${pT+pH}" stroke="rgba(22,25,29,.07)"/>`;
+    if(gx)s+=`<text x="${sx(gx).toFixed(1)}" y="${Math.min(H-12,y0+14).toFixed(1)}" text-anchor="middle" font-size="10" fill="#666e78" font-family="Rubik,sans-serif">${gx}</text>`;
+  }
+  const ys=(yMax-yMin)>12?2:1;
+  for(let gy=Math.ceil(yMin/ys)*ys;gy<=Math.floor(yMax);gy+=ys){
+    s+=`<line x1="${pL}" y1="${sy(gy).toFixed(1)}" x2="${pL+pW}" y2="${sy(gy).toFixed(1)}" stroke="rgba(22,25,29,.07)"/>`;
+    if(gy)s+=`<text x="${(x0-6).toFixed(1)}" y="${(sy(gy)+3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#666e78" font-family="Rubik,sans-serif">${gy}</text>`;
+  }
+  const N=200;
+  if(ov.posneg){
+    let pp='',np='';
+    for(let i=0;i<=N;i++){const x=xMin+(i/N)*(xMax-xMin),y=spec.fn(x,k);pp+=`${i?'L':'M'}${sx(x).toFixed(1)} ${sy(Math.max(0,y)).toFixed(1)}`;np+=`${i?'L':'M'}${sx(x).toFixed(1)} ${sy(Math.min(0,y)).toFixed(1)}`;}
+    s+=`<g clip-path="url(#${cid})"><path d="${pp}L${sx(xMax).toFixed(1)} ${y0.toFixed(1)}L${sx(xMin).toFixed(1)} ${y0.toFixed(1)}Z" fill="rgba(35,102,71,.19)"/><path d="${np}L${sx(xMax).toFixed(1)} ${y0.toFixed(1)}L${sx(xMin).toFixed(1)} ${y0.toFixed(1)}Z" fill="rgba(184,77,36,.19)"/></g>`;
+  }
+  s+=`<line x1="${pL}" y1="${y0.toFixed(1)}" x2="${pL+pW+10}" y2="${y0.toFixed(1)}" stroke="#434a54" stroke-width="1.8"/>
+    <line x1="${x0.toFixed(1)}" y1="${pT+pH}" x2="${x0.toFixed(1)}" y2="${pT-10}" stroke="#434a54" stroke-width="1.8"/>
+    <text x="${pL+pW+14}" y="${(y0+4).toFixed(1)}" font-size="11" font-weight="800" fill="#434a54" font-family="Rubik,sans-serif">${spec.xV}</text>
+    <text x="${(x0+8).toFixed(1)}" y="${pT-8}" font-size="11" font-weight="800" fill="#434a54" font-family="Rubik,sans-serif">${spec.yV}</text>`;
+  if(ov.domain){
+    s+=`<line x1="${sx(xMin).toFixed(1)}" y1="${pT+pH+14}" x2="${sx(xMax).toFixed(1)}" y2="${pT+pH+14}" stroke="#175676" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="${sx(xMin).toFixed(1)}" cy="${pT+pH+14}" r="4.5" fill="#175676"/><circle cx="${sx(xMax).toFixed(1)}" cy="${pT+pH+14}" r="4.5" fill="#175676"/>
+      <text x="${((sx(xMin)+sx(xMax))/2).toFixed(1)}" y="${pT+pH+30}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#175676" font-family="Rubik,sans-serif">${xMin} ≤ ${spec.xV} ≤ ${xMax}</text>`;
+  }
+  s+=`<g clip-path="url(#${cid})">`;
+  if(ov.incdec){
+    monoInts(spec).forEach(sg=>{
+      const col=sg.t==='inc'?'#236647':sg.t==='dec'?'#b84d24':'#b45309';let d='';
+      for(let i=0;i<=55;i++){const x=sg.l+(i/55)*(sg.r-sg.l);d+=`${i?'L':'M'}${sx(x).toFixed(1)} ${sy(spec.fn(x,k)).toFixed(1)}`;}
+      s+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    });
+  } else {
+    let d='';for(let i=0;i<=N;i++){const x=xMin+(i/N)*(xMax-xMin);d+=`${i?'L':'M'}${sx(x).toFixed(1)} ${sy(spec.fn(x,k)).toFixed(1)}`;}
+    s+=`<path d="${d}" fill="none" stroke="#175676" stroke-width="3.3" stroke-linecap="round"/>`;
+  }
+  s+=`</g>`;
+  [xMin,xMax].forEach(ex=>s+=`<circle cx="${sx(ex).toFixed(1)}" cy="${sy(spec.fn(ex,k)).toFixed(1)}" r="4" fill="#fff" stroke="#16191d" stroke-width="2"/>`);
+  if(ov.intercepts){
+    if(xMin<=0&&xMax>=0){const yi=spec.fn(0,k);s+=`<circle cx="${sx(0).toFixed(1)}" cy="${sy(yi).toFixed(1)}" r="5.5" fill="#175676" stroke="#fff" stroke-width="2"/><text x="${(sx(0)+8).toFixed(1)}" y="${(sy(yi)-7).toFixed(1)}" font-size="10" font-weight="800" fill="#175676" font-family="Rubik,sans-serif">(0,${fmtD(yi,1)})</text>`;}
+    const zi=findZerosInfo(spec.fn,spec.dom,k);
+    zi.pts.forEach(z=>s+=`<circle cx="${sx(z).toFixed(1)}" cy="${sy(0).toFixed(1)}" r="5.5" fill="#16191d" stroke="#fff" stroke-width="2"/><text x="${sx(z).toFixed(1)}" y="${(y0-9).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#16191d" font-family="Rubik,sans-serif">(${fmtD(z,2)},0)</text>`);
+    zi.segs.forEach(sg=>s+=`<line x1="${sx(sg.l).toFixed(1)}" y1="${y0.toFixed(1)}" x2="${sx(sg.r).toFixed(1)}" y2="${y0.toFixed(1)}" stroke="#16191d" stroke-width="5.5" stroke-linecap="round"/>`);
+  }
+  if(ov.extrema){
+    spec.extrema(k).forEach(ex=>{
+      const isMax=ex.t.includes('מקס')||ex.t.includes('מרבי'),cx=sx(ex.x),cy=sy(ex.y);
+      s+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="#b45309" stroke="#fff" stroke-width="2"/>
+        <rect x="${(cx-26).toFixed(1)}" y="${(isMax?cy-27:cy+10).toFixed(1)}" width="52" height="18" rx="5" fill="rgba(255,255,255,.94)" stroke="#b45309"/>
+        <text x="${cx.toFixed(1)}" y="${(isMax?cy-14:cy+22.5).toFixed(1)}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#b45309" font-family="Rubik,sans-serif">(${fmtD(ex.x,1)},${fmtD(ex.y,1)})</text>`;
+    });
+  }
+  if(probeX!==null){
+    const px=Math.max(xMin,Math.min(xMax,probeX)),py=spec.fn(px,k);
+    s+=`<line x1="${sx(px).toFixed(1)}" y1="${y0.toFixed(1)}" x2="${sx(px).toFixed(1)}" y2="${sy(py).toFixed(1)}" stroke="#175676" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="${sx(px).toFixed(1)}" cy="${sy(py).toFixed(1)}" r="7" fill="#fff" stroke="#175676" stroke-width="3"/>`;
+  }
+  return s+'</svg>';
+}
+function renderFuncLab(){
+  const spec=FUNCS[state.funcId],k=state.funcShift;
+  $('func-title').textContent=spec.name;$('func-eq-badge').textContent=spec.eq(k);
+  $('func-preset-bar').innerHTML=Object.entries(FUNCS).map(([id,f])=>`<button class="pill-btn soft ${state.funcId===id?'active':''}" data-fid="${id}">${f.name}</button>`).join('');
+  $('func-preset-bar').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    state.funcId=b.dataset.fid;state.funcShift=0;$('func-shift-slider').value=0;
+    const d=FUNCS[state.funcId].dom;$('func-probe-slider').min=d[0];$('func-probe-slider').max=d[1];
+    state.probeX=Math.max(d[0],Math.min(d[1],0));$('func-probe-slider').value=state.probeX;renderFuncLab();
+  });
+  const ovs=[['domain','תחום הגדרה','toggle-on'],['intercepts','חיתוכים (אפס ו-y)','active'],['incdec','עלייה / ירידה','toggle-on'],['posneg','חיוביות / שליליות','danger-on'],['extrema','נקודות קיצון','warn-on']];
+  $('func-overlay-bar').innerHTML=ovs.map(([id,lb,c])=>`<button class="pill-btn soft ${state.overlays[id]?c:''}" data-ov="${id}">${state.overlays[id]?'✓ ':''}${lb}</button>`).join('');
+  $('func-overlay-bar').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.overlays[b.dataset.ov]=!state.overlays[b.dataset.ov];renderFuncLab();});
+
+  const px=+state.probeX,py=spec.fn(px,k),sl=spec.slope(px);
+  $('probe-coord-chip').textContent=`(${fmtD(px,1)}, ${fmtD(py,2)})`;
+  $('func-shift-chip').textContent=`k = ${k>0?'+'+k:k}`;
+  $('probe-state-badge').textContent=`${Math.abs(sl)<.06?'קיצון / קבועה':sl>0?'עולה':'יורדת'} · ${Math.abs(py)<.04?'אפס':py>0?'חיובית':'שלילית'}`;
+  $('func-svg-host').innerHTML=renderFuncSVG(spec,k,state.overlays,px);
+
+  const{pos,neg,zi}=signInts(spec,k),mi=monoInts(spec),xv=spec.xV;
+  const zeroParts=[...zi.pts.map(z=>mltr(`(${fmtD(z,2)}, 0)`)),...zi.segs.map(g=>mltr(`${g.l} ≤ ${xv} ≤ ${g.r}`))];
+  const inc=mi.filter(s=>s.t==='inc').map(s=>mltr(`${s.l} < ${xv} < ${s.r}`)).join(' , ')||'אין';
+  const dec=mi.filter(s=>s.t==='dec').map(s=>mltr(`${s.l} < ${xv} < ${s.r}`)).join(' , ')||'אין';
+  const cst=mi.filter(s=>s.t==='const').map(s=>mltr(`${s.l} < ${xv} < ${s.r}`)).join(' , ');
+  const yI=spec.dom[0]<=0&&spec.dom[1]>=0?mltr(`(0, ${fmtD(spec.fn(0,k),2)})`):'אין בתחום';
+  $('func-props-list').innerHTML=[
+    ['תחום הגדרה',mltr(`${spec.dom[0]} ≤ ${xv} ≤ ${spec.dom[1]}`)],
+    [`חיתוך ציר ${spec.yV}`,yI],
+    ['נקודות אפס',zeroParts.length?zeroParts.join(' , '):'אין חיתוך עם ציר אופקי'],
+    ['קיצון',spec.extrema(k).map(e=>`${e.t} ${mltr(`(${fmtD(e.x,1)}, ${fmtD(e.y,1)})`)}`).join(' · ')],
+    ['עלייה',`<span style="color:var(--success)">${inc}</span>`],
+    ['ירידה',`<span style="color:var(--danger)">${dec}</span>${cst?` · קבועה: <span style="color:var(--warning)">${cst}</span>`:''}`],
+    [`חיובית (${spec.yV}>0)`,pos.length?pos.map(mltr).join(' , '):'אין'],
+    [`שלילית (${spec.yV}<0)`,neg.length?neg.map(mltr).join(' , '):'אין']
+  ].map(([a,b])=>`<div class="prop-row"><div class="prop-k">${a}</div><div class="prop-v">${b}</div></div>`).join('');
+  $('func-tip-callout').innerHTML=`<strong>טיפ למבחן:</strong> ${spec.tip}`;
+}
+
+/* ==================== MINI TABLE SVG & GUIDE ==================== */
+function makeTableSVG(t,hiT){
+  const c=(x,y,w,h,m,bg,sk='#d2cdc1',col='#16191d')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${bg}" stroke="${sk}" stroke-width="${sk==='#175676'||sk==='#b45309'?2.4:1.2}"/><text x="${x+w/2}" y="${y+h/2+4.5}" text-anchor="middle" font-size="13" font-weight="800" fill="${col}" font-family="Rubik,sans-serif">${m}</text>`;
+  const hi=k=>hiT===k;
+  return`<svg viewBox="0 0 470 246" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="טבלה דו-ממדית"><rect width="470" height="246" rx="10" fill="#fbfaf6"/>
+    ${c(16,14,108,46,'אירועים','#efece4','#d2cdc1','#434a54')}${c(132,14,104,46,t.c1,hi('col1')?'#eaf1f5':'#efece4',hi('col1')?'#175676':'#d2cdc1')}${c(244,14,104,46,t.c2,'#efece4')}${c(356,14,98,46,'סה״כ שורה','#efece4','#d2cdc1','#434a54')}
+    ${c(16,68,108,52,t.r1,'#efece4')}${c(132,68,104,52,t.a,hi('a')||hi('col1')?'#eaf1f5':'#fff',hi('a')||hi('col1')?'#175676':'#d2cdc1')}${c(244,68,104,52,t.b,'#fff')}${c(356,68,98,52,t.rm1,'#efece4','#c5bfb2')}
+    ${c(16,128,108,52,t.r2,'#efece4')}${c(132,128,104,52,t.c,hi('col1')?'#eaf1f5':'#fff',hi('col1')?'#175676':'#d2cdc1')}${c(244,128,104,52,t.d,hi('d')?'#fdf6e7':'#fff',hi('d')?'#b45309':'#d2cdc1',hi('d')?'#b45309':'#16191d')}${c(356,128,98,52,t.rm2,'#efece4','#c5bfb2')}
+    ${c(16,188,108,44,'סה״כ עמודה','#efece4','#c5bfb2','#434a54')}${c(132,188,104,44,t.cm1,hi('col1')?'#fdf6e7':'#efece4',hi('col1')?'#b45309':'#c5bfb2')}${c(244,188,104,44,t.cm2,'#efece4','#c5bfb2')}${c(356,188,98,44,'1','#e8f3ed','#236647','#236647')}</svg>`;
+}
+const GUIDE=[
+  {title:'עם החזרה מול ללא החזרה',st:'השוואת הכד בשלב 2',intro:'לפני בניית העץ, בדקו תמיד אם הכדור שנשלף חוזר לכד לפני השליפה השנייה.',
+   pts:[`<strong>עם החזרה:</strong> המכנה נשאר ${mltr('N')} (מאורעות בלתי תלויים).`,`<strong>ללא החזרה:</strong> בכד נשאר כדור אחד פחות — המכנה יורד ל-${mltr('N − 1')}.`,`רק הצבע שיצא בפועל בשליפה 1 קטן ב-${mltr('1')} במונה.`],
+   pit:`<strong>טעות נפוצה:</strong> להקטין גם את המונה של הצבע השני שלא נשלף.`,
+   svg:()=>renderUrnSVG([3,2,0],'without',{i:0,j:1},false)},
+  {title:'כלל הכפל (AND) בענף',st:'כפל לאורך ענף יחיד',intro:'כדי לחשב הסתברות לרצף תוצאות ("גם… וגם…"), מתקדמים לאורך ענף אחד ומכפילים.',
+   pts:[`בכד עם ${mltr('3')} כחולים ו-${mltr('2')} אדומים ללא החזרה: ${mltr('P(כ׳ 1) = 3/5')}.`,`בשלב 2 נותרו ${mltr('2')} כחולים מתוך ${mltr('4')}: ${mltr('P(כ׳ 2 | כ׳ 1) = 2/4')}.`,`כופלים: ${mltr('3/5 · 2/4 = 6/20 = 3/10 = 0.3')}.`],
+   pit:`<strong>בדיקה עצמית:</strong> סכום ההסתברויות היוצאות מכל קודקוד שווה בדיוק ${mltr('1')}.`,
+   svg:()=>renderTreeSVG(probModel([3,2,0],'without',false),'both0','without',false)},
+  {title:'כלל החיבור (OR) ומשלים',st:'חיבור ענפים ("אותו צבע")',intro:'כשמאורע מורכב מכמה ענפים נפרדים בעץ, מחברים את ההסתברויות שלהם.',
+   pts:[`אותו צבע ללא החזרה: ${mltr('P(כ,כ) + P(א,א) = 6/20 + 2/20 = 8/20 = 2/5')}.`,`למאורע <strong>"לפחות כחול אחד"</strong> מהיר לחשב משלים: ${mltr('1 − P(א,א) = 1 − 2/20 = 9/10')}.`],
+   pit:`<strong>כלל זהב:</strong> לאורך ענף <strong>כופלים</strong> (${mltr('AND')}), בין ענפים <strong>מחברים</strong> (${mltr('OR')}).`,
+   svg:()=>renderTreeSVG(probModel([3,2,0],'without',false),'same','without',false)},
+  {title:'מעבר לטבלה דו-ממדית',st:'טבלת חיתוך ושוליים',intro:'טבלה דו-ממדית מציגה בנוחות חיתוכים, סכומי שוליים והסתברות מותנית.',
+   pts:[`התאים הפנימיים הם ${mltr('P(A∩B)')} — בדיוק העלים של העץ.`,`השוליים הם סכומי השורות והעמודות: ${mltr('P(A)')} ו-${mltr('P(B)')}.`,`הסתברות מותנית: ${mltr('P(A|B) = P(A∩B) / P(B)')}.`],
+   pit:`<strong>בדיקה:</strong> סכום 4 התאים, סכום עמודת השוליים וסכום שורת השוליים = ${mltr('1')}.`,
+   svg:()=>makeTableSVG({r1:'כחול 1',r2:'אדום 1',c1:'כחול 2',c2:'אדום 2',a:'6/20',b:'6/20',c:'6/20',d:'2/20',rm1:'12/20',rm2:'8/20',cm1:'12/20',cm2:'8/20'},null)},
+  {title:'תכונות פונקציה מגרף',st:'ירידה מול שליליות',intro:'ההבחנה החשובה ביותר בחקירת גרף היא בין גובה הפונקציה לבין כיוון התנועה שלה.',
+   pts:[`<strong>חיובית/שלילית:</strong> מעל או מתחת לציר ${mltr('x')}.`,`<strong>עלייה/ירידה:</strong> משמאל לימין על העקומה (עולים = עולה, יורדים = יורדת).`,`בקטע ${mltr('1 < x < 2')} בגרף: הפונקציה <strong>יורדת</strong> וגם <strong>חיובית</strong> בו-זמנית!`],
+   pit:`<strong>שימו לב:</strong> כל התחומים (עלייה, ירידה, חיוביות, שליליות) נכתבים לפי ציר ${mltr('x')}.`,
+   svg:()=>renderFuncSVG(FUNCS.piecewise,0,{domain:false,intercepts:true,incdec:true,posneg:true,extrema:true},null,540,330)}
+];
+function renderGuide(){
+  const s=GUIDE[state.guideIdx];
+  $('guide-pills').innerHTML=GUIDE.map((g,i)=>`<button class="step-num-pill ${i===state.guideIdx?'active':''}" data-gi="${i}">${i+1}. ${g.title}</button>`).join('');
+  $('guide-pills').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.guideIdx=+b.dataset.gi;renderGuide();});
+  $('guide-svg-title').textContent=s.st;$('guide-step-badge').textContent=`שלב ${state.guideIdx+1} מתוך ${GUIDE.length}`;
+  $('guide-heading').textContent=s.title;$('guide-intro').textContent=s.intro;
+  $('guide-points').innerHTML=s.pts.map(p=>`<li>${p}</li>`).join('');
+  $('guide-pitfall').innerHTML=s.pit;$('guide-svg-host').innerHTML=s.svg();
+  $('guide-prev').disabled=state.guideIdx===0;
+  $('guide-next').textContent=state.guideIdx===GUIDE.length-1?'לתרגול ואתגר ←':'הבא ←';
+}
+
+/* ==================== PRACTICE (12 QUESTIONS) ==================== */
+const QS=[
+  {id:'b1',lv:'basic',kind:'mc',vt:'כד (3 כחולים, 2 אדומים) · עם החזרה',
+   pr:`בכד ${mltr('3')} כחולים ו-${mltr('2')} אדומים. שולפים ${mltr('2')} כדורים <strong>עם החזרה</strong>. מה ההסתברות ששניהם כחולים?`,
+   opts:[mltr('9/25'),mltr('6/20'),mltr('6/10'),mltr('3/5')],ans:0,
+   hint:`עם החזרה המכנה נשאר ${mltr('5')} בשלב 2. כפלו ${mltr('3/5 · 3/5')}.`,
+   sol:`שליפה 1: ${mltr('3/5')}, שליפה 2: ${mltr('3/5')}. לכן ${mltr('P(כ,כ) = 3/5 · 3/5 = 9/25 = 0.36 (36%)')}.`,
+   svg:r=>renderTreeSVG(probModel([3,2,0],'with',false),r?'both0':'none','with',false)},
+  {id:'b2',lv:'basic',kind:'mc',vt:'כד (4 כחולים, 2 אדומים) · ללא החזרה',
+   pr:`בכד היו ${mltr('4')} כחולים ו-${mltr('2')} אדומים. נשלף כחול ראשון <strong>ללא החזרה</strong>. מה ההסתברות שגם השני כחול?`,
+   opts:[mltr('4/6'),mltr('3/6'),mltr('3/5'),mltr('4/5')],ans:2,
+   hint:`כמה כחולים נשארו בכד, וכמה כדורים בסך הכול נשארו בכד?`,
+   sol:`נשארו ${mltr('4−1 = 3')} כחולים מתוך ${mltr('6−1 = 5')} כדורים → ${mltr('3/5 = 0.6')}.`,
+   svg:()=>renderUrnSVG([4,2,0],'without',{i:0,j:0},false)},
+  {id:'b3',lv:'basic',kind:'mc',vt:'נקודות אפס בפרבולה',
+   pr:`לפי גרף הפרבולה, מהן <strong>נקודות האפס</strong> (חיתוך עם ציר ${mltr('x')})?`,
+   opts:[mltr('(-1, 0), (3, 0)'),mltr('(0, -1.5)'),mltr('(1, -2)'),mltr('(-2, 0), (2, 0)')],ans:0,
+   hint:`חפשו היכן הגרף חוצה את הציר האופקי (${mltr('y = 0')}).`,
+   sol:`הגרף חותך את ציר ${mltr('x')} ב-${mltr('(-1, 0)')} וב-${mltr('(3, 0)')}.`,
+   svg:r=>renderFuncSVG(FUNCS.parabola,0,{domain:false,intercepts:!!r,incdec:false,posneg:false,extrema:false},null,520,315)},
+  {id:'b4',lv:'basic',kind:'mc',vt:'קריאת שליליות מגרף',
+   pr:`עבור ${mltr('x > 0')}, באיזה תחום הפונקציה בגרף <strong>שלילית</strong> (${mltr('f(x) < 0')})?`,
+   opts:[mltr('1 < x < 3'),mltr('2 < x < 4'),mltr('0 < x < 2'),mltr('3 < x < 5')],ans:1,
+   hint:`שלילית = <strong>מתחת</strong> לציר ${mltr('x')} (לא תחום ירידה!).`,
+   sol:`הגרף מתחת לציר ${mltr('x')} בקטע שבין נקודות האפס ${mltr('x = 2')} ו-${mltr('x = 4')}, כלומר ${mltr('2 < x < 4')}.`,
+   svg:r=>renderFuncSVG(FUNCS.piecewise,0,{domain:false,intercepts:!!r,incdec:false,posneg:!!r,extrema:false},null,520,315)},
+  {id:'a1',lv:'advanced',kind:'num',vt:'שני צבעים שונים ללא החזרה',
+   pr:`בשקית ${mltr('3')} כחולות ו-${mltr('2')} אדומות. שולפים ${mltr('2')} <strong>ללא החזרה</strong>. מה ההסתברות ל<strong>שני צבעים שונים</strong>? (שבר או עשרוני)`,
+   target:.6,ph:'לדוגמה: 3/5',
+   hint:`חברו שני ענפים: ${mltr('P(כ,א) + P(א,כ)')}.`,
+   sol:`${mltr('3/5·2/4 + 2/5·3/4 = 6/20 + 6/20 = 12/20 = 3/5 = 0.6')}.`,
+   svg:r=>renderTreeSVG(probModel([3,2,0],'without',false),r?'diff':'none','without',false)},
+  {id:'a2',lv:'advanced',kind:'num',vt:'תא חסר בטבלה דו-ממדית',
+   pr:`מצאו את ההסתברות החסרה (${mltr('?')}) לתלמיד ש<strong>אינו</strong> בחוג מתמטיקה ו<strong>אינו</strong> ברובוטיקה:`,
+   target:.25,ph:'לדוגמה: 0.25',
+   hint:`סכום ארבעת התאים הפנימיים בטבלה שווה ל-${mltr('1')}.`,
+   sol:`${mltr('1 − (0.15 + 0.25 + 0.35) = 1 − 0.75 = 0.25')}.`,
+   svg:()=>makeTableSVG({r1:'מתמטיקה',r2:'לא מתמ׳',c1:'רובוטיקה',c2:'לא רובו׳',a:'0.15',b:'0.25',c:'0.35',d:'?',rm1:'0.40',rm2:'0.60',cm1:'0.50',cm2:'0.50'},'d')},
+  {id:'a3',lv:'advanced',kind:'mc',vt:'תחומי עלייה בגרף קטעי',
+   pr:`באילו תחומים הפונקציה בגרף <strong>עולה</strong> (ממש עולה, לא קבועה)?`,
+   opts:[`${mltr('-4 < x < -2')} ו-${mltr('3 < x < 5')}`,mltr('-2 < x < 1'),mltr('1 < x < 3'),`${mltr('-3 < x < 2')} ו-${mltr('4 < x < 5')}`],ans:0,
+   hint:`נועו משמאל לימין; הקטע האופקי הוא <strong>קבוע</strong>, לא עולה.`,
+   sol:`הגרף עולה ב-${mltr('-4 < x < -2')} וב-${mltr('3 < x < 5')}.`,
+   svg:r=>renderFuncSVG(FUNCS.piecewise,0,{domain:false,intercepts:true,incdec:!!r,posneg:false,extrema:false},null,520,315)},
+  {id:'a4',lv:'advanced',kind:'mc',vt:'קיצון בפונקציה שלישית',
+   pr:`מהן נקודות ה<strong>קיצון המקומיות</strong> של הפונקציה השלישית בגרף?`,
+   opts:[`מקס׳ ${mltr('(-1,1)')}, מינ׳ ${mltr('(1,0)')}`,`מקס׳ ${mltr('(1,0)')}, מינ׳ ${mltr('(-1,1)')}`,`מקס׳ ${mltr('(-2,0)')}, מינ׳ ${mltr('(0,0.5)')}`,`מינ׳ יחיד ב-${mltr('(1,0)')}`],ans:0,
+   hint:`פסגה = מעבר מעלייה לירידה; עמק = מעבר מירידה לעלייה.`,
+   sol:`מקסימום מקומי ב-${mltr('(-1, 1)')} ומינימום מקומי (השקה לציר ${mltr('x')}) ב-${mltr('(1, 0)')}.`,
+   svg:r=>renderFuncSVG(FUNCS.cubic,0,{domain:false,intercepts:!!r,incdec:!!r,posneg:false,extrema:!!r},null,520,315)},
+  {id:'c1',lv:'challenge',kind:'mc',vt:'אתגר: משלים ללא החזרה',
+   pr:`בכד ${mltr('4')} כחולים ו-${mltr('3')} אדומים (${mltr('N=7')}). שולפים ${mltr('2')} <strong>ללא החזרה</strong>. מה ההסתברות ש<strong>לפחות אחד</strong> כחול?`,
+   opts:[mltr('6/7'),mltr('1/7'),mltr('4/7'),mltr('24/49')],ans:0,
+   hint:`השתמשו במשלים: ${mltr('1 − P(שניהם אדומים)')}.`,
+   sol:`${mltr('P(א,א) = 3/7·2/6 = 6/42 = 1/7')} → ${mltr('1 − 1/7 = 6/7')}.`,
+   svg:r=>renderTreeSVG(probModel([4,3,0],'without',false),r?'atleast0':'none','without',false)},
+  {id:'c2',lv:'challenge',kind:'mc',vt:'אתגר: הסתברות מותנית מטבלה',
+   pr:`ידוע שנבחר תלמיד ש<strong>אוהב מוזיקה</strong>. לפי הטבלה, מה ההסתברות שהוא גם עוסק ב<strong>ספורט</strong>?`,
+   opts:[mltr('4/7'),mltr('1/5'),mltr('1/3'),mltr('3/5')],ans:0,
+   hint:`המכנה הוא רק סך עמודת מוזיקה (${mltr('0.35')}).`,
+   sol:`${mltr('P(ספורט|מוזיקה) = 0.20 / 0.35 = 20/35 = 4/7')}.`,
+   svg:r=>makeTableSVG({r1:'ספורט',r2:'לא ספורט',c1:'מוזיקה',c2:'לא מוזיקה',a:'0.20',b:'0.40',c:'0.15',d:'0.25',rm1:'0.60',rm2:'0.40',cm1:'0.35',cm2:'0.65'},r?'col1':null)},
+  {id:'c3',lv:'challenge',kind:'num',vt:'אתגר: 3 צבעים ללא החזרה',
+   pr:`בכד ${mltr('2')} כחולים, ${mltr('2')} אדומים ו-${mltr('2')} ירוקים (${mltr('N=6')}). שולפים ${mltr('2')} <strong>ללא החזרה</strong>. מה ההסתברות ש<strong>שניהם באותו צבע</strong>?`,
+   target:.2,ph:'לדוגמה: 1/5 או 0.2',
+   hint:`חשבו צבע אחד (${mltr('2/6 · 1/5')}) וכפלו ב-${mltr('3')} צבעים.`,
+   sol:`${mltr('3 · (2/6 · 1/5) = 6/30 = 1/5 = 0.2 (20%)')}.`,
+   svg:r=>renderTreeSVG(probModel([2,2,2],'without',true),r?'same':'none','without',false)},
+  {id:'c4',lv:'challenge',kind:'mc',vt:'אתגר: שלילית וגם עולה',
+   pr:`באיזה תחום בגרף הפרבולה הפונקציה היא <strong>גם שלילית וגם עולה</strong> בו-זמנית?`,
+   opts:[mltr('1 < x < 3'),mltr('-1 < x < 1'),mltr('-1 < x < 3'),mltr('3 < x ≤ 5')],ans:0,
+   hint:`מצאו את תחום השליליות (${mltr('y < 0')}) ואת תחום העלייה, וחתכו ביניהם.`,
+   sol:`שלילית ב-${mltr('-1 < x < 3')}, עולה ב-${mltr('1 < x ≤ 5')}. החיתוך המשותף: ${mltr('1 < x < 3')}.`,
+   svg:r=>renderFuncSVG(FUNCS.parabola,0,{domain:false,intercepts:true,incdec:!!r,posneg:!!r,extrema:!!r},null,520,315)}
+];
+function parseAns(s){
+  s=String(s||'').trim().replace(/\s+/g,'');if(!s)return NaN;
+  if(s.endsWith('%'))return parseFloat(s.slice(0,-1))/100;
+  if(s.includes('/')){const p=s.split('/');if(p.length!==2)return NaN;const n=+p[0],d=+p[1];return d&&isFinite(n)&&isFinite(d)?n/d:NaN;}
+  return Number(s);
+}
+const lvlQs=()=>QS.filter(q=>q.lv===state.qLevel);
+function renderQuiz(){
+  $('q-score').textContent=state.score;$('q-streak').textContent=state.streak;
+  $('q-done').textContent=`${Object.keys(state.qAnswers).length}/${QS.length}`;
+  const list=lvlQs();if(state.qIdx>=list.length)state.qIdx=0;
+  const q=list[state.qIdx],rec=state.qAnswers[q.id];
+  const lvHe=state.qLevel==='basic'?'בסיסי':state.qLevel==='advanced'?'מתקדם':'אתגר';
+  $('quiz-level-bar').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.level===state.qLevel));
+  $('quiz-dots').innerHTML=list.map((it,i)=>{const r=state.qAnswers[it.id];return`<button class="q-dot ${i===state.qIdx?'active':r?(r.ok?'ok':'bad'):''}" data-qi="${i}">${i+1}</button>`;}).join('');
+  $('quiz-dots').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.qIdx=+b.dataset.qi;renderQuiz();});
+  $('q-visual-title').textContent=q.vt;
+  $('q-badge').className=`stage-badge ${state.qLevel==='challenge'?'exam':''}`;
+  $('q-badge').textContent=`${lvHe} · שאלה ${state.qIdx+1}/${list.length}`;
+  $('q-svg-host').innerHTML=q.svg(Boolean(rec));
+  $('q-body').innerHTML=`<div class="q-prompt">${q.pr}</div>`+(q.kind==='mc'
+    ?`<div class="opts-grid">${q.opts.map((o,i)=>`<button class="opt-btn ${rec?(i===q.ans?'correct':i===rec.val&&!rec.ok?'wrong':''):''}" data-o="${i}" ${rec?'disabled':''}>${o}</button>`).join('')}</div>`
+    :`<div class="input-row"><input id="q-num-in" value="${rec?rec.val:''}" placeholder="${q.ph}" ${rec?'disabled':''}><button class="btn btn-primary" id="btn-q-chk" ${rec?'disabled':''}>בדיקה</button></div>`);
+  $('q-hint-box').classList.add('hidden');$('q-hint-box').innerHTML=`<strong>רמז:</strong> ${q.hint}`;
+  $('q-sol-box').classList.add('hidden');$('q-sol-box').innerHTML=`<h4>פתרון מלא</h4>${q.sol}`;
+  if(rec){
+    $('q-feedback-box').className=`callout ${rec.ok?'success':'danger'}`;
+    $('q-feedback-box').innerHTML=rec.ok?`<strong>כל הכבוד! תשובה נכונה.</strong> התרשים עודכן להדגשת הפתרון.`:`<strong>כמעט!</strong> עיינו בפתרון המלא ובהדגשה שבתרשים.`;
+    if(!rec.ok)$('q-sol-box').classList.remove('hidden');
+  } else $('q-feedback-box').className='callout hidden';
+  if(q.kind==='mc'&&!rec)$('q-body').querySelectorAll('.opt-btn').forEach(b=>b.onclick=()=>answerQ(q,+b.dataset.o,+b.dataset.o===q.ans));
+  if(q.kind==='num'&&!rec){
+    const chk=()=>{const raw=$('q-num-in').value,v=parseAns(raw);if(!isFinite(v)){$('q-feedback-box').className='callout warn';$('q-feedback-box').innerHTML=`הזינו שבר או עשרוני (למשל ${mltr('3/5')} או ${mltr('0.6')}).`;return;}answerQ(q,raw.trim(),Math.abs(v-q.target)<=.008);};
+    $('btn-q-chk').onclick=chk;$('q-num-in').onkeydown=e=>{if(e.key==='Enter')chk();};
+  }
+}
+function answerQ(q,val,ok){state.qAnswers[q.id]={ok,val};if(ok){state.score+=10;state.streak++;}else state.streak=0;renderQuiz();}
+
+/* ==================== WIRING & INIT ==================== */
+function switchTab(id){
+  state.tab=id;
+  document.querySelectorAll('.tab-btn').forEach(b=>{const a=b.dataset.tab===id;b.classList.toggle('active',a);b.setAttribute('aria-selected',String(a));});
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id===`tab-${id}`));
+  if(id==='guide')renderGuide();if(id==='practice')renderQuiz();
+}
+document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$('sublab-bar').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  state.sublab=b.dataset.sublab;
+  $('sublab-bar').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));
+  $('sublab-prob').classList.toggle('hidden',state.sublab!=='prob');
+  $('sublab-func').classList.toggle('hidden',state.sublab!=='func');
+  state.sublab==='func'?renderFuncLab():renderProbLab();
+});
+$('btn-mode-with').onclick=()=>{state.pMode='with';resetSim();};
+$('btn-mode-without').onclick=()=>{state.pMode='without';resetSim();};
+$('btn-preset-bal').onclick=()=>{state.use3rd=false;state.counts=[3,3,0];resetSim();};
+$('btn-preset-asym').onclick=()=>{state.use3rd=false;state.counts=[3,2,0];resetSim();};
+$('btn-preset-3col').onclick=()=>{state.use3rd=true;state.counts=[2,2,2];resetSim();};
+$('btn-toggle-3rd').onclick=()=>{state.use3rd=!state.use3rd;if(state.use3rd&&!state.counts[2])state.counts[2]=2;resetSim();};
+$('btn-draw-1').onclick=()=>runSim(1);$('btn-draw-10').onclick=()=>runSim(10);
+$('btn-draw-50').onclick=()=>runSim(50);$('btn-draw-reset').onclick=resetSim;
+$('func-probe-slider').oninput=e=>{state.probeX=+e.target.value;renderFuncLab();};
+$('func-shift-slider').oninput=e=>{state.funcShift=+e.target.value;renderFuncLab();};
+$('guide-prev').onclick=()=>{if(state.guideIdx>0){state.guideIdx--;renderGuide();}};
+$('guide-next').onclick=()=>{if(state.guideIdx<GUIDE.length-1){state.guideIdx++;renderGuide();}else switchTab('practice');};
+$('quiz-level-bar').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.qLevel=b.dataset.level;state.qIdx=0;renderQuiz();});
+$('btn-q-hint').onclick=()=>$('q-hint-box').classList.toggle('hidden');
+$('btn-q-sol').onclick=()=>$('q-sol-box').classList.toggle('hidden');
+$('btn-q-next').onclick=()=>{
+  const l=lvlQs();if(state.qIdx<l.length-1)state.qIdx++;
+  else{const ord=['basic','advanced','challenge'];state.qLevel=ord[(ord.indexOf(state.qLevel)+1)%3];state.qIdx=0;}
+  renderQuiz();
+};
+renderProbLab();renderFuncLab();renderGuide();renderQuiz();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>קטע אמצעים, מפגש תיכונים ומשפט תאלס (כיתה ט׳ רמה א׳–י׳)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="/vl-embed.js"></script>
+<style>
+  :root {
+    --bg:#f6f3ec; --card:#ffffff; --tint:#efece4; --text:#16191d; --text-secondary:#434a54; --muted:#666e78;
+    --border:rgba(22,25,29,0.1); --border-strong:rgba(22,25,29,0.18);
+    --primary:#175676; --primary-hover:#12445e; --primary-soft:#eaf1f5; --accent-exam:#b84d24;
+    --success:#236647; --success-soft:#e8f3ed; --danger:#b84d24; --danger-soft:#f9ede7;
+    --warning:#b45309; --warning-soft:#fdf6e7; --purple:#6b3fa0; --purple-soft:#f3edf9;
+    --radius:16px; --shadow:0 1px 2px rgba(22,25,29,0.04), 0 4px 14px rgba(22,25,29,0.04);
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html.large-text { font-size:18px; }
+  body { margin:0; font-family:"Heebo","Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; overflow-x:hidden; }
+  h1,h2,h3,.card-title,.rubik { font-family:"Rubik","Heebo",system-ui,sans-serif; }
+  .math-ltr { direction:ltr; unicode-bidi:isolate; display:inline-block; font-family:"Rubik",sans-serif; font-weight:700; }
+
+  header { background:rgba(246,243,236,0.95); border-bottom:1px solid var(--border); padding:12px 16px; position:sticky; top:0; z-index:30; backdrop-filter:blur(8px); }
+  .header-inner { max-width:1240px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+  html.vl-embedded header { position:static; background:transparent; border-bottom:none; padding:4px 0 10px; backdrop-filter:none; }
+  html.vl-embedded .standalone-brand { display:none; }
+  html.vl-embedded .header-inner { justify-content:center; padding:0 2px; }
+  html.vl-embedded .container { margin-top:6px; padding:0 2px 18px; }
+
+  .standalone-brand { display:flex; align-items:center; gap:11px; }
+  .brand-icon { width:42px; height:42px; border-radius:11px; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-family:"Rubik",sans-serif; font-weight:800; font-size:1.05rem; flex-shrink:0; }
+  .standalone-brand h1 { margin:0; font-size:1.12rem; font-weight:800; line-height:1.25; }
+  .standalone-brand p { margin:0; font-size:0.78rem; color:var(--muted); }
+
+  .tabs { display:flex; gap:6px; background:var(--tint); padding:4px; border-radius:12px; border:1px solid var(--border); flex-wrap:wrap; }
+  .tab-btn { border:none; background:transparent; color:var(--text-secondary); font-family:inherit; font-size:0.9rem; font-weight:700; padding:9px 16px; min-height:40px; border-radius:9px; cursor:pointer; transition:all .15s ease; }
+  .tab-btn:hover { color:var(--text); background:rgba(255,255,255,.55); }
+  .tab-btn.active { background:var(--primary); color:#fff; box-shadow:var(--shadow); }
+
+  .container { max-width:1240px; margin:16px auto; padding:0 14px 36px; display:grid; grid-template-columns:1.15fr 1fr; gap:16px; align-items:start; }
+  @media (max-width:920px) { .container { grid-template-columns:1fr; } }
+
+  .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); }
+  .card-title { margin:0 0 12px; font-size:1.02rem; font-weight:700; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  .pill-badge { font-size:0.76rem; font-weight:700; padding:4px 10px; border-radius:999px; background:var(--primary-soft); color:var(--primary); border:1px solid rgba(23,86,118,.18); }
+
+  .stage-wrap { position:relative; width:100%; background:radial-gradient(circle at 50% 30%,#fff 0%,#f3efe6 100%); border:1px solid var(--border-strong); border-radius:13px; overflow:hidden; touch-action:none; user-select:none; }
+  .stage-wrap svg { display:block; width:100%; height:auto; direction:ltr; touch-action:none; }
+  .stage-tip { position:absolute; bottom:10px; left:10px; background:rgba(22,25,29,.78); color:#fff; font-size:.74rem; padding:4px 10px; border-radius:8px; pointer-events:none; }
+  .stage-status { position:absolute; top:10px; right:10px; background:rgba(255,255,255,.94); border:1px solid var(--border-strong); border-radius:999px; padding:4px 11px; font-size:.78rem; font-weight:700; pointer-events:none; }
+  .stage-status.ok { color:var(--success); border-color:rgba(35,102,71,.35); background:var(--success-soft); }
+  .stage-status.warn { color:var(--danger); border-color:rgba(184,77,36,.35); background:var(--danger-soft); }
+
+  .subtabs,.btn-row { display:flex; flex-wrap:wrap; gap:7px; }
+  .subtab,.btn { border:1px solid var(--border-strong); background:var(--card); color:var(--text); font-family:inherit; font-size:.84rem; font-weight:700; padding:8px 12px; min-height:40px; border-radius:10px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px; transition:all .14s ease; }
+  .subtab:hover,.btn:hover { background:var(--tint); }
+  .subtab.active,.btn.primary { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .btn.primary:hover { background:var(--primary-hover); }
+  .btn.secondary { background:var(--primary-soft); color:var(--primary); border-color:rgba(23,86,118,.22); }
+  .btn.ghost { background:var(--tint); border-color:var(--border); color:var(--text-secondary); }
+  .btn.warn { background:var(--warning-soft); border-color:rgba(180,83,9,.35); color:var(--warning); }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+
+  .ctrl-box { background:var(--tint); border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-top:12px; }
+  .toggle-grid { display:flex; flex-wrap:wrap; gap:7px; margin-top:8px; }
+  .check-pill { display:inline-flex; align-items:center; gap:7px; background:var(--card); border:1px solid var(--border-strong); border-radius:10px; padding:6px 11px; min-height:40px; font-size:.82rem; font-weight:600; cursor:pointer; }
+  .check-pill input { accent-color:var(--primary); width:16px; height:16px; margin:0; }
+
+  .slider-row { display:flex; flex-direction:column; gap:2px; margin:8px 0; }
+  .slider-head { display:flex; justify-content:space-between; align-items:center; font-size:.84rem; font-weight:700; }
+  input[type="range"] { width:100%; accent-color:var(--primary); height:26px; cursor:pointer; }
+
+  .info-panel { margin-top:12px; padding:13px 14px; border-radius:12px; border:1px solid var(--border); background:var(--primary-soft); font-size:.89rem; }
+  .info-panel.success { background:var(--success-soft); border-color:rgba(35,102,71,.28); }
+  .info-panel.danger { background:var(--danger-soft); border-color:rgba(184,77,36,.28); }
+  .info-panel.warning { background:var(--warning-soft); border-color:rgba(180,83,9,.28); }
+  .info-panel strong.head { display:block; font-family:"Rubik",sans-serif; margin-bottom:4px; font-size:.93rem; }
+
+  .metrics-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(108px,1fr)); gap:8px; margin-top:12px; }
+  .metric-box { background:var(--card); border:1px solid var(--border); border-radius:11px; padding:8px 8px; text-align:center; }
+  .metric-box.ok { background:var(--success-soft); border-color:rgba(35,102,71,.35); }
+  .metric-box.bad { background:var(--danger-soft); border-color:rgba(184,77,36,.35); }
+  .metric-label { font-size:.71rem; color:var(--muted); font-weight:600; }
+  .metric-val { font-size:.95rem; font-weight:800; margin-top:2px; font-family:"Rubik",sans-serif; }
+
+  .proof-mini { width:100%; border-collapse:collapse; margin-top:10px; font-size:.82rem; border:1px solid var(--border-strong); border-radius:10px; overflow:hidden; background:#fff; }
+  .proof-mini th { background:var(--primary); color:#fff; padding:6px 8px; text-align:right; font-family:"Rubik",sans-serif; }
+  .proof-mini td { padding:6px 8px; border-top:1px solid var(--border); vertical-align:top; }
+
+  .ratio-strip { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  @media (max-width:480px) { .ratio-strip { grid-template-columns:1fr; } }
+  .ratio-card { background:#fff; border:1px solid var(--border-strong); border-radius:11px; padding:9px 11px; font-size:.84rem; text-align:center; }
+  .ratio-card.match { border-color:rgba(35,102,71,.4); background:var(--success-soft); color:var(--success); }
+  .ratio-card.mismatch { border-color:rgba(184,77,36,.4); background:var(--danger-soft); color:var(--danger); }
+
+  .step-dots { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+  .step-dot { width:36px; height:36px; border-radius:999px; border:1px solid var(--border-strong); background:var(--tint); color:var(--text-secondary); font-family:"Rubik",sans-serif; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+  .step-dot.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .step-dot.done { background:var(--success-soft); color:var(--success); border-color:rgba(35,102,71,.35); }
+  .rule-box { background:var(--card); border:1px solid var(--border); border-right:4px solid var(--primary); border-radius:10px; padding:10px 12px; margin:8px 0; font-size:.88rem; }
+  .pitfall-box { background:var(--warning-soft); border:1px solid rgba(180,83,9,.28); border-radius:10px; padding:10px 12px; margin-top:10px; font-size:.85rem; color:#6b3406; }
+
+  .stats-strip { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .stat-pill { background:var(--tint); border:1px solid var(--border); border-radius:999px; padding:5px 12px; font-size:.82rem; font-weight:700; }
+  .quiz-progress { height:7px; background:var(--tint); border-radius:999px; overflow:hidden; margin:10px 0 14px; border:1px solid var(--border); }
+  .quiz-progress > div { height:100%; background:var(--primary); transition:width .25s ease; }
+  .q-prompt { font-size:1rem; font-weight:700; margin:0 0 12px; line-height:1.55; }
+  .options-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin-top:8px; }
+  .opt-btn { border:1.5px solid var(--border-strong); background:#fff; color:var(--text); border-radius:11px; padding:10px 11px; min-height:46px; font-family:inherit; font-size:.87rem; font-weight:700; cursor:pointer; text-align:center; line-height:1.35; }
+  .opt-btn:hover:not(:disabled) { border-color:var(--primary); background:var(--primary-soft); }
+  .opt-btn.correct { border-color:var(--success); background:var(--success-soft); color:var(--success); }
+  .opt-btn.wrong { border-color:var(--danger); background:var(--danger-soft); color:var(--danger); }
+  .num-input-wrap { display:flex; align-items:center; gap:8px; margin:10px 0; flex-wrap:wrap; }
+  .num-input { width:120px; min-height:44px; padding:8px 12px; border:1.5px solid var(--border-strong); border-radius:10px; font-family:"Rubik",sans-serif; font-size:1.05rem; font-weight:700; text-align:center; direction:ltr; color:var(--text); }
+  .solution-box { margin-top:12px; background:#faf9f6; border:1px solid var(--border-strong); border-radius:12px; padding:12px 14px; font-size:.87rem; }
+  .solution-box h4 { margin:0 0 8px; font-family:"Rubik",sans-serif; font-size:.92rem; color:var(--primary); }
+  .legend-row { display:flex; flex-wrap:wrap; gap:10px; font-size:.79rem; margin-top:9px; color:var(--text-secondary); }
+  .dot-swatch { width:10px; height:10px; border-radius:50%; display:inline-block; vertical-align:middle; margin-left:4px; }
+  .drag-handle { cursor:grab; }
+  .drag-handle:active { cursor:grabbing; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="standalone-brand">
+      <div class="brand-icon">∥½</div>
+      <div>
+        <h1>קטע אמצעים, מפגש תיכונים ומשפט תאלס</h1>
+        <p>כיתה ט׳ רמה א׳–י׳ · מעבדת גיאומטריה אינטראקטיבית</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="מצבי למידה">
+      <button class="tab-btn active" data-tab="lab" role="tab" aria-selected="true">מעבדה ויזואלית</button>
+      <button class="tab-btn" data-tab="guide" role="tab" aria-selected="false">מדריך שלב-אחר-שלב</button>
+      <button class="tab-btn" data-tab="practice" role="tab" aria-selected="false">תרגול ואתגר</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="card">
+    <div class="card-title">
+      <span id="stageTitle">קטע אמצעים במשולש</span>
+      <span class="pill-badge" id="stageBadge">גרירה חופשית</span>
+    </div>
+    <div class="stage-wrap">
+      <svg id="sceneSvg" viewBox="0 0 560 400" xmlns="http://www.w3.org/2000/svg" aria-label="תרשים גיאומטרי אינטראקטיבי"></svg>
+      <div class="stage-status hidden" id="stageStatus"></div>
+      <div class="stage-tip" id="stageTip">גררו את הקודקודים — כל היחסים מתעדכנים בזמן אמת</div>
+    </div>
+    <div class="legend-row" id="stageLegend">
+      <span><span class="dot-swatch" style="background:#175676"></span>מסגרת ראשית</span>
+      <span><span class="dot-swatch" style="background:#b84d24"></span>קטע אמצעים / ישר מקביל</span>
+      <span><span class="dot-swatch" style="background:#236647"></span>הקבלה / הוכחה</span>
+      <span><span class="dot-swatch" style="background:#6b3fa0"></span>תיכון שלישי / יחס <span class="math-ltr">2:1</span></span>
+    </div>
+    <div class="metrics-grid" id="stageMetrics"></div>
+  </section>
+
+  <section class="card">
+    <!-- TAB 1: VISUAL LAB -->
+    <div id="tab-lab">
+      <div class="subtabs" id="labSubtabs" role="tablist">
+        <button class="subtab active" data-sub="midTri">קטע אמצעים במשולש</button>
+        <button class="subtab" data-sub="midTrap">בטרפז</button>
+        <button class="subtab" data-sub="centroid">מפגש תיכונים</button>
+        <button class="subtab" data-sub="thales">משפט תאלס</button>
+      </div>
+      <div id="labControls"></div>
+    </div>
+
+    <!-- TAB 2: STEP-BY-STEP GUIDE -->
+    <div id="tab-guide" class="hidden">
+      <div class="step-dots" id="guideDots"></div>
+      <div id="guideContent"></div>
+      <div class="btn-row" style="margin-top:14px;justify-content:space-between">
+        <button class="btn ghost" id="btnGuidePrev">השלב הקודם</button>
+        <button class="btn primary" id="btnGuideNext">השלב הבא</button>
+      </div>
+    </div>
+
+    <!-- TAB 3: PRACTICE & CHALLENGE -->
+    <div id="tab-practice" class="hidden">
+      <div class="subtabs" id="diffTabs">
+        <button class="subtab active" data-diff="basic">בסיסי</button>
+        <button class="subtab" data-diff="adv">מתקדם</button>
+        <button class="subtab" data-diff="challenge">אתגר</button>
+      </div>
+      <div class="stats-strip" style="margin-top:10px">
+        <span class="stat-pill">שאלה: <span id="qCounter">1/6</span></span>
+        <span class="stat-pill">ניקוד: <span id="qScore">0</span></span>
+        <span class="stat-pill">רצף: <span id="qStreak">0</span></span>
+      </div>
+      <div class="quiz-progress"><div id="qProgressBar" style="width:16%"></div></div>
+      <div id="quizBody"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const ml = (t) => `<span class="math-ltr">${t}</span>`;
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  /* ============ Geometry Helpers ============ */
+  const dist = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+  const mid = (p, q) => ({ x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 });
+  const sub = (p, q) => ({ x: p.x - q.x, y: p.y - q.y });
+  const norm = (v) => { const l = Math.hypot(v.x, v.y) || 1; return { x: v.x / l, y: v.y / l }; };
+  const dot = (u, v) => u.x * v.x + u.y * v.y;
+  const lerp = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const triArea = (a, b, c) => Math.abs((b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y)) / 2;
+  const ctr3 = (a, b, c) => ({ x: (a.x + b.x + c.x) / 3, y: (a.y + b.y + c.y) / 3 });
+  const f1 = (n) => (Math.round(n * 10) / 10).toFixed(1);
+  const f2 = (n) => (Math.round(n * 100) / 100).toFixed(2);
+  const angDeg = (a, v, b) => Math.round(Math.acos(clamp(dot(norm(sub(a, v)), norm(sub(b, v))), -1, 1)) * 180 / Math.PI);
+  const intersect = (a, b, c, d) => {
+    const r = sub(b, a), s = sub(d, c), den = r.x * s.y - r.y * s.x;
+    if (Math.abs(den) < 1e-6) return null;
+    const t = ((c.x - a.x) * s.y - (c.y - a.y) * s.x) / den;
+    return { x: a.x + t * r.x, y: a.y + t * r.y };
+  };
+
+  function el(tag, attrs = {}, parent = null) {
+    const n = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) if (v !== null && v !== undefined) n.setAttribute(k, String(v));
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function grid(svg) {
+    const g = el("g", { opacity: "0.42" }, svg);
+    for (let x = 20; x < 560; x += 28) el("line", { x1: x, y1: 0, x2: x, y2: 400, stroke: "#d9d4c7", "stroke-width": 0.8 }, g);
+    for (let y = 20; y < 400; y += 28) el("line", { x1: 0, y1: y, x2: 560, y2: y, stroke: "#d9d4c7", "stroke-width": 0.8 }, g);
+  }
+  function seg(svg, p, q, o = {}) {
+    return el("line", { x1: p.x, y1: p.y, x2: q.x, y2: q.y, stroke: o.c || "#175676", "stroke-width": o.w || 3, "stroke-dasharray": o.d || null, "stroke-linecap": "round" }, svg);
+  }
+  function poly(svg, pts, o = {}) {
+    return el("polygon", { points: pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" "), fill: o.f || "rgba(23,86,118,.08)", stroke: o.c || "#175676", "stroke-width": o.w || 2.8, "stroke-linejoin": "round", "stroke-dasharray": o.d || null }, svg);
+  }
+  function tick(svg, p, q, count = 1, c = "#175676", frac = 0.5) {
+    const m = lerp(p, q, frac), u = norm(sub(q, p)), n = { x: -u.y, y: u.x };
+    for (let i = 0; i < count; i++) {
+      const off = (i - (count - 1) / 2) * 5, s = { x: m.x + u.x * off, y: m.y + u.y * off };
+      el("line", { x1: s.x - n.x * 6.5, y1: s.y - n.y * 6.5, x2: s.x + n.x * 6.5, y2: s.y + n.y * 6.5, stroke: c, "stroke-width": 2.3, "stroke-linecap": "round" }, svg);
+    }
+  }
+  function arrow(svg, p, q, c = "#236647", frac = 0.5) {
+    const dir = q.x < p.x ? norm(sub(p, q)) : norm(sub(q, p)), n = { x: -dir.y, y: dir.x };
+    const tip = lerp(p, q, frac);
+    el("polyline", { points: `${tip.x - dir.x * 9 + n.x * 6},${tip.y - dir.y * 9 + n.y * 6} ${tip.x},${tip.y} ${tip.x - dir.x * 9 - n.x * 6},${tip.y - dir.y * 9 - n.y * 6}`, fill: "none", stroke: c, "stroke-width": 2.4, "stroke-linecap": "round", "stroke-linejoin": "round" }, svg);
+  }
+  function rightAng(svg, v, a, b, sz = 12, c = "#236647") {
+    const u = norm(sub(a, v)), w = norm(sub(b, v));
+    const p1 = { x: v.x + u.x * sz, y: v.y + u.y * sz }, p2 = { x: p1.x + w.x * sz, y: p1.y + w.y * sz }, p3 = { x: v.x + w.x * sz, y: v.y + w.y * sz };
+    el("polyline", { points: `${p1.x},${p1.y} ${p2.x},${p2.y} ${p3.x},${p3.y}`, fill: "rgba(35,102,71,.12)", stroke: c, "stroke-width": 2 }, svg);
+  }
+  function arc(svg, v, a, b, r = 24, c = "#6b3fa0", lbl = "") {
+    const a1 = Math.atan2(a.y - v.y, a.x - v.x), a2 = Math.atan2(b.y - v.y, b.x - v.x);
+    let d = a2 - a1; while (d <= -Math.PI) d += Math.PI * 2; while (d > Math.PI) d -= Math.PI * 2;
+    const s = { x: v.x + Math.cos(a1) * r, y: v.y + Math.sin(a1) * r }, e = { x: v.x + Math.cos(a2) * r, y: v.y + Math.sin(a2) * r };
+    el("path", { d: `M ${s.x} ${s.y} A ${r} ${r} 0 0 ${d >= 0 ? 1 : 0} ${e.x} ${e.y}`, fill: "rgba(107,63,160,.09)", stroke: c, "stroke-width": 2 }, svg);
+    if (lbl) { const m = a1 + d / 2; txt(svg, v.x + Math.cos(m) * (r + 16), v.y + Math.sin(m) * (r + 16), lbl, { c, sz: 11, bg: true }); }
+  }
+  function txt(svg, x, y, s, o = {}) {
+    if (o.bg) {
+      const w = Math.max(22, String(s).length * 7.2 + 8);
+      el("rect", { x: x - w / 2, y: y - 9.5, width: w, height: 18, rx: 5, fill: "rgba(255,255,255,.92)", stroke: "rgba(22,25,29,.12)", "stroke-width": 1 }, svg);
+    }
+    const t = el("text", { x, y: y + 4, "text-anchor": o.a || "middle", "font-family": "Rubik,Heebo,sans-serif", "font-size": o.sz || 13, "font-weight": o.w || 800, fill: o.c || "#16191d" }, svg);
+    t.textContent = s; return t;
+  }
+  function vtx(svg, p, label, center, o = {}) {
+    const g = el("g", { class: o.drag ? "drag-handle" : "" }, svg);
+    if (o.drag) { g.dataset.handle = o.drag; el("circle", { cx: p.x, cy: p.y, r: 17, fill: "transparent" }, g); }
+    el("circle", { cx: p.x, cy: p.y, r: o.r || (o.drag ? 7.5 : 5), fill: o.c || "#175676", stroke: "#fff", "stroke-width": 2 }, g);
+    if (label) {
+      const dir = center ? norm(sub(p, center)) : { x: 0, y: -1 };
+      txt(svg, p.x + dir.x * (o.off || 18), p.y + dir.y * (o.off || 18), label, { c: o.tc || "#16191d", sz: o.sz || 14 });
+    }
+  }
+  function setMetrics(items) {
+    $("stageMetrics").innerHTML = items.map(([l, v, cls]) => `<div class="metric-box ${cls || ""}"><div class="metric-label">${ml(l)}</div><div class="metric-val">${ml(v)}</div></div>`).join("");
+  }
+
+  /* ============ Default Geometry ============ */
+  const DEF = {
+    midTri: () => ({ A: { x: 215, y: 74 }, B: { x: 88, y: 312 }, C: { x: 368, y: 312 } }),
+    midTrap: () => ({ A: { x: 88, y: 300 }, B: { x: 472, y: 300 }, C: { x: 378, y: 112 }, D: { x: 162, y: 112 } }),
+    centroid: () => ({ A: { x: 255, y: 68 }, B: { x: 92, y: 318 }, C: { x: 472, y: 298 } }),
+    thalesTri: () => ({ A: { x: 258, y: 62 }, B: { x: 96, y: 326 }, C: { x: 468, y: 326 } })
+  };
+
+  /* ============ State ============ */
+  const state = {
+    tab: "lab", sub: "midTri",
+    tri: DEF.midTri(), triProof: false, triMedial: false, triAngs: true,
+    trap: DEF.midTrap(), trapDiag: true, trapPQ: false,
+    cent: DEF.centroid(), centSix: false, centProof: false,
+    thMode: "tri", thPts: DEF.thalesTri(), thT: 0.52, thTilt: 0, thK: 0.65, thParT: 0.42, thTopX: 195, thBotX: 375,
+    guideIdx: 0, visitedGuide: new Set([0]),
+    diff: "basic", qIdx: 0, qScore: 0, qStreak: 0, qAnswered: false, qHint: false, qDone: false,
+    drag: null
+  };
+
+  /* ============ Guide Data (6 lessons) ============ */
+  const GUIDE = [
+    {
+      title: "1. קטע אמצעים במשולש — והוכחתו המלאה", badge: "משפט + בניית עזר", sub: "midTri",
+      html: `<p><strong>קטע אמצעים במשולש</strong> הוא קטע המחבר את אמצעיהן של שתי צלעות המשולש (${ml("D")} אמצע ${ml("AB")}, ${ml("E")} אמצע ${ml("AC")}).</p>
+      <div class="rule-box"><strong>המשפט הישר:</strong> קטע אמצעים במשולש מקביל לצלע השלישית ושווה למחציתה: ${ml("DE ∥ BC, DE = ½·BC")}.</div>
+      <table class="proof-mini"><thead><tr><th>טענה</th><th>נימוק</th></tr></thead><tbody>
+        <tr><td>נמשיך ${ml("DE")} עד ${ml("F")} כך ש-${ml("EF = DE")}, ונחבר ${ml("CF")}</td><td>בניית עזר</td></tr>
+        <tr><td>${ml("ΔADE ≅ ΔCFE")}</td><td>צ.ז.צ (${ml("AE=EC")}, קודקודיות, ${ml("DE=EF")})</td></tr>
+        <tr><td>${ml("CF = AD = DB")} וגם ${ml("CF ∥ DB")}</td><td>חפיפה + מתחלפות שוות</td></tr>
+        <tr><td>${ml("DBCF")} מקבילית ⟹ ${ml("DE ∥ BC, DF = BC")}</td><td>זוג צלעות שוות ומקבילות</td></tr>
+        <tr><td>${ml("DE = ½·DF = ½·BC")}</td><td>${ml("DE = EF")} מהבנייה</td></tr>
+      </tbody></table>`
+    },
+    {
+      title: "2. המשפט ההפוך לקטע אמצעים במשולש", badge: "היזהרו ממלכודות", sub: "midTri",
+      html: `<p>מתי מותר להסיק שקטע ${ml("DE")} במשולש הוא <strong>קטע אמצעים</strong>?</p>
+      <div class="rule-box"><strong>המשפט ההפוך:</strong> ישר היוצא מאמצע צלע אחת (${ml("AD = DB")}) ומקביל לצלע השנייה (${ml("DE ∥ BC")}) — <strong>חוצה את הצלע השלישית</strong> (${ml("AE = EC")}) ולכן שווה למחצית הבסיס!</div>
+      <div class="pitfall-box"><strong>מלכודת קלאסית:</strong> אם ידוע רק ${ml("AD = DB")} וגם ${ml("DE = ½·BC")} (ללא הקבלה!) — זה <strong>לא</strong> מספיק כדי להוכיח ש-${ml("DE")} קטע אמצעים!</div>
+      <div class="rule-box"><strong>משולש האמצעים:</strong> 3 קטעי האמצעים מחלקים כל משולש ל-4 משולשים <em>חופפים</em>, שכל אחד מהם שווה לרבע מהשטח (${ml("S/4")}).</div>`
+    },
+    {
+      title: "3. קטע אמצעים בטרפז + הקטע בין האלכסונים", badge: "MN = (a+b)/2", sub: "midTrap",
+      html: `<p>קטע המחבר את אמצעי שתי השוקיים בטרפז (${ml("AB ∥ DC")}) נקרא <strong>קטע אמצעים בטרפז</strong>.</p>
+      <div class="rule-box"><strong>המשפט:</strong> ${ml("MN ∥ AB ∥ DC")} וגם ${ml("MN = (AB + DC) / 2 = (a + b) / 2")}.</div>
+      <div class="rule-box"><strong>רעיון ההוכחה (באלכסון ${ml("AC")}):</strong><br>• ב-${ml("ΔACD")}, הקטע ${ml("MK")} הוא קטע אמצעים ⟹ ${ml("MK = a/2")}.<br>• ב-${ml("ΔACB")}, הקטע ${ml("KN")} הוא קטע אמצעים ⟹ ${ml("KN = b/2")}.<br>• חיבור: ${ml("MN = MK + KN = (a + b) / 2")}.</div>
+      <div class="pitfall-box"><strong>תוספת חשובה לרמה א׳:</strong> הקטע ${ml("PQ")} שבין חיתוך האלכסונים עם ${ml("MN")} שווה למחצית <em>ההפרש</em>: ${ml("PQ = |b − a| / 2")}!</div>`
+    },
+    {
+      title: "4. מפגש תיכונים (מרכז הכובד) — יחס 2:1", badge: "ללא צורך בדמיון!", sub: "centroid",
+      html: `<p>שלושת התיכונים במשולש נפגשים תמיד בנקודה אחת פנימית ${ml("G")} — <strong>מפגש התיכונים</strong>.</p>
+      <div class="rule-box"><strong>משפט החלוקה:</strong> ${ml("G")} מחלקת כל תיכון ביחס ${ml("2:1")} מהקודקוד לצלע: ${ml("AG = 2·GD")} (כלומר ${ml("AG = ⅔·AD, GD = ⅓·AD")}).</div>
+      <div class="rule-box"><strong>הוכחה יפה בכיתה ט׳ (מקבילית ${ml("EFHK")}):</strong><br>נסמן ${ml("E, F")} אמצעי ${ml("AC, AB")}, ו-${ml("H, K")} אמצעי ${ml("BG, CG")}.<br>${ml("EF")} קטע אמצעים ב-${ml("ΔABC")} ו-${ml("HK")} קטע אמצעים ב-${ml("ΔGBC")} ⟹ שניהם מקבילים ל-${ml("BC")} ושווים ל-${ml("½BC")} ⟹ ${ml("EFHK")} מקבילית ⟹ אלכסוניה חוצים זה את זה: ${ml("FG = GK = KC")} ו-${ml("EG = GH = HB")}!</div>
+      <div class="pitfall-box"><strong>שטח:</strong> שלושת התיכונים מחלקים את המשולש ל-<strong>6 משולשים שווי שטח</strong> (${ml("S/6")} כל אחד)!</div>`
+    },
+    {
+      title: "5. משפט תאלס והרחבותיו (משולש ושעון חול)", badge: "חלק–חלק מול חלק–שלם", sub: "thales",
+      html: `<p>שני ישרים מקבילים (${ml("DE ∥ BC")}) החותכים שוקי זווית מחלקים אותם לקטעים <strong>פרופורציונליים</strong>.</p>
+      <div class="rule-box"><strong>משפט תאלס (חלק–חלק):</strong> ${ml("AD / DB = AE / EC")} (או ל-3 מקבילים: ${ml("AB / BC = DE / EF")}).</div>
+      <div class="rule-box"><strong>הרחבה א׳ (משולש — חלק–שלם):</strong> ${ml("AD / AB = AE / AC = DE / BC")}.</div>
+      <div class="rule-box"><strong>הרחבה ב׳ (שעון חול):</strong> כשהקודקוד ${ml("A")} בין המקבילים: ${ml("AD / AB = AE / AC = DE / BC")}.</div>
+      <div class="pitfall-box"><strong>הטעות הנפוצה ביותר במבחן!</strong> אסור לכתוב ${ml("AD / DB = DE / BC")}! כשכוללים את הקטעים המקבילים (${ml("DE, BC")}), חייבים להשתמש ביחס <strong>חלק / שלם</strong> (${ml("AD / AB")})!</div>`
+    },
+    {
+      title: "6. משפט תאלס ההפוך ואסטרטגיית פתרון", badge: "בדיקת הקבלה", sub: "thales",
+      html: `<p>משפט תאלס ההפוך הוא כלי נהדר להוכחת מקבילים (${ml("DE ∥ BC")}) כשנתונים אורכי קטעים.</p>
+      <div class="rule-box"><strong>המשפט ההפוך:</strong> אם ${ml("AD / DB = AE / EC")} (או ${ml("AD / AB = AE / AC")}) במשולש, אז בהכרח ${ml("DE ∥ BC")}!</div>
+      <div class="rule-box"><strong>איך בוחרים שיטה בתרגיל?</strong><br>• רואים אמצעי צלעות? ⟹ קטע אמצעים.<br>• רואים יחס ${ml("2:1")} או מפגש תיכונים? ⟹ תיכונים / ${ml("S/6")}.<br>• רואים מקבילים ויחסים כלליים (לא חצי)? ⟹ משפט תאלס!</div>`
+    }
+  ];
+
+  /* ============ Practice Questions (18 verified) ============ */
+  const QUESTIONS = {
+    basic: [
+      {
+        type: "input", unit: "ס״מ", ans: 9, tol: 0,
+        q: `במשולש ${ml("ABC")}, הנקודות ${ml("D")} ו-${ml("E")} הן אמצעי הצלעות ${ml("AB")} ו-${ml("AC")}. נתון ${ml("BC = 18")} ס״מ. מהו אורך ${ml("DE")}?`,
+        hint: "קטע אמצעים במשולש שווה למחצית הצלע השלישית.",
+        sol: `${ml("DE")} הוא קטע אמצעים במשולש ${ml("ABC")}, לכן ${ml("DE = ½·BC = ½·18 = 9")} ס״מ.`,
+        draw: (s) => drawQMidTri(s, { bc: "18", de: "?" })
+      },
+      {
+        type: "input", unit: "ס״מ", ans: 11, tol: 0,
+        q: `בטרפז ${ml("ABCD")} (${ml("AB ∥ DC")}) הבסיסים הם ${ml("DC = 8")} ס״מ ו-${ml("AB = 14")} ס״מ. מהו אורך קטע האמצעים ${ml("MN")}?`,
+        hint: "קטע אמצעים בטרפז שווה לממוצע אורכי הבסיסים.",
+        sol: `${ml("MN = (AB + DC) / 2 = (14 + 8) / 2 = 22 / 2 = 11")} ס״מ.`,
+        draw: (s) => drawQTrap(s, { top: "8", bot: "14", mn: "?" })
+      },
+      {
+        type: "input", unit: "ס״מ", ans: 10, tol: 0,
+        q: `במשולש ${ml("ABC")}, ${ml("G")} היא מפגש התיכונים. נתון שהתיכון ${ml("AD = 15")} ס״מ. מהו אורך הקטע ${ml("AG")} (מהקודקוד למפגש)?`,
+        hint: "מפגש התיכונים מחלק כל תיכון ביחס 2:1, כלומר AG = ⅔·AD.",
+        sol: `לפי משפט מפגש התיכונים: ${ml("AG : GD = 2 : 1")}, לכן ${ml("AG = ⅔ · 15 = 10")} ס״מ.`,
+        draw: (s) => drawQCent(s, { lbl: "AD = 15, AG = ?" })
+      },
+      {
+        type: "input", unit: "ס״מ", ans: 12, tol: 0,
+        q: `במשולש ${ml("ABC")}, ${ml("G")} היא מפגש התיכונים ו-${ml("D")} אמצע ${ml("BC")}. נתון ${ml("GD = 4")} ס״מ. מהו אורך התיכון המלא ${ml("AD")}?`,
+        hint: "אם GD הוא שליש אחד, כמה הוא AG וכמה התיכון כולו?",
+        sol: `${ml("AG = 2·GD = 2·4 = 8")} ס״מ, לכן ${ml("AD = AG + GD = 8 + 4 = 12")} ס״מ.`,
+        draw: (s) => drawQCent(s, { lbl: "GD = 4, AD = ?" })
+      },
+      {
+        type: "input", unit: "ס״מ", ans: 6, tol: 0,
+        q: `במשולש ${ml("ABC")} נתון ${ml("DE ∥ BC")}, ${ml("AD = 6")}, ${ml("DB = 4")}, ${ml("AE = 9")}. מהו אורך ${ml("EC")}?`,
+        hint: "השתמשו במשפט תאלס: חלק / חלק = חלק / חלק.",
+        sol: `לפי משפט תאלס: ${ml("AD / DB = AE / EC ⟹ 6 / 4 = 9 / EC ⟹ 6·EC = 36 ⟹ EC = 6")} ס״מ.`,
+        draw: (s) => drawQThales(s, { ad: "6", db: "4", ae: "9", ec: "?" })
+      },
+      {
+        type: "input", unit: "ס״מ", ans: 15, tol: 0,
+        q: `במשולש ${ml("ABC")} נתון ${ml("DE ∥ BC")}, ${ml("AD = 4")}, ${ml("DB = 8")}, ${ml("DE = 5")}. מהו אורך הבסיס ${ml("BC")}?`,
+        hint: "זהירות! כשיש קטעים מקבילים חייבים להשתמש ב-AD / AB ולא ב-AD / DB!",
+        sol: `אורך הצלע המלאה: ${ml("AB = AD + DB = 4 + 8 = 12")}.<br>לפי הרחבה א׳ לתאלס: ${ml("AD / AB = DE / BC ⟹ 4 / 12 = 5 / BC ⟹ 1/3 = 5/BC ⟹ BC = 15")} ס״מ.`,
+        draw: (s) => drawQThales(s, { ad: "4", db: "8", de: "5", bc: "?" })
+      }
+    ],
+    adv: [
+      {
+        type: "input", unit: "ס״מ", ans: 17, tol: 0,
+        q: `היקף המשולש ${ml("ABC")} הוא ${ml("34")} ס״מ. הנקודות ${ml("D, E, F")} הן אמצעי צלעותיו. מהו היקף משולש האמצעים ${ml("ΔDEF")}?`,
+        hint: "כל צלע של משולש האמצעים שווה למחצית הצלע המקבילה לה במשולש הגדול.",
+        sol: `${ml("DE = ½BC, EF = ½AB, DF = ½AC")}.<br>לכן ${ml("P(ΔDEF) = ½·P(ΔABC) = ½·34 = 17")} ס״מ.`,
+        draw: (s) => drawQMidTri(s, { medial: true, note: "P(ΔABC) = 34" })
+      },
+      {
+        type: "input", unit: "ס״מ", ans: 17, tol: 0,
+        q: `בטרפז ${ml("ABCD")} (${ml("AB ∥ DC")}) קטע האמצעים הוא ${ml("MN = 13")} ס״מ, והבסיס הקטן הוא ${ml("DC = 9")} ס״מ. מהו אורך הבסיס ${ml("AB")}?`,
+        hint: "הציבו בנוסחה MN = (DC + AB) / 2 והכפילו ב-2.",
+        sol: `${ml("13 = (9 + AB) / 2 ⟹ 26 = 9 + AB ⟹ AB = 17")} ס״מ.`,
+        draw: (s) => drawQTrap(s, { top: "9", bot: "?", mn: "13" })
+      },
+      {
+        type: "input", unit: "סמ״ר", ans: 7, tol: 0,
+        q: `שטח המשולש ${ml("ABC")} הוא ${ml("42")} סמ״ר. ${ml("G")} מפגש התיכונים ו-${ml("D")} אמצע ${ml("BC")}. מהו שטח ${ml("ΔBGD")}?`,
+        hint: "שלושת התיכונים מחלקים את המשולש ל-6 משולשים שווי שטח!",
+        sol: `התיכונים מחלקים את ${ml("ΔABC")} ל-6 משולשים שווי שטח, לכן ${ml("S(ΔBGD) = 42 / 6 = 7")} סמ״ר.`,
+        draw: (s) => drawQCent(s, { shade: true, lbl: "S(ΔABC) = 42" })
+      },
+      {
+        type: "input", unit: "ס״מ", ans: 3, tol: 0,
+        q: `במשולש ${ml("ABC")} נתון ${ml("DE ∥ BC")}, ${ml("AD = x")}, ${ml("DB = 6")}, ${ml("AE = 4")}, ${ml("EC = 8")}. מצאו את ${ml("x")}.`,
+        hint: "השוו יחסים: x / 6 = 4 / 8.",
+        sol: `לפי משפט תאלס: ${ml("x / 6 = 4 / 8 = ½ ⟹ x = 3")} ס״מ.`,
+        draw: (s) => drawQThales(s, { ad: "x", db: "6", ae: "4", ec: "8" })
+      },
+      {
+        type: "input", unit: "ס״מ", ans: 12, tol: 0,
+        q: `בשעון חול (${ml("DE ∥ BC")}, ${ml("A")} בין המקבילים) נתון ${ml("AD = 6")}, ${ml("AB = 9")}, ${ml("DE = 8")}. מהו אורך ${ml("BC")}?`,
+        hint: "השתמשו בהרחבה ב׳ לתאלס: AD / AB = DE / BC.",
+        sol: `${ml("6 / 9 = 8 / BC ⟹ ⅔ = 8 / BC ⟹ 2·BC = 24 ⟹ BC = 12")} ס״מ.`,
+        draw: (s) => drawQHourglass(s, { ad: "6", ab: "9", de: "8", bc: "?" })
+      },
+      {
+        type: "mcq", ans: 0,
+        q: `במשולש ${ml("ABC")} נתון ${ml("AD = 6, DB = 9, AE = 8, EC = 12")}. האם ${ml("DE ∥ BC")}?`,
+        options: [
+          `כן, כי ${ml("6/9 = 8/12 = 2/3")} (משפט תאלס ההפוך)`,
+          `לא, כי ${ml("AD ≠ AE")}`,
+          `לא ניתן לדעת בלי אורכי ${ml("DE")} ו-${ml("BC")}`,
+          `כן, רק אם ${ml("D")} אמצע הצלע`
+        ],
+        hint: "בדקו האם שני היחסים AD/DB ו-AE/EC מצטמצמים לאותו מספר!",
+        sol: `${ml("AD / DB = 6 / 9 = 2 / 3")} וגם ${ml("AE / EC = 8 / 12 = 2 / 3")}. היחסים שווים, ולכן לפי משפט תאלס ההפוך מתקיים ${ml("DE ∥ BC")}!`,
+        draw: (s) => drawQThales(s, { ad: "6", db: "9", ae: "8", ec: "12", noPar: true })
+      }
+    ],
+    challenge: [
+      {
+        type: "input", unit: "ס״מ", ans: 6, tol: 0,
+        q: `בטרפז ${ml("ABCD")} (${ml("AB ∥ DC")}) נתון ${ml("DC = 10, AB = 22")}. קטע האמצעים ${ml("MN")} חותך את האלכסונים בנקודות ${ml("P")} ו-${ml("Q")}. מהו אורך ${ml("PQ")}?`,
+        hint: "MP הוא קטע אמצעים ב-ΔACD (שווה a/2), ו-MQ ב-ΔABD (שווה b/2) — חסרו ביניהם!",
+        sol: `${ml("MQ = ½·AB = 11, MP = ½·DC = 5")}.<br>לכן ${ml("PQ = MQ − MP = 11 − 5 = 6")} ס״מ (נוסחה: ${ml("(b − a) / 2 = (22 − 10)/2 = 6")}).`,
+        draw: (s) => drawQTrap(s, { top: "10", bot: "22", pq: true })
+      },
+      {
+        type: "mcq", ans: 2,
+        q: `מחברים את אמצעי הצלעות של מרובע כללי כלשהו ${ml("ABCD")} בזה אחר זה. איזה מרובע מתקבל <strong>תמיד</strong>?`,
+        options: [`מלבן`, `מעוין`, `מקבילית`, `טרפז שווה-שוקיים`],
+        hint: "העבירו את אלכסון המרובע AC והשתמשו בקטע אמצעים בשני המשולשים שנוצרו!",
+        sol: `משפט ואריניון: כל צלע במרובע הפנימי היא קטע אמצעים המקביל לאלכסון ושווה למחציתו. לכן שתי צלעות נגדיות מקבילות ושוות (ל-${ml("½AC")}) ⟹ מתקבלת תמיד <strong>מקבילית</strong>!`,
+        draw: (s) => {
+          grid(s);
+          const A = { x: 105, y: 270 }, B = { x: 245, y: 330 }, C = { x: 465, y: 230 }, D = { x: 265, y: 72 };
+          const M1 = mid(A, B), M2 = mid(B, C), M3 = mid(C, D), M4 = mid(D, A);
+          poly(s, [A, B, C, D], { f: "rgba(23,86,118,.06)", c: "#175676", w: 2.5 });
+          seg(s, A, C, { c: "#9aa1aa", w: 1.8, d: "5,4" });
+          poly(s, [M1, M2, M3, M4], { f: "rgba(184,77,36,.15)", c: "#b84d24", w: 3 });
+          arrow(s, M1, M4, "#236647"); arrow(s, M2, M3, "#236647");
+          txt(s, 280, 368, "קטעי אמצעים מקבילים ל-AC ו-BD", { c: "#b84d24", bg: true, sz: 12 });
+        }
+      },
+      {
+        type: "input", unit: "ס״מ", ans: 10, tol: 0,
+        q: `במשולש ישר-זווית ${ml("ABC")} (${ml("∠B = 90°")}) הניצבים הם ${ml("AB = 9")} ו-${ml("BC = 24")}. ${ml("D")} אמצע ${ml("BC")} ו-${ml("G")} מפגש התיכונים. מהו אורך ${ml("AG")}?`,
+        hint: "מצאו תחילה את BD, לאחר מכן את התיכון AD לפי פיתגורס, ואז קחו ⅔ ממנו!",
+        sol: `${ml("BD = 24 / 2 = 12")}. ב-${ml("ΔABD")} לפי פיתגורס: ${ml("AD = √(9² + 12²) = √225 = 15")} ס״מ.<br>כיוון ש-${ml("G")} מפגש התיכונים: ${ml("AG = ⅔ · 15 = 10")} ס״מ.`,
+        draw: (s) => {
+          grid(s);
+          const B = { x: 115, y: 312 }, A = { x: 115, y: 128 }, C = { x: 472, y: 312 };
+          const D = mid(B, C), G = ctr3(A, B, C);
+          poly(s, [A, B, C], { f: "rgba(23,86,118,.08)", c: "#175676", w: 2.8 });
+          rightAng(s, B, A, C, 13);
+          seg(s, A, D, { c: "#b84d24", w: 3 });
+          tick(s, B, D, 1, "#236647"); tick(s, D, C, 1, "#236647");
+          vtx(s, A, "A", ctr3(A, B, C)); vtx(s, B, "B", ctr3(A, B, C)); vtx(s, C, "C", ctr3(A, B, C));
+          vtx(s, D, "D", { x: D.x, y: D.y - 30 }, { c: "#236647", r: 5 });
+          vtx(s, G, "G", { x: G.x - 20, y: G.y + 20 }, { c: "#b84d24", r: 6 });
+          txt(s, 86, 220, "9", { c: "#175676", bg: true }); txt(s, 294, 340, "BC = 24", { c: "#175676", bg: true });
+        }
+      },
+      {
+        type: "input", unit: "ס״מ", ans: 8, tol: 0,
+        q: `שלושה ישרים מקבילים (${ml("ℓ₁ ∥ ℓ₂ ∥ ℓ₃")}) חותכים שני ישרים בנקודות ${ml("A,B,C")} ו-${ml("D,E,F")}. נתון ${ml("AB = 6, BC = 9")} והאורך הכולל ${ml("DF = 20")}. מהו אורך ${ml("DE")}?`,
+        hint: "חשבו את AC = AB + BC, ואז השתמשו ביחס AB / AC = DE / DF!",
+        sol: `${ml("AC = 6 + 9 = 15")}.<br>לפי משפט תאלס (חלק / שלם): ${ml("DE / 20 = 6 / 15 = 2 / 5 ⟹ DE = 8")} ס״מ.`,
+        draw: (s) => drawQ3Par(s, { ab: "6", bc: "9", de: "?", df: "20" })
+      },
+      {
+        type: "input", unit: "ס״מ", ans: 3, tol: 0,
+        q: `במשולש ${ml("ABC")} נתון ${ml("DE ∥ BC")}, ${ml("AD = x + 2, DB = x, AE = 10, EC = 6")}. מצאו את ${ml("x")}.`,
+        hint: "כתבו פרופורציה (x + 2) / x = 10 / 6, צמצמו ל-5/3 וכפלו בהצלבה!",
+        sol: `${ml("(x + 2) / x = 10 / 6 = 5 / 3 ⟹ 3(x + 2) = 5x ⟹ 3x + 6 = 5x ⟹ 2x = 6 ⟹ x = 3")}.`,
+        draw: (s) => drawQThales(s, { ad: "x+2", db: "x", ae: "10", ec: "6" })
+      },
+      {
+        type: "input", unit: "סמ״ר", ans: 36, tol: 0,
+        q: `במשולש ${ml("ABC")} נתון ${ml("DE ∥ BC")} והיחס ${ml("AD : DB = 2 : 1")}. אם שטח ${ml("ΔADE = 16")} סמ״ר, מהו שטח ${ml("ΔABC")} כולו?`,
+        hint: "מצאו את יחס הצלעות AD / AB = 2 / 3. יחס השטחים הוא ריבוע יחס הדמיון!",
+        sol: `יחס הדמיון: ${ml("k = AD / AB = 2 / (2 + 1) = 2 / 3")}.<br>יחס השטחים הוא ${ml("k² = 4 / 9")}. לכן ${ml("16 / S(ΔABC) = 4 / 9 ⟹ S(ΔABC) = 16 · 9 / 4 = 36")} סמ״ר.`,
+        draw: (s) => drawQThales(s, { ad: "2k", db: "k", note: "S(ΔADE) = 16, S(ΔABC) = ?" })
+      }
+    ]
+  };
+
+  /* ============ SVG Renderers: Lab Modules ============ */
+  function drawMidTri(svg) {
+    grid(svg);
+    const { A, B, C } = state.tri;
+    const D = mid(A, B), E = mid(A, C), M = mid(B, C);
+    const c = ctr3(A, B, C);
+    poly(svg, [A, B, C], { f: "rgba(23,86,118,.07)", c: "#175676", w: 3 });
+
+    if (state.triMedial) {
+      poly(svg, [A, D, E], { f: "rgba(35,102,71,.14)", c: "#236647", w: 2 });
+      poly(svg, [D, B, M], { f: "rgba(23,86,118,.12)", c: "#175676", w: 2 });
+      poly(svg, [E, M, C], { f: "rgba(107,63,160,.12)", c: "#6b3fa0", w: 2 });
+      poly(svg, [D, E, M], { f: "rgba(184,77,36,.15)", c: "#b84d24", w: 2.5 });
+      [ctr3(A, D, E), ctr3(D, B, M), ctr3(E, M, C), ctr3(D, E, M)].forEach((p) => txt(svg, p.x, p.y, "S/4", { sz: 11, c: "#16191d" }));
+      vtx(svg, M, "M", { x: M.x, y: M.y - 25 }, { c: "#6b3fa0", r: 5.5 });
+    }
+
+    if (state.triProof) {
+      const F = { x: 2 * E.x - D.x, y: 2 * E.y - D.y };
+      poly(svg, [A, D, E], { f: "rgba(35,102,71,.16)", c: "#236647", w: 2.2 });
+      poly(svg, [C, F, E], { f: "rgba(184,77,36,.16)", c: "#b84d24", w: 2.2 });
+      seg(svg, E, F, { c: "#b84d24", w: 3, d: "6,4" });
+      seg(svg, C, F, { c: "#b84d24", w: 2.8, d: "6,4" });
+      tick(svg, D, E, 2, "#b84d24"); tick(svg, E, F, 2, "#b84d24");
+      vtx(svg, F, "F", { x: F.x - 16, y: F.y + 8 }, { c: "#b84d24", r: 5.5 });
+      txt(svg, 280, 32, "ΔADE ≅ ΔCFE (צ.ז.צ) ⟹ DBCF מקבילית!", { c: "#236647", bg: true, sz: 12 });
+    }
+
+    seg(svg, D, E, { c: "#b84d24", w: 3.8 });
+    tick(svg, A, D, 1, "#175676"); tick(svg, D, B, 1, "#175676");
+    tick(svg, A, E, 3, "#175676"); tick(svg, E, C, 3, "#175676");
+    arrow(svg, D, E, "#236647", 0.35); arrow(svg, B, C, "#236647", 0.35);
+
+    if (state.triAngs) {
+      const ang = angDeg(E, D, B);
+      arc(svg, D, B, E, 22, "#6b3fa0", `${ang}°`);
+      arc(svg, B, C, D, 24, "#6b3fa0", `${angDeg(C, B, A)}°`);
+    }
+    vtx(svg, A, "A", c, { drag: "A" }); vtx(svg, B, "B", c, { drag: "B" }); vtx(svg, C, "C", c, { drag: "C" });
+    vtx(svg, D, "D", { x: D.x + 22, y: D.y }, { c: "#b84d24", r: 6 });
+    vtx(svg, E, "E", { x: E.x - 22, y: E.y }, { c: "#b84d24", r: 6 });
+
+    const sc = 1 / 20, de = dist(D, E) * sc, bc = dist(B, C) * sc;
+    const s1 = triArea(A, D, E) * sc * sc, sAll = triArea(A, B, C) * sc * sc;
+    setMetrics([["DE", f1(de)], ["BC", f1(bc)], ["DE / BC", f2(de / bc), "ok"], ["S(ADE)/S", f2(s1 / sAll), "ok"]]);
+  }
+
+  function drawMidTrap(svg) {
+    grid(svg);
+    const { A, B, C, D } = state.trap;
+    const M = mid(A, D), N = mid(B, C);
+    const ctr = { x: (A.x + B.x + C.x + D.x) / 4, y: (A.y + B.y + C.y + D.y) / 4 };
+    poly(svg, [A, B, C, D], { f: "rgba(23,86,118,.07)", c: "#175676", w: 3 });
+
+    if (state.trapDiag) {
+      seg(svg, A, C, { c: "#175676", w: 2.2, d: "6,4" });
+      const K = intersect(A, C, M, N);
+      if (K) {
+        seg(svg, M, K, { c: "#236647", w: 4.5 });
+        seg(svg, K, N, { c: "#b84d24", w: 4.5 });
+        vtx(svg, K, "K", { x: K.x - 10, y: K.y + 24 }, { c: "#175676", r: 5.5 });
+        txt(svg, (M.x + K.x) / 2, M.y - 14, "a/2", { c: "#236647", bg: true, sz: 11 });
+        txt(svg, (K.x + N.x) / 2, N.y - 14, "b/2", { c: "#b84d24", bg: true, sz: 11 });
+      }
+    } else {
+      seg(svg, M, N, { c: "#b84d24", w: 4 });
+    }
+    if (state.trapPQ) {
+      seg(svg, A, C, { c: "#88919b", w: 1.8, d: "4,4" });
+      seg(svg, B, D, { c: "#88919b", w: 1.8, d: "4,4" });
+      const P1 = intersect(A, C, M, N), P2 = intersect(B, D, M, N);
+      if (P1 && P2) {
+        seg(svg, P1, P2, { c: "#6b3fa0", w: 5.5 });
+        vtx(svg, P1, "Q", { x: P1.x, y: P1.y - 22 }, { c: "#6b3fa0", r: 5 });
+        vtx(svg, P2, "P", { x: P2.x, y: P2.y - 22 }, { c: "#6b3fa0", r: 5 });
+      }
+    }
+    arrow(svg, D, C, "#236647", 0.5); arrow(svg, M, N, "#236647", 0.16); arrow(svg, A, B, "#236647", 0.5);
+    tick(svg, A, M, 1, "#175676"); tick(svg, M, D, 1, "#175676");
+    tick(svg, B, N, 2, "#175676"); tick(svg, N, C, 2, "#175676");
+    vtx(svg, A, "A", ctr, { drag: "A" }); vtx(svg, B, "B", ctr, { drag: "B" });
+    vtx(svg, C, "C", ctr, { drag: "C" }); vtx(svg, D, "D", ctr, { drag: "D" });
+    vtx(svg, M, "M", { x: M.x + 22, y: M.y }, { c: "#b84d24", r: 6 });
+    vtx(svg, N, "N", { x: N.x - 22, y: N.y }, { c: "#b84d24", r: 6 });
+
+    const sc = 1 / 20, a = dist(D, C) * sc, b = dist(A, B) * sc, mn = dist(M, N) * sc;
+    const rows = [["a = DC", f1(a)], ["b = AB", f1(b)], ["MN", f1(mn), "ok"], ["(a+b)/2", f1((a + b) / 2), "ok"]];
+    if (state.trapPQ) rows.push(["PQ = |b−a|/2", f1(Math.abs(b - a) / 2), "ok"]);
+    setMetrics(rows);
+  }
+
+  function drawCentroid(svg) {
+    grid(svg);
+    const { A, B, C } = state.cent;
+    const D = mid(B, C), E = mid(A, C), F = mid(A, B), G = ctr3(A, B, C);
+    const c = G;
+    poly(svg, [A, B, C], { f: "rgba(23,86,118,.06)", c: "#175676", w: 3 });
+
+    if (state.centSix) {
+      const tris = [[A, G, F], [B, G, F], [B, G, D], [C, G, D], [C, G, E], [A, G, E]];
+      const fills = ["rgba(23,86,118,.16)", "rgba(35,102,71,.16)", "rgba(184,77,36,.15)", "rgba(107,63,160,.15)", "rgba(180,83,9,.14)", "rgba(42,116,151,.15)"];
+      tris.forEach((t, i) => { poly(svg, t, { f: fills[i], c: "rgba(22,25,29,.22)", w: 1 }); const m = ctr3(...t); txt(svg, m.x, m.y, "S/6", { sz: 10.5, c: "#16191d" }); });
+    }
+    if (state.centProof) {
+      const H = mid(B, G), K = mid(C, G);
+      poly(svg, [E, F, H, K], { f: "rgba(35,102,71,.18)", c: "#236647", w: 2.8 });
+      arrow(svg, F, E, "#236647", 0.5); arrow(svg, H, K, "#236647", 0.5);
+      vtx(svg, H, "H", { x: H.x, y: H.y - 18 }, { c: "#236647", r: 5 });
+      vtx(svg, K, "K", { x: K.x, y: K.y - 18 }, { c: "#236647", r: 5 });
+      txt(svg, 280, 32, "EFHK מקבילית ⟹ FG = GK = KC (יחס 2:1!)", { c: "#236647", bg: true, sz: 12 });
+    }
+
+    seg(svg, A, D, { c: "#175676", w: 3 }); seg(svg, B, E, { c: "#b84d24", w: 3 }); seg(svg, C, F, { c: "#6b3fa0", w: 3 });
+    tick(svg, B, D, 1, "#175676"); tick(svg, D, C, 1, "#175676");
+    tick(svg, A, E, 2, "#b84d24"); tick(svg, E, C, 2, "#b84d24");
+    tick(svg, A, F, 3, "#6b3fa0"); tick(svg, F, B, 3, "#6b3fa0");
+    vtx(svg, A, "A", c, { drag: "A" }); vtx(svg, B, "B", c, { drag: "B" }); vtx(svg, C, "C", c, { drag: "C" });
+    vtx(svg, D, "D", c, { c: "#175676", r: 5, off: 17 });
+    vtx(svg, E, "E", c, { c: "#b84d24", r: 5, off: 17 });
+    vtx(svg, F, "F", c, { c: "#6b3fa0", r: 5, off: 17 });
+    vtx(svg, G, "G", { x: G.x - 16, y: G.y - 14 }, { c: "#16191d", r: 7 });
+
+    const sc = 1 / 20;
+    const ag = dist(A, G) * sc, gd = dist(G, D) * sc, bg = dist(B, G) * sc, ge = dist(G, E) * sc, cg = dist(C, G) * sc, gf = dist(G, F) * sc;
+    setMetrics([["AG : GD", f2(ag / gd), "ok"], ["BG : GE", f2(bg / ge), "ok"], ["CG : GF", f2(cg / gf), "ok"], ["S/6", f1(triArea(A, B, C) * sc * sc / 6)]]);
+  }
+
+  function drawThales(svg) {
+    grid(svg);
+    const st = $("stageStatus");
+    if (state.thMode === "tri") {
+      const { A, B, C } = state.thPts, ctr = ctr3(A, B, C);
+      poly(svg, [A, B, C], { f: "rgba(23,86,118,.07)", c: "#175676", w: 3 });
+      const D = lerp(A, B, state.thT);
+      const tE = clamp(state.thT + state.thTilt * 0.012, 0.14, 0.90);
+      const E = lerp(A, C, tE);
+      const isPar = Math.abs(state.thTilt) === 0;
+      seg(svg, D, E, { c: isPar ? "#236647" : "#b84d24", w: 3.6 });
+      if (isPar) { arrow(svg, D, E, "#236647", 0.5); arrow(svg, B, C, "#236647", 0.5); }
+      vtx(svg, A, "A", ctr, { drag: "A" }); vtx(svg, B, "B", ctr); vtx(svg, C, "C", ctr);
+      vtx(svg, D, "D", { x: D.x + 20, y: D.y }, { c: "#b84d24", r: 6 });
+      vtx(svg, E, "E", { x: E.x - 20, y: E.y }, { c: "#b84d24", r: 6 });
+      const ad = dist(A, D), db = dist(D, B), ae = dist(A, E), ec = dist(E, C), ab = dist(A, B), de = dist(D, E), bc = dist(B, C);
+      const r1 = ad / db, r2 = ae / ec;
+      st.classList.remove("hidden", "ok", "warn");
+      st.classList.add(isPar ? "ok" : "warn");
+      st.textContent = isPar ? "✓ מקבילים: AD/DB = AE/EC" : "✗ לא מקבילים: היחסים שונים!";
+      setMetrics([["AD/DB", f2(r1), isPar ? "ok" : "bad"], ["AE/EC", f2(r2), isPar ? "ok" : "bad"], ["AD/AB", f2(ad / ab)], ["DE/BC", f2(de / bc), isPar ? "ok" : "bad"]]);
+    } else if (state.thMode === "hourglass") {
+      const A = { x: 280, y: 185 }, k = state.thK;
+      const B = { x: 145, y: 325 }, C = { x: 435, y: 325 };
+      const D = { x: A.x + (A.x - C.x) * k, y: A.y - (C.y - A.y) * k };
+      const E = { x: A.x + (A.x - B.x) * k, y: A.y - (B.y - A.y) * k };
+      poly(svg, [A, B, C], { f: "rgba(23,86,118,.09)", c: "#175676", w: 2.8 });
+      poly(svg, [A, D, E], { f: "rgba(184,77,36,.10)", c: "#b84d24", w: 2.8 });
+      seg(svg, D, E, { c: "#236647", w: 3.5 }); seg(svg, B, C, { c: "#236647", w: 3.5 });
+      arrow(svg, D, E, "#236647", 0.5); arrow(svg, B, C, "#236647", 0.5);
+      vtx(svg, A, "A", { x: A.x - 24, y: A.y }, { c: "#16191d", r: 6.5 });
+      vtx(svg, B, "B", { x: B.x + 10, y: B.y - 10 }); vtx(svg, C, "C", { x: C.x - 10, y: C.y - 10 });
+      vtx(svg, D, "D", { x: D.x - 10, y: D.y + 15 }, { c: "#b84d24" }); vtx(svg, E, "E", { x: E.x + 10, y: E.y + 15 }, { c: "#b84d24" });
+      const ad = dist(A, D), ac = dist(A, C), ae = dist(A, E), ab = dist(A, B), de = dist(D, E), bc = dist(B, C);
+      setMetrics([["AD/AC", f2(ad / ac), "ok"], ["AE/AB", f2(ae / ab), "ok"], ["DE/BC", f2(de / bc), "ok"]]);
+    } else {
+      const y1 = 88, y3 = 316, y2 = y1 + (y3 - y1) * state.thParT;
+      [y1, y2, y3].forEach((y, i) => {
+        seg(svg, { x: 40, y }, { x: 520, y }, { c: "#236647", w: 2.6 });
+        txt(svg, 56, y - 10, `ℓ${i + 1}`, { c: "#236647", sz: 12 });
+      });
+      const A = { x: state.thTopX, y: y1 }, C = { x: 145, y: y3 }, B = lerp(A, C, state.thParT);
+      const D = { x: state.thBotX, y: y1 }, F = { x: 430, y: y3 }, E = lerp(D, F, state.thParT);
+      seg(svg, A, C, { c: "#175676", w: 3.2 }); seg(svg, D, F, { c: "#b84d24", w: 3.2 });
+      vtx(svg, A, "A", { x: A.x + 18, y: A.y + 14 }, { drag: "top1", c: "#175676" });
+      vtx(svg, B, "B", { x: B.x + 20, y: B.y + 10 }, { c: "#175676", r: 5.5 });
+      vtx(svg, C, "C", { x: C.x + 18, y: C.y - 12 }, { c: "#175676", r: 5.5 });
+      vtx(svg, D, "D", { x: D.x - 18, y: D.y + 14 }, { drag: "top2", c: "#b84d24" });
+      vtx(svg, E, "E", { x: E.x - 20, y: E.y + 10 }, { c: "#b84d24", r: 5.5 });
+      vtx(svg, F, "F", { x: F.x - 18, y: F.y - 12 }, { c: "#b84d24", r: 5.5 });
+      const ab = dist(A, B), bc = dist(B, C), de = dist(D, E), ef = dist(E, F);
+      setMetrics([["AB/BC", f2(ab / bc), "ok"], ["DE/EF", f2(de / ef), "ok"], ["AB/AC", f2(ab / (ab + bc))], ["DE/DF", f2(de / (de + ef))]]);
+    }
+  }
+
+  /* ============ Practice SVG Drawings ============ */
+  function drawQMidTri(svg, cfg) {
+    grid(svg);
+    const A = { x: 250, y: 74 }, B = { x: 100, y: 312 }, C = { x: 455, y: 312 };
+    const D = mid(A, B), E = mid(A, C), M = mid(B, C), c = ctr3(A, B, C);
+    poly(svg, [A, B, C], { f: "rgba(23,86,118,.08)", c: "#175676", w: 3 });
+    if (cfg.medial) {
+      poly(svg, [D, E, M], { f: "rgba(184,77,36,.16)", c: "#b84d24", w: 2.8 });
+      vtx(svg, M, "F", c, { c: "#b84d24", r: 5 });
+    } else seg(svg, D, E, { c: "#b84d24", w: 3.5 });
+    tick(svg, A, D, 1); tick(svg, D, B, 1); tick(svg, A, E, 2); tick(svg, E, C, 2);
+    if (cfg.bc) txt(svg, 278, 336, `BC = ${cfg.bc}`, { c: "#175676", bg: true });
+    if (cfg.de) txt(svg, (D.x + E.x) / 2, D.y - 16, `DE = ${cfg.de}`, { c: "#b84d24", bg: true });
+    if (cfg.note) txt(svg, 280, 368, cfg.note, { c: "#175676", bg: true, sz: 12 });
+    vtx(svg, A, "A", c); vtx(svg, B, "B", c); vtx(svg, C, "C", c); vtx(svg, D, "D", { x: D.x + 22, y: D.y }, { c: "#b84d24", r: 5 }); vtx(svg, E, "E", { x: E.x - 22, y: E.y }, { c: "#b84d24", r: 5 });
+  }
+  function drawQTrap(svg, cfg) {
+    grid(svg);
+    const A = { x: 92, y: 300 }, B = { x: 468, y: 300 }, C = { x: 378, y: 112 }, D = { x: 168, y: 112 };
+    const M = mid(A, D), N = mid(B, C);
+    poly(svg, [A, B, C, D], { f: "rgba(23,86,118,.08)", c: "#175676", w: 3 });
+    arrow(svg, D, C, "#236647"); arrow(svg, A, B, "#236647");
+    seg(svg, M, N, { c: "#b84d24", w: 3.2 });
+    if (cfg.pq) {
+      seg(svg, A, C, { c: "#88919b", w: 1.8, d: "4,4" }); seg(svg, B, D, { c: "#88919b", w: 1.8, d: "4,4" });
+      const P = intersect(B, D, M, N), Q = intersect(A, C, M, N);
+      if (P && Q) { seg(svg, P, Q, { c: "#6b3fa0", w: 5.5 }); vtx(svg, P, "P", { x: P.x, y: P.y - 20 }, { c: "#6b3fa0", r: 5 }); vtx(svg, Q, "Q", { x: Q.x, y: Q.y - 20 }, { c: "#6b3fa0", r: 5 }); }
+    }
+    tick(svg, A, M, 1); tick(svg, M, D, 1); tick(svg, B, N, 2); tick(svg, N, C, 2);
+    if (cfg.top) txt(svg, 273, 92, cfg.top, { c: "#175676", bg: true });
+    if (cfg.bot) txt(svg, 280, 326, cfg.bot, { c: "#175676", bg: true });
+    if (cfg.mn) txt(svg, 276, M.y - 16, `MN = ${cfg.mn}`, { c: "#b84d24", bg: true });
+    vtx(svg, A, "A", { x: 110, y: 270 }); vtx(svg, B, "B", { x: 450, y: 270 }); vtx(svg, C, "C", { x: 365, y: 135 }); vtx(svg, D, "D", { x: 185, y: 135 });
+    vtx(svg, M, "M", { x: M.x + 22, y: M.y }, { c: "#b84d24", r: 5 }); vtx(svg, N, "N", { x: N.x - 22, y: N.y }, { c: "#b84d24", r: 5 });
+  }
+  function drawQCent(svg, cfg) {
+    grid(svg);
+    const A = { x: 255, y: 70 }, B = { x: 96, y: 318 }, C = { x: 468, y: 300 };
+    const D = mid(B, C), E = mid(A, C), F = mid(A, B), G = ctr3(A, B, C);
+    poly(svg, [A, B, C], { f: "rgba(23,86,118,.07)", c: "#175676", w: 3 });
+    if (cfg.shade) poly(svg, [B, G, D], { f: "rgba(184,77,36,.24)", c: "#b84d24", w: 2.5 });
+    seg(svg, A, D, { c: "#175676", w: 2.8 }); seg(svg, B, E, { c: "#b84d24", w: 2.4 }); seg(svg, C, F, { c: "#6b3fa0", w: 2.4 });
+    vtx(svg, A, "A", G); vtx(svg, B, "B", G); vtx(svg, C, "C", G); vtx(svg, D, "D", G, { r: 5 });
+    vtx(svg, G, "G", { x: G.x - 16, y: G.y - 16 }, { c: "#16191d", r: 6.5 });
+    if (cfg.lbl) txt(svg, 280, 368, cfg.lbl, { c: "#175676", bg: true, sz: 12 });
+  }
+  function drawQThales(svg, cfg) {
+    grid(svg);
+    const A = { x: 255, y: 66 }, B = { x: 95, y: 320 }, C = { x: 468, y: 320 };
+    const D = lerp(A, B, 0.48), E = lerp(A, C, 0.48), c = ctr3(A, B, C);
+    poly(svg, [A, B, C], { f: "rgba(23,86,118,.07)", c: "#175676", w: 3 });
+    seg(svg, D, E, { c: cfg.noPar ? "#b84d24" : "#236647", w: 3.4 });
+    if (!cfg.noPar) { arrow(svg, D, E, "#236647"); arrow(svg, B, C, "#236647"); }
+    if (cfg.ad) txt(svg, (A.x + D.x) / 2 - 22, (A.y + D.y) / 2, cfg.ad, { c: "#175676", bg: true, sz: 12 });
+    if (cfg.db) txt(svg, (D.x + B.x) / 2 - 22, (D.y + B.y) / 2, cfg.db, { c: "#175676", bg: true, sz: 12 });
+    if (cfg.ae) txt(svg, (A.x + E.x) / 2 + 24, (A.y + E.y) / 2, cfg.ae, { c: "#b84d24", bg: true, sz: 12 });
+    if (cfg.ec) txt(svg, (E.x + C.x) / 2 + 24, (E.y + C.y) / 2, cfg.ec, { c: "#b84d24", bg: true, sz: 12 });
+    if (cfg.de) txt(svg, (D.x + E.x) / 2, D.y - 16, cfg.de, { c: "#236647", bg: true, sz: 12 });
+    if (cfg.bc) txt(svg, 282, 344, cfg.bc, { c: "#236647", bg: true, sz: 12 });
+    if (cfg.note) txt(svg, 280, 368, cfg.note, { c: "#175676", bg: true, sz: 12 });
+    vtx(svg, A, "A", c); vtx(svg, B, "B", c); vtx(svg, C, "C", c);
+    vtx(svg, D, "D", { x: D.x + 20, y: D.y }, { c: "#b84d24", r: 5 }); vtx(svg, E, "E", { x: E.x - 20, y: E.y }, { c: "#b84d24", r: 5 });
+  }
+  function drawQHourglass(svg, cfg) {
+    grid(svg);
+    const A = { x: 280, y: 175 }, D = { x: 185, y: 95 }, E = { x: 375, y: 95 }, B = { x: 422, y: 295 }, C = { x: 138, y: 295 };
+    poly(svg, [A, D, E], { f: "rgba(184,77,36,.10)", c: "#b84d24", w: 2.8 });
+    poly(svg, [A, B, C], { f: "rgba(23,86,118,.09)", c: "#175676", w: 2.8 });
+    arrow(svg, D, E, "#236647"); arrow(svg, C, B, "#236647");
+    txt(svg, 280, 74, `DE = ${cfg.de}`, { c: "#b84d24", bg: true });
+    txt(svg, 280, 322, `BC = ${cfg.bc}`, { c: "#175676", bg: true });
+    txt(svg, 210, 145, cfg.ad, { c: "#b84d24", bg: true, sz: 11 });
+    txt(svg, 372, 238, `AB=${cfg.ab}`, { c: "#175676", bg: true, sz: 11 });
+    vtx(svg, A, "A", { x: A.x - 24, y: A.y }, { c: "#16191d" });
+    vtx(svg, D, "D", { x: D.x - 10, y: D.y + 15 }, { c: "#b84d24" }); vtx(svg, E, "E", { x: E.x + 10, y: E.y + 15 }, { c: "#b84d24" });
+    vtx(svg, C, "C", { x: C.x - 10, y: C.y - 10 }); vtx(svg, B, "B", { x: B.x + 10, y: B.y - 10 });
+  }
+  function drawQ3Par(svg, cfg) {
+    grid(svg);
+    [92, 184, 316].forEach((y, i) => { seg(svg, { x: 40, y }, { x: 520, y }, { c: "#236647", w: 2.6 }); txt(svg, 56, y - 10, `ℓ${i + 1}`, { c: "#236647", sz: 12 }); });
+    const A = { x: 205, y: 92 }, C = { x: 145, y: 316 }, B = lerp(A, C, 92 / 224);
+    const D = { x: 375, y: 92 }, F = { x: 430, y: 316 }, E = lerp(D, F, 92 / 224);
+    seg(svg, A, C, { c: "#175676", w: 3 }); seg(svg, D, F, { c: "#b84d24", w: 3 });
+    txt(svg, 165, 138, cfg.ab, { c: "#175676", bg: true, sz: 12 });
+    txt(svg, 140, 250, cfg.bc, { c: "#175676", bg: true, sz: 12 });
+    txt(svg, 412, 138, cfg.de, { c: "#b84d24", bg: true, sz: 12 });
+    txt(svg, 445, 250, `DF=${cfg.df}`, { c: "#b84d24", bg: true, sz: 11 });
+    [A, B, C].forEach((p, i) => vtx(svg, p, ["A", "B", "C"][i], { x: p.x + 16, y: p.y }, { r: 5 }));
+    [D, E, F].forEach((p, i) => vtx(svg, p, ["D", "E", "F"][i], { x: p.x - 16, y: p.y }, { c: "#b84d24", r: 5 }));
+  }
+
+  /* ============ Panel Rendering ============ */
+  function renderLabControls() {
+    const box = $("labControls");
+    if (state.sub === "midTri") {
+      box.innerHTML = `<div class="ctrl-box">
+        <div class="btn-row">
+          <button class="btn ghost" data-pre="acute">חד-זווית</button>
+          <button class="btn ghost" data-pre="right">ישר-זווית</button>
+          <button class="btn ghost" data-pre="obtuse">קהה-זווית</button>
+          <button class="btn ghost" id="btnResetLab">אפס</button>
+        </div>
+        <div class="toggle-grid">
+          <label class="check-pill"><input type="checkbox" id="cTriProof" ${state.triProof ? "checked" : ""}>הוכחת עזר (${ml("ΔADE≅ΔCFE")})</label>
+          <label class="check-pill"><input type="checkbox" id="cTriMedial" ${state.triMedial ? "checked" : ""}>משולש האמצעים (${ml("S/4")})</label>
+          <label class="check-pill"><input type="checkbox" id="cTriAngs" ${state.triAngs ? "checked" : ""}>זוויות מתאימות</label>
+        </div></div>
+        <div class="info-panel success"><strong class="head">תוצאה חיה</strong>בכל גרירה של ${ml("A, B, C")} נשמרים תמיד:<br>${ml("DE ∥ BC")} , ${ml("DE = ½·BC")} , ${ml("S(ΔADE) = ¼·S(ΔABC)")}.</div>`;
+      box.querySelectorAll("[data-pre]").forEach((b) => b.addEventListener("click", () => {
+        const k = b.dataset.pre;
+        state.tri = k === "right" ? { A: { x: 110, y: 78 }, B: { x: 110, y: 312 }, C: { x: 375, y: 312 } } : k === "obtuse" ? { A: { x: 350, y: 92 }, B: { x: 90, y: 312 }, C: { x: 325, y: 312 } } : DEF.midTri();
+        render();
+      }));
+      $("btnResetLab").addEventListener("click", () => { state.tri = DEF.midTri(); render(); });
+      $("cTriProof").addEventListener("change", (e) => { state.triProof = e.target.checked; renderSvgOnly(); });
+      $("cTriMedial").addEventListener("change", (e) => { state.triMedial = e.target.checked; renderSvgOnly(); });
+      $("cTriAngs").addEventListener("change", (e) => { state.triAngs = e.target.checked; renderSvgOnly(); });
+    } else if (state.sub === "midTrap") {
+      box.innerHTML = `<div class="ctrl-box">
+        <div class="toggle-grid">
+          <label class="check-pill"><input type="checkbox" id="cTrapDiag" ${state.trapDiag ? "checked" : ""}>פירוק באלכסון ${ml("AC")}</label>
+          <label class="check-pill"><input type="checkbox" id="cTrapPQ" ${state.trapPQ ? "checked" : ""}>קטע בין אלכסונים (${ml("PQ")})</label>
+        </div>
+        <div class="btn-row" style="margin-top:8px"><button class="btn ghost" id="btnResetLab">אפס טרפז</button></div></div>
+        <div class="info-panel"><strong class="head">נוסחת קטע אמצעים בטרפז</strong>${ml("MN = MK + KN = a/2 + b/2 = (a + b) / 2")}.<br>כשמוסיפים את שני האלכסונים, הקטע הפנימי מקיים ${ml("PQ = |b − a| / 2")}.</div>`;
+      $("cTrapDiag").addEventListener("change", (e) => { state.trapDiag = e.target.checked; renderSvgOnly(); });
+      $("cTrapPQ").addEventListener("change", (e) => { state.trapPQ = e.target.checked; renderSvgOnly(); });
+      $("btnResetLab").addEventListener("click", () => { state.trap = DEF.midTrap(); render(); });
+    } else if (state.sub === "centroid") {
+      box.innerHTML = `<div class="ctrl-box">
+        <div class="toggle-grid">
+          <label class="check-pill"><input type="checkbox" id="cCentSix" ${state.centSix ? "checked" : ""}>6 משולשים שווי שטח</label>
+          <label class="check-pill"><input type="checkbox" id="cCentProof" ${state.centProof ? "checked" : ""}>הוכחת ${ml("2:1")} (מקבילית ${ml("EFHK")})</label>
+        </div>
+        <div class="btn-row" style="margin-top:8px"><button class="btn ghost" id="btnResetLab">אפס משולש</button></div></div>
+        <div class="info-panel success"><strong class="head">מפגש התיכונים (${ml("G")})</strong>בכל צורת משולש, שלושת התיכונים נפגשים בנקודה אחת ומחולקים בדיוק ביחס ${ml("2 : 1")} מהקודקוד לצלע!</div>`;
+      $("cCentSix").addEventListener("change", (e) => { state.centSix = e.target.checked; renderSvgOnly(); });
+      $("cCentProof").addEventListener("change", (e) => { state.centProof = e.target.checked; renderSvgOnly(); });
+      $("btnResetLab").addEventListener("click", () => { state.cent = DEF.centroid(); render(); });
+    } else {
+      const m = state.thMode;
+      box.innerHTML = `<div class="ctrl-box">
+        <div class="subtabs" id="thModeTabs">
+          <button class="subtab ${m === "tri" ? "active" : ""}" data-tm="tri">משולש (הרחבה א׳)</button>
+          <button class="subtab ${m === "hourglass" ? "active" : ""}" data-tm="hourglass">שעון חול (ב׳)</button>
+          <button class="subtab ${m === "par3" ? "active" : ""}" data-tm="par3">שלושה מקבילים</button>
+        </div>
+        ${m === "tri" ? `<div class="slider-row"><div class="slider-head"><span>מיקום הישר ${ml("DE")}</span><span id="lblT">${f2(state.thT)}</span></div><input type="range" id="rngT" min="0.2" max="0.82" step="0.01" value="${state.thT}"></div>
+          <div class="slider-row"><div class="slider-head"><span>הטיית ${ml("DE")} (משפט הפוך!)</span><span id="lblTilt">${state.thTilt === 0 ? "0° (מקביל!)" : state.thTilt + "°"}</span></div><input type="range" id="rngTilt" min="-15" max="15" step="1" value="${state.thTilt}"></div>` : ""}
+        ${m === "hourglass" ? `<div class="slider-row"><div class="slider-head"><span>יחס הדמיון ${ml("k = AD / AC")}</span><span id="lblK">${f2(state.thK)}</span></div><input type="range" id="rngK" min="0.35" max="0.82" step="0.01" value="${state.thK}"></div>` : ""}
+        ${m === "par3" ? `<div class="slider-row"><div class="slider-head"><span>גובה הישר האמצעי ${ml("ℓ₂")}</span><span id="lblPT">${f2(state.thParT)}</span></div><input type="range" id="rngPT" min="0.22" max="0.78" step="0.01" value="${state.thParT}"></div>` : ""}
+      </div>
+      <div class="ratio-strip">
+        <div class="ratio-card ${m !== "tri" || state.thTilt === 0 ? "match" : "mismatch"}"><strong>תאלס (חלק–חלק)</strong><br>${m === "par3" ? ml("AB/BC = DE/EF") : ml("AD/DB = AE/EC")}</div>
+        <div class="ratio-card match"><strong>הרחבה (חלק–שלם)</strong><br>${m === "par3" ? ml("AB/AC = DE/DF") : ml("AD/AB = DE/BC")}</div>
+      </div>
+      <div class="pitfall-box"><strong>זכרו תמיד:</strong> ${ml("AD / DB ≠ DE / BC")} — לקטעים המקבילים משווים רק ליחס <em>חלק / שלם</em>!</div>`;
+      $("thModeTabs").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { state.thMode = b.dataset.tm; render(); }));
+      if ($("rngT")) $("rngT").addEventListener("input", (e) => { state.thT = parseFloat(e.target.value); $("lblT").textContent = f2(state.thT); renderSvgOnly(); });
+      if ($("rngTilt")) $("rngTilt").addEventListener("input", (e) => { state.thTilt = parseInt(e.target.value, 10); $("lblTilt").textContent = state.thTilt === 0 ? "0° (מקביל!)" : `${state.thTilt}°`; renderSvgOnly(); });
+      if ($("rngK")) $("rngK").addEventListener("input", (e) => { state.thK = parseFloat(e.target.value); $("lblK").textContent = f2(state.thK); renderSvgOnly(); });
+      if ($("rngPT")) $("rngPT").addEventListener("input", (e) => { state.thParT = parseFloat(e.target.value); $("lblPT").textContent = f2(state.thParT); renderSvgOnly(); });
+    }
+  }
+
+  function renderGuide() {
+    $("guideDots").innerHTML = GUIDE.map((_, i) => `<button class="step-dot ${i === state.guideIdx ? "active" : (state.visitedGuide.has(i) ? "done" : "")}" data-gi="${i}">${i + 1}</button>`).join("");
+    $("guideDots").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { state.guideIdx = parseInt(b.dataset.gi, 10); state.visitedGuide.add(state.guideIdx); render(); }));
+    $("guideContent").innerHTML = `<h3 style="margin:0 0 8px">${GUIDE[state.guideIdx].title}</h3>${GUIDE[state.guideIdx].html}`;
+    $("btnGuidePrev").disabled = state.guideIdx === 0;
+    $("btnGuideNext").disabled = state.guideIdx === GUIDE.length - 1;
+  }
+
+  function renderPractice() {
+    const list = QUESTIONS[state.diff];
+    $("diffTabs").querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.diff === state.diff));
+    $("qScore").textContent = state.qScore; $("qStreak").textContent = state.qStreak;
+    if (state.qDone) {
+      $("qCounter").textContent = `${list.length}/${list.length}`; $("qProgressBar").style.width = "100%";
+      $("quizBody").innerHTML = `<div class="info-panel success"><strong class="head">כל הכבוד! סיימתם את רמת ${state.diff === "basic" ? "בסיסי" : state.diff === "adv" ? "מתקדם" : "אתגר"}</strong>ניקוד מצטבר: <strong>${state.qScore}</strong> נקודות.</div>
+        <div class="btn-row" style="margin-top:12px"><button class="btn primary" id="btnRetryQ">תרגלו שוב</button></div>`;
+      $("btnRetryQ").addEventListener("click", () => { state.qIdx = 0; state.qDone = false; state.qAnswered = false; state.qHint = false; render(); });
+      return;
+    }
+    const q = list[state.qIdx];
+    $("qCounter").textContent = `${state.qIdx + 1}/${list.length}`;
+    $("qProgressBar").style.width = `${Math.round(((state.qIdx + 1) / list.length) * 100)}%`;
+    const inp = q.type === "mcq"
+      ? `<div class="options-grid">${q.options.map((o, i) => `<button class="opt-btn" data-oi="${i}">${o}</button>`).join("")}</div>`
+      : `<div class="num-input-wrap"><input type="number" step="any" class="num-input" id="qNumInput" placeholder="?"><span style="font-weight:700">${q.unit || ""}</span><button class="btn primary" id="btnCheckNum">בדוק תשובה</button></div>`;
+    $("quizBody").innerHTML = `<div class="q-prompt">${q.q}</div>${inp}
+      <div class="btn-row" style="margin-top:10px">
+        <button class="btn warn" id="btnQHint">רמז</button>
+        <button class="btn secondary hidden" id="btnQSol">פתרון מלא</button>
+        <button class="btn primary hidden" id="btnQNext">לשאלה הבאה</button>
+      </div>
+      <div id="qHintBox" class="info-panel warning ${state.qHint ? "" : "hidden"}"><strong class="head">רמז</strong>${q.hint}</div>
+      <div id="qFeedback"></div>
+      <div id="qSolBox" class="solution-box hidden"><h4>פתרון מלא צעד-אחר-צעד</h4>${q.sol}</div>`;
+    $("btnQHint").addEventListener("click", () => { state.qHint = true; $("qHintBox").classList.remove("hidden"); });
+    const done = (ok, raw = "") => {
+      state.qAnswered = true;
+      if (ok) { state.qScore += state.diff === "basic" ? 10 : state.diff === "adv" ? 15 : 20; state.qStreak++; } else state.qStreak = 0;
+      $("qScore").textContent = state.qScore; $("qStreak").textContent = state.qStreak;
+      $("qFeedback").innerHTML = `<div class="info-panel ${ok ? "success" : "danger"}"><strong class="head">${ok ? "תשובה נכונה! כל הכבוד!" : "לא בדיוק — נבדוק יחד"}</strong>${ok ? "" : (raw ? `תשובתכם: ${ml(raw)}. ` : "") + "לחצו על 'פתרון מלא' להסבר מפורט."}</div>`;
+      $("btnQSol").classList.remove("hidden"); $("btnQNext").classList.remove("hidden");
+      $("btnQNext").textContent = state.qIdx === list.length - 1 ? "סיום וסיכום" : "לשאלה הבאה";
+    };
+    if (q.type === "mcq") {
+      $("quizBody").querySelectorAll(".opt-btn").forEach((b) => b.addEventListener("click", () => {
+        const idx = parseInt(b.dataset.oi, 10);
+        $("quizBody").querySelectorAll(".opt-btn").forEach((x) => { x.disabled = true; });
+        const ok = idx === q.ans; b.classList.add(ok ? "correct" : "wrong");
+        if (!ok) $("quizBody").querySelectorAll(".opt-btn")[q.ans].classList.add("correct");
+        done(ok);
+      }));
+    } else {
+      const check = () => {
+        const raw = $("qNumInput").value.trim(); if (!raw) return;
+        const val = parseFloat(raw), ok = Number.isFinite(val) && Math.abs(val - q.ans) <= (q.tol || 0.01);
+        $("qNumInput").disabled = true; $("btnCheckNum").disabled = true; done(ok, raw);
+      };
+      $("btnCheckNum").addEventListener("click", check);
+      $("qNumInput").addEventListener("keydown", (e) => { if (e.key === "Enter") check(); });
+    }
+    $("btnQSol").addEventListener("click", () => $("qSolBox").classList.remove("hidden"));
+    $("btnQNext").addEventListener("click", () => { if (state.qIdx === list.length - 1) state.qDone = true; else { state.qIdx++; state.qAnswered = false; state.qHint = false; } render(); });
+  }
+
+  /* ============ SVG-Only & Master Render ============ */
+  function renderSvgOnly() {
+    const svg = $("sceneSvg"); svg.innerHTML = "";
+    $("stageStatus").classList.add("hidden");
+    const activeSub = state.tab === "guide" ? GUIDE[state.guideIdx].sub : state.sub;
+    if (activeSub === "midTri") drawMidTri(svg);
+    else if (activeSub === "midTrap") drawMidTrap(svg);
+    else if (activeSub === "centroid") drawCentroid(svg);
+    else drawThales(svg);
+  }
+  function render() {
+    document.querySelectorAll(".tab-btn").forEach((b) => { const a = b.dataset.tab === state.tab; b.classList.toggle("active", a); b.setAttribute("aria-selected", String(a)); });
+    ["lab", "guide", "practice"].forEach((t) => $(`tab-${t}`).classList.toggle("hidden", state.tab !== t));
+    $("stageTip").classList.toggle("hidden", state.tab !== "lab");
+    if (state.tab === "lab") {
+      $("labSubtabs").querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.sub === state.sub));
+      const titles = { midTri: "קטע אמצעים במשולש", midTrap: "קטע אמצעים בטרפז", centroid: "מפגש תיכונים (יחס 2:1)", thales: "משפט תאלס והרחבותיו" };
+      $("stageTitle").textContent = titles[state.sub]; $("stageBadge").textContent = "גרירה חופשית";
+      renderSvgOnly(); renderLabControls();
+    } else if (state.tab === "guide") {
+      const g = GUIDE[state.guideIdx];
+      $("stageTitle").textContent = g.title; $("stageBadge").textContent = g.badge;
+      renderSvgOnly(); renderGuide();
+    } else {
+      $("stageTitle").textContent = "תרשים לשאלה הנוכחית";
+      $("stageBadge").textContent = state.diff === "basic" ? "רמה בסיסית" : state.diff === "adv" ? "רמה מתקדמת" : "רמת אתגר";
+      const svg = $("sceneSvg"); svg.innerHTML = ""; $("stageStatus").classList.add("hidden"); $("stageMetrics").innerHTML = "";
+      if (!state.qDone) QUESTIONS[state.diff][state.qIdx].draw(svg);
+      else { grid(svg); txt(svg, 280, 200, "סיימתם את המקבץ בהצלחה!", { sz: 22, c: "#236647" }); }
+      renderPractice();
+    }
+  }
+
+  /* ============ Dragging ============ */
+  function toSvg(e) {
+    const svg = $("sceneSvg"), pt = svg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());
+  }
+  $("sceneSvg").addEventListener("pointerdown", (e) => {
+    if (state.tab !== "lab") return;
+    const h = e.target.closest("[data-handle]"); if (!h) return;
+    state.drag = h.dataset.handle; $("sceneSvg").setPointerCapture(e.pointerId);
+  });
+  $("sceneSvg").addEventListener("pointermove", (e) => {
+    if (!state.drag) return;
+    const p = toSvg(e), cx = clamp(p.x, 42, 518), cy = clamp(p.y, 44, 348);
+    if (state.sub === "midTri") state.tri[state.drag] = { x: cx, y: cy };
+    else if (state.sub === "centroid") state.cent[state.drag] = { x: cx, y: cy };
+    else if (state.sub === "midTrap") {
+      if (state.drag === "A" || state.drag === "B") {
+        const y = clamp(cy, state.trap.D.y + 62, 348);
+        state.trap.A.y = y; state.trap.B.y = y;
+        state.trap[state.drag].x = state.drag === "A" ? clamp(cx, 38, state.trap.B.x - 80) : clamp(cx, state.trap.A.x + 80, 522);
+      } else {
+        const y = clamp(cy, 54, state.trap.A.y - 62);
+        state.trap.D.y = y; state.trap.C.y = y;
+        state.trap[state.drag].x = state.drag === "D" ? clamp(cx, 48, state.trap.C.x - 50) : clamp(cx, state.trap.D.x + 50, 512);
+      }
+    } else if (state.sub === "thales") {
+      if (state.thMode === "tri" && state.drag === "A") state.thPts.A = { x: clamp(cx, 95, 465), y: clamp(cy, 44, 210) };
+      if (state.thMode === "par3" && state.drag === "top1") state.thTopX = clamp(cx, 75, 290);
+      if (state.thMode === "par3" && state.drag === "top2") state.thBotX = clamp(cx, 285, 495);
+    }
+    renderSvgOnly();
+  });
+  $("sceneSvg").addEventListener("pointerup", () => { state.drag = null; });
+  $("sceneSvg").addEventListener("pointercancel", () => { state.drag = null; });
+
+  /* ============ Wire Events ============ */
+  document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => { state.tab = b.dataset.tab; render(); }));
+  $("labSubtabs").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { state.sub = b.dataset.sub; render(); }));
+  $("btnGuidePrev").addEventListener("click", () => { if (state.guideIdx > 0) { state.guideIdx--; state.visitedGuide.add(state.guideIdx); render(); } });
+  $("btnGuideNext").addEventListener("click", () => { if (state.guideIdx < GUIDE.length - 1) { state.guideIdx++; state.visitedGuide.add(state.guideIdx); render(); } });
+  $("diffTabs").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { state.diff = b.dataset.diff; state.qIdx = 0; state.qDone = false; state.qAnswered = false; state.qHint = false; render(); }));
+
+  render();
+})();
+</script>
+</body>
+</html>

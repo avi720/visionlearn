@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>הפונקציה הריבועית – שלוש ההצגות וחקירת פרבולה (כיתה ט׳ רמה א׳)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="/vl-embed.js"></script>
+  <style>
+    :root { --bg:#f6f3ec; --card:#ffffff; --tint:#efece4; --text:#16191d; --text-secondary:#434a54; --muted:#666e78; --border:rgba(22,25,29,0.1); --border-strong:rgba(22,25,29,0.18); --primary:#175676; --primary-hover:#12445e; --primary-soft:#eaf1f5; --accent-exam:#b84d24; --success:#236647; --success-soft:#e8f3ed; --danger:#b84d24; --danger-soft:#f9ede7; --warning:#b45309; --warning-soft:#fdf6e7; --radius:16px; --shadow:0 1px 2px rgba(22,25,29,0.04), 0 4px 14px rgba(22,25,29,0.04); }
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { font-size: 16px; }
+    html.large-text { font-size: 18px; }
+    body { margin: 0; font-family: 'Heebo', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; overflow-x: hidden; }
+    html.vl-embedded body { background: transparent; }
+    h1, h2, h3, h4, .card-title { font-family: 'Rubik', 'Heebo', sans-serif; margin: 0; line-height: 1.28; }
+    button, input, select { font-family: inherit; font-size: inherit; }
+    button { cursor: pointer; }
+    .math-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: 'Rubik', sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .hidden { display: none !important; }
+    header { background: rgba(246, 243, 236, 0.95); border-bottom: 1px solid var(--border); padding: 12px 16px; position: sticky; top: 0; z-index: 30; backdrop-filter: blur(8px); }
+    html.vl-embedded header { position: static; background: transparent; border-bottom: none; padding: 4px 0 10px; backdrop-filter: none; }
+    .header-inner { max-width: 1260px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    html.vl-embedded .standalone-brand { display: none; }
+    html.vl-embedded .header-inner { justify-content: center; }
+    .standalone-brand { display: flex; align-items: center; gap: 11px; }
+    .brand-badge { width: 42px; height: 42px; border-radius: 12px; background: var(--primary); color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: 'Rubik', sans-serif; font-weight: 800; font-size: 1rem; flex-shrink: 0; direction: ltr; box-shadow: 0 2px 8px rgba(23, 86, 118, 0.25); }
+    .standalone-brand h1 { font-size: 1.08rem; font-weight: 800; }
+    .standalone-brand p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
+    .mode-tabs { display: flex; gap: 5px; background: var(--tint); padding: 4px; border-radius: 13px; border: 1px solid var(--border); flex-wrap: wrap; }
+    .tab-btn { border: none; background: transparent; color: var(--text-secondary); font-weight: 700; font-size: 0.9rem; padding: 8px 16px; min-height: 40px; border-radius: 9px; transition: background 0.15s ease, color 0.15s ease; }
+    .tab-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.55); }
+    .tab-btn.active { background: var(--text); color: #ffffff; box-shadow: var(--shadow); }
+    main { max-width: 1260px; margin: 16px auto 34px; padding: 0 14px; }
+    html.vl-embedded main { margin: 4px auto 18px; padding: 0 4px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .lab-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 920px) {
+      .lab-grid { grid-template-columns: 1fr; }
+     }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .card + .card { margin-top: 14px; }
+    .card-title { font-size: 1.02rem; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .badge-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: var(--primary-soft); color: var(--primary); border: 1px solid rgba(23, 86, 118, 0.2); }
+    .badge-chip.ok { background: var(--success-soft); color: var(--success); border-color: rgba(35, 102, 71, 0.25); }
+    .badge-chip.bad { background: var(--danger-soft); color: var(--danger); border-color: rgba(184, 77, 36, 0.25); }
+    .badge-chip.warn { background: var(--warning-soft); color: var(--warning); border-color: rgba(180, 83, 9, 0.25); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 11px; }
+    .pill-row.tight { margin-bottom: 0; margin-top: 9px; }
+    .pill-btn { border: 1px solid var(--border-strong); background: var(--card); color: var(--text-secondary); border-radius: 999px; padding: 7px 14px; min-height: 40px; font-size: 0.85rem; font-weight: 700; transition: all 0.14s ease; }
+    .pill-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .pill-btn.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .pill-btn.exam.active { background: var(--accent-exam); border-color: var(--accent-exam); }
+    .pill-btn.soft { background: var(--tint); border-color: var(--border); font-size: 0.81rem; padding: 6px 12px; min-height: 40px; }
+    .pill-btn.soft.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .pill-btn.chk.active { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .pill-btn.chk-warm.active { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .btn { border: 1px solid var(--border-strong); background: var(--card); color: var(--text); border-radius: 10px; padding: 8px 14px; min-height: 40px; font-weight: 700; font-size: 0.88rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: background 0.14s ease, border-color 0.14s ease; }
+    .btn:hover:not(:disabled) { background: var(--tint); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .stage-box { position: relative; background: #fbfaf6; border: 1px solid var(--border); border-radius: 13px; padding: 8px; overflow: hidden; }
+    .stage-box svg { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
+    .drag-handle { cursor: grab; }
+    .drag-handle:active { cursor: grabbing; }
+    .stage-overlay-pill { position: absolute; top: 14px; left: 14px; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--border-strong); border-radius: 999px; padding: 3px 10px; font-size: 0.76rem; font-weight: 700; color: var(--text-secondary); pointer-events: none; }
+    .stage-hint { position: absolute; bottom: 12px; right: 12px; background: rgba(22, 25, 29, 0.8); color: #ffffff; border-radius: 8px; padding: 3px 9px; font-size: 0.73rem; pointer-events: none; }
+    .legend-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; padding: 8px 11px; background: var(--tint); border: 1px solid var(--border); border-radius: 10px; font-size: 0.8rem; color: var(--text-secondary); font-weight: 600; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .control-group { background: var(--tint); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 11px; }
+    .group-lbl { font-size: 0.82rem; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--text-secondary); }
+    .slider-row { margin-bottom: 10px; }
+    .slider-row:last-child { margin-bottom: 0; }
+    .slider-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.87rem; font-weight: 700; margin-bottom: 5px; gap: 8px; }
+    .val-chip { background: var(--card); border: 1px solid var(--border-strong); border-radius: 8px; padding: 2px 9px; font-size: 0.85rem; font-weight: 800; color: var(--primary); min-width: 52px; text-align: center; }
+    .val-chip.warm { color: var(--accent-exam); }
+    .val-chip.green { color: var(--success); }
+    input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 10px; border-radius: 999px; background: #d8d3c8; outline: none; touch-action: none; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--primary); border: 3px solid #ffffff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22); cursor: pointer; }
+    input[type="range"].warm::-webkit-slider-thumb { background: var(--accent-exam); }
+    input[type="range"].green::-webkit-slider-thumb { background: var(--success); }
+    input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--primary); border: 3px solid #ffffff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22); cursor: pointer; }
+    input[type="range"].warm::-moz-range-thumb { background: var(--accent-exam); }
+    input[type="range"].green::-moz-range-thumb { background: var(--success); }
+    .forms-stack { display: flex; flex-direction: column; gap: 8px; margin-bottom: 11px; }
+    .form-card { background: #fbfaf6; border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; transition: border-color 0.14s ease, background 0.14s ease; }
+    .form-card.active { background: var(--primary-soft); border-color: var(--primary); }
+    .form-meta { display: flex; flex-direction: column; gap: 2px; }
+    .form-name { font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+    .form-card.active .form-name { color: var(--primary); }
+    .form-formula { font-size: 1.02rem; font-weight: 800; color: var(--text); }
+    .form-note { font-size: 0.75rem; color: var(--text-secondary); }
+    .conv-box { background: #fbfaf6; border: 1.5px dashed var(--border-strong); border-radius: 12px; padding: 11px 13px; font-size: 0.88rem; line-height: 1.7; }
+    .conv-box h4 { font-size: 0.86rem; color: var(--primary); margin-bottom: 6px; }
+    .conv-step { padding: 5px 0; border-bottom: 1px solid rgba(22, 25, 29, 0.06); }
+    .conv-step:last-child { border-bottom: none; padding-bottom: 0; }
+    .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    @media (max-width: 560px) {
+      .result-grid { grid-template-columns: 1fr 1fr; }
+     }
+    .stat-tile { background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 8px 9px; text-align: center; }
+    .stat-tile .lbl { font-size: 0.73rem; color: var(--muted); font-weight: 700; }
+    .stat-tile .num { font-size: 0.94rem; font-weight: 800; margin-top: 3px; color: var(--text); }
+    .stat-tile.primary { background: var(--primary-soft); border-color: rgba(23, 86, 118, 0.25); }
+    .stat-tile.primary .num { color: var(--primary); }
+    .stat-tile.success { background: var(--success-soft); border-color: rgba(35, 102, 71, 0.25); }
+    .stat-tile.success .num { color: var(--success); }
+    .stat-tile.danger { background: var(--danger-soft); border-color: rgba(184, 77, 36, 0.25); }
+    .stat-tile.danger .num { color: var(--danger); }
+    .intervals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    @media (max-width: 520px) {
+      .intervals-grid { grid-template-columns: 1fr; }
+     }
+    .interval-box { border-radius: 11px; padding: 9px 11px; font-size: 0.85rem; border: 1px solid var(--border); }
+    .interval-box.pos { background: var(--success-soft); border-color: rgba(35, 102, 71, 0.28); }
+    .interval-box.pos .i-lbl { color: var(--success); }
+    .interval-box.neg { background: var(--danger-soft); border-color: rgba(184, 77, 36, 0.28); }
+    .interval-box.neg .i-lbl { color: var(--danger); }
+    .i-lbl { font-size: 0.76rem; font-weight: 800; margin-bottom: 2px; }
+    .i-val { font-weight: 800; color: var(--text); }
+    .val-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.86rem; direction: ltr; text-align: center; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+    .val-table th, .val-table td { padding: 6px 8px; border: 1px solid var(--border); font-family: 'Rubik', sans-serif; }
+    .val-table th { background: var(--tint); font-weight: 800; color: var(--text-secondary); }
+    .val-table td.vertex-col { background: var(--primary-soft); color: var(--primary); font-weight: 800; }
+    .callout { border-radius: 12px; padding: 11px 13px; font-size: 0.89rem; margin-top: 10px; border: 1px solid rgba(23, 86, 118, 0.22); background: var(--primary-soft); }
+    .callout.warn { background: var(--warning-soft); border-color: rgba(180, 83, 9, 0.28); }
+    .callout.danger { background: var(--danger-soft); border-color: rgba(184, 77, 36, 0.28); }
+    .callout.success { background: var(--success-soft); border-color: rgba(35, 102, 71, 0.28); }
+    .callout strong { color: var(--primary); }
+    .callout.warn strong { color: var(--warning); }
+    .callout.danger strong { color: var(--danger); }
+    .callout.success strong { color: var(--success); }
+    .guide-step-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .step-list { margin: 8px 0 0; padding: 0 20px 0 0; display: flex; flex-direction: column; gap: 7px; font-size: 0.92rem; }
+    .step-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .quiz-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .stats-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mini-stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 6px 12px; font-size: 0.84rem; font-weight: 700; display: inline-flex; gap: 6px; align-items: center; }
+    .mini-stat span { color: var(--primary); font-family: 'Rubik', sans-serif; }
+    .q-dots { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .q-dot { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--card); font-weight: 800; font-size: 0.86rem; color: var(--text-secondary); }
+    .q-dot.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .q-dot.ok { background: var(--success-soft); color: var(--success); border-color: rgba(35, 102, 71, 0.4); }
+    .q-dot.bad { background: var(--danger-soft); color: var(--danger); border-color: rgba(184, 77, 36, 0.4); }
+    .q-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-size: 0.76rem; font-weight: 800; margin-bottom: 8px; }
+    .q-prompt { font-size: 1.03rem; font-weight: 700; line-height: 1.62; margin-bottom: 12px; }
+    .opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
+    @media (max-width: 520px) {
+      .opts-grid { grid-template-columns: 1fr; }
+     }
+    .opt-btn { border: 1.5px solid var(--border-strong); background: var(--card); color: var(--text); border-radius: 12px; padding: 11px 14px; min-height: 48px; font-weight: 700; text-align: center; transition: all 0.14s ease; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-btn.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .opt-btn.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .num-input-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+    .num-input-row input { flex: 1 1 140px; min-height: 44px; border: 1.5px solid var(--border-strong); border-radius: 11px; padding: 6px 12px; font-family: 'Rubik', sans-serif; font-weight: 700; direction: ltr; text-align: center; }
+    .num-input-row input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    .unit-tag { font-weight: 700; color: var(--text-secondary); background: var(--tint); padding: 9px 12px; border-radius: 10px; min-height: 44px; display: inline-flex; align-items: center; }
+    .q-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .sol-box { margin-top: 12px; background: #fbfaf6; border: 1px solid var(--border-strong); border-right: 4px solid var(--primary); border-radius: 11px; padding: 12px 14px; font-size: 0.9rem; line-height: 1.7; }
+    .sol-box h4 { font-size: 0.9rem; color: var(--primary); margin-bottom: 6px; }
+    .probe-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding: 10px 12px; background: var(--tint); border: 1px solid var(--border); border-radius: 11px; font-size: 0.87rem; }
+    .probe-row input[type="range"] { max-width: 220px; flex: 1 1 140px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="standalone-brand">
+        <div class="brand-badge">ax²</div>
+        <div>
+          <h1>הפונקציה הריבועית – שלוש ההצגות וחקירת פרבולה</h1>
+          <p>כיתה ט׳ רמה א׳ · קודקודית, כללית ומפורקת · עלייה/ירידה וחיוביות/שליליות</p>
+        </div>
+      </div>
+      <nav class="mode-tabs" role="tablist" aria-label="מצבי למידה">
+        <button class="tab-btn active" data-tab="lab" role="tab" aria-selected="true">מעבדה ויזואלית</button>
+        <button class="tab-btn" data-tab="guide" role="tab" aria-selected="false">מדריך שלב-אחר-שלב</button>
+        <button class="tab-btn" data-tab="practice" role="tab" aria-selected="false">תרגול ואתגר</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== TAB 1: VISUAL LAB ==================== -->
+    <section id="panel-lab" class="tab-panel active" role="tabpanel">
+      <div class="lab-grid">
+        <!-- Right column in RTL: Interactive Coordinate Plane -->
+        <div>
+          <div class="card">
+            <div class="card-title">
+              <span>מערכת צירים אינטראקטיבית</span>
+              <span class="badge-chip" id="labOpeningChip">פרבולה מחייכת (מינימום)</span>
+            </div>
+
+            <div class="pill-row" aria-label="שכבות ויזואליות">
+              <button class="pill-btn soft active" data-overlay="axis">ציר סימטריה</button>
+              <button class="pill-btn soft chk active" data-overlay="mono">עלייה / ירידה</button>
+              <button class="pill-btn soft chk-warm" data-overlay="sign">חיוביות / שליליות</button>
+              <button class="pill-btn soft" data-overlay="parent">פרבולת אם <span class="math-ltr">y = x²</span></button>
+              <button class="pill-btn soft" data-overlay="table">טבלת ערכים</button>
+            </div>
+
+            <div class="stage-box">
+              <svg id="labSvg" viewBox="0 0 560 440" role="img" aria-label="גרף הפונקציה הריבועית"></svg>
+              <div class="stage-overlay-pill math-ltr" id="labLiveEqPill">y = (x − 1)² − 4</div>
+              <div class="stage-hint">גררו את הקודקוד, השורשים או נקודת הצורה</div>
+            </div>
+
+            <div class="legend-strip" id="labLegend">
+              <span class="legend-item"><span class="swatch" style="background:#175676"></span> קודקוד <span class="math-ltr">(p, k)</span></span>
+              <span class="legend-item"><span class="swatch" style="background:#b84d24"></span> נקודות אפס / ירידה / שליליות</span>
+              <span class="legend-item"><span class="swatch" style="background:#236647"></span> עלייה / חיוביות</span>
+              <span class="legend-item"><span class="swatch" style="background:#b45309"></span> חיתוך עם ציר <span class="math-ltr">y</span></span>
+            </div>
+
+            <div class="probe-row">
+              <strong>נקודת בדיקה על הפרבולה:</strong>
+              <input type="range" id="probeX" min="-7" max="7" step="0.5" value="2" aria-label="בחירת ערך x לנקודת בדיקה">
+              <span class="val-chip math-ltr" id="probeReadout">f(2) = −3</span>
+            </div>
+
+            <div id="valTableWrap" class="hidden"></div>
+
+            <div class="pill-row tight" aria-label="דוגמאות מוכנות">
+              <button class="pill-btn soft" data-preset="parent">פרבולת אם <span class="math-ltr">x²</span></button>
+              <button class="pill-btn soft" data-preset="twoRoots">שני שורשים שלמים</button>
+              <button class="pill-btn soft" data-preset="sadMax">בוכה עם מקסימום</button>
+              <button class="pill-btn soft" data-preset="tangent">משיקה לציר <span class="math-ltr">x</span></button>
+              <button class="pill-btn soft" data-preset="floating">מרחפת (ללא שורשים)</button>
+            </div>
+          </div>
+
+          <!-- Investigation Identity Card -->
+          <div class="card">
+            <div class="card-title">
+              <span>חקירת פרבולה מלאה</span>
+              <span class="badge-chip ok" id="labRootsCountChip">2 נקודות אפס</span>
+            </div>
+            <div class="result-grid" id="labStatsGrid"></div>
+            <div class="intervals-grid" id="labMonoGrid"></div>
+            <div class="intervals-grid" id="labSignGrid"></div>
+            <div class="callout" id="labInsightBox"></div>
+          </div>
+        </div>
+
+        <!-- Left column in RTL: Representation Switcher, Sliders, Three Forms & Algebraic Conversion -->
+        <div>
+          <div class="card">
+            <div class="card-title">
+              <span>בחירת הצגה שולטת</span>
+              <span class="badge-chip" id="labActiveModeChip">הצגה קודקודית</span>
+            </div>
+
+            <div class="pill-row" role="group" aria-label="החלפת הצגת פרבולה">
+              <button class="pill-btn active" data-form="vertex">קודקודית</button>
+              <button class="pill-btn" data-form="standard">כללית</button>
+              <button class="pill-btn" data-form="factored">מפורקת לגורמים</button>
+            </div>
+
+            <div id="noRealRootBanner" class="callout warn hidden" style="margin-top:0; margin-bottom:10px;"></div>
+
+            <div class="control-group" id="slidersContainer"></div>
+
+            <div class="forms-stack" id="threeFormsStack"></div>
+
+            <div class="conv-box" id="conversionStepsBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: STEP-BY-STEP GUIDE ==================== -->
+    <section id="panel-guide" class="tab-panel" role="tabpanel">
+      <div class="lab-grid">
+        <div class="card">
+          <div class="guide-step-head">
+            <h2 id="guideTitle" style="font-size:1.12rem;"></h2>
+            <span class="badge-chip" id="guideCounter">שלב 1 מתוך 5</span>
+          </div>
+          <div class="pill-row" id="guideDots"></div>
+          <div id="guideBody"></div>
+          <div class="q-actions">
+            <button class="btn btn-primary" id="guideTryInLabBtn">פתח דוגמה זו במעבדה</button>
+          </div>
+          <div class="step-nav">
+            <button class="btn" id="guidePrevBtn">השלב הקודם</button>
+            <button class="btn btn-primary" id="guideNextBtn">השלב הבא</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span id="guideVisualTitle">המחשה ויזואלית</span>
+            <span class="badge-chip" id="guideFormulaBadge"></span>
+          </div>
+          <div class="stage-box">
+            <svg id="guideSvg" viewBox="0 0 560 420" role="img" aria-label="תרשים המחשה למדריך"></svg>
+          </div>
+          <div class="callout" id="guideTipBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PRACTICE & CHALLENGE ==================== -->
+    <section id="panel-practice" class="tab-panel" role="tabpanel">
+      <div class="quiz-meta">
+        <div class="pill-row" style="margin-bottom:0;" role="group" aria-label="רמת קושי">
+          <button class="pill-btn active" data-diff="basic">בסיסי</button>
+          <button class="pill-btn" data-diff="advanced">מתקדם</button>
+          <button class="pill-btn exam" data-diff="challenge">אתגר</button>
+        </div>
+        <div class="stats-row">
+          <div class="mini-stat">ניקוד: <span id="statScore">0</span></div>
+          <div class="mini-stat">רצף: <span id="statStreak">0</span></div>
+          <div class="mini-stat">שיא: <span id="statBest">0</span></div>
+          <button class="btn" id="resetQuizBtn" style="min-height:36px; padding:4px 12px; font-size:0.82rem;">איפוס</button>
+        </div>
+      </div>
+
+      <div class="lab-grid">
+        <div class="card">
+          <div class="q-dots" id="qDots"></div>
+          <div id="qContent"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>שרטוט השאלה</span>
+            <span class="badge-chip" id="qVisualTag">מערכת צירים</span>
+          </div>
+          <div class="stage-box">
+            <svg id="qSvg" viewBox="0 0 540 400" role="img" aria-label="גרף מלווה לשאלה"></svg>
+          </div>
+          <div class="callout" id="qHintNote" style="margin-top:10px;">
+            <strong>שיטה מומלצת:</strong> קראו קודם מהגרף את כיוון הפתיחה (<span class="math-ltr">a</span>), הקודקוד <span class="math-ltr">(p, k)</span> ונקודות החיתוך עם הצירים — ורק אז בצעו את החישוב.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================== MATH & FORMATTING HELPERS ======================== */
+      const EPS = 1e-9;
+
+      function clean(n) {
+        if (!Number.isFinite(n)) return 0;
+        const r = Math.round(n * 1000) / 1000;
+        return Math.abs(r) < EPS ? 0 : r;
+      }
+
+      function fmt(n, maxDec = 2) {
+        const v = clean(n);
+        if (Math.abs(v) < EPS) return '0';
+        const fixed = Number(v.toFixed(maxDec));
+        const str = String(fixed);
+        return str.replace('-', '−');
+      }
+
+      function fmtSigned(n, maxDec = 2) {
+        const v = clean(n);
+        if (v > EPS) return `+ ${fmt(v, maxDec)}`;
+        if (v < -EPS) return `− ${fmt(-v, maxDec)}`;
+        return '';
+      }
+
+      function fmtParen(n, maxDec = 2) {
+        const v = clean(n);
+        return v < -EPS ? `(${fmt(v, maxDec)})` : fmt(v, maxDec);
+      }
+
+      function fmtLeadA(a) {
+        const v = clean(a);
+        if (Math.abs(v - 1) < EPS) return '';
+        if (Math.abs(v + 1) < EPS) return '−';
+        return fmt(v);
+      }
+
+      function fmtXShift(val, varName = 'x') {
+        const v = clean(val);
+        if (Math.abs(v) < EPS) return varName;
+        if (v > 0) return `(${varName} − ${fmt(v)})`;
+        return `(${varName} + ${fmt(-v)})`;
+      }
+
+      function fmtVertexStr(a, p, k) {
+        const lead = fmtLeadA(a);
+        const sq = Math.abs(clean(p)) < EPS ? 'x²' : `${fmtXShift(p)}²`;
+        const tail = Math.abs(clean(k)) < EPS ? '' : ` ${fmtSigned(k)}`;
+        return `y = ${lead}${sq}${tail}`;
+      }
+
+      function fmtStandardStr(a, b, c) {
+        const parts = [];
+        const ac = clean(a);
+        const bc = clean(b);
+        const cc = clean(c);
+        parts.push(`${fmtLeadA(ac)}x²`);
+        if (Math.abs(bc) > EPS) {
+          const mag = Math.abs(Math.abs(bc) - 1) < EPS ? 'x' : `${fmt(Math.abs(bc))}x`;
+          parts.push(bc > 0 ? `+ ${mag}` : `− ${mag}`);
+        }
+        if (Math.abs(cc) > EPS) {
+          parts.push(cc > 0 ? `+ ${fmt(cc)}` : `− ${fmt(-cc)}`);
+        }
+        return `y = ${parts.join(' ')}`;
+      }
+
+      function fmtFactoredStr(a, roots) {
+        if (!roots || roots.length === 0) return null;
+        const lead = fmtLeadA(a);
+        if (roots.length === 1) {
+          const r = clean(roots[0]);
+          const sq = Math.abs(r) < EPS ? 'x²' : `${fmtXShift(r)}²`;
+          return `y = ${lead}${sq}`;
+        }
+        const [r1, r2] = roots[0] <= roots[1] ? roots : [roots[1], roots[0]];
+        const f1 = Math.abs(clean(r1)) < EPS ? 'x' : fmtXShift(r1);
+        const f2 = Math.abs(clean(r2)) < EPS ? 'x' : fmtXShift(r2);
+        return `y = ${lead}${f1}${f2}`;
+      }
+
+      function solveQuadratic(a, b, c) {
+        const disc = clean(b * b - 4 * a * c);
+        if (disc < -EPS) return { disc, roots: [] };
+        if (Math.abs(disc) <= EPS) {
+          const r = clean(-b / (2 * a));
+          return { disc: 0, roots: [r] };
+        }
+        const sq = Math.sqrt(disc);
+        const r1 = clean((-b - sq) / (2 * a));
+        const r2 = clean((-b + sq) / (2 * a));
+        return { disc, roots: r1 <= r2 ? [r1, r2] : [r2, r1] };
+      }
+
+      function ml(text) {
+        return `<span class="math-ltr">${text}</span>`;
+      }
+
+      function clamp(v, min, max) {
+        return Math.max(min, Math.min(max, v));
+      }
+
+      function snap(v, step = 0.5) {
+        return clean(Math.round(v / step) * step);
+      }
+
+      function nonZero(v, fallback = 0.5) {
+        if (Math.abs(v) < 0.25) return v < 0 ? -0.5 : fallback;
+        return clean(v);
+      }
+
+      function computeParams(a, b, c) {
+        const ac = nonZero(a, 1);
+        const bc = clean(b);
+        const cc = clean(c);
+        const p = clean(-bc / (2 * ac));
+        const k = clean(ac * p * p + bc * p + cc);
+        const { disc, roots } = solveQuadratic(ac, bc, cc);
+        return { a: ac, b: bc, c: cc, p, k, disc, roots, f: (x) => ac * x * x + bc * x + cc };
+      }
+
+      /* ======================== SVG COORDINATE ENGINE ======================== */
+      function makeCoords(width, height, xMin, xMax, yMin, yMax, pad = 34) {
+        const innerW = width - pad * 2;
+        const innerH = height - pad * 2;
+        const sx = (x) => pad + ((x - xMin) / (xMax - xMin)) * innerW;
+        const sy = (y) => pad + ((yMax - y) / (yMax - yMin)) * innerH;
+        const ux = (px) => xMin + ((px - pad) / innerW) * (xMax - xMin);
+        const uy = (py) => yMax - ((py - pad) / innerH) * (yMax - yMin);
+        return { width, height, xMin, xMax, yMin, yMax, pad, sx, sy, ux, uy };
+      }
+
+      function buildGridSVG(c, opts = {}) {
+        const { showLabels = true, step = 1, xLabel = 'x', yLabel = 'y' } = opts;
+        let out = `<defs>
+          <clipPath id="${opts.clipId || 'plotClip'}">
+            <rect x="${c.pad}" y="${c.pad}" width="${c.width - c.pad * 2}" height="${c.height - c.pad * 2}" rx="4"></rect>
+          </clipPath>
+        </defs>`;
+        out += `<rect x="${c.pad}" y="${c.pad}" width="${c.width - c.pad * 2}" height="${c.height - c.pad * 2}" fill="#ffffff" stroke="rgba(22,25,29,0.12)" stroke-width="1" rx="4"/>`;
+
+        for (let x = Math.ceil(c.xMin); x <= Math.floor(c.xMax); x += step) {
+          const px = c.sx(x);
+          const isAxis = x === 0;
+          out += `<line x1="${px.toFixed(1)}" y1="${c.pad}" x2="${px.toFixed(1)}" y2="${c.height - c.pad}" stroke="${isAxis ? '#16191d' : 'rgba(22,25,29,0.08)'}" stroke-width="${isAxis ? 1.8 : 1}"/>`;
+          if (showLabels && x !== 0 && (Math.abs(x) % (opts.labelEvery || 2) === 0 || (c.xMax - c.xMin) <= 10)) {
+            const y0 = clamp(c.sy(0) + 15, c.pad + 13, c.height - c.pad - 4);
+            out += `<text x="${px.toFixed(1)}" y="${y0.toFixed(1)}" text-anchor="middle" font-family="Rubik, sans-serif" font-size="10.5" fill="#666e78">${x < 0 ? '−' + (-x) : x}</text>`;
+          }
+        }
+        for (let y = Math.ceil(c.yMin); y <= Math.floor(c.yMax); y += step) {
+          const py = c.sy(y);
+          const isAxis = y === 0;
+          out += `<line x1="${c.pad}" y1="${py.toFixed(1)}" x2="${c.width - c.pad}" y2="${py.toFixed(1)}" stroke="${isAxis ? '#16191d' : 'rgba(22,25,29,0.08)'}" stroke-width="${isAxis ? 1.8 : 1}"/>`;
+          if (showLabels && y !== 0 && (Math.abs(y) % (opts.labelEvery || 2) === 0 || (c.yMax - c.yMin) <= 10)) {
+            const x0 = clamp(c.sx(0) - 7, c.pad + 18, c.width - c.pad - 6);
+            out += `<text x="${x0.toFixed(1)}" y="${(py + 3.8).toFixed(1)}" text-anchor="end" font-family="Rubik, sans-serif" font-size="10.5" fill="#666e78">${y < 0 ? '−' + (-y) : y}</text>`;
+          }
+        }
+
+        // Axis arrows & names
+        const axY = clamp(c.sy(0), c.pad, c.height - c.pad);
+        const axX = clamp(c.sx(0), c.pad, c.width - c.pad);
+        out += `<polygon points="${c.width - c.pad + 7},${axY} ${c.width - c.pad - 2},${axY - 4} ${c.width - c.pad - 2},${axY + 4}" fill="#16191d"/>`;
+        out += `<polygon points="${axX},${c.pad - 7} ${axX - 4},${c.pad + 2} ${axX + 4},${c.pad + 2}" fill="#16191d"/>`;
+        out += `<text x="${c.width - c.pad + 13}" y="${axY + 4}" font-family="Rubik, sans-serif" font-size="12" font-weight="800" fill="#16191d">${xLabel}</text>`;
+        out += `<text x="${axX + 10}" y="${c.pad - 2}" font-family="Rubik, sans-serif" font-size="12" font-weight="800" fill="#16191d">${yLabel}</text>`;
+        return out;
+      }
+
+      function curvePath(c, fn, xStart = c.xMin, xEnd = c.xMax, samples = 220) {
+        let d = '';
+        for (let i = 0; i <= samples; i++) {
+          const x = xStart + (i / samples) * (xEnd - xStart);
+          const y = fn(x);
+          const clampedY = clamp(y, c.yMin - 30, c.yMax + 30);
+          const px = c.sx(x).toFixed(2);
+          const py = c.sy(clampedY).toFixed(2);
+          d += (i === 0 ? `M ${px} ${py}` : ` L ${px} ${py}`);
+        }
+        return d;
+      }
+
+      function signAreaPath(c, fn, wantPositive) {
+        const samples = 240;
+        const y0 = c.sy(0);
+        let d = '';
+        let open = false;
+        for (let i = 0; i <= samples; i++) {
+          const x = c.xMin + (i / samples) * (c.xMax - c.xMin);
+          const y = fn(x);
+          const match = wantPositive ? y > 0 : y < 0;
+          if (match) {
+            const px = c.sx(x).toFixed(2);
+            const py = c.sy(clamp(y, c.yMin - 4, c.yMax + 4)).toFixed(2);
+            if (!open) {
+              d += ` M ${px} ${y0.toFixed(2)} L ${px} ${py}`;
+              open = true;
+            } else {
+              d += ` L ${px} ${py}`;
+            }
+          } else if (open) {
+            const px = c.sx(x).toFixed(2);
+            d += ` L ${px} ${y0.toFixed(2)} Z`;
+            open = false;
+          }
+        }
+        if (open) d += ` L ${c.sx(c.xMax).toFixed(2)} ${y0.toFixed(2)} Z`;
+        return d;
+      }
+
+      function haloText(x, y, text, color = '#16191d', anchor = 'middle', size = 11) {
+        return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" font-family="Rubik, sans-serif" font-size="${size}" font-weight="800" fill="${color}" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${text}</text>`;
+      }
+
+      function dotWithLabel(c, x, y, color, label, dy = -12, dx = 0, radius = 6, dataDrag = '') {
+        if (x < c.xMin - 0.1 || x > c.xMax + 0.1 || y < c.yMin - 0.1 || y > c.yMax + 0.1) return '';
+        const px = c.sx(x);
+        const py = c.sy(y);
+        const lx = clamp(px + dx, c.pad + 34, c.width - c.pad - 34);
+        const ly = clamp(py + dy, c.pad + 14, c.height - c.pad - 8);
+        const cls = dataDrag ? 'drag-handle' : '';
+        const attr = dataDrag ? ` data-drag="${dataDrag}"` : '';
+        let out = '';
+        if (dataDrag) {
+          out += `<circle class="${cls}"${attr} cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="18" fill="transparent"/>`;
+        }
+        out += `<circle class="${cls}"${attr} cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${radius}" fill="${color}" stroke="#ffffff" stroke-width="2.5"/>`;
+        if (label) out += haloText(lx, ly, label, color, 'middle', 11);
+        return out;
+      }
+
+      /* ======================== TAB 1: STATE & LAB LOGIC ======================== */
+      const labState = {
+        form: 'vertex', // 'vertex' | 'standard' | 'factored'
+        a: 1,
+        b: -2,
+        c: -3,
+        probeX: 2,
+        overlays: { axis: true, mono: true, sign: false, parent: false, table: false }
+      };
+
+      const labCoords = makeCoords(560, 440, -8, 8, -8, 8, 34);
+
+      function setFromVertex(a, p, k) {
+        const ac = nonZero(a, 1);
+        labState.a = clamp(ac, -3, 3);
+        const pc = clamp(clean(p), -5, 5);
+        const kc = clamp(clean(k), -6, 6);
+        labState.b = clean(-2 * labState.a * pc);
+        labState.c = clean(labState.a * pc * pc + kc);
+      }
+
+      function setFromStandard(a, b, c) {
+        labState.a = clamp(nonZero(a, 1), -3, 3);
+        labState.b = clamp(clean(b), -8, 8);
+        labState.c = clamp(clean(c), -7, 7);
+      }
+
+      function setFromFactored(a, x1, x2) {
+        labState.a = clamp(nonZero(a, 1), -3, 3);
+        const r1 = clamp(clean(x1), -6, 6);
+        const r2 = clamp(clean(x2), -6, 6);
+        labState.b = clean(-labState.a * (r1 + r2));
+        labState.c = clean(labState.a * r1 * r2);
+      }
+
+      function getIntervalCopy(info) {
+        const { a, p, roots } = info;
+        const inc = a > 0 ? `x > ${fmt(p)}` : `x < ${fmt(p)}`;
+        const dec = a > 0 ? `x < ${fmt(p)}` : `x > ${fmt(p)}`;
+        let pos, neg, posNote, negNote;
+        if (roots.length === 2) {
+          const [r1, r2] = roots;
+          if (a > 0) {
+            pos = `x < ${fmt(r1)}  או  x > ${fmt(r2)}`;
+            neg = `${fmt(r1)} < x < ${fmt(r2)}`;
+            posNote = 'מחוץ לשורשים (קצוות מעל הציר)';
+            negNote = 'בין השורשים (העמק מתחת לציר)';
+          } else {
+            pos = `${fmt(r1)} < x < ${fmt(r2)}`;
+            neg = `x < ${fmt(r1)}  או  x > ${fmt(r2)}`;
+            posNote = 'בין השורשים (הגבעה מעל הציר)';
+            negNote = 'מחוץ לשורשים (הזרועות מתחת לציר)';
+          }
+        } else if (roots.length === 1) {
+          const r = roots[0];
+          if (a > 0) {
+            pos = `x ≠ ${fmt(r)}`;
+            neg = 'אין (אף x)';
+            posNote = 'כל הפרבולה מעל ציר x חוץ מנקודת ההשקה';
+            negNote = 'אין אף נקודה מתחת לציר x';
+          } else {
+            pos = 'אין (אף x)';
+            neg = `x ≠ ${fmt(r)}`;
+            posNote = 'אין אף נקודה מעל ציר x';
+            negNote = 'כל הפרבולה מתחת לציר x חוץ מנקודת ההשקה';
+          }
+        } else {
+          if (a > 0) {
+            pos = 'לכל x';
+            neg = 'אין (אף x)';
+            posNote = 'כל הפרבולה מרחפת מעל ציר x';
+            negNote = 'הפרבולה אינה יורדת מתחת לציר x';
+          } else {
+            pos = 'אין (אף x)';
+            neg = 'לכל x';
+            posNote = 'הפרבולה אינה עולה מעל ציר x';
+            negNote = 'כל הפרבולה נמצאת מתחת לציר x';
+          }
+        }
+        return { inc, dec, pos, neg, posNote, negNote };
+      }
+
+      function renderLabSVG(info) {
+        const c = labCoords;
+        let svg = buildGridSVG(c, { clipId: 'labClip', labelEvery: 2 });
+        svg += `<g clip-path="url(#labClip)">`;
+
+        // Positive / Negative shading regions
+        if (labState.overlays.sign) {
+          const posPath = signAreaPath(c, info.f, true);
+          const negPath = signAreaPath(c, info.f, false);
+          if (posPath) svg += `<path d="${posPath}" fill="rgba(35,102,71,0.16)"/>`;
+          if (negPath) svg += `<path d="${negPath}" fill="rgba(184,77,36,0.16)"/>`;
+        }
+
+        // Parent parabola reference y = x^2
+        if (labState.overlays.parent) {
+          svg += `<path d="${curvePath(c, (x) => x * x)}" fill="none" stroke="rgba(22,25,29,0.28)" stroke-width="2" stroke-dasharray="6 5"/>`;
+          svg += haloText(c.sx(2.55), c.sy(6.8), 'y = x²', '#666e78', 'start', 10.5);
+        }
+
+        // Axis of symmetry
+        if (labState.overlays.axis && info.p >= c.xMin && info.p <= c.xMax) {
+          const ax = c.sx(info.p);
+          svg += `<line x1="${ax.toFixed(1)}" y1="${c.pad}" x2="${ax.toFixed(1)}" y2="${c.height - c.pad}" stroke="#175676" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.8"/>`;
+          const lblX = clamp(ax, c.pad + 42, c.width - c.pad - 42);
+          svg += haloText(lblX, c.pad + 18, `x = ${fmt(info.p)}`, '#175676', 'middle', 11);
+        }
+
+        // Main parabola curve (either split by increasing/decreasing or solid primary)
+        if (labState.overlays.mono) {
+          const leftColor = info.a > 0 ? '#b84d24' : '#236647';
+          const rightColor = info.a > 0 ? '#236647' : '#b84d24';
+          const pSplit = clamp(info.p, c.xMin, c.xMax);
+          if (pSplit > c.xMin + 0.02) {
+            svg += `<path d="${curvePath(c, info.f, c.xMin, pSplit, 120)}" fill="none" stroke="${leftColor}" stroke-width="3.6" stroke-linecap="round"/>`;
+          }
+          if (pSplit < c.xMax - 0.02) {
+            svg += `<path d="${curvePath(c, info.f, pSplit, c.xMax, 120)}" fill="none" stroke="${rightColor}" stroke-width="3.6" stroke-linecap="round"/>`;
+          }
+          // Subtle branch pills
+          const lx = clamp(info.p - 1.6, c.xMin + 1.1, c.xMax - 1.1);
+          const rx = clamp(info.p + 1.6, c.xMin + 1.1, c.xMax - 1.1);
+          const ly = clamp(info.f(lx), c.yMin + 0.9, c.yMax - 0.9);
+          const ry = clamp(info.f(rx), c.yMin + 0.9, c.yMax - 0.9);
+          svg += haloText(c.sx(lx) - 10, c.sy(ly) - 10, info.a > 0 ? 'ירידה ↘' : 'עלייה ↗', leftColor, 'end', 10.5);
+          svg += haloText(c.sx(rx) + 10, c.sy(ry) - 10, info.a > 0 ? 'עלייה ↗' : 'ירידה ↘', rightColor, 'start', 10.5);
+        } else {
+          svg += `<path d="${curvePath(c, info.f)}" fill="none" stroke="#175676" stroke-width="3.5" stroke-linecap="round"/>`;
+        }
+
+        // Probe point guide lines
+        const px = labState.probeX;
+        const py = info.f(px);
+        if (py >= c.yMin - 0.2 && py <= c.yMax + 0.2) {
+          svg += `<line x1="${c.sx(px).toFixed(1)}" y1="${c.sy(0).toFixed(1)}" x2="${c.sx(px).toFixed(1)}" y2="${c.sy(py).toFixed(1)}" stroke="#666e78" stroke-width="1.3" stroke-dasharray="3 3"/>`;
+          svg += `<line x1="${c.sx(0).toFixed(1)}" y1="${c.sy(py).toFixed(1)}" x2="${c.sx(px).toFixed(1)}" y2="${c.sy(py).toFixed(1)}" stroke="#666e78" stroke-width="1.3" stroke-dasharray="3 3"/>`;
+        }
+
+        // Positive/negative highlight ribbon on x-axis
+        if (labState.overlays.sign) {
+          const y0 = c.sy(0);
+          const drawSeg = (x1, x2, col) => {
+            if (x2 <= x1 + 0.01) return;
+            svg += `<line x1="${c.sx(x1).toFixed(1)}" y1="${y0}" x2="${c.sx(x2).toFixed(1)}" y2="${y0}" stroke="${col}" stroke-width="6" stroke-linecap="round" opacity="0.65"/>`;
+          };
+          if (info.roots.length === 2) {
+            const [r1, r2] = info.roots;
+            const outCol = info.a > 0 ? '#236647' : '#b84d24';
+            const inCol = info.a > 0 ? '#b84d24' : '#236647';
+            drawSeg(c.xMin, Math.min(r1, c.xMax), outCol);
+            drawSeg(Math.max(r1, c.xMin), Math.min(r2, c.xMax), inCol);
+            drawSeg(Math.max(r2, c.xMin), c.xMax, outCol);
+          } else if (info.roots.length === 1) {
+            const col = info.a > 0 ? '#236647' : '#b84d24';
+            drawSeg(c.xMin, info.roots[0] - 0.12, col);
+            drawSeg(info.roots[0] + 0.12, c.xMax, col);
+          } else {
+            drawSeg(c.xMin, c.xMax, info.a > 0 ? '#236647' : '#b84d24');
+          }
+        }
+
+        svg += `</g>`;
+
+        // Stretch handle (p + 1, k + a)
+        const hx = info.p + 1 <= 7.2 ? info.p + 1 : info.p - 1;
+        const hy = info.f(hx);
+        if (hy >= c.yMin + 0.2 && hy <= c.yMax - 0.2) {
+          svg += `<line x1="${c.sx(info.p).toFixed(1)}" y1="${c.sy(info.k).toFixed(1)}" x2="${c.sx(hx).toFixed(1)}" y2="${c.sy(hy).toFixed(1)}" stroke="#175676" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.5"/>`;
+          svg += dotWithLabel(c, hx, hy, '#6b21a8', '', 0, 0, 5.5, 'stretch');
+        }
+
+        // y-intercept
+        svg += dotWithLabel(c, 0, info.c, '#b45309', `(0, ${fmt(info.c)})`, 16, 26, 5.5, labState.form === 'standard' ? 'yint' : '');
+
+        // x-intercepts (roots)
+        info.roots.forEach((r, idx) => {
+          const dragId = idx === 0 ? 'root0' : 'root1';
+          const dy = info.a > 0 ? 18 : -14;
+          svg += dotWithLabel(c, r, 0, '#b84d24', `(${fmt(r)}, 0)`, dy, idx === 0 && info.roots.length === 2 ? -14 : 14, 6.2, dragId);
+        });
+
+        // Probe dot
+        if (py >= c.yMin && py <= c.yMax) {
+          svg += dotWithLabel(c, px, py, '#334155', `(${fmt(px)}, ${fmt(py)})`, py > info.k ? -12 : 16, 0, 5);
+        }
+
+        // Vertex dot (drawn on top so always easy to grab)
+        const vDy = info.a > 0 ? 20 : -14;
+        svg += dotWithLabel(c, info.p, info.k, '#175676', `(${fmt(info.p)}, ${fmt(info.k)})`, vDy, 0, 7.5, 'vertex');
+
+        document.getElementById('labSvg').innerHTML = svg;
+      }
+
+      function sliderHTML(id, label, min, max, step, value, chipCls = '', rangeCls = '') {
+        return `<div class="slider-row">
+          <div class="slider-head">
+            <span>${label}</span>
+            <span class="val-chip math-ltr ${chipCls}" id="chip_${id}">${fmt(value)}</span>
+          </div>
+          <input type="range" id="sl_${id}" class="${rangeCls}" min="${min}" max="${max}" step="${step}" value="${value}">
+        </div>`;
+      }
+
+      function renderLabSliders(info) {
+        const container = document.getElementById('slidersContainer');
+        const banner = document.getElementById('noRealRootBanner');
+        let html = '';
+
+        if (labState.form === 'vertex') {
+          banner.classList.add('hidden');
+          html += `<div class="group-lbl"><span>פרמטרים של ההצגה הקודקודית</span>${ml('y = a(x − p)² + k')}</div>`;
+          html += sliderHTML('a', 'פתיחה ומתיחה ' + ml('a (≠ 0)'), -3, 3, 0.5, info.a);
+          html += sliderHTML('p', 'הזזה אופקית / ציר סימטריה ' + ml('p'), -5, 5, 0.5, info.p, 'green', 'green');
+          html += sliderHTML('k', 'הזזה אנכית / גובה קודקוד ' + ml('k'), -6, 6, 0.5, info.k, 'warm', 'warm');
+        } else if (labState.form === 'standard') {
+          banner.classList.add('hidden');
+          html += `<div class="group-lbl"><span>מקדמים של ההצגה הכללית</span>${ml('y = ax² + bx + c')}</div>`;
+          html += sliderHTML('a', 'מקדם ' + ml('x² → a (≠ 0)'), -3, 3, 0.5, info.a);
+          html += sliderHTML('b', 'מקדם ליניארי ' + ml('b'), -8, 8, 0.5, info.b, 'green', 'green');
+          html += sliderHTML('c', 'חיתוך עם ציר y ' + ml('c'), -7, 7, 0.5, info.c, 'warm', 'warm');
+        } else {
+          if (info.roots.length === 0) {
+            banner.classList.remove('hidden');
+            banner.innerHTML = `<strong>לפרבולה זו אין פירוק ממשי!</strong> מאחר ש־${ml(`Δ = ${fmt(info.disc)} &lt; 0`)}, היא לא חותכת את ציר ${ml('x')}. אפשר להזיז אותה כך שתיגע/תחתוך את הציר: <button class="btn" id="snapRealRootsBtn" style="min-height:36px; padding:4px 11px; margin-right:6px;">צור שני שורשים</button>`;
+            document.getElementById('snapRealRootsBtn')?.addEventListener('click', () => {
+              setFromFactored(info.a, clamp(snap(info.p - 2), -5, 5), clamp(snap(info.p + 2), -5, 5));
+              renderLab();
+            });
+            html += `<div class="group-lbl"><span>שינוי ${ml('a')} או מעבר לשורשים ממשיים</span>${ml('y = a(x − x₁)(x − x₂)')}</div>`;
+            html += sliderHTML('a', 'מקדם ' + ml('a (≠ 0)'), -3, 3, 0.5, info.a);
+          } else {
+            banner.classList.add('hidden');
+            const r1 = info.roots[0];
+            const r2 = info.roots.length === 2 ? info.roots[1] : info.roots[0];
+            html += `<div class="group-lbl"><span>פרמטרים של ההצגה המפורקת</span>${ml('y = a(x − x₁)(x − x₂)')}</div>`;
+            html += sliderHTML('a', 'מקדם מתיחה ' + ml('a (≠ 0)'), -3, 3, 0.5, info.a);
+            html += sliderHTML('x1', 'שורש ראשון ' + ml('x₁'), -6, 6, 0.5, r1, 'warm', 'warm');
+            html += sliderHTML('x2', 'שורש שני ' + ml('x₂'), -6, 6, 0.5, r2, 'green', 'green');
+          }
+        }
+
+        container.innerHTML = html;
+
+        // Bind slider events
+        const bind = (id, cb) => {
+          const el = document.getElementById('sl_' + id);
+          if (!el) return;
+          el.addEventListener('input', () => {
+            cb(Number(el.value));
+            updateLabFast();
+          });
+        };
+
+        if (labState.form === 'vertex') {
+          bind('a', (v) => setFromVertex(v, info.p, info.k));
+          bind('p', (v) => setFromVertex(info.a, v, info.k));
+          bind('k', (v) => setFromVertex(info.a, info.p, v));
+        } else if (labState.form === 'standard') {
+          bind('a', (v) => setFromStandard(v, labState.b, labState.c));
+          bind('b', (v) => setFromStandard(labState.a, v, labState.c));
+          bind('c', (v) => setFromStandard(labState.a, labState.b, v));
+        } else {
+          const r1 = info.roots.length ? info.roots[0] : -1;
+          const r2 = info.roots.length === 2 ? info.roots[1] : r1;
+          bind('a', (v) => {
+            if (info.roots.length) setFromFactored(v, r1, r2);
+            else setFromStandard(v, labState.b, labState.c);
+          });
+          bind('x1', (v) => setFromFactored(info.a, v, Number(document.getElementById('sl_x2')?.value ?? r2)));
+          bind('x2', (v) => setFromFactored(info.a, Number(document.getElementById('sl_x1')?.value ?? r1), v));
+        }
+      }
+
+      function buildConversionSteps(info) {
+        const { a, b, c, p, k, disc, roots } = info;
+        if (labState.form === 'vertex') {
+          const midTerm = clean(-2 * p);
+          const sqExpand = Math.abs(p) < EPS ? 'x²' : `(x² ${fmtSigned(midTerm)}x + ${fmt(p * p)})`;
+          const step1 = Math.abs(p) < EPS
+            ? `${fmtLeadA(a)}x² ${fmtSigned(k)}`
+            : `${fmtLeadA(a)}${sqExpand} ${fmtSigned(k)}`;
+          const aP2 = clean(a * p * p);
+          const step2 = Math.abs(a - 1) < EPS && Math.abs(p) < EPS
+            ? fmtStandardStr(a, b, c)
+            : `${fmtLeadA(a)}x² ${Math.abs(b) > EPS ? fmtSigned(b) + 'x' : ''} ${fmtSigned(aP2)} ${fmtSigned(k)}`.replace(/\s+/g, ' ').trim();
+          const factLine = roots.length === 0
+            ? `מאחר ש־${ml(`Δ = ${fmt(disc)} &lt; 0`)}, אין שורשים ממשיים ולכן אין הצגה מפורקת.`
+            : roots.length === 1
+              ? `שורש יחיד: ${ml(`x₀ = ${fmt(roots[0])}`)} ולכן ${ml(fmtFactoredStr(a, roots))}.`
+              : `שורשים: ${ml(`x₁ = ${fmt(roots[0])}, x₂ = ${fmt(roots[1])}`)} ולכן ${ml(fmtFactoredStr(a, roots))}.`;
+
+          return `<h4>שלבי המרה אלגברית (מקודקודית לכללית ומפורקת)</h4>
+            <div class="conv-step"><strong>1. פתיחת סוגריים (כפל מקוצר):</strong> ${ml(fmtVertexStr(a, p, k))} → ${ml(`y = ${step1}`)}</div>
+            <div class="conv-step"><strong>2. כינוס איברים דומים:</strong> ${ml(`y = ${step2.replace(/^y\s*=\s*/, '')}`)} ← ${ml(fmtStandardStr(a, b, c))}</div>
+            <div class="conv-step"><strong>3. מעבר למפורקת (פתרון ${ml('y = 0')}):</strong> ${factLine}</div>`;
+        }
+
+        if (labState.form === 'standard') {
+          const pExpr = `p = −${fmtParen(b)} / (2 · ${fmtParen(a)}) = ${fmt(p)}`;
+          const kExpr = `k = ${fmtParen(a)}·${fmtParen(p)}² ${b >= 0 ? '+ ' : '− '}${fmt(Math.abs(b))}·${fmtParen(p)} ${c >= 0 ? '+ ' : '− '}${fmt(Math.abs(c))} = ${fmt(k)}`;
+          const factLine = roots.length === 0
+            ? `אין פירוק ממשי כי ${ml(`Δ = ${fmt(disc)} &lt; 0`)}.`
+            : `שורשים: ${ml(roots.length === 1 ? `x₀ = ${fmt(roots[0])}` : `x₁ = ${fmt(roots[0])}, x₂ = ${fmt(roots[1])}`)} ← ${ml(fmtFactoredStr(a, roots))}.`;
+          return `<h4>שלבי המרה אלגברית (מכללית לקודקודית ומפורקת)</h4>
+            <div class="conv-step"><strong>1. שיעור ${ml('x')} של הקודקוד:</strong> ${ml(pExpr)}</div>
+            <div class="conv-step"><strong>2. הצבה למציאת ${ml('k')}:</strong> ${ml(kExpr)}</div>
+            <div class="conv-step"><strong>3. הרכבת קודקודית:</strong> ${ml(fmtVertexStr(a, p, k))}</div>
+            <div class="conv-step"><strong>4. דיסקרימיננטה ומפורקת:</strong> ${ml(`Δ = ${fmt(disc)}`)} · ${factLine}</div>`;
+        }
+
+        // Factored mode
+        if (roots.length === 0) {
+          return `<h4>הערה לגבי ההצגה המפורקת</h4>
+            <div class="conv-step">לפרבולה זו אין נקודות חיתוך עם ציר ${ml('x')} (${ml(`Δ = ${fmt(disc)} &lt; 0`)}), ולכן אי אפשר לכתוב אותה כמכפלת גורמים ממשיים.</div>`;
+        }
+        const [r1, r2] = roots.length === 2 ? roots : [roots[0], roots[0]];
+        const sumNeg = clean(-(r1 + r2));
+        const prod = clean(r1 * r2);
+        return `<h4>שלבי המרה אלגברית (ממפורקת לכללית וקודקודית)</h4>
+          <div class="conv-step"><strong>1. פתיחת שתי הסוגריים:</strong> ${ml(`(x − ${fmtParen(r1)})(x − ${fmtParen(r2)}) = x² ${fmtSigned(sumNeg)}x ${fmtSigned(prod)}`)}</div>
+          <div class="conv-step"><strong>2. כפל במקדם ${ml(`a = ${fmt(a)}`)}:</strong> ${ml(fmtStandardStr(a, b, c))}</div>
+          <div class="conv-step"><strong>3. הקודקוד באמצע השורשים:</strong> ${ml(`p = (${fmt(r1)} + ${fmtParen(r2)}) / 2 = ${fmt(p)}`)}, ${ml(`k = f(${fmt(p)}) = ${fmt(k)}`)} ← ${ml(fmtVertexStr(a, p, k))}</div>`;
+      }
+
+      function updateLabFast() {
+        const info = computeParams(labState.a, labState.b, labState.c);
+        // Update slider chips without recreating focused input
+        const setChip = (id, val) => { const el = document.getElementById('chip_' + id); if (el) el.textContent = fmt(val); };
+        setChip('a', info.a);
+        setChip('p', info.p);
+        setChip('k', info.k);
+        setChip('b', info.b);
+        setChip('c', info.c);
+        if (info.roots.length) {
+          setChip('x1', info.roots[0]);
+          setChip('x2', info.roots.length === 2 ? info.roots[1] : info.roots[0]);
+        }
+        renderLabReadouts(info);
+        renderLabSVG(info);
+      }
+
+      function renderLabReadouts(info) {
+        const activeEq = labState.form === 'vertex'
+          ? fmtVertexStr(info.a, info.p, info.k)
+          : labState.form === 'standard'
+            ? fmtStandardStr(info.a, info.b, info.c)
+            : (fmtFactoredStr(info.a, info.roots) || fmtStandardStr(info.a, info.b, info.c));
+
+        document.getElementById('labLiveEqPill').textContent = activeEq;
+
+        const openChip = document.getElementById('labOpeningChip');
+        openChip.textContent = info.a > 0 ? 'פרבולה מחייכת (מינימום)' : 'פרבולה בוכה (מקסימום)';
+        openChip.className = `badge-chip ${info.a > 0 ? 'ok' : 'bad'}`;
+
+        const modeNames = { vertex: 'הצגה קודקודית', standard: 'הצגה כללית', factored: 'הצגה מפורקת' };
+        document.getElementById('labActiveModeChip').textContent = modeNames[labState.form];
+
+        const rootsChip = document.getElementById('labRootsCountChip');
+        if (info.roots.length === 2) { rootsChip.textContent = '2 נקודות אפס'; rootsChip.className = 'badge-chip ok'; }
+        else if (info.roots.length === 1) { rootsChip.textContent = 'נקודת אפס יחידה (משיקה)'; rootsChip.className = 'badge-chip warn'; }
+        else { rootsChip.textContent = 'ללא נקודות אפס'; rootsChip.className = 'badge-chip bad'; }
+
+        // Three forms stack
+        const factStr = fmtFactoredStr(info.a, info.roots);
+        const formsHtml = [
+          {
+            id: 'vertex',
+            name: 'הצגה קודקודית (רואים את הקודקוד מיד)',
+            formula: fmtVertexStr(info.a, info.p, info.k),
+            note: `קודקוד: ${ml(`(${fmt(info.p)}, ${fmt(info.k)})`)}`
+          },
+          {
+            id: 'standard',
+            name: 'הצגה כללית (רואים את החיתוך עם y מיד)',
+            formula: fmtStandardStr(info.a, info.b, info.c),
+            note: `חיתוך עם ${ml('y')}: ${ml(`(0, ${fmt(info.c)})`)}`
+          },
+          {
+            id: 'factored',
+            name: 'הצגה מפורקת לגורמים (רואים את השורשים מיד)',
+            formula: factStr || 'אין פירוק ממשי (Δ < 0)',
+            note: info.roots.length === 2 ? `שורשים: ${ml(`${fmt(info.roots[0])}, ${fmt(info.roots[1])}`)}`
+              : info.roots.length === 1 ? `שורש כפול: ${ml(fmt(info.roots[0]))}`
+                : `דיסקרימיננטה שלילית: ${ml(`Δ = ${fmt(info.disc)}`)}`
+          }
+        ].map(f => `
+          <div class="form-card ${labState.form === f.id ? 'active' : ''}">
+            <div class="form-meta">
+              <span class="form-name">${f.name}</span>
+              <span class="form-formula math-ltr">${f.formula}</span>
+            </div>
+            <span class="form-note">${f.note}</span>
+          </div>
+        `).join('');
+        document.getElementById('threeFormsStack').innerHTML = formsHtml;
+
+        // Conversion steps
+        document.getElementById('conversionStepsBox').innerHTML = buildConversionSteps(info);
+
+        // Stats tiles
+        const extType = info.a > 0 ? 'מינימום' : 'מקסימום';
+        const rangeStr = info.a > 0 ? `y ≥ ${fmt(info.k)}` : `y ≤ ${fmt(info.k)}`;
+        const rootStr = info.roots.length === 2
+          ? `(${fmt(info.roots[0])}, 0), (${fmt(info.roots[1])}, 0)`
+          : info.roots.length === 1
+            ? `(${fmt(info.roots[0])}, 0)`
+            : 'אין';
+
+        document.getElementById('labStatsGrid').innerHTML = `
+          <div class="stat-tile primary"><div class="lbl">קודקוד (${extType})</div><div class="num math-ltr">(${fmt(info.p)}, ${fmt(info.k)})</div></div>
+          <div class="stat-tile"><div class="lbl">ציר סימטריה</div><div class="num math-ltr">x = ${fmt(info.p)}</div></div>
+          <div class="stat-tile"><div class="lbl">חיתוך עם ציר y</div><div class="num math-ltr">(0, ${fmt(info.c)})</div></div>
+          <div class="stat-tile ${info.roots.length ? 'danger' : ''}"><div class="lbl">נקודות אפס</div><div class="num ${info.roots.length ? 'math-ltr' : ''}" style="font-size:0.83rem;">${rootStr}</div></div>
+          <div class="stat-tile"><div class="lbl">טווח הערכים (תמונה)</div><div class="num math-ltr">${rangeStr}</div></div>
+          <div class="stat-tile"><div class="lbl">דיסקרימיננטה</div><div class="num math-ltr">Δ = ${fmt(info.disc)}</div></div>
+        `;
+
+        const iv = getIntervalCopy(info);
+        document.getElementById('labMonoGrid').innerHTML = `
+          <div class="interval-box pos"><div class="i-lbl">תחום עלייה (↗)</div><div class="i-val math-ltr">${iv.inc}</div></div>
+          <div class="interval-box neg"><div class="i-lbl">תחום ירידה (↘)</div><div class="i-val math-ltr">${iv.dec}</div></div>
+        `;
+        document.getElementById('labSignGrid').innerHTML = `
+          <div class="interval-box pos"><div class="i-lbl">חיוביות ${ml('f(x) > 0')}</div><div class="i-val">${iv.pos.includes('x') && !iv.pos.includes('לכל') && !iv.pos.includes('אין') ? ml(iv.pos) : iv.pos}</div><div style="font-size:0.75rem;color:var(--muted);margin-top:2px;">${iv.posNote}</div></div>
+          <div class="interval-box neg"><div class="i-lbl">שליליות ${ml('f(x) < 0')}</div><div class="i-val">${iv.neg.includes('x') && !iv.neg.includes('לכל') && !iv.neg.includes('אין') ? ml(iv.neg) : iv.neg}</div><div style="font-size:0.75rem;color:var(--muted);margin-top:2px;">${iv.negNote}</div></div>
+        `;
+
+        // Probe readout
+        const py = info.f(labState.probeX);
+        document.getElementById('probeReadout').textContent = `f(${fmt(labState.probeX)}) = ${fmt(py)}`;
+
+        // Insight callout
+        const symDist = Math.abs(clean(labState.probeX - info.p));
+        const mirrorX = clean(info.p - (labState.probeX - info.p));
+        const widthDesc = Math.abs(info.a) > 1 ? 'צרה (תלולה) יותר מפרבולת האם'
+          : Math.abs(info.a) < 1 ? 'רחבה (מתונה) יותר מפרבולת האם'
+            : 'בדיוק באותו רוחב כמו פרבולת האם';
+        document.getElementById('labInsightBox').innerHTML = `<strong>תכונת הסימטריה:</strong> הפונקציה ${widthDesc}. הנקודה ${ml(`(${fmt(labState.probeX)}, ${fmt(py)})`)} נמצאת במרחק ${ml(fmt(symDist))} מציר הסימטריה ${ml(`x = ${fmt(info.p)}`)}, ולכן גם הנקודה הסימטרית ${ml(`(${fmt(mirrorX)}, ${fmt(py)})`)} נמצאת על הפרבולה!`;
+
+        // Optional symmetric value table
+        const tableWrap = document.getElementById('valTableWrap');
+        if (labState.overlays.table) {
+          const xs = [-2, -1, 0, 1, 2].map(d => clean(info.p + d));
+          tableWrap.classList.remove('hidden');
+          tableWrap.innerHTML = `<table class="val-table">
+            <thead><tr><th>x</th>${xs.map((x, i) => `<th class="${i === 2 ? 'vertex-col' : ''}">${fmt(x)}</th>`).join('')}</tr></thead>
+            <tbody><tr><th>y = f(x)</th>${xs.map((x, i) => `<td class="${i === 2 ? 'vertex-col' : ''}">${fmt(info.f(x))}</td>`).join('')}</tr></tbody>
+          </table>`;
+        } else {
+          tableWrap.classList.add('hidden');
+        }
+      }
+
+      function renderLab() {
+        const info = computeParams(labState.a, labState.b, labState.c);
+        renderLabSliders(info);
+        renderLabReadouts(info);
+        renderLabSVG(info);
+      }
+
+      // Dragging handles directly on labSvg
+      let activeDrag = null;
+      const labSvgEl = document.getElementById('labSvg');
+
+      function svgPoint(svg, clientX, clientY) {
+        const pt = svg.createSVGPoint();
+        pt.x = clientX;
+        pt.y = clientY;
+        const inv = svg.getScreenCTM()?.inverse();
+        return inv ? pt.matrixTransform(inv) : { x: 0, y: 0 };
+      }
+
+      labSvgEl.addEventListener('pointerdown', (e) => {
+        const target = e.target.closest('[data-drag]');
+        if (!target) return;
+        activeDrag = target.getAttribute('data-drag');
+        labSvgEl.setPointerCapture(e.pointerId);
+        e.preventDefault();
+      });
+
+      labSvgEl.addEventListener('pointermove', (e) => {
+        if (!activeDrag) return;
+        const pt = svgPoint(labSvgEl, e.clientX, e.clientY);
+        const x = snap(clamp(labCoords.ux(pt.x), -6, 6), 0.5);
+        const y = snap(clamp(labCoords.uy(pt.y), -6, 6), 0.5);
+        const info = computeParams(labState.a, labState.b, labState.c);
+
+        if (activeDrag === 'vertex') {
+          setFromVertex(info.a, clamp(x, -5, 5), clamp(y, -6, 6));
+        } else if (activeDrag === 'yint') {
+          setFromStandard(info.a, labState.b, clamp(y, -7, 7));
+        } else if (activeDrag === 'root0' || activeDrag === 'root1') {
+          const otherIdx = activeDrag === 'root0' ? 1 : 0;
+          const other = info.roots.length === 2 ? info.roots[otherIdx] : x;
+          setFromFactored(info.a, x, other);
+        } else if (activeDrag === 'stretch') {
+          const newA = snap(clamp(y - info.k, -3, 3), 0.5);
+          setFromVertex(nonZero(newA, info.a > 0 ? 0.5 : -0.5), info.p, info.k);
+        }
+
+        // Sync slider thumbs cleanly without rebuilding DOM mid-drag
+        const cur = computeParams(labState.a, labState.b, labState.c);
+        const sync = (id, v) => { const el = document.getElementById('sl_' + id); if (el) el.value = v; };
+        sync('a', cur.a); sync('p', cur.p); sync('k', cur.k);
+        sync('b', cur.b); sync('c', cur.c);
+        if (cur.roots.length) { sync('x1', cur.roots[0]); sync('x2', cur.roots.length === 2 ? cur.roots[1] : cur.roots[0]); }
+        updateLabFast();
+      });
+
+      const endDrag = () => { if (activeDrag) { activeDrag = null; renderLab(); } };
+      labSvgEl.addEventListener('pointerup', endDrag);
+      labSvgEl.addEventListener('pointercancel', endDrag);
+
+      // Form switcher buttons
+      document.querySelectorAll('[data-form]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-form]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          labState.form = btn.dataset.form;
+          renderLab();
+        });
+      });
+
+      // Overlay toggles
+      document.querySelectorAll('[data-overlay]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.overlay;
+          labState.overlays[key] = !labState.overlays[key];
+          btn.classList.toggle('active', labState.overlays[key]);
+          updateLabFast();
+        });
+      });
+
+      // Presets
+      const PRESETS = {
+        parent: () => { labState.form = 'vertex'; setFromVertex(1, 0, 0); },
+        twoRoots: () => { labState.form = 'vertex'; setFromVertex(1, 1, -4); },
+        sadMax: () => { labState.form = 'vertex'; setFromVertex(-0.5, 2, 4.5); },
+        tangent: () => { labState.form = 'vertex'; setFromVertex(1, -2, 0); },
+        floating: () => { labState.form = 'standard'; setFromStandard(1, -2, 3); }
+      };
+
+      document.querySelectorAll('[data-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          PRESETS[btn.dataset.preset]?.();
+          document.querySelectorAll('[data-form]').forEach(b => b.classList.toggle('active', b.dataset.form === labState.form));
+          renderLab();
+        });
+      });
+
+      document.getElementById('probeX').addEventListener('input', (e) => {
+        labState.probeX = Number(e.target.value);
+        updateLabFast();
+      });
+
+      /* ======================== TAB 2: STEP-BY-STEP GUIDE ======================== */
+      const GUIDE_STEPS = [
+        {
+          title: 'שלב 1: תפקיד הפרמטר a — כיוון הפתיחה ורוחב הפרבולה',
+          badge: 'y = ax²',
+          visualTitle: 'השפעת הסימן והגודל של a',
+          tip: 'ככל ש־|a| גדול יותר, הפרבולה "נסגרת" (צרה ותלולה יותר). הסימן של a קובע רק אם היא מחייכת (+) או בוכה (−)!',
+          preset: { form: 'vertex', a: 0.5, p: 0, k: 0 },
+          body: `
+            <p>הפרמטר ${ml('a')} (חייב להיות שונה מאפס: ${ml('a ≠ 0')}) שולט בצורת הפרבולה:</p>
+            <ul class="step-list">
+              <li><strong>${ml('a &gt; 0')} (חיובי):</strong> הפרבולה <strong>מחייכת</strong> (פתוחה כלפי מעלה) ויש לה <strong>נקודת מינימום</strong>.</li>
+              <li><strong>${ml('a &lt; 0')} (שלילי):</strong> הפרבולה <strong>בוכה</strong> (פתוחה כלפי מטה) ויש לה <strong>נקודת מקסימום</strong>.</li>
+              <li><strong>${ml('|a| &gt; 1')}:</strong> מתיחה אנכית — הפרבולה <strong>צרה יותר</strong> מפרבולת האם ${ml('y = x²')}.</li>
+              <li><strong>${ml('0 &lt; |a| &lt; 1')}:</strong> כיווץ אנכי — הפרבולה <strong>רחבה יותר</strong> מפרבולת האם ${ml('y = x²')}.</li>
+            </ul>`,
+          draw() {
+            const c = makeCoords(560, 420, -5, 5, -6, 7, 34);
+            let s = buildGridSVG(c, { clipId: 'gClip0', labelEvery: 1 });
+            s += `<g clip-path="url(#gClip0)">`;
+            s += `<path d="${curvePath(c, x => 2 * x * x)}" fill="none" stroke="#175676" stroke-width="3"/>`;
+            s += `<path d="${curvePath(c, x => x * x)}" fill="none" stroke="#16191d" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+            s += `<path d="${curvePath(c, x => 0.4 * x * x)}" fill="none" stroke="#236647" stroke-width="3"/>`;
+            s += `<path d="${curvePath(c, x => -x * x)}" fill="none" stroke="#b84d24" stroke-width="3"/>`;
+            s += `</g>`;
+            s += haloText(c.sx(1.9), c.sy(6.3), 'y = 2x² (צרה)', '#175676', 'start', 11);
+            s += haloText(c.sx(2.5), c.sy(5.1), 'y = x²', '#16191d', 'start', 11);
+            s += haloText(c.sx(3.1), c.sy(3.1), 'y = 0.4x² (רחבה)', '#236647', 'start', 11);
+            s += haloText(c.sx(2.0), c.sy(-4.2), 'y = −x² (בוכה)', '#b84d24', 'start', 11);
+            return s;
+          }
+        },
+        {
+          title: 'שלב 2: ההצגה הקודקודית — הזזה אופקית והזזה אנכית',
+          badge: 'y = a(x − p)² + k',
+          visualTitle: 'הזזת הקודקוד מראשית הצירים',
+          tip: 'טעות נפוצה! בביטוי (x + 2)² הקודקוד נמצא ב־x = −2 (ולא +2), כי מחפשים מה מאפס את הסוגריים!',
+          preset: { form: 'vertex', a: 1, p: 2, k: -3 },
+          body: `
+            <p>בהצגה הקודקודית ${ml('y = a(x − p)² + k')} קוראים ישירות את <strong>קודקוד הפרבולה</strong> ${ml('(p, k)')} ואת <strong>ציר הסימטריה</strong> ${ml('x = p')}:</p>
+            <ul class="step-list">
+              <li>הערך ${ml('p')} הוא המספר שמאפס את הסוגריים: ${ml('x − p = 0 ⇒ x = p')}. הזזה ימינה כש־${ml('p &gt; 0')}, שמאלה כש־${ml('p &lt; 0')}.</li>
+              <li>הערך ${ml('k')} מזיז את הפרבולה אנכית: למעלה כש־${ml('k &gt; 0')}, למטה כש־${ml('k &lt; 0')}.</li>
+              <li>לדוגמה, בפרבולה ${ml('y = (x − 2)² − 3')}: הקודקוד זז <strong>2 ימינה</strong> ו־<strong>3 למטה</strong> אל ${ml('(2, −3)')}.</li>
+            </ul>`,
+          draw() {
+            const c = makeCoords(560, 420, -4, 7, -5, 7, 34);
+            let s = buildGridSVG(c, { clipId: 'gClip1', labelEvery: 1 });
+            s += `<g clip-path="url(#gClip1)">`;
+            s += `<path d="${curvePath(c, x => x * x)}" fill="none" stroke="rgba(22,25,29,0.28)" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+            s += `<line x1="${c.sx(2)}" y1="${c.pad}" x2="${c.sx(2)}" y2="${c.height - c.pad}" stroke="#175676" stroke-width="1.6" stroke-dasharray="5 5"/>`;
+            s += `<path d="${curvePath(c, x => (x - 2) ** 2 - 3)}" fill="none" stroke="#175676" stroke-width="3.5"/>`;
+            s += `</g>`;
+            // Shift arrows
+            s += `<line x1="${c.sx(0)}" y1="${c.sy(0)}" x2="${c.sx(2)}" y2="${c.sy(0)}" stroke="#236647" stroke-width="3"/>`;
+            s += haloText(c.sx(1), c.sy(0.5), 'p = +2', '#236647', 'middle', 11.5);
+            s += `<line x1="${c.sx(2)}" y1="${c.sy(0)}" x2="${c.sx(2)}" y2="${c.sy(-3)}" stroke="#b84d24" stroke-width="3"/>`;
+            s += haloText(c.sx(2.35), c.sy(-1.5), 'k = −3', '#b84d24', 'start', 11.5);
+            s += dotWithLabel(c, 0, 0, '#666e78', '(0, 0)', -12, -16, 5.5);
+            s += dotWithLabel(c, 2, -3, '#175676', '(2, −3)', 18, 0, 7);
+            s += haloText(c.sx(4.7), c.sy(4.6), 'y = (x − 2)² − 3', '#175676', 'middle', 11.5);
+            return s;
+          }
+        },
+        {
+          title: 'שלב 3: המרה בין ההצגה הכללית להצגה הקודקודית',
+          badge: 'p = −b / (2a)',
+          visualTitle: 'מציאת הקודקוד מהצגה כללית',
+          tip: 'בדיקה מהירה! לאחר שמצאתם קודקוד, הציבו x = 0 בשתי ההצגות — בשתיהן חייבים לקבל את אותו c!',
+          preset: { form: 'standard', a: -1, b: 4, c: -1 },
+          body: `
+            <p>כדי לעבור <strong>מקודקודית לכללית</strong> פשוט פותחים סוגריים לפי כפל מקוצר ומכנסים איברים. כדי לעבור <strong>מכללית לקודקודית</strong> משתמשים בנוסחת הקודקוד:</p>
+            <ul class="step-list">
+              <li><strong>שלב א׳:</strong> מזהים ${ml('a, b, c')} מההצגה ${ml('y = ax² + bx + c')}.</li>
+              <li><strong>שלב ב׳:</strong> מחשבים את ${ml('p = −b / (2a)')}.</li>
+              <li><strong>שלב ג׳:</strong> מציבים את ${ml('p')} בפונקציה ומקבלים ${ml('k = f(p)')}.</li>
+              <li><strong>דוגמה:</strong> עבור ${ml('y = −x² + 4x − 1')}: ${ml('p = −4 / (2·(−1)) = 2')}, ו־${ml('k = −4 + 8 − 1 = 3')}. לכן: ${ml('y = −(x − 2)² + 3')}.</li>
+            </ul>`,
+          draw() {
+            const c = makeCoords(560, 420, -2, 6, -4, 5, 34);
+            let s = buildGridSVG(c, { clipId: 'gClip2', labelEvery: 1 });
+            s += `<g clip-path="url(#gClip2)">`;
+            s += `<line x1="${c.sx(2)}" y1="${c.pad}" x2="${c.sx(2)}" y2="${c.height - c.pad}" stroke="#175676" stroke-width="1.6" stroke-dasharray="5 5"/>`;
+            s += `<path d="${curvePath(c, x => -x * x + 4 * x - 1)}" fill="none" stroke="#b84d24" stroke-width="3.5"/>`;
+            s += `</g>`;
+            s += dotWithLabel(c, 0, -1, '#b45309', 'c = −1', 16, 22, 6);
+            s += dotWithLabel(c, 2, 3, '#175676', 'קודקוד (2, 3)', -14, 0, 7);
+            s += haloText(c.sx(2), c.sy(-2.8), 'x = −b/(2a) = 2', '#175676', 'middle', 11.5);
+            return s;
+          }
+        },
+        {
+          title: 'שלב 4: ההצגה המפורקת לגורמים וסימטריית השורשים',
+          badge: 'y = a(x − x₁)(x − x₂)',
+          visualTitle: 'הקודקוד נמצא בדיוק באמצע השורשים',
+          tip: 'שכחו את ה־a? זכרו שגם y = x² − 2x − 3 וגם y = 2(x + 1)(x − 3) חותכות את ציר x באותם שורשים — רק הגובה והרוחב שונים!',
+          preset: { form: 'factored', a: 1, x1: -1, x2: 3 },
+          body: `
+            <p>אם לפרבולה יש שתי נקודות אפס ${ml('x₁, x₂')}, אפשר לכתוב אותה כ־${ml('y = a(x − x₁)(x − x₂)')}:</p>
+            <ul class="step-list">
+              <li>ציר הסימטריה עובר <strong>בדיוק באמצע</strong> בין השורשים: ${ml('p = (x₁ + x₂) / 2')}.</li>
+              <li>אפשר גם הפוך: אם יודעים שורש אחד ${ml('x₁')} ואת הקודקוד ${ml('p')}, מוצאים מיד את השורש השני לפי מרחקים שווים!</li>
+              <li>כדי למצוא את ${ml('a')}, מציבים כל נקודה נוספת על הפרבולה (לרוב החיתוך עם ציר ${ml('y')}: ${ml('(0, c)')}).</li>
+            </ul>`,
+          draw() {
+            const c = makeCoords(560, 420, -4, 6, -6, 6, 34);
+            let s = buildGridSVG(c, { clipId: 'gClip3', labelEvery: 1 });
+            s += `<g clip-path="url(#gClip3)">`;
+            s += `<line x1="${c.sx(1)}" y1="${c.pad}" x2="${c.sx(1)}" y2="${c.height - c.pad}" stroke="#175676" stroke-width="1.8" stroke-dasharray="5 5"/>`;
+            s += `<path d="${curvePath(c, x => (x + 1) * (x - 3))}" fill="none" stroke="#175676" stroke-width="3.5"/>`;
+            s += `<path d="${curvePath(c, x => -0.5 * (x + 1) * (x - 3))}" fill="none" stroke="#b45309" stroke-width="2.4" stroke-dasharray="6 4"/>`;
+            s += `</g>`;
+            s += `<line x1="${c.sx(-1)}" y1="${c.sy(0.8)}" x2="${c.sx(1)}" y2="${c.sy(0.8)}" stroke="#236647" stroke-width="2.5"/>`;
+            s += `<line x1="${c.sx(1)}" y1="${c.sy(0.8)}" x2="${c.sx(3)}" y2="${c.sy(0.8)}" stroke="#236647" stroke-width="2.5"/>`;
+            s += haloText(c.sx(0), c.sy(1.2), 'מרחק 2', '#236647', 'middle', 10.5);
+            s += haloText(c.sx(2), c.sy(1.2), 'מרחק 2', '#236647', 'middle', 10.5);
+            s += dotWithLabel(c, -1, 0, '#b84d24', 'x₁ = −1', -16, -12, 6.5);
+            s += dotWithLabel(c, 3, 0, '#b84d24', 'x₂ = 3', -16, 12, 6.5);
+            s += dotWithLabel(c, 1, -4, '#175676', '(1, −4)', 18, 0, 6.5);
+            s += haloText(c.sx(4.1), c.sy(-2.5), 'a = −0.5', '#b45309', 'start', 11);
+            return s;
+          }
+        },
+        {
+          title: 'שלב 5: תחומי עלייה וירידה מול חיוביות ושליליות',
+          badge: 'חקירה מלאה',
+          visualTitle: 'שני זוגות שונים — אל תתבלבלו!',
+          tip: 'עלייה וירידה נמדדות יחסית לקודקוד p (הגבעה/עמק). חיוביות ושליליות נמדדות יחסית לנקודות האפס x₁, x₂ (מעל או מתחת לציר x)!',
+          preset: { form: 'vertex', a: 1, p: 1, k: -4 },
+          body: `
+            <p>התלמידים מתבלבלים לפעמים בין <strong>עלייה/ירידה</strong> לבין <strong>חיוביות/שליליות</strong>:</p>
+            <ul class="step-list">
+              <li><strong>עלייה / ירידה</strong> = האם הגרף עולה או יורד כשנעים משמאל לימין. הגבול הוא תמיד <strong>ציר הסימטריה ${ml('x = p')}</strong>.</li>
+              <li><strong>חיוביות / שליליות</strong> = האם הערך ${ml('f(x)')} נמצא מעל ציר ${ml('x')} (${ml('y &gt; 0')}) או מתחת לציר ${ml('x')} (${ml('y &lt; 0')}). הגבולות הם <strong>נקודות האפס ${ml('x₁, x₂')}</strong>.</li>
+              <li><strong>מקרה פרטי חשוב:</strong> אם פרבולה מחייכת משיקה לציר ב־${ml('x = 2')}, היא חיובית עבור ${ml('x ≠ 2')} ואינה שלילית אף פעם!</li>
+            </ul>`,
+          draw() {
+            const c = makeCoords(560, 420, -3, 5, -5, 6, 34);
+            const fn = x => (x - 1) ** 2 - 4;
+            let s = buildGridSVG(c, { clipId: 'gClip4', labelEvery: 1 });
+            s += `<g clip-path="url(#gClip4)">`;
+            s += `<path d="${signAreaPath(c, fn, true)}" fill="rgba(35,102,71,0.18)"/>`;
+            s += `<path d="${signAreaPath(c, fn, false)}" fill="rgba(184,77,36,0.18)"/>`;
+            s += `<line x1="${c.sx(1)}" y1="${c.pad}" x2="${c.sx(1)}" y2="${c.height - c.pad}" stroke="#175676" stroke-width="1.6" stroke-dasharray="5 5"/>`;
+            s += `<path d="${curvePath(c, fn, -3, 1, 80)}" fill="none" stroke="#b84d24" stroke-width="3.6"/>`;
+            s += `<path d="${curvePath(c, fn, 1, 5, 80)}" fill="none" stroke="#236647" stroke-width="3.6"/>`;
+            s += `</g>`;
+            s += haloText(c.sx(-2.0), c.sy(2.0), 'חיובי (+)', '#236647', 'middle', 11);
+            s += haloText(c.sx(4.0), c.sy(2.0), 'חיובי (+)', '#236647', 'middle', 11);
+            s += haloText(c.sx(1.0), c.sy(-1.8), 'שלילי (−)', '#b84d24', 'middle', 11.5);
+            s += dotWithLabel(c, -1, 0, '#16191d', '−1', -14, -8, 5.5);
+            s += dotWithLabel(c, 3, 0, '#16191d', '3', -14, 8, 5.5);
+            s += dotWithLabel(c, 1, -4, '#175676', 'p = 1 (גבול ירידה/עלייה)', 18, 0, 6.5);
+            return s;
+          }
+        }
+      ];
+
+      let guideIdx = 0;
+
+      function renderGuide() {
+        const st = GUIDE_STEPS[guideIdx];
+        document.getElementById('guideTitle').textContent = st.title;
+        document.getElementById('guideCounter').textContent = `שלב ${guideIdx + 1} מתוך ${GUIDE_STEPS.length}`;
+        document.getElementById('guideBody').innerHTML = st.body;
+        document.getElementById('guideVisualTitle').textContent = st.visualTitle;
+        document.getElementById('guideFormulaBadge').innerHTML = ml(st.badge);
+        document.getElementById('guideTipBox').innerHTML = `<strong>טיפ לבחינה:</strong> ${st.tip}`;
+        document.getElementById('guideSvg').innerHTML = st.draw();
+        document.getElementById('guidePrevBtn').disabled = guideIdx === 0;
+        document.getElementById('guideNextBtn').disabled = guideIdx === GUIDE_STEPS.length - 1;
+        document.getElementById('guideDots').innerHTML = GUIDE_STEPS.map((_, i) =>
+          `<button class="q-dot ${i === guideIdx ? 'active' : ''}" data-gstep="${i}">${i + 1}</button>`
+        ).join('');
+        document.querySelectorAll('[data-gstep]').forEach(btn => {
+          btn.addEventListener('click', () => { guideIdx = Number(btn.dataset.gstep); renderGuide(); });
+        });
+      }
+
+      document.getElementById('guidePrevBtn').addEventListener('click', () => { if (guideIdx > 0) { guideIdx--; renderGuide(); } });
+      document.getElementById('guideNextBtn').addEventListener('click', () => { if (guideIdx < GUIDE_STEPS.length - 1) { guideIdx++; renderGuide(); } });
+      document.getElementById('guideTryInLabBtn').addEventListener('click', () => {
+        const pr = GUIDE_STEPS[guideIdx].preset;
+        labState.form = pr.form;
+        if (pr.form === 'vertex') setFromVertex(pr.a, pr.p, pr.k);
+        else if (pr.form === 'standard') setFromStandard(pr.a, pr.b, pr.c);
+        else setFromFactored(pr.a, pr.x1, pr.x2);
+        document.querySelectorAll('[data-form]').forEach(b => b.classList.toggle('active', b.dataset.form === labState.form));
+        switchTab('lab');
+        renderLab();
+      });
+
+      /* ======================== TAB 3: PRACTICE & CHALLENGE ======================== */
+      function drawParabolaQ(a, b, c, opts = {}) {
+        const bounds = opts.bounds || [-6, 6, -6, 6];
+        const coords = makeCoords(540, 400, bounds[0], bounds[1], bounds[2], bounds[3], 32);
+        const info = computeParams(a, b, c);
+        let s = buildGridSVG(coords, { clipId: opts.clipId || 'qClip', labelEvery: opts.labelEvery || 1 });
+        s += `<g clip-path="url(#${opts.clipId || 'qClip'})">`;
+        if (opts.shadePos) s += `<path d="${signAreaPath(coords, info.f, true)}" fill="rgba(35,102,71,0.16)"/>`;
+        if (opts.shadeNeg) s += `<path d="${signAreaPath(coords, info.f, false)}" fill="rgba(184,77,36,0.16)"/>`;
+        if (opts.showAxis) {
+          s += `<line x1="${coords.sx(info.p)}" y1="${coords.pad}" x2="${coords.sx(info.p)}" y2="${coords.height - coords.pad}" stroke="#175676" stroke-width="1.6" stroke-dasharray="5 5"/>`;
+        }
+        if (opts.extraTri && info.roots.length === 2) {
+          const [r1, r2] = info.roots;
+          s += `<polygon points="${coords.sx(r1)},${coords.sy(0)} ${coords.sx(r2)},${coords.sy(0)} ${coords.sx(info.p)},${coords.sy(info.k)}" fill="rgba(23,86,118,0.16)" stroke="#175676" stroke-width="1.8" stroke-dasharray="4 3"/>`;
+        }
+        if (opts.compareFn) {
+          s += `<path d="${curvePath(coords, opts.compareFn)}" fill="none" stroke="#b84d24" stroke-width="2.6" stroke-dasharray="6 4"/>`;
+        }
+        s += `<path d="${curvePath(coords, info.f)}" fill="none" stroke="#175676" stroke-width="3.4"/>`;
+        s += `</g>`;
+        if (opts.showVertex) {
+          s += dotWithLabel(coords, info.p, info.k, '#175676', opts.vertexLabel ?? `(${fmt(info.p)}, ${fmt(info.k)})`, info.a > 0 ? 18 : -14, 0, 6.5);
+        }
+        if (opts.showRoots) {
+          info.roots.forEach((r, i) => {
+            s += dotWithLabel(coords, r, 0, '#b84d24', opts.hideRootNums ? '?' : `${fmt(r)}`, info.a > 0 ? 17 : -14, i === 0 && info.roots.length === 2 ? -10 : 10, 6);
+          });
+        }
+        if (opts.showYInt) {
+          s += dotWithLabel(coords, 0, info.c, '#b45309', `(0, ${fmt(info.c)})`, 16, 22, 5.8);
+        }
+        if (opts.points) {
+          opts.points.forEach(pt => {
+            s += dotWithLabel(coords, pt.x, pt.y, pt.col || '#236647', pt.lbl || `(${fmt(pt.x)}, ${fmt(pt.y)})`, pt.dy ?? -13, pt.dx ?? 0, 6);
+          });
+        }
+        return s;
+      }
+
+      const QUESTIONS = {
+        basic: [
+          {
+            badge: 'הצגה קודקודית',
+            visualTag: 'קודקוד ומינימום',
+            prompt: `מהו קודקוד הפרבולה ${ml('y = (x − 2)² − 3')} והאם זו נקודת מינימום או מקסימום?`,
+            opts: [
+              `מינימום ב־${ml('(2, −3)')}`,
+              `מקסימום ב־${ml('(2, −3)')}`,
+              `מינימום ב־${ml('(−2, −3)')}`,
+              `מינימום ב־${ml('(2, 3)')}`
+            ],
+            ans: 0,
+            hint: `בהצגה ${ml('y = a(x − p)² + k')} בודקים מה מאפס את הסוגריים (${ml('p')}), מה האיבר החופשי (${ml('k')}), ומה סימן ${ml('a')}.`,
+            sol: `הסוגריים מתאפסים ב־${ml('x = 2')}, והערך החופשי הוא ${ml('k = −3')}. מאחר ש־${ml('a = 1 &gt; 0')}, הפרבולה מחייכת ולכן הקודקוד ${ml('(2, −3)')} הוא <strong>מינימום</strong>.`,
+            svg: () => drawParabolaQ(1, -4, 1, { bounds: [-2, 6, -5, 6], showVertex: true, showAxis: true, vertexLabel: '(?, ?)', clipId: 'qb1' })
+          },
+          {
+            badge: 'כיוון ורוחב',
+            visualTag: 'השוואת פרבולות',
+            prompt: `איזו משוואה יכולה להתאים לגרף המקווקו (הצר יותר) לעומת הפרבולה הכחולה ${ml('y = x²')}?`,
+            opts: [ml('y = 2x²'), ml('y = 0.5x²'), ml('y = −x²'), ml('y = x² + 2')],
+            ans: 0,
+            hint: 'ככל ש־|a| גדול יותר, הפרבולה צרה ותלולה יותר וצמודה יותר לציר הסימטריה.',
+            sol: `שתי הפרבולות מחייכות ועוברות דרך ${ml('(0, 0)')}, אבל המקווקוות עולה מהר יותר ולכן ${ml('a &gt; 1')}. האפשרות היחידה היא ${ml('y = 2x²')}.`,
+            svg: () => drawParabolaQ(1, 0, 0, { bounds: [-4, 4, -2, 7], compareFn: x => 2 * x * x, clipId: 'qb2' })
+          },
+          {
+            badge: 'חיתוך עם ציר y',
+            visualTag: 'הצגה כללית',
+            prompt: `מהו שיעור ה־${ml('y')} של נקודת החיתוך של הפרבולה ${ml('y = −x² + 2x + 3')} עם ציר ה־${ml('y')}?`,
+            type: 'num',
+            ans: 3,
+            unit: 'y =',
+            hint: `על ציר ה־${ml('y')} מתקיים תמיד ${ml('x = 0')}. הציבו ${ml('x = 0')} במשוואה.`,
+            sol: `מציבים ${ml('x = 0')}: ${ml('y = −0² + 2·0 + 3 = 3')}. לכן נקודת החיתוך היא ${ml('(0, 3)')}.`,
+            svg: () => drawParabolaQ(-1, 2, 3, { bounds: [-3, 5, -3, 6], showYInt: true, showRoots: true, clipId: 'qb3' })
+          },
+          {
+            badge: 'הצגה מפורקת',
+            visualTag: 'נקודות אפס',
+            prompt: `אילו נקודות הן נקודות האפס (חיתוך עם ציר ${ml('x')}) של ${ml('y = −(x + 1)(x − 3)')}?`,
+            opts: [
+              ml('(−1, 0) , (3, 0)'),
+              ml('(1, 0) , (−3, 0)'),
+              ml('(−1, 0) , (−3, 0)'),
+              ml('(0, 1) , (0, −3)')
+            ],
+            ans: 0,
+            hint: 'נקודת אפס מתקבלת כשמציבים y = 0. מתי מכפלת שני גורמים שווה לאפס?',
+            sol: `מאפסים כל גורם בנפרד: ${ml('x + 1 = 0 ⇒ x = −1')}, ו־${ml('x − 3 = 0 ⇒ x = 3')}. לכן הנקודות הן ${ml('(−1, 0)')} ו־${ml('(3, 0)')}.`,
+            svg: () => drawParabolaQ(-1, 2, 3, { bounds: [-3, 5, -3, 6], showRoots: true, hideRootNums: true, clipId: 'qb4' })
+          },
+          {
+            badge: 'ציר סימטריה',
+            visualTag: 'סימטריה',
+            prompt: `בשרטוט מוצגת פרבולה שחותכת את ציר ${ml('x')} ב־${ml('(−2, 0)')} וב־${ml('(4, 0)')}. מהי משוואת ציר הסימטריה שלה?`,
+            type: 'num',
+            ans: 1,
+            unit: 'x =',
+            hint: 'ציר הסימטריה עובר בדיוק באמצע בין שתי נקודות האפס!',
+            sol: `מחשבים ממוצע של שיעורי ה־${ml('x')} של השורשים: ${ml('x = (−2 + 4) / 2 = 2 / 2 = 1')}.`,
+            svg: () => drawParabolaQ(0.5, -1, -4, { bounds: [-4, 6, -6, 4], showRoots: true, showAxis: true, clipId: 'qb5' })
+          },
+          {
+            badge: 'עלייה וירידה',
+            visualTag: 'חקירת גרף',
+            prompt: `עבור הפרבולה המחייכת שקודקודה ב־${ml('(−1, −4)')}, מהו תחום ה<strong>עלייה</strong> שלה?`,
+            opts: [ml('x > −1'), ml('x < −1'), ml('x > −4'), ml('−3 < x < 1')],
+            ans: 0,
+            hint: 'עקבו אחר הגרף משמאל לימין: מתי הערכים של y מתחילים לעלות?',
+            sol: `פרבולה מחייכת יורדת משמאל לקודקוד ועולה מימין לו. מאחר ש־${ml('p = −1')}, תחום העלייה הוא ${ml('x > −1')}.`,
+            svg: () => drawParabolaQ(1, 2, -3, { bounds: [-5, 3, -5, 5], showVertex: true, showAxis: true, showRoots: true, clipId: 'qb6' })
+          }
+        ],
+        advanced: [
+          {
+            badge: 'המרה מקודקודית לכללית',
+            visualTag: 'כפל מקוצר',
+            prompt: `המירו את ${ml('y = 2(x − 1)² − 5')} להצגה כללית ${ml('y = ax² + bx + c')}. מהו הערך של ${ml('c')}?`,
+            type: 'num',
+            ans: -3,
+            unit: 'c =',
+            hint: `פתחו קודם ${ml('(x − 1)²')}, כפלו ב־${ml('2')}, ורק אז הפחיתו ${ml('5')}. (או פשוט הציבו ${ml('x = 0')})!`,
+            sol: `${ml('y = 2(x² − 2x + 1) − 5 = 2x² − 4x + 2 − 5 = 2x² − 4x − 3')}. לכן ${ml('c = −3')}.`,
+            svg: () => drawParabolaQ(2, -4, -3, { bounds: [-3, 5, -6, 6], showVertex: true, showYInt: true, clipId: 'qa1' })
+          },
+          {
+            badge: 'מכללית לקודקוד',
+            visualTag: 'נוסחת הקודקוד',
+            prompt: `מצאו את שיעור ה־${ml('x')} של קודקוד הפרבולה ${ml('y = −2x² + 8x − 3')}.`,
+            type: 'num',
+            ans: 2,
+            unit: 'p =',
+            hint: `השתמשו בנוסחת הקודקוד ${ml('p = −b / (2a)')}. שימו לב לסימנים של ${ml('a = −2')} ו־${ml('b = 8')}!`,
+            sol: `${ml('p = −8 / (2 · (−2)) = −8 / (−4) = 2')}. (ואם נציב נקבל ${ml('k = −8 + 16 − 3 = 5')}, קודקוד מקסימום ב־${ml('(2, 5)')}).`,
+            svg: () => drawParabolaQ(-2, 8, -3, { bounds: [-1, 5, -4, 7], showAxis: true, showVertex: true, vertexLabel: '(?, 5)', clipId: 'qa2' })
+          },
+          {
+            badge: 'מציאת a מנקודה',
+            visualTag: 'קודקוד ונקודה',
+            prompt: `פרבולה בעלת קודקוד ב־${ml('(1, −2)')} עוברת בנקודה ${ml('(3, 6)')}. מהו הפרמטר ${ml('a')} שלה?`,
+            type: 'num',
+            ans: 2,
+            unit: 'a =',
+            hint: `כתבו ${ml('y = a(x − 1)² − 2')}, והציבו ${ml('x = 3, y = 6')}.`,
+            sol: `${ml('6 = a(3 − 1)² − 2 ⇒ 8 = 4a ⇒ a = 2')}. המשוואה היא ${ml('y = 2(x − 1)² − 2')}.`,
+            svg: () => drawParabolaQ(2, -4, 0, { bounds: [-2, 4, -4, 8], showVertex: true, points: [{ x: 3, y: 6, lbl: '(3, 6)', col: '#236647', dy: -12, dx: -14 }], clipId: 'qa3' })
+          },
+          {
+            badge: 'תחום חיוביות',
+            visualTag: 'מעל ציר x',
+            prompt: `עבור הפרבולה שבשרטוט ${ml('y = −x² + 4x − 3')}, מהו תחום ה<strong>חיוביות</strong> (${ml('f(x) &gt; 0')})?`,
+            opts: [ml('1 < x < 3'), ml('x < 1  או  x > 3'), ml('x < 2'), ml('x > 2')],
+            ans: 0,
+            hint: 'תחום חיוביות הוא כל ערכי x שבהם הגרף נמצא <strong>מעל</strong> ציר x!',
+            sol: `נקודות האפס הן ${ml('1')} ו־${ml('3')}. מאחר שהפרבולה בוכה (${ml('a &lt; 0')}), הקשת שמעל ציר ${ml('x')} נמצאת <strong>בין השורשים</strong>: ${ml('1 &lt; x &lt; 3')}.`,
+            svg: () => drawParabolaQ(-1, 4, -3, { bounds: [-1, 5, -4, 3], shadePos: true, showRoots: true, clipId: 'qa4' })
+          },
+          {
+            badge: 'ממפורקת לכללית',
+            visualTag: 'פתיחת סוגריים',
+            prompt: `מהו המקדם ${ml('b')} בהצגה הכללית של ${ml('y = −2(x + 1)(x − 4)')}?`,
+            type: 'num',
+            ans: 6,
+            unit: 'b =',
+            hint: `פתחו קודם ${ml('(x + 1)(x − 4)')} ל־${ml('x² − 3x − 4')}, ורק אז כפלו את כל האיברים ב־${ml('−2')}.`,
+            sol: `${ml('y = −2(x² − 3x − 4) = −2x² + 6x + 8')}. המקדם של ${ml('x')} הוא ${ml('b = 6')}.`,
+            svg: () => drawParabolaQ(-2, 6, 8, { bounds: [-3, 6, -4, 14], labelEvery: 2, showRoots: true, clipId: 'qa5' })
+          },
+          {
+            badge: 'זיהוי סימטריה מנקודות',
+            visualTag: 'גובה שווה',
+            prompt: `הנקודות ${ml('(−1, 5)')} ו־${ml('(5, 5)')} נמצאות שתיהן על פרבולה אחת. מהי משוואת ציר הסימטריה שלה?`,
+            type: 'num',
+            ans: 2,
+            unit: 'x =',
+            hint: 'שתי נקודות בעלות אותו שיעור y נמצאות במרחק שווה משני צידי ציר הסימטריה!',
+            sol: `מכיוון שלשתי הנקודות יש אותו גובה (${ml('y = 5')}), ציר הסימטריה הוא הממוצע של שיעורי ה־${ml('x')}: ${ml('x = (−1 + 5) / 2 = 2')}.`,
+            svg: () => drawParabolaQ(0.5, -2, 2.5, { bounds: [-3, 7, -1, 8], showAxis: true, points: [{ x: -1, y: 5, col: '#236647' }, { x: 5, y: 5, col: '#236647' }], clipId: 'qa6' })
+          }
+        ],
+        challenge: [
+          {
+            badge: 'שטח משולש על פרבולה',
+            visualTag: 'קודקוד ושורשים',
+            prompt: `נתונה הפרבולה ${ml('y = x² − 2x − 3')}. מהו שטח המשולש שקודקודיו הם שתי נקודות האפס וקודקוד הפרבולה?`,
+            type: 'num',
+            ans: 8,
+            unit: 'יח״ר',
+            hint: `מצאו את בסיס המשולש על ציר ${ml('x')} (המרחק בין השורשים) ואת הגובה (הערך המוחלט של ${ml('k')}!).`,
+            sol: `השורשים הם ${ml('x₁ = −1, x₂ = 3')}, לכן אורך הבסיס הוא ${ml('3 − (−1) = 4')}. הקודקוד הוא ${ml('(1, −4)')}, לכן הגובה הוא ${ml('|-4| = 4')}. שטח המשולש: ${ml('S = (4 · 4) / 2 = 8')} יח״ר.`,
+            svg: () => drawParabolaQ(1, -2, -3, { bounds: [-3, 5, -5, 5], extraTri: true, showRoots: true, showVertex: true, clipId: 'qc1' })
+          },
+          {
+            badge: 'פרבולה משיקה לציר x',
+            visualTag: 'מקרה קצה',
+            prompt: `עבור הפרבולה ${ml('y = (x − 3)²')}, מהו תחום ה<strong>חיוביות</strong> (${ml('f(x) &gt; 0')}) ומהו תחום ה<strong>שליליות</strong> (${ml('f(x) &lt; 0')})?`,
+            opts: [
+              `חיובית ל־${ml('x ≠ 3')}, אין שלילית`,
+              `חיובית לכל ${ml('x')}, אין שלילית`,
+              `חיובית ל־${ml('x > 3')}, שלילית ל־${ml('x < 3')}`,
+              `חיובית ל־${ml('x > 0')}, אין שלילית`
+            ],
+            ans: 0,
+            hint: `שימו לב! אי-שוויון חד ${ml('f(x) &gt; 0')} דורש שהערך יהיה ממש גדול מאפס — מה קורה בדיוק ב־${ml('x = 3')}?`,
+            sol: `בנקודת ההשקה ${ml('x = 3')} מתקיים ${ml('f(3) = 0')}, שאינו חיובי! לכל שאר ערכי ${ml('x')} הריבוע חיובי. לכן חיובית ל־${ml('x ≠ 3')} ואין תחום שליליות.`,
+            svg: () => drawParabolaQ(1, -6, 9, { bounds: [-1, 7, -2, 8], shadePos: true, showVertex: true, clipId: 'qc2' })
+          },
+          {
+            badge: 'הצגת קודקוד עם פרמטר',
+            visualTag: 'חקירת פרמטר',
+            prompt: `נתונה הפרבולה ${ml('y = x² − 2mx + 5')}. עבור איזה ערך של ${ml('m')} ציר הסימטריה שלה הוא ${ml('x = 3')}?`,
+            type: 'num',
+            ans: 3,
+            unit: 'm =',
+            hint: `השתמשו ב־${ml('p = −b / (2a)')} עם ${ml('a = 1, b = −2m')} והשוו ל־${ml('3')}.`,
+            sol: `${ml('p = −(−2m) / (2 · 1) = m')}. נדרוש ${ml('p = 3')} ולכן ${ml('m = 3')}. (המשוואה היא ${ml('y = x² − 6x + 5')}).`,
+            svg: () => drawParabolaQ(1, -6, 5, { bounds: [-1, 7, -5, 6], showAxis: true, showVertex: true, showRoots: true, clipId: 'qc3' })
+          },
+          {
+            badge: 'תחום שליליות בפרבולה בוכה',
+            visualTag: 'שליליות מחוץ לשורשים',
+            prompt: `מהו תחום ה<strong>שליליות</strong> של הפרבולה ${ml('y = −0.5(x + 2)(x − 4)')}?`,
+            opts: [
+              ml('x < −2  או  x > 4'),
+              ml('−2 < x < 4'),
+              ml('x < 1'),
+              ml('x > 4')
+            ],
+            ans: 0,
+            hint: `פרבולה בוכה (${ml('a &lt; 0')}) נמצאת מתחת לציר ${ml('x')} דווקא בצדדים החיצוניים!`,
+            sol: `השורשים הם ${ml('−2')} ו־${ml('4')}. מכיוון ש־${ml('a = −0.5 &lt; 0')}, הגרף מתחת לציר ${ml('x')} משמאל ל־${ml('−2')} ומימין ל־${ml('4')}: ${ml('x &lt; −2  או  x &gt; 4')}.`,
+            svg: () => drawParabolaQ(-0.5, 1, 4, { bounds: [-5, 7, -5, 6], shadeNeg: true, showRoots: true, clipId: 'qc4' })
+          },
+          {
+            badge: 'משוואת פרבולה משורשים ונקודה',
+            visualTag: 'בניית פונקציה',
+            prompt: `פרבולה חותכת את ציר ${ml('x')} ב־${ml('(−1, 0)')} וב־${ml('(3, 0)')} ואת ציר ${ml('y')} ב־${ml('(0, 6)')}. מהו הערך של ${ml('a')}?`,
+            type: 'num',
+            ans: -2,
+            unit: 'a =',
+            hint: `רשמו ${ml('y = a(x + 1)(x − 3)')} והציבו את הנקודה ${ml('(0, 6)')}.`,
+            sol: `${ml('6 = a(0 + 1)(0 − 3) = −3a ⇒ a = −2')}. לכן ${ml('y = −2(x + 1)(x − 3)')} — פרבולה בוכה עם מקסימום ב־${ml('(1, 8)')}!`,
+            svg: () => drawParabolaQ(-2, 4, 6, { bounds: [-3, 5, -4, 10], labelEvery: 2, showRoots: true, showYInt: true, clipId: 'qc5' })
+          },
+          {
+            badge: 'המרה וחיבור תכונות',
+            visualTag: 'גובה הקודקוד',
+            prompt: `ידוע כי לפרבולה ${ml('y = −x² + bx + c')} יש שורש ב־${ml('(−1, 0)')} וציר סימטריה ב־${ml('x = 2')}. מהו שיעור ה־${ml('y')} של הקודקוד?`,
+            type: 'num',
+            ans: 9,
+            unit: 'k =',
+            hint: `מצאו קודם את השורש השני בעזרת סימטריה לציר ${ml('x = 2')}, רשמו הצגה מפורקת עם ${ml('a = −1')}, והציבו ${ml('x = 2')}!`,
+            sol: `המרחק בין ${ml('−1')} ל־${ml('2')} הוא ${ml('3')}, לכן השורש השני הוא ${ml('2 + 3 = 5')}. כותבים ${ml('y = −(x + 1)(x − 5)')}. הצבה ב־${ml('x = 2')}: ${ml('k = −(3)(−3) = 9')}.`,
+            svg: () => drawParabolaQ(-1, 4, 5, { bounds: [-3, 7, -3, 11], labelEvery: 2, showAxis: true, showRoots: true, showVertex: true, vertexLabel: '(2, ?)', clipId: 'qc6' })
+          }
+        ]
+      };
+
+      const quizState = {
+        diff: 'basic',
+        idx: 0,
+        score: 0,
+        streak: 0,
+        best: 0,
+        answered: { basic: {}, advanced: {}, challenge: {} },
+        showHint: false,
+        showSol: false
+      };
+
+      function updateQuizStats() {
+        document.getElementById('statScore').textContent = quizState.score;
+        document.getElementById('statStreak').textContent = quizState.streak;
+        document.getElementById('statBest').textContent = quizState.best;
+      }
+
+      function renderQuiz() {
+        const list = QUESTIONS[quizState.diff];
+        const q = list[quizState.idx];
+        const rec = quizState.answered[quizState.diff][quizState.idx];
+
+        document.getElementById('qDots').innerHTML = list.map((_, i) => {
+          const r = quizState.answered[quizState.diff][i];
+          const cls = i === quizState.idx ? 'active' : (r ? (r.ok ? 'ok' : 'bad') : '');
+          return `<button class="q-dot ${cls}" data-qi="${i}">${i + 1}</button>`;
+        }).join('');
+        document.querySelectorAll('[data-qi]').forEach(b => {
+          b.addEventListener('click', () => {
+            quizState.idx = Number(b.dataset.qi);
+            quizState.showHint = false;
+            quizState.showSol = false;
+            renderQuiz();
+          });
+        });
+
+        let bodyHtml = `<span class="q-badge">${q.badge} · שאלה ${quizState.idx + 1} מתוך ${list.length}</span>
+          <div class="q-prompt">${q.prompt}</div>`;
+
+        if (q.type === 'num') {
+          bodyHtml += `<div class="num-input-row">
+            <span class="unit-tag math-ltr">${q.unit || ''}</span>
+            <input type="text" inputmode="decimal" id="numAnsInput" placeholder="הקלידו תשובה..." value="${rec ? rec.val : ''}" ${rec ? 'disabled' : ''}>
+            <button class="btn btn-primary" id="checkNumBtn" ${rec ? 'disabled' : ''}>בדיקה</button>
+          </div>`;
+        } else {
+          bodyHtml += `<div class="opts-grid">${q.opts.map((opt, i) => {
+            let cls = '';
+            if (rec) {
+              if (i === q.ans) cls = 'correct';
+              else if (i === rec.val && !rec.ok) cls = 'wrong';
+            }
+            return `<button class="opt-btn ${cls}" data-oi="${i}" ${rec ? 'disabled' : ''}>${opt}</button>`;
+          }).join('')}</div>`;
+        }
+
+        if (rec) {
+          bodyHtml += `<div class="callout ${rec.ok ? 'success' : 'danger'}"><strong>${rec.ok ? 'מעולה! תשובה נכונה.' : 'לא מדויק הפעם.'}</strong> ${rec.ok ? 'אפשר להמשיך לשאלה הבאה או לראות את הפתרון המלא.' : 'לחצו על "פתרון מלא" כדי לעבור על הדרך שלב אחר שלב.'}</div>`;
+        }
+
+        bodyHtml += `<div class="q-actions">
+          <button class="btn" id="toggleHintBtn">${quizState.showHint ? 'הסתר רמז' : 'רמז'}</button>
+          <button class="btn" id="toggleSolBtn">${quizState.showSol ? 'הסתר פתרון מלא' : 'פתרון מלא'}</button>
+          <button class="btn btn-primary" id="nextQBtn">${quizState.idx < list.length - 1 ? 'לשאלה הבאה' : 'חזרה לראשונה'}</button>
+        </div>`;
+
+        if (quizState.showHint) {
+          bodyHtml += `<div class="callout warn"><strong>רמז:</strong> ${q.hint}</div>`;
+        }
+        if (quizState.showSol) {
+          bodyHtml += `<div class="sol-box"><h4>פתרון מלא</h4><div>${q.sol}</div></div>`;
+        }
+
+        document.getElementById('qContent').innerHTML = bodyHtml;
+        document.getElementById('qVisualTag').textContent = q.visualTag;
+        document.getElementById('qSvg').innerHTML = q.svg();
+
+        // Bind events
+        document.querySelectorAll('[data-oi]').forEach(btn => {
+          btn.addEventListener('click', () => recordAnswer(Number(btn.dataset.oi), Number(btn.dataset.oi) === q.ans));
+        });
+
+        const checkNum = () => {
+          const raw = (document.getElementById('numAnsInput')?.value || '').trim().replace('−', '-').replace(',', '.');
+          if (!raw) return;
+          const val = Number(raw);
+          if (!Number.isFinite(val)) return;
+          recordAnswer(raw, Math.abs(val - q.ans) < 0.05);
+        };
+        document.getElementById('checkNumBtn')?.addEventListener('click', checkNum);
+        document.getElementById('numAnsInput')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkNum(); });
+
+        document.getElementById('toggleHintBtn').addEventListener('click', () => { quizState.showHint = !quizState.showHint; renderQuiz(); });
+        document.getElementById('toggleSolBtn').addEventListener('click', () => { quizState.showSol = !quizState.showSol; renderQuiz(); });
+        document.getElementById('nextQBtn').addEventListener('click', () => {
+          quizState.idx = (quizState.idx + 1) % list.length;
+          quizState.showHint = false;
+          quizState.showSol = false;
+          renderQuiz();
+        });
+      }
+
+      function recordAnswer(val, ok) {
+        if (quizState.answered[quizState.diff][quizState.idx]) return;
+        quizState.answered[quizState.diff][quizState.idx] = { val, ok };
+        if (ok) {
+          quizState.score += quizState.diff === 'challenge' ? 15 : quizState.diff === 'advanced' ? 12 : 10;
+          quizState.streak += 1;
+          if (quizState.streak > quizState.best) quizState.best = quizState.streak;
+        } else {
+          quizState.streak = 0;
+          quizState.showSol = true;
+        }
+        updateQuizStats();
+        renderQuiz();
+      }
+
+      document.querySelectorAll('[data-diff]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-diff]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          quizState.diff = btn.dataset.diff;
+          quizState.idx = 0;
+          quizState.showHint = false;
+          quizState.showSol = false;
+          renderQuiz();
+        });
+      });
+
+      document.getElementById('resetQuizBtn').addEventListener('click', () => {
+        quizState.score = 0;
+        quizState.streak = 0;
+        quizState.answered = { basic: {}, advanced: {}, challenge: {} };
+        quizState.idx = 0;
+        quizState.showHint = false;
+        quizState.showSol = false;
+        updateQuizStats();
+        renderQuiz();
+      });
+
+      /* ======================== TAB NAVIGATION ======================== */
+      function switchTab(tabName) {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const active = b.dataset.tab === tabName;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('active', p.id === `panel-${tabName}`);
+        });
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      /* ======================== INITIALIZE ======================== */
+      renderLab();
+      renderGuide();
+      renderQuiz();
+      updateQuizStats();
+    })();
+  </script>
+</body>
+</html>
