@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מערכת שתי משוואות בשני נעלמים (כיתה ח׳ רמה א׳)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="/vl-embed.js"></script>
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --card: #ffffff;
+    --tint: #efece4;
+    --text: #16191d;
+    --text-secondary: #434a54;
+    --muted: #666e78;
+    --border: rgba(22, 25, 29, 0.1);
+    --border-strong: rgba(22, 25, 29, 0.18);
+    --primary: #175676;
+    --primary-hover: #12445e;
+    --primary-soft: #eaf1f5;
+    --accent-exam: #b84d24;
+    --success: #236647;
+    --success-soft: #e8f3ed;
+    --danger: #b84d24;
+    --danger-soft: #f9ede7;
+    --warning: #b45309;
+    --warning-soft: #fdf6e7;
+    --radius: 16px;
+    --shadow: 0 1px 2px rgba(22, 25, 29, 0.04), 0 6px 18px rgba(22, 25, 29, 0.04);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { font-size: 16px; }
+  html.large-text { font-size: 18px; }
+
+  body {
+    margin: 0; font-family: "Heebo", system-ui, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5; overflow-x: hidden;
+  }
+
+  h1, h2, h3, .card-title { font-family: "Rubik", "Heebo", sans-serif; margin: 0; }
+  .math-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; font-family: "Rubik", sans-serif; font-weight: 600; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.08; margin: 0 2px; font-size: 0.9em; }
+  .frac > span:first-child { border-bottom: 1.7px solid currentColor; padding: 0 4px 1px; }
+  .frac > span:last-child { padding: 1px 4px 0; }
+
+  header {
+    background: rgba(246, 243, 236, 0.95); border-bottom: 1px solid var(--border);
+    padding: 12px 16px; position: sticky; top: 0; z-index: 30; backdrop-filter: blur(8px);
+  }
+  .header-inner {
+    max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .standalone-brand { display: flex; align-items: center; gap: 10px; }
+  .brand-mark {
+    width: 40px; height: 40px; border-radius: 12px; background: var(--primary); color: #fff;
+    display: grid; place-items: center; font-family: "Rubik", sans-serif; font-weight: 800; font-size: 1rem; flex-shrink: 0;
+  }
+  .standalone-brand h1 { font-size: 1.08rem; font-weight: 800; line-height: 1.25; }
+  .standalone-brand p { margin: 0; font-size: 0.78rem; color: var(--muted); }
+
+  html.vl-embedded header {
+    position: static; background: transparent; border-bottom: none;
+    padding: 4px 0 10px; backdrop-filter: none;
+  }
+  html.vl-embedded .standalone-brand { display: none; }
+  html.vl-embedded .header-inner { justify-content: center; }
+  html.vl-embedded .shell { margin-top: 4px; padding: 0 4px 20px; }
+
+  .tabs {
+    display: flex; gap: 5px; background: var(--tint);
+    padding: 4px; border-radius: 13px; border: 1px solid var(--border); flex-wrap: wrap;
+  }
+  .tab-btn {
+    border: none; background: transparent; color: var(--text-secondary);
+    font-family: inherit; font-size: 0.88rem; font-weight: 700;
+    padding: 8px 15px; min-height: 40px; border-radius: 9px; cursor: pointer; transition: all 0.16s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { background: var(--text); color: #fff; box-shadow: var(--shadow); }
+
+  .shell { max-width: 1240px; margin: 16px auto; padding: 0 14px 36px; }
+  .mode-panel { display: none; }
+  .mode-panel.active { display: block; }
+
+  .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 1rem; font-weight: 700; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+
+  .pill-bar {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+    background: var(--tint); padding: 4px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .pill-btn {
+    border: none; background: transparent; color: var(--text-secondary);
+    font-family: inherit; font-size: 0.85rem; font-weight: 700;
+    padding: 8px 13px; min-height: 40px; border-radius: 9px; cursor: pointer; flex: 1 1 auto; transition: all 0.15s;
+  }
+  .pill-btn.active { background: var(--primary); color: #fff; }
+
+  .btn {
+    border: 1px solid var(--border-strong); background: var(--card); color: var(--text);
+    font-family: inherit; font-size: 0.85rem; font-weight: 700;
+    padding: 7px 12px; min-height: 40px; border-radius: 10px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.15s;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); color: #fff; }
+  .btn-sm { font-size: 0.8rem; padding: 6px 10px; min-height: 40px; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .chip {
+    border: 1px solid var(--border-strong); background: var(--bg); color: var(--text-secondary);
+    font-family: inherit; font-size: 0.81rem; font-weight: 700;
+    padding: 6px 11px; min-height: 40px; border-radius: 999px; cursor: pointer; transition: all 0.15s;
+  }
+  .chip:hover, .chip.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+
+  .canvas-box {
+    position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 500px;
+    background: #fcfaf5; border: 1px solid var(--border-strong); border-radius: 14px;
+    overflow: hidden; touch-action: none; cursor: crosshair;
+  }
+  canvas#plane-canvas { display: block; width: 100%; height: 100%; }
+
+  .svg-box {
+    background: #fcfaf5; border: 1px solid var(--border); border-radius: 14px;
+    padding: 8px; overflow: hidden;
+  }
+  .svg-box svg { width: 100%; height: auto; display: block; }
+
+  .canvas-readout {
+    position: absolute; bottom: 10px; left: 10px; right: 10px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
+    pointer-events: none;
+  }
+  .readout-pill {
+    background: rgba(255, 255, 255, 0.94); border: 1px solid var(--border-strong);
+    border-radius: 999px; padding: 4px 11px; font-size: 0.78rem; font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  .status-banner {
+    border-radius: 12px; padding: 11px 14px; margin-bottom: 12px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    font-weight: 700; font-size: 0.96rem;
+    border: 1px solid rgba(35, 102, 71, 0.28); background: var(--success-soft); color: var(--success);
+  }
+  .status-banner.none { border-color: rgba(184, 77, 36, 0.3); background: var(--danger-soft); color: var(--danger); }
+  .status-banner.inf { border-color: rgba(180, 83, 9, 0.3); background: var(--warning-soft); color: var(--warning); }
+  .status-banner.neutral { border-color: rgba(23, 86, 118, 0.22); background: var(--primary-soft); color: var(--primary); }
+
+  .eq-panel {
+    border-radius: 13px; padding: 11px 12px; margin-bottom: 10px;
+    border: 1.5px solid var(--border); background: #faf8f3;
+  }
+  .eq-panel.l1 { border-right: 5px solid var(--primary); }
+  .eq-panel.l2 { border-right: 5px solid var(--accent-exam); }
+  .eq-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .eq-badge {
+    font-family: "Rubik", sans-serif; font-weight: 800; font-size: 0.85rem;
+    padding: 2px 9px; border-radius: 8px; color: #fff;
+  }
+  .eq-panel.l1 .eq-badge { background: var(--primary); }
+  .eq-panel.l2 .eq-badge { background: var(--accent-exam); }
+  .eq-formula { font-size: 1.05rem; font-weight: 800; }
+  .eq-slope { font-size: 0.79rem; color: var(--muted); font-weight: 600; }
+
+  .coeff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  @media (max-width: 480px) { .coeff-grid { grid-template-columns: 1fr; } }
+  .coeff-ctrl { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 6px 8px; }
+  .coeff-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; }
+  .step-btns { display: inline-flex; gap: 3px; }
+  .mini-btn {
+    min-width: 28px; min-height: 28px; border-radius: 7px;
+    border: 1px solid var(--border-strong); background: var(--bg);
+    font-family: "Rubik", sans-serif; font-weight: 800; font-size: 0.85rem; cursor: pointer;
+    color: var(--text); line-height: 1;
+  }
+  .mini-btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+  input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; min-height: 26px; }
+  .eq-panel.l2 input[type="range"] { accent-color: var(--accent-exam); }
+
+  .ratio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .ratio-tile {
+    background: var(--tint); border: 1px solid var(--border); border-radius: 11px;
+    padding: 8px; text-align: center;
+  }
+  .ratio-tile .r-lbl { font-size: 0.74rem; color: var(--muted); font-weight: 700; margin-bottom: 3px; }
+  .ratio-tile .r-val { font-size: 1rem; font-weight: 800; color: var(--text); }
+
+  .toggle-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 0.76rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    background: var(--tint); color: var(--text-secondary);
+  }
+  .badge-primary { background: var(--primary-soft); color: var(--primary); }
+  .badge-ok { background: var(--success-soft); color: var(--success); }
+  .badge-err { background: var(--danger-soft); color: var(--danger); }
+  .badge-warn { background: var(--warning-soft); color: var(--warning); }
+
+  .step-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 11px;
+    padding: 10px 12px; margin-bottom: 8px; transition: all 0.18s;
+  }
+  .step-card.active { background: var(--primary-soft); border-color: var(--primary); }
+  .step-card.good { background: var(--success-soft); border-color: rgba(35, 102, 71, 0.35); }
+  .step-card.err { background: var(--danger-soft); border-color: rgba(184, 77, 36, 0.35); }
+  .step-card.warn { background: var(--warning-soft); border-color: rgba(180, 83, 9, 0.35); }
+  .step-label { font-size: 0.78rem; font-weight: 800; color: var(--muted); margin-bottom: 3px; }
+  .step-card.good .step-label { color: var(--success); }
+  .step-card.err .step-label { color: var(--danger); }
+  .step-card.warn .step-label { color: var(--warning); }
+  .step-math { font-size: 1rem; line-height: 1.65; }
+  .col-sum {
+    display: inline-grid; grid-template-columns: auto; gap: 2px;
+    border-right: 3px solid var(--primary); padding: 4px 10px; background: #fff;
+    border-radius: 8px; margin-top: 4px; direction: ltr; font-family: "Rubik", sans-serif;
+  }
+  .col-line { border-top: 2px solid var(--text); padding-top: 2px; margin-top: 2px; font-weight: 800; }
+  .cancel-tok { background: #fde6d8; color: #b84d24; padding: 0 3px; border-radius: 4px; text-decoration: line-through; }
+
+  .dots-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .dot-btn {
+    min-width: 40px; min-height: 40px; border-radius: 10px;
+    border: 1px solid var(--border-strong); background: var(--card);
+    color: var(--text-secondary); font-family: "Rubik", sans-serif; font-weight: 700; cursor: pointer;
+  }
+  .dot-btn.done { background: var(--success-soft); border-color: rgba(35,102,71,0.35); color: var(--success); }
+  .dot-btn.current { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .nav-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; }
+
+  /* Practice */
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .stat-tile { background: var(--tint); border: 1px solid var(--border); border-radius: 11px; padding: 8px; text-align: center; }
+  .stat-tile strong { display: block; font-family: "Rubik", sans-serif; font-size: 1.2rem; color: var(--primary); }
+  .stat-tile span { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+  .progress-track { height: 7px; border-radius: 99px; background: var(--tint); overflow: hidden; margin-bottom: 14px; }
+  .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.3s ease; }
+
+  .sys-brace {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--primary-soft); border: 1px solid rgba(23, 86, 118, 0.22);
+    border-radius: 12px; padding: 12px 14px; margin-bottom: 12px;
+    direction: ltr; font-family: "Rubik", sans-serif; font-size: 1.15rem; font-weight: 700;
+  }
+  .sys-brace .brace { font-size: 2.3rem; line-height: 1; font-weight: 400; color: var(--primary); }
+  .sys-brace .lines { display: flex; flex-direction: column; gap: 2px; text-align: left; }
+
+  .opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 12px 0; }
+  @media (max-width: 560px) { .opts-grid { grid-template-columns: 1fr; } }
+  .opt-btn {
+    border: 1.5px solid var(--border-strong); background: var(--card); color: var(--text);
+    border-radius: 12px; padding: 11px 12px; min-height: 48px;
+    font-family: inherit; font-size: 0.96rem; font-weight: 700; cursor: pointer; transition: all 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+
+  .pair-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+  .num-input {
+    width: 82px; min-height: 44px; border-radius: 10px;
+    border: 1.5px solid var(--border-strong); padding: 6px 8px;
+    font-family: "Rubik", sans-serif; font-size: 1.05rem; font-weight: 700; direction: ltr; text-align: center;
+  }
+  .num-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+  .feedback-box {
+    border-radius: 12px; padding: 12px 14px; margin-top: 10px; font-size: 0.9rem; font-weight: 600;
+    border: 1px solid var(--border); background: var(--tint);
+  }
+  .feedback-box.ok { background: var(--success-soft); border-color: rgba(35,102,71,0.3); color: var(--success); }
+  .feedback-box.err { background: var(--danger-soft); border-color: rgba(184,77,36,0.3); color: var(--danger); }
+  .feedback-box.hint { background: var(--warning-soft); border-color: rgba(180,83,9,0.28); color: #7c3b07; }
+
+  .hidden { display: none !important; }
+  .muted-sm { font-size: 0.8rem; color: var(--muted); }
+  .flex-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="standalone-brand">
+      <div class="brand-mark">{ }</div>
+      <div>
+        <h1>מערכת שתי משוואות בשני נעלמים</h1>
+        <p>כיתה ח׳ רמה א׳ · VisionLearn מעבדה גרפית ואלגברית</p>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="מצבי למידה">
+      <button class="tab-btn active" data-tab="lab">מעבדה ויזואלית</button>
+      <button class="tab-btn" data-tab="guide">מדריך שלב-אחר-שלב</button>
+      <button class="tab-btn" data-tab="practice">תרגול ואתגר</button>
+    </nav>
+  </div>
+</header>
+
+<main class="shell">
+  <!-- ============ TAB 1: VISUAL LAB ============ -->
+  <section id="panel-lab" class="mode-panel active">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>מערכת צירים מסונכרנת</span>
+          <span class="badge badge-primary" id="lab-range-badge">טווח ±6</span>
+        </div>
+        <div id="lab-status" class="status-banner"></div>
+        <div class="canvas-box">
+          <canvas id="plane-canvas"></canvas>
+          <div class="canvas-readout">
+            <span class="readout-pill math-ltr" id="hover-coord">גררו או לחצו לבדיקת נקודה (x, y)</span>
+            <span class="readout-pill" id="hover-check">שתי המשוואות מסונכרנות</span>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <button class="btn btn-sm btn-primary" id="tog-grid">רשת: פעיל</button>
+          <button class="btn btn-sm btn-primary" id="tog-labels">תוויות: פעיל</button>
+          <button class="btn btn-sm" id="tog-intercepts">חיתוך צירים</button>
+          <button class="btn btn-sm" id="tog-range">החלף טווח (±10)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>דוגמאות מהירות ומקדמים</span>
+          <button class="btn btn-sm btn-primary" id="send-to-guide">פתור שלב-אחר-שלב ←</button>
+        </div>
+        <div class="chip-row" id="lab-presets"></div>
+
+        <div class="eq-panel l1">
+          <div class="eq-head">
+            <span class="eq-badge">משוואה 1 (כחול)</span>
+            <span class="eq-formula math-ltr" id="eq1-display"></span>
+          </div>
+          <div class="coeff-grid" id="ctrl-eq1"></div>
+          <div class="eq-slope" id="eq1-slope" style="margin-top:6px"></div>
+        </div>
+
+        <div class="eq-panel l2">
+          <div class="eq-head">
+            <span class="eq-badge">משוואה 2 (כתום)</span>
+            <span class="eq-formula math-ltr" id="eq2-display"></span>
+          </div>
+          <div class="coeff-grid" id="ctrl-eq2"></div>
+          <div class="eq-slope" id="eq2-slope" style="margin-top:6px"></div>
+        </div>
+
+        <div class="step-card" style="margin-bottom:0">
+          <div class="step-label">סיווג אלגברי לפי יחס המקדמים (<span class="math-ltr">a₁/a₂ , b₁/b₂ , c₁/c₂</span>)</div>
+          <div class="ratio-grid" id="ratio-box"></div>
+          <div class="muted-sm" id="ratio-explain" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 2: STEP-BY-STEP GUIDE ============ -->
+  <section id="panel-guide" class="mode-panel">
+    <div class="card" style="margin-bottom:14px">
+      <div class="flex-wrap" style="justify-content:space-between">
+        <div class="chip-row" id="guide-presets" style="margin-bottom:0"></div>
+        <div class="pill-bar" style="margin-bottom:0;min-width:250px">
+          <button class="pill-btn active" data-method="sub">שיטת ההצבה</button>
+          <button class="pill-btn" data-method="elim">השוואת מקדמים</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span id="guide-visual-title">תרשים גיאומטרי מסונכרן</span>
+          <span class="badge badge-primary" id="guide-step-counter">שלב 1 / 5</span>
+        </div>
+        <div id="guide-sys-banner" class="sys-brace"></div>
+        <div class="svg-box"><svg id="guide-svg" viewBox="0 0 460 400" aria-label="גרף המערכת מודרך"></svg></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span id="guide-method-title">פתרון בשיטת ההצבה</span>
+          <span class="badge" id="guide-type-badge">פתרון יחיד</span>
+        </div>
+        <div class="dots-bar" id="guide-dots"></div>
+        <div id="guide-steps-list"></div>
+        <div class="nav-row">
+          <button class="btn" id="guide-prev">→ שלב קודם</button>
+          <button class="btn btn-primary" id="guide-next">שלב הבא ←</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 3: PRACTICE & CHALLENGE ============ -->
+  <section id="panel-practice" class="mode-panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>שאלת תרגול</span>
+          <span class="badge badge-primary" id="prac-topic-badge">קריאת גרף</span>
+        </div>
+        <div id="prac-prompt" style="font-size:1.02rem;font-weight:700;margin-bottom:10px"></div>
+        <div id="prac-sys-box" class="sys-brace"></div>
+        <div class="svg-box"><svg id="prac-svg" viewBox="0 0 460 360" aria-label="גרף השאלה"></svg></div>
+      </div>
+
+      <div class="card">
+        <div class="pill-bar" id="prac-tier-bar">
+          <button class="pill-btn active" data-tier="basic">בסיסי</button>
+          <button class="pill-btn" data-tier="advanced">מתקדם</button>
+          <button class="pill-btn" data-tier="challenge">אתגר</button>
+        </div>
+        <div class="stats-row">
+          <div class="stat-tile"><strong id="stat-score">0</strong><span>ניקוד</span></div>
+          <div class="stat-tile"><strong id="stat-streak">0</strong><span>רצף 🔥</span></div>
+          <div class="stat-tile"><strong id="stat-done">0</strong><span>נענו</span></div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="prac-progress"></div></div>
+
+        <div id="prac-answer-area"></div>
+
+        <div class="flex-wrap" style="margin-top:10px">
+          <button class="btn btn-sm" id="btn-hint">💡 רמז</button>
+          <button class="btn btn-sm" id="btn-full-sol" disabled>פתרון מלא</button>
+          <button class="btn btn-sm btn-primary" id="btn-next-q" style="margin-right:auto">שאלה חדשה ←</button>
+        </div>
+        <div id="prac-feedback" class="feedback-box hidden"></div>
+        <div id="prac-solution" class="hidden" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Core Helpers & Exact Rational Arithmetic ---------- */
+  const $ = (id) => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const normNeg = (s) => String(s).replace(/-/g, '−');
+  const mSpan = (h) => `<span class="math-ltr">${h}</span>`;
+  const fracHTML = (n, d) => `<span class="frac"><span>${normNeg(n)}</span><span>${normNeg(d)}</span></span>`;
+  const gcd = (a, b) => { a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b)); while (b) { const t = b; b = a % b; a = t; } return a || 1; };
+  const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
+
+  const F = {
+    make(n, d = 1) {
+      if (d === 0) return { n: 0, d: 0 };
+      if (n === 0) return { n: 0, d: 1 };
+      if (d < 0) { n = -n; d = -d; }
+      const g = gcd(n, d);
+      return { n: n / g, d: d / g };
+    },
+    add: (a, b) => F.make(a.n * b.d + b.n * a.d, a.d * b.d),
+    sub: (a, b) => F.make(a.n * b.d - b.n * a.d, a.d * b.d),
+    mul: (a, b) => F.make(a.n * b.n, a.d * b.d),
+    div: (a, b) => F.make(a.n * b.d, a.d * b.n),
+    neg: (a) => F.make(-a.n, a.d),
+    isZero: (a) => a.n === 0,
+    isOne: (a) => a.n === 1 && a.d === 1,
+    eq: (a, b) => a.n === b.n && a.d === b.d,
+    toNum: (a) => a.d === 0 ? NaN : a.n / a.d,
+    fmt(a, plain = false) {
+      if (a.d === 0) return 'לא מוגדר';
+      if (a.d === 1) return normNeg(a.n);
+      if (plain) return `${normNeg(a.n)}/${a.d}`;
+      return (a.n < 0 ? '−' : '') + fracHTML(Math.abs(a.n), a.d);
+    },
+    fmtSigned(a, varName, isFirst) {
+      if (a.n === 0) return '';
+      const neg = a.n < 0;
+      const abs = { n: Math.abs(a.n), d: a.d };
+      const sign = isFirst ? (neg ? '−' : '') : (neg ? ' − ' : ' + ');
+      const coef = varName && F.isOne(abs) ? '' : F.fmt(abs);
+      return `${sign}${coef}${varName}`;
+    }
+  };
+
+  function fmtStdEq(a, b, c) {
+    let lhs = '';
+    if (a !== 0) lhs += (a < 0 ? '−' : '') + (Math.abs(a) === 1 ? 'x' : `${Math.abs(a)}x`);
+    if (b !== 0) {
+      if (lhs) lhs += (b < 0 ? ' − ' : ' + ') + (Math.abs(b) === 1 ? 'y' : `${Math.abs(b)}y`);
+      else lhs += (b < 0 ? '−' : '') + (Math.abs(b) === 1 ? 'y' : `${Math.abs(b)}y`);
+    }
+    return `${lhs || '0'} = ${normNeg(c)}`;
+  }
+
+  function fmtSlopeIntercept(a, b, c) {
+    if (a === 0 && b === 0) return c === 0 ? 'זהות (0 = 0)' : 'משוואה מנוונת (אין ישר)';
+    if (b === 0) return `ישר אנכי: ${mSpan(`x = ${F.fmt(F.make(c, a))}`)}`;
+    const m = F.make(-a, b);
+    const n = F.make(c, b);
+    let rhs = '';
+    if (!F.isZero(m)) rhs += F.fmtSigned(m, 'x', true);
+    if (!F.isZero(n)) rhs += F.fmtSigned(n, '', !rhs);
+    if (!rhs) rhs = '0';
+    return `שיפוע־חיתוך: ${mSpan(`y = ${rhs}`)} · שיפוע ${mSpan(`m = ${F.fmt(m)}`)}`;
+  }
+
+  function solveSystem(s) {
+    const { a1, b1, c1, a2, b2, c2 } = s;
+    const D = a1 * b2 - a2 * b1;
+    const Dx = c1 * b2 - c2 * b1;
+    const Dy = a1 * c2 - a2 * c1;
+    if ((a1 === 0 && b1 === 0) || (a2 === 0 && b2 === 0)) {
+      return { kind: 'degenerate' };
+    }
+    if (D !== 0) {
+      return { kind: 'unique', D, x: F.make(Dx, D), y: F.make(Dy, D) };
+    }
+    if (Dx === 0 && Dy === 0) return { kind: 'inf', D: 0 };
+    return { kind: 'none', D: 0 };
+  }
+
+  function svgEl(tag, attrs = {}, text) {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+  const clearEl = (el) => { while (el.firstChild) el.removeChild(el.firstChild); };
+
+  function lineEndpoints(a, b, c, R) {
+    if (a === 0 && b === 0) return null;
+    const pts = [];
+    const lim = R + 0.5;
+    if (b !== 0) {
+      for (const x of [-lim, lim]) {
+        const y = (c - a * x) / b;
+        if (y >= -lim && y <= lim) pts.push([x, y]);
+      }
+    }
+    if (a !== 0) {
+      for (const y of [-lim, lim]) {
+        const x = (c - b * y) / a;
+        if (x >= -lim && x <= lim && !pts.some(([px, py]) => Math.hypot(px - x, py - y) < 1e-4)) pts.push([x, y]);
+      }
+    }
+    return pts.length >= 2 ? [pts[0], pts[1]] : null;
+  }
+
+  function fmtCoordPlain(sol) {
+    return `(${F.fmt(sol.x, true)}, ${F.fmt(sol.y, true)})`;
+  }
+  function fmtCoordHTML(sol) {
+    return `(${F.fmt(sol.x)}, ${F.fmt(sol.y)})`;
+  }
+
+  /* ---------- Top Navigation ---------- */
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.mode-panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${btn.dataset.tab}`));
+      if (btn.dataset.tab === 'lab') drawLabCanvas();
+    });
+  });
+
+  /* =========================================================
+     TAB 1: VISUAL LAB (INTERACTIVE CANVAS)
+  ========================================================= */
+  const LAB_PRESETS = [
+    { name: 'נחתכים (פתרון יחיד)', a1: 2, b1: 1, c1: 5, a2: 1, b2: -1, c2: 1 },
+    { name: 'ישרים ניצבים', a1: 1, b1: -2, c1: -2, a2: 2, b2: 1, c2: 6 },
+    { name: 'פתרון עם שבר', a1: 2, b1: 1, c1: 3, a2: 1, b2: -1, c2: 1 },
+    { name: 'מקבילים (אין פתרון)', a1: 1, b1: 1, c1: 4, a2: 2, b2: 2, c2: 2 },
+    { name: 'מתלכדים (אינסוף)', a1: 1, b1: -2, c1: 2, a2: 2, b2: -4, c2: 4 },
+    { name: 'אופקי ואנכי', a1: 0, b1: 1, c1: 2, a2: 1, b2: 0, c2: -3 }
+  ];
+
+  const lab = {
+    a1: 2, b1: 1, c1: 5, a2: 1, b2: -1, c2: 1,
+    range: 6, showGrid: true, showLabels: true, showIntercepts: false,
+    hover: null
+  };
+
+  function drawLabCanvas() {
+    const canvas = $('plane-canvas');
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const W = rect.width, H = rect.height, pad = 34;
+    const R = lab.range;
+    const plotW = W - pad * 2, plotH = H - pad * 2;
+    const toPx = (x, y) => [pad + ((x + R) / (2 * R)) * plotW, pad + ((R - y) / (2 * R)) * plotH];
+
+    ctx.fillStyle = '#fcfaf5';
+    ctx.fillRect(0, 0, W, H);
+
+    // Grid
+    if (lab.showGrid) {
+      ctx.strokeStyle = 'rgba(22, 25, 29, 0.08)';
+      ctx.lineWidth = 1;
+      for (let i = -R; i <= R; i++) {
+        const [gx] = toPx(i, 0);
+        const [, gy] = toPx(0, i);
+        ctx.beginPath(); ctx.moveTo(gx, pad); ctx.lineTo(gx, H - pad); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(pad, gy); ctx.lineTo(W - pad, gy); ctx.stroke();
+      }
+    }
+
+    // Axes
+    const [ox, oy] = toPx(0, 0);
+    ctx.strokeStyle = '#434a54'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(pad - 6, oy); ctx.lineTo(W - pad + 10, oy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ox, H - pad + 6); ctx.lineTo(ox, pad - 10); ctx.stroke();
+    // Arrows & names
+    ctx.fillStyle = '#434a54';
+    ctx.beginPath(); ctx.moveTo(W - pad + 14, oy); ctx.lineTo(W - pad + 5, oy - 4.5); ctx.lineTo(W - pad + 5, oy + 4.5); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(ox, pad - 14); ctx.lineTo(ox - 4.5, pad - 5); ctx.lineTo(ox + 4.5, pad - 5); ctx.fill();
+    ctx.font = '700 13px Rubik, sans-serif';
+    ctx.fillText('x', W - pad + 12, oy + 16);
+    ctx.fillText('y', ox + 10, pad - 5);
+
+    // Tick labels
+    ctx.font = '600 11px Rubik, sans-serif';
+    ctx.fillStyle = '#666e78';
+    const step = R > 7 ? 2 : 1;
+    for (let i = -R; i <= R; i += step) {
+      if (i === 0) continue;
+      const [tx] = toPx(i, 0);
+      const [, ty] = toPx(0, i);
+      ctx.textAlign = 'center';
+      ctx.fillText(normNeg(i), tx, oy + 14);
+      ctx.textAlign = 'right';
+      ctx.fillText(normNeg(i), ox - 6, ty + 4);
+    }
+
+    const sol = solveSystem(lab);
+    // Clip plot area
+    ctx.save();
+    ctx.beginPath(); ctx.rect(pad, pad, plotW, plotH); ctx.clip();
+
+    function strokeLine(a, b, c, color, dash = [], lw = 3.2) {
+      const seg = lineEndpoints(a, b, c, R);
+      if (!seg) return;
+      const [p1, p2] = [toPx(...seg[0]), toPx(...seg[1])];
+      ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.setLineDash(dash);
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    if (sol.kind === 'inf') {
+      strokeLine(lab.a1, lab.b1, lab.c1, '#175676', [], 5.5);
+      strokeLine(lab.a2, lab.b2, lab.c2, '#b84d24', [11, 9], 3.5);
+    } else {
+      strokeLine(lab.a1, lab.b1, lab.c1, '#175676');
+      strokeLine(lab.a2, lab.b2, lab.c2, '#b84d24');
+    }
+
+    // Intercepts
+    if (lab.showIntercepts) {
+      const drawDot = (x, y, color, lbl) => {
+        if (Math.abs(x) > R || Math.abs(y) > R) return;
+        const [px, py] = toPx(x, y);
+        ctx.fillStyle = color; ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.font = '700 10.5px Rubik, sans-serif'; ctx.fillStyle = color; ctx.textAlign = 'left';
+        ctx.fillText(lbl, px + 7, py - 5);
+      };
+      if (lab.b1 !== 0) drawDot(0, lab.c1 / lab.b1, '#175676', `(0,${normNeg(+(lab.c1 / lab.b1).toFixed(1))})`);
+      if (lab.a1 !== 0) drawDot(lab.c1 / lab.a1, 0, '#175676', `(${normNeg(+(lab.c1 / lab.a1).toFixed(1))},0)`);
+      if (lab.b2 !== 0) drawDot(0, lab.c2 / lab.b2, '#b84d24', `(0,${normNeg(+(lab.c2 / lab.b2).toFixed(1))})`);
+      if (lab.a2 !== 0) drawDot(lab.c2 / lab.a2, 0, '#b84d24', `(${normNeg(+(lab.c2 / lab.a2).toFixed(1))},0)`);
+    }
+
+    // Intersection marker
+    if (sol.kind === 'unique') {
+      const sx = F.toNum(sol.x), sy = F.toNum(sol.y);
+      const [px, py] = toPx(sx, sy);
+      if (px >= pad - 4 && px <= W - pad + 4 && py >= pad - 4 && py <= H - pad + 4) {
+        ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(35, 102, 71, 0.55)'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, oy); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(ox, py); ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = 'rgba(35, 102, 71, 0.18)';
+        ctx.beginPath(); ctx.arc(px, py, 14, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#236647';
+        ctx.beginPath(); ctx.arc(px, py, 6.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+
+        const tag = fmtCoordPlain(sol);
+        ctx.font = '800 12px Rubik, sans-serif';
+        const tw = ctx.measureText(tag).width + 14;
+        const bx = Math.min(W - pad - tw - 4, Math.max(pad + 4, px + 10));
+        const by = Math.max(pad + 4, py - 28);
+        ctx.fillStyle = '#236647';
+        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, tw, 22, 8) : ctx.rect(bx, by, tw, 22); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.textAlign = 'left';
+        ctx.fillText(tag, bx + 7, by + 15);
+      }
+    }
+
+    // Hover point probe
+    if (lab.hover) {
+      const [hx, hy] = lab.hover;
+      const [px, py] = toPx(hx, hy);
+      ctx.fillStyle = '#16191d';
+      ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+    }
+
+    ctx.restore();
+
+    // Floating equation labels
+    if (lab.showLabels) {
+      ctx.font = '700 12px Rubik, sans-serif';
+      const pill = (txt, yPos, color) => {
+        const w = ctx.measureText(txt).width + 16;
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.strokeStyle = color; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(pad + 6, yPos, w, 22, 7) : ctx.rect(pad + 6, yPos, w, 22); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = color; ctx.textAlign = 'left';
+        ctx.fillText(txt, pad + 14, yPos + 15);
+      };
+      pill(`① ${fmtStdEq(lab.a1, lab.b1, lab.c1)}`, pad + 6, '#175676');
+      pill(`② ${fmtStdEq(lab.a2, lab.b2, lab.c2)}`, pad + 32, '#b84d24');
+    }
+  }
+
+  function renderRatioBox(sol) {
+    const { a1, b1, c1, a2, b2, c2 } = lab;
+    const ratioCell = (lbl, n, d) => {
+      const val = d === 0 ? (n === 0 ? '0/0' : '∞') : F.fmt(F.make(n, d));
+      return `<div class="ratio-tile"><div class="r-lbl">${lbl}</div><div class="r-val math-ltr">${val}</div></div>`;
+    };
+    $('ratio-box').innerHTML =
+      ratioCell('a₁ / a₂', a1, a2) + ratioCell('b₁ / b₂', b1, b2) + ratioCell('c₁ / c₂', c1, c2);
+
+    const ex = $('ratio-explain');
+    if (sol.kind === 'unique') {
+      ex.innerHTML = `הדטרמיננטה ${mSpan(`D = a₁b₂ − a₂b₁ = ${normNeg(sol.D)} ≠ 0`)} ⇒ יחסי המקדמים של x ושל y שונים ⇒ <strong>ישרים נחתכים (פתרון יחיד)</strong>.`;
+    } else if (sol.kind === 'none') {
+      ex.innerHTML = `${mSpan('a₁b₂ − a₂b₁ = 0')} אך הקבועים אינם באותו יחס ⇒ אותו שיפוע, חיתוך שונה ⇒ <strong>ישרים מקבילים (אין פתרון)</strong>.`;
+    } else if (sol.kind === 'inf') {
+      ex.innerHTML = `שתי המשוואות שקולות (כפולה אחת של השנייה!) ⇒ <strong>ישרים מתלכדים (אינסוף פתרונות)</strong>.`;
+    } else {
+      ex.innerHTML = 'כדי לקבל ישר תקני, לפחות אחד מבין a ו־b צריך להיות שונה מאפס.';
+    }
+  }
+
+  function renderLab() {
+    $('eq1-display').textContent = fmtStdEq(lab.a1, lab.b1, lab.c1);
+    $('eq2-display').textContent = fmtStdEq(lab.a2, lab.b2, lab.c2);
+    $('eq1-slope').innerHTML = fmtSlopeIntercept(lab.a1, lab.b1, lab.c1);
+    $('eq2-slope').innerHTML = fmtSlopeIntercept(lab.a2, lab.b2, lab.c2);
+    $('lab-range-badge').textContent = `טווח ±${lab.range}`;
+
+    const sol = solveSystem(lab);
+    const st = $('lab-status');
+    if (sol.kind === 'unique') {
+      st.className = 'status-banner';
+      st.innerHTML = `<span>✓ פתרון יחיד — ישרים נחתכים</span><span class="math-ltr">${fmtCoordHTML(sol)}</span>`;
+    } else if (sol.kind === 'none') {
+      st.className = 'status-banner none';
+      st.innerHTML = `<span>✗ אין פתרון — ישרים מקבילים</span><span>אותו שיפוע, גובה שונה</span>`;
+    } else if (sol.kind === 'inf') {
+      st.className = 'status-banner inf';
+      st.innerHTML = `<span>∞ אינסוף פתרונות — ישרים מתלכדים</span><span>שתי משוואות שקולות</span>`;
+    } else {
+      st.className = 'status-banner neutral';
+      st.innerHTML = `<span>הגדרו מקדם שאינו 0 באחת המשוואות</span>`;
+    }
+    renderRatioBox(sol);
+    drawLabCanvas();
+  }
+
+  function buildCoeffControls(containerId, keys) {
+    const box = $(containerId);
+    box.innerHTML = keys.map(([k, lbl, min, max]) => `
+      <div class="coeff-ctrl">
+        <div class="coeff-top">
+          <span>${lbl} = <span class="math-ltr" id="lv-${k}">${normNeg(lab[k])}</span></span>
+          <span class="step-btns">
+            <button class="mini-btn" data-step="${k}" data-d="-1" aria-label="הקטן">−</button>
+            <button class="mini-btn" data-step="${k}" data-d="1" aria-label="הגדל">+</button>
+          </span>
+        </div>
+        <input type="range" min="${min}" max="${max}" step="1" value="${lab[k]}" data-lk="${k}">
+      </div>`).join('');
+    box.querySelectorAll('input').forEach((inp) => {
+      inp.addEventListener('input', () => {
+        lab[inp.dataset.lk] = Number(inp.value);
+        $(`lv-${inp.dataset.lk}`).textContent = normNeg(lab[inp.dataset.lk]);
+        renderLab();
+      });
+    });
+    box.querySelectorAll('[data-step]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.step;
+        const inp = box.querySelector(`[data-lk="${k}"]`);
+        const next = Math.max(Number(inp.min), Math.min(Number(inp.max), lab[k] + Number(btn.dataset.d)));
+        lab[k] = next; inp.value = next;
+        $(`lv-${k}`).textContent = normNeg(next);
+        renderLab();
+      });
+    });
+  }
+
+  function syncLabControls() {
+    for (const k of ['a1', 'b1', 'c1', 'a2', 'b2', 'c2']) {
+      const inp = document.querySelector(`[data-lk="${k}"]`);
+      if (inp) inp.value = lab[k];
+      const lbl = $(`lv-${k}`);
+      if (lbl) lbl.textContent = normNeg(lab[k]);
+    }
+  }
+
+  function initLab() {
+    buildCoeffControls('ctrl-eq1', [['a1', 'a₁', -6, 6], ['b1', 'b₁', -6, 6], ['c1', 'c₁', -10, 10]]);
+    buildCoeffControls('ctrl-eq2', [['a2', 'a₂', -6, 6], ['b2', 'b₂', -6, 6], ['c2', 'c₂', -10, 10]]);
+
+    $('lab-presets').innerHTML = LAB_PRESETS.map((p, i) => `<button class="chip${i === 0 ? ' active' : ''}" data-lp="${i}">${p.name}</button>`).join('');
+    $('lab-presets').querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        const p = LAB_PRESETS[b.dataset.lp];
+        Object.assign(lab, { a1: p.a1, b1: p.b1, c1: p.c1, a2: p.a2, b2: p.b2, c2: p.c2 });
+        $('lab-presets').querySelectorAll('button').forEach((x) => x.classList.toggle('active', x === b));
+        syncLabControls(); renderLab();
+      });
+    });
+
+    $('tog-grid').addEventListener('click', () => { lab.showGrid = !lab.showGrid; $('tog-grid').textContent = `רשת: ${lab.showGrid ? 'פעיל' : 'כבוי'}`; $('tog-grid').classList.toggle('btn-primary', lab.showGrid); drawLabCanvas(); });
+    $('tog-labels').addEventListener('click', () => { lab.showLabels = !lab.showLabels; $('tog-labels').textContent = `תוויות: ${lab.showLabels ? 'פעיל' : 'כבוי'}`; $('tog-labels').classList.toggle('btn-primary', lab.showLabels); drawLabCanvas(); });
+    $('tog-intercepts').addEventListener('click', () => { lab.showIntercepts = !lab.showIntercepts; $('tog-intercepts').classList.toggle('btn-primary', lab.showIntercepts); drawLabCanvas(); });
+    $('tog-range').addEventListener('click', () => { lab.range = lab.range === 6 ? 10 : 6; $('tog-range').textContent = lab.range === 6 ? 'החלף טווח (±10)' : 'החלף טווח (±6)'; renderLab(); });
+
+    const canvas = $('plane-canvas');
+    const handlePtr = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const pad = 34, R = lab.range;
+      let x = ((e.clientX - rect.left - pad) / (rect.width - pad * 2)) * (2 * R) - R;
+      let y = R - ((e.clientY - rect.top - pad) / (rect.height - pad * 2)) * (2 * R);
+      x = Math.max(-R, Math.min(R, Math.round(x * 2) / 2));
+      y = Math.max(-R, Math.min(R, Math.round(y * 2) / 2));
+      const sol = solveSystem(lab);
+      if (sol.kind === 'unique' && Math.hypot(x - F.toNum(sol.x), y - F.toNum(sol.y)) < 0.45) {
+        x = F.toNum(sol.x); y = F.toNum(sol.y);
+      }
+      lab.hover = [x, y];
+      const ok1 = Math.abs(lab.a1 * x + lab.b1 * y - lab.c1) < 1e-4;
+      const ok2 = Math.abs(lab.a2 * x + lab.b2 * y - lab.c2) < 1e-4;
+      $('hover-coord').textContent = `(${normNeg(+x.toFixed(2))}, ${normNeg(+y.toFixed(2))})`;
+      $('hover-check').innerHTML = ok1 && ok2
+        ? `<span style="color:#236647">✓✓ פתרון המערכת!</span>`
+        : `① ${ok1 ? '✓' : '✗'} · ② ${ok2 ? '✓' : '✗'}`;
+      drawLabCanvas();
+    };
+    canvas.addEventListener('pointerdown', handlePtr);
+    canvas.addEventListener('pointermove', (e) => { if (e.buttons || e.pointerType === 'mouse') handlePtr(e); });
+    canvas.addEventListener('pointerleave', () => { lab.hover = null; drawLabCanvas(); });
+
+    $('send-to-guide').addEventListener('click', () => {
+      guide.custom = { name: 'המערכת מהמעבדה', a1: lab.a1, b1: lab.b1, c1: lab.c1, a2: lab.a2, b2: lab.b2, c2: lab.c2 };
+      guide.presetIdx = -1;
+      guide.step = 0;
+      document.querySelector('[data-tab="guide"]').click();
+      renderGuidePresets(); renderGuide();
+    });
+
+    window.addEventListener('resize', drawLabCanvas);
+    renderLab();
+  }
+
+  /* =========================================================
+     SVG COORDINATE PLANE RENDERER (SHARED BY GUIDE & PRACTICE)
+  ========================================================= */
+  function drawPlaneSVG(svg, s, opts = {}) {
+    // opts: { W, H, range, showL1, showL2, showSol, guideX, guideY, highlightL, hideLabels }
+    clearEl(svg);
+    const W = opts.W || 460, H = opts.H || 400, pad = 32;
+    const R = opts.range || 6;
+    const pw = W - pad * 2, ph = H - pad * 2;
+    const px = (x) => pad + ((x + R) / (2 * R)) * pw;
+    const py = (y) => pad + ((R - y) / (2 * R)) * ph;
+
+    svg.appendChild(svgEl('rect', { x: 0, y: 0, width: W, height: H, fill: '#fcfaf5', rx: 10 }));
+
+    // Grid
+    for (let i = -R; i <= R; i++) {
+      svg.appendChild(svgEl('line', { x1: px(i), y1: pad, x2: px(i), y2: H - pad, stroke: 'rgba(22,25,29,0.08)', 'stroke-width': 1 }));
+      svg.appendChild(svgEl('line', { x1: pad, y1: py(i), x2: W - pad, y2: py(i), stroke: 'rgba(22,25,29,0.08)', 'stroke-width': 1 }));
+    }
+
+    // Axes
+    svg.appendChild(svgEl('line', { x1: pad - 6, y1: py(0), x2: W - pad + 10, y2: py(0), stroke: '#434a54', 'stroke-width': 2 }));
+    svg.appendChild(svgEl('line', { x1: px(0), y1: H - pad + 6, x2: px(0), y2: pad - 10, stroke: '#434a54', 'stroke-width': 2 }));
+    svg.appendChild(svgEl('text', { x: W - pad + 12, y: py(0) + 15, 'font-family': 'Rubik', 'font-size': 12, 'font-weight': 700, fill: '#434a54' }, 'x'));
+    svg.appendChild(svgEl('text', { x: px(0) + 8, y: pad - 4, 'font-family': 'Rubik', 'font-size': 12, 'font-weight': 700, fill: '#434a54' }, 'y'));
+
+    const step = R > 7 ? 2 : 1;
+    for (let i = -R; i <= R; i += step) {
+      if (i === 0) continue;
+      svg.appendChild(svgEl('text', { x: px(i), y: py(0) + 14, 'text-anchor': 'middle', 'font-family': 'Rubik', 'font-size': 10.5, 'font-weight': 600, fill: '#666e78' }, normNeg(i)));
+      svg.appendChild(svgEl('text', { x: px(0) - 7, y: py(i) + 3.5, 'text-anchor': 'end', 'font-family': 'Rubik', 'font-size': 10.5, 'font-weight': 600, fill: '#666e78' }, normNeg(i)));
+    }
+
+    const sol = solveSystem(s);
+    const clipId = `clip-${svg.id}`;
+    const defs = svgEl('defs');
+    const clip = svgEl('clipPath', { id: clipId });
+    clip.appendChild(svgEl('rect', { x: pad, y: pad, width: pw, height: ph }));
+    defs.appendChild(clip); svg.appendChild(defs);
+    const g = svgEl('g', { 'clip-path': `url(#${clipId})` });
+
+    const plot = (a, b, c, color, lw, dash) => {
+      const seg = lineEndpoints(a, b, c, R);
+      if (!seg) return;
+      g.appendChild(svgEl('line', {
+        x1: px(seg[0][0]), y1: py(seg[0][1]), x2: px(seg[1][0]), y2: py(seg[1][1]),
+        stroke: color, 'stroke-width': lw, 'stroke-linecap': 'round',
+        'stroke-dasharray': dash || 'none'
+      }));
+    };
+
+    if (opts.guideX !== undefined && !isNaN(opts.guideX)) {
+      g.appendChild(svgEl('line', { x1: px(opts.guideX), y1: pad, x2: px(opts.guideX), y2: H - pad, stroke: '#236647', 'stroke-width': 2.2, 'stroke-dasharray': '6,4' }));
+    }
+    if (opts.guideY !== undefined && !isNaN(opts.guideY)) {
+      g.appendChild(svgEl('line', { x1: pad, y1: py(opts.guideY), x2: W - pad, y2: py(opts.guideY), stroke: '#236647', 'stroke-width': 2.2, 'stroke-dasharray': '6,4' }));
+    }
+
+    const w1 = opts.highlightL === 1 ? 4.8 : (opts.highlightL === 2 ? 2.2 : 3.2);
+    const w2 = opts.highlightL === 2 ? 4.8 : (opts.highlightL === 1 ? 2.2 : 3.2);
+    if (sol.kind === 'inf' && opts.showL1 !== false && opts.showL2 !== false) {
+      plot(s.a1, s.b1, s.c1, '#175676', 5.2);
+      plot(s.a2, s.b2, s.c2, '#b84d24', 3.2, '10,8');
+    } else {
+      if (opts.showL1 !== false) plot(s.a1, s.b1, s.c1, '#175676', w1);
+      if (opts.showL2 !== false) plot(s.a2, s.b2, s.c2, '#b84d24', w2);
+    }
+
+    if (opts.showSol && sol.kind === 'unique') {
+      const sx = F.toNum(sol.x), sy = F.toNum(sol.y);
+      g.appendChild(svgEl('line', { x1: px(sx), y1: py(sy), x2: px(sx), y2: py(0), stroke: '#236647', 'stroke-width': 1.6, 'stroke-dasharray': '4,3', opacity: 0.7 }));
+      g.appendChild(svgEl('line', { x1: px(sx), y1: py(sy), x2: px(0), y2: py(sy), stroke: '#236647', 'stroke-width': 1.6, 'stroke-dasharray': '4,3', opacity: 0.7 }));
+      g.appendChild(svgEl('circle', { cx: px(sx), cy: py(sy), r: 12, fill: 'rgba(35,102,71,0.2)' }));
+      g.appendChild(svgEl('circle', { cx: px(sx), cy: py(sy), r: 6, fill: '#236647', stroke: '#fff', 'stroke-width': 2 }));
+      const tag = fmtCoordPlain(sol);
+      const bx = Math.min(W - pad - 68, Math.max(pad + 4, px(sx) + 8));
+      const by = Math.max(pad + 4, py(sy) - 26);
+      g.appendChild(svgEl('rect', { x: bx, y: by, width: 64, height: 20, rx: 7, fill: '#236647' }));
+      g.appendChild(svgEl('text', { x: bx + 32, y: by + 14, 'text-anchor': 'middle', 'font-family': 'Rubik', 'font-size': 11, 'font-weight': 800, fill: '#fff' }, tag));
+    }
+    svg.appendChild(g);
+
+    if (!opts.hideLabels) {
+      if (opts.showL1 !== false) {
+        svg.appendChild(svgEl('rect', { x: pad + 5, y: pad + 5, width: 118, height: 20, rx: 6, fill: 'rgba(255,255,255,0.92)', stroke: '#175676', 'stroke-width': 1.2 }));
+        svg.appendChild(svgEl('text', { x: pad + 11, y: pad + 19, 'font-family': 'Rubik', 'font-size': 10.5, 'font-weight': 700, fill: '#175676' }, `① ${fmtStdEq(s.a1, s.b1, s.c1)}`));
+      }
+      if (opts.showL2 !== false) {
+        svg.appendChild(svgEl('rect', { x: pad + 5, y: pad + 29, width: 118, height: 20, rx: 6, fill: 'rgba(255,255,255,0.92)', stroke: '#b84d24', 'stroke-width': 1.2 }));
+        svg.appendChild(svgEl('text', { x: pad + 11, y: pad + 43, 'font-family': 'Rubik', 'font-size': 10.5, 'font-weight': 700, fill: '#b84d24' }, `② ${fmtStdEq(s.a2, s.b2, s.c2)}`));
+      }
+    }
+  }
+
+  /* =========================================================
+     TAB 2: DUAL-METHOD DYNAMIC STEP-BY-STEP SOLVER
+  ========================================================= */
+  const GUIDE_PRESETS = [
+    { name: 'פתרון שלם', a1: 2, b1: 1, c1: 5, a2: 1, b2: -1, c2: 1 },
+    { name: 'פתרון עם שבר', a1: 2, b1: 1, c1: 3, a2: 1, b2: -1, c2: 1 },
+    { name: 'כפל שתי משוואות', a1: 2, b1: 3, c1: 12, a2: 3, b2: -2, c2: 5 },
+    { name: 'מקבילים (אין פתרון)', a1: 1, b1: -2, c1: 4, a2: 2, b2: -4, c2: 2 },
+    { name: 'מתלכדים (אינסוף)', a1: 1, b1: 2, c1: 3, a2: 2, b2: 4, c2: 6 }
+  ];
+
+  const guide = { presetIdx: 0, method: 'sub', step: 0, custom: null };
+
+  function buildSubSteps(s) {
+    const sol = solveSystem(s);
+    if (sol.kind === 'degenerate') return [{ lbl: 'משוואה לא תקנית', desc: 'אין נעלמים באחת המשוואות.', math: 'הוסיפו מקדם שונה מ־0 במעבדה.', cls: 'warn', vis: {} }];
+
+    // Choose best eq (1 or 2) & var ('y' or 'x') to isolate (prefer |coeff| == 1)
+    const cands = [
+      { eq: 1, v: 'y', k: s.b1, o: s.a1, rhs: s.c1, tEq: 2, tk: s.b2, to: s.a2, trhs: s.c2 },
+      { eq: 1, v: 'x', k: s.a1, o: s.b1, rhs: s.c1, tEq: 2, tk: s.a2, to: s.b2, trhs: s.c2 },
+      { eq: 2, v: 'y', k: s.b2, o: s.a2, rhs: s.c2, tEq: 1, tk: s.b1, to: s.a1, trhs: s.c1 },
+      { eq: 2, v: 'x', k: s.a2, o: s.b2, rhs: s.c2, tEq: 1, tk: s.a1, to: s.b1, trhs: s.c1 }
+    ].filter((c) => c.k !== 0);
+    cands.sort((p, q) => (Math.abs(p.k) === 1 ? 0 : Math.abs(p.k)) - (Math.abs(q.k) === 1 ? 0 : Math.abs(q.k)));
+    const p = cands[0];
+    const otherV = p.v === 'y' ? 'x' : 'y';
+
+    // p.v = m*otherV + n
+    const m = F.make(-p.o, p.k);
+    const n = F.make(p.rhs, p.k);
+    const isoExpr = (F.isZero(m) ? '' : F.fmtSigned(m, otherV, true)) + (F.isZero(n) ? (F.isZero(m) ? '0' : '') : F.fmtSigned(n, '', F.isZero(m)));
+
+    const cOther = F.add(F.make(p.to), F.mul(F.make(p.tk), m));
+    const cConst = F.mul(F.make(p.tk), n);
+    const newRhs = F.sub(F.make(p.trhs), cConst);
+
+    const steps = [
+      { lbl: 'זיהוי המערכת', desc: `נפתור בשיטת ההצבה. נחפש משתנה עם מקדם נוח (עדיף 1 או ‎−1).`, math: `${mSpan(`① ${fmtStdEq(s.a1, s.b1, s.c1)}`)} &nbsp;·&nbsp; ${mSpan(`② ${fmtStdEq(s.a2, s.b2, s.c2)}`)}`, cls: '', vis: { highlightL: p.eq } },
+      { lbl: `בידוד ${p.v} ממשוואה ${p.eq}`, desc: `מבודדים את ${mSpan(p.v)} ומקבלים ביטוי להצבה:`, math: mSpan(`${p.v} = ${isoExpr}`), cls: 'active', vis: { highlightL: p.eq } },
+      { lbl: `הצבה במשוואה ${p.tEq} בתוך סוגריים!`, desc: `מחליפים את ${mSpan(p.v)} בביטוי שמצאנו — שומרים על סוגריים כדי לא לפספס סימן מינוס.`, math: mSpan(`${p.to !== 0 ? (p.to === 1 ? otherV : (p.to === -1 ? '−' + otherV : normNeg(p.to) + otherV)) : ''}${p.tk !== 0 ? (p.tk > 0 ? (p.to !== 0 ? ' + ' : '') + (p.tk === 1 ? '' : p.tk) : (p.to !== 0 ? ' − ' : '−') + (p.tk === -1 ? '' : Math.abs(p.tk))) + `(${isoExpr})` : ''} = ${normNeg(p.trhs)}`), cls: 'active', vis: { highlightL: p.tEq } },
+      { lbl: 'פתיחת סוגריים וכינוס איברים', desc: `מכנסים את איברי ${mSpan(otherV)} ואת הקבועים:`, math: mSpan(`${F.isZero(cOther) ? '0' : F.fmtSigned(cOther, otherV, true)} = ${F.fmt(newRhs)}`), cls: '', vis: { highlightL: p.tEq } }
+    ];
+
+    if (sol.kind === 'none') {
+      steps.push({ lbl: 'סתירה! אין פתרון', desc: `המשתנה ${mSpan(otherV)} התבטל וקיבלנו פסוק שקר! הישרים מקבילים.`, math: mSpan(`0 = ${F.fmt(newRhs)}  (שקר) ⇒ אין פתרון`), cls: 'err', vis: {} });
+    } else if (sol.kind === 'inf') {
+      steps.push({ lbl: 'זהות! אינסוף פתרונות', desc: 'קיבלנו פסוק אמת שתמיד מתקיים! שתי המשוואות מתארות את אותו ישר מתלכד.', math: mSpan('0 = 0  (אמת תמיד) ⇒ אינסוף פתרונות'), cls: 'warn', vis: {} });
+    } else {
+      const v1 = otherV === 'x' ? sol.x : sol.y;
+      const v2 = otherV === 'x' ? sol.y : sol.x;
+      steps.push({ lbl: `מציאת ${otherV}`, desc: `מחלקים במקדם של ${mSpan(otherV)} ומקבלים:`, math: mSpan(`${otherV} = ${F.fmt(v1)}`), cls: 'good', vis: otherV === 'x' ? { guideX: F.toNum(v1) } : { guideY: F.toNum(v1) } });
+      steps.push({ lbl: `הצבה חזרה למציאת ${p.v} ובדיקה`, desc: `מציבים ${mSpan(`${otherV} = ${F.fmt(v1)}`)} ב־${mSpan(`${p.v} = ${isoExpr}`)}:`, math: mSpan(`${p.v} = ${F.fmt(v2)}  ⇒  ${fmtCoordHTML(sol)} ✓`), cls: 'good', vis: { showSol: true } });
+    }
+    return steps;
+  }
+
+  function buildElimSteps(s) {
+    const sol = solveSystem(s);
+    if (sol.kind === 'degenerate') return [{ lbl: 'משוואה לא תקנית', desc: 'אין נעלמים באחת המשוואות.', math: 'הוסיפו מקדם שונה מ־0 במעבדה.', cls: 'warn', vis: {} }];
+
+    // Choose variable to eliminate (prefer smaller LCM product)
+    const canX = s.a1 !== 0 && s.a2 !== 0;
+    const canY = s.b1 !== 0 && s.b2 !== 0;
+    if (!canX && !canY) {
+      return [
+        { lbl: 'זיהוי ישיר — אין צורך בהכפלה!', desc: 'כל משוואה כבר מכילה נעלם יחיד — הישר האופקי והישר האנכי נחתכים מיד!', math: `${mSpan(`① ${fmtStdEq(s.a1, s.b1, s.c1)}`)} &nbsp;·&nbsp; ${mSpan(`② ${fmtStdEq(s.a2, s.b2, s.c2)}`)}`, cls: 'active', vis: {} },
+        { lbl: 'קריאת ערך x וערך y', desc: 'מחלקים כל משוואה במקדם שלה:', math: mSpan(`x = ${F.fmt(sol.x)} &nbsp;·&nbsp; y = ${F.fmt(sol.y)}`), cls: 'good', vis: { guideX: F.toNum(sol.x), guideY: F.toNum(sol.y) } },
+        { lbl: 'נקודת החיתוך של המערכת', desc: 'זהו הזוג הסדור היחיד שמקיים את שתי המשוואות:', math: mSpan(`${fmtCoordHTML(sol)} ✓`), cls: 'good', vis: { showSol: true } }
+      ];
+    }
+    const target = (!canX) ? 'y' : (!canY ? 'x' : (lcm(s.b1, s.b2) <= lcm(s.a1, s.a2) ? 'y' : 'x'));
+    const c1 = target === 'y' ? s.b1 : s.a1;
+    const c2 = target === 'y' ? s.b2 : s.a2;
+    const L = lcm(c1, c2);
+    let m1 = L / Math.abs(c1), m2 = L / Math.abs(c2);
+    if (c1 * c2 > 0) m2 = -m2; // make coefficients opposite so we ALWAYS add!
+
+    const A1 = s.a1 * m1, B1 = s.b1 * m1, C1 = s.c1 * m1;
+    const A2 = s.a2 * m2, B2 = s.b2 * m2, C2 = s.c2 * m2;
+    const sA = A1 + A2, sB = B1 + B2, sC = C1 + C2;
+
+    const steps = [
+      { lbl: 'בחירת המשתנה לאיפוס', desc: `נרצה לאפס את ${mSpan(target)} על ידי הבאה למקדמים נגדיים (סכומם 0).`, math: `${mSpan(`① ${fmtStdEq(s.a1, s.b1, s.c1)}`)} &nbsp;·&nbsp; ${mSpan(`② ${fmtStdEq(s.a2, s.b2, s.c2)}`)}`, cls: '', vis: {} },
+      { lbl: 'כפל משוואות לקבלת מקדמים נגדיים', desc: `כופלים את משוואה ① ב־${mSpan(normNeg(m1))} ואת משוואה ② ב־${mSpan(normNeg(m2))}:`, math: `${mSpan(`①′ ${fmtStdEq(A1, B1, C1)}`)} &nbsp;·&nbsp; ${mSpan(`②′ ${fmtStdEq(A2, B2, C2)}`)}`, cls: 'active', vis: {} },
+      {
+        lbl: `חיבור המשוואות (ביטול ${target}!)`,
+        desc: `מחברים עמודה־עמודה — איבר ה־${mSpan(target)} מתבטל:`,
+        math: `<div class="col-sum"><span>${fmtStdEq(A1, B1, C1)}</span><span>+ ${fmtStdEq(A2, B2, C2)}</span><span class="col-line"><span class="cancel-tok">0${target}</span> ⇒ ${fmtStdEq(sA, sB, sC)}</span></div>`,
+        cls: 'active', vis: {}
+      }
+    ];
+
+    if (sol.kind === 'none') {
+      steps.push({ lbl: 'סתירה! אין פתרון', desc: 'שני הנעלמים התבטלו וקיבלנו פסוק שקר. הישרים מקבילים!', math: mSpan(`0 = ${normNeg(sC)}  (שקר) ⇒ אין פתרון`), cls: 'err', vis: {} });
+    } else if (sol.kind === 'inf') {
+      steps.push({ lbl: 'זהות! אינסוף פתרונות', desc: 'התקבל פסוק אמת לכל הצבה. הישרים מתלכדים!', math: mSpan('0 = 0  (אמת תמיד) ⇒ אינסוף פתרונות'), cls: 'warn', vis: {} });
+    } else {
+      const remV = target === 'y' ? 'x' : 'y';
+      const v1 = remV === 'x' ? sol.x : sol.y;
+      const v2 = remV === 'x' ? sol.y : sol.x;
+      steps.push({ lbl: `פתרון עבור ${remV}`, desc: `מחלקים במקדם הנותר ומקבלים:`, math: mSpan(`${remV} = ${F.fmt(v1)}`), cls: 'good', vis: remV === 'x' ? { guideX: F.toNum(v1) } : { guideY: F.toNum(v1) } });
+      steps.push({ lbl: `הצבה באחת המשוואות המקוריות למציאת ${target}`, desc: `מציבים ${mSpan(`${remV} = ${F.fmt(v1)}`)} במשוואה ① ומאמתים ב־②:`, math: mSpan(`${target} = ${F.fmt(v2)}  ⇒  ${fmtCoordHTML(sol)} ✓`), cls: 'good', vis: { showSol: true } });
+    }
+    return steps;
+  }
+
+  function getActiveGuideSys() {
+    return guide.presetIdx === -1 && guide.custom ? guide.custom : GUIDE_PRESETS[Math.max(0, guide.presetIdx)];
+  }
+
+  function renderGuidePresets() {
+    const items = guide.custom ? [...GUIDE_PRESETS, guide.custom] : GUIDE_PRESETS;
+    $('guide-presets').innerHTML = items.map((p, i) => {
+      const isActive = (guide.presetIdx === -1 && guide.custom && p === guide.custom) || i === guide.presetIdx;
+      return `<button class="chip${isActive ? ' active' : ''}" data-gp="${p === guide.custom ? -1 : i}">${p.name}</button>`;
+    }).join('');
+    $('guide-presets').querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        guide.presetIdx = Number(b.dataset.gp); guide.step = 0;
+        renderGuidePresets(); renderGuide();
+      });
+    });
+  }
+
+  function renderGuide() {
+    const s = getActiveGuideSys();
+    const sol = solveSystem(s);
+    const steps = guide.method === 'sub' ? buildSubSteps(s) : buildElimSteps(s);
+    if (guide.step >= steps.length) guide.step = steps.length - 1;
+    const cur = steps[guide.step];
+
+    $('guide-method-title').textContent = guide.method === 'sub' ? 'פתרון בשיטת ההצבה' : 'פתרון בשיטת השוואת מקדמים';
+    $('guide-step-counter').textContent = `שלב ${guide.step + 1} / ${steps.length}`;
+    const tb = $('guide-type-badge');
+    tb.textContent = sol.kind === 'unique' ? 'פתרון יחיד' : (sol.kind === 'none' ? 'אין פתרון (מקבילים)' : (sol.kind === 'inf' ? 'אינסוף פתרונות' : 'מנוונת'));
+    tb.className = `badge ${sol.kind === 'unique' ? 'badge-ok' : (sol.kind === 'none' ? 'badge-err' : 'badge-warn')}`;
+
+    $('guide-sys-banner').innerHTML = `<span class="brace">{</span><div class="lines"><span>${fmtStdEq(s.a1, s.b1, s.c1)}</span><span>${fmtStdEq(s.a2, s.b2, s.c2)}</span></div>`;
+
+    drawPlaneSVG($('guide-svg'), s, { W: 460, H: 400, range: 6, ...cur.vis });
+
+    $('guide-dots').innerHTML = steps.map((_, i) => `<button class="dot-btn${i === guide.step ? ' current' : (i < guide.step ? ' done' : '')}" data-gs="${i}">${i + 1}</button>`).join('');
+    $('guide-dots').querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => { guide.step = Number(b.dataset.gs); renderGuide(); });
+    });
+
+    $('guide-steps-list').innerHTML = steps.map((st, i) => `
+      <div class="step-card${i === guide.step ? ' active' : ''} ${i <= guide.step ? st.cls : ''}" style="opacity:${i <= guide.step ? 1 : 0.45};cursor:pointer" data-gs="${i}">
+        <div class="step-label">${i + 1}. ${st.lbl}</div>
+        <div style="font-size:0.86rem;margin-bottom:4px">${st.desc}</div>
+        <div class="step-math">${st.math}</div>
+      </div>`).join('');
+    $('guide-steps-list').querySelectorAll('.step-card').forEach((c) => {
+      c.addEventListener('click', () => { guide.step = Number(c.dataset.gs); renderGuide(); });
+    });
+    $('guide-prev').disabled = guide.step === 0;
+    $('guide-next').disabled = guide.step === steps.length - 1;
+  }
+
+  function initGuide() {
+    document.querySelectorAll('[data-method]').forEach((b) => {
+      b.addEventListener('click', () => {
+        guide.method = b.dataset.method; guide.step = 0;
+        document.querySelectorAll('[data-method]').forEach((x) => x.classList.toggle('active', x === b));
+        renderGuide();
+      });
+    });
+    $('guide-prev').addEventListener('click', () => { if (guide.step > 0) { guide.step--; renderGuide(); } });
+    $('guide-next').addEventListener('click', () => { guide.step++; renderGuide(); });
+    renderGuidePresets(); renderGuide();
+  }
+
+  /* =========================================================
+     TAB 3: PRACTICE & CHALLENGE (18 VERIFIED QUESTIONS)
+  ========================================================= */
+  const QUESTIONS = [
+    /* BASIC (6) */
+    { tier: 'basic', type: 'choice', topic: 'קריאת גרף', sys: { a1: 1, b1: -1, c1: 1, a2: 1, b2: 1, c2: 5 }, showBoth: true, revealSol: false, prompt: 'לפי הגרף שלפניכם, מהי נקודת החיתוך (פתרון המערכת)?', opts: ['(3, 2)', '(2, 3)', '(3, −2)', '(1, 4)'], ans: 0, hint: 'מצאו את ה־x על הציר האופקי ואת ה־y על הציר האנכי בדיוק במקום המפגש.', sol: ['שני הישרים נפגשים כאשר x = 3 ו־y = 2', 'בדיקה: 3−2 = 1 ✓, 3+2 = 5 ✓', 'תשובה: (3, 2)'] },
+    { tier: 'basic', type: 'choice', topic: 'סיווג גרפי', sys: { a1: 1, b1: 1, c1: 3, a2: 2, b2: 2, c2: -2 }, showBoth: true, revealSol: false, prompt: 'כמה פתרונות יש למערכת המוצגת בגרף?', opts: ['אין פתרון (ישרים מקבילים)', 'פתרון יחיד', 'אינסוף פתרונות (מתלכדים)', 'שני פתרונות'], ans: 0, hint: 'האם שני הישרים נחתכים איפשהו?', sol: ['לשני הישרים אותו שיפוע (−1) אך גבהים שונים', 'ישרים מקבילים אינם נחתכים לעולם ⇒ אין פתרון'] },
+    { tier: 'basic', type: 'choice', topic: 'בדיקת פתרון', sys: { a1: 2, b1: 1, c1: 7, a2: 1, b2: -1, c2: -1 }, showBoth: false, revealSol: true, prompt: 'איזה זוג סדור מקיים את שתי המשוואות יחד?', opts: ['(2, 3)', '(3, 2)', '(1, 5)', '(0, 7)'], ans: 0, hint: 'הציבו כל זוג בשתי המשוואות — הוא חייב לעבוד בשתיהן!', sol: ['בדיקת (2,3): ‎2(2)+3 = 7 ✓, ‎2−3 = −1 ✓', 'שאר הנקודות מקיימות לכל היותר משוואה אחת'] },
+    { tier: 'basic', type: 'pair', topic: 'הצבה ישירה', sys: { a1: 0, b1: 1, c1: 2, a2: 1, b2: 1, c2: 5 }, eqTxt: ['y = 2', 'x + y = 5'], showBoth: false, revealSol: true, prompt: 'פתרו את המערכת בעזרת הצבה:', ansX: 3, ansY: 2, hint: 'הציבו y = 2 ישירות בתוך המשוואה השנייה.', sol: ['מציבים y = 2 במשוואה ②: x + 2 = 5', 'מקבלים x = 3', 'פתרון: (3, 2)'] },
+    { tier: 'basic', type: 'pair', topic: 'השוואת מקדמים פשוטה', sys: { a1: 1, b1: 1, c1: 6, a2: 1, b2: -1, c2: 2 }, showBoth: false, revealSol: true, prompt: 'חברו את שתי המשוואות ומצאו את הפתרון:', ansX: 4, ansY: 2, hint: 'חיבור ישיר מאפס את ‎+y ו־‎−y!', sol: ['חיבור: 2x = 8 ⇒ x = 4', 'הצבה ב־①: 4 + y = 6 ⇒ y = 2', 'פתרון: (4, 2)'] },
+    { tier: 'basic', type: 'choice', topic: 'סיווג גרפי', sys: { a1: 1, b1: -1, c1: 2, a2: 2, b2: -2, c2: 4 }, showBoth: true, revealSol: false, prompt: 'מה מתאר הגרף (קו כחול וקו כתום מקווקו עליו)?', opts: ['אינסוף פתרונות (מתלכדים)', 'פתרון יחיד', 'אין פתרון (מקבילים)', 'פתרון בראשית (0,0)'], ans: 0, hint: 'הקו הכתום מונח בדיוק על הקו הכחול!', sol: ['משוואה ② היא כפולה של ① ב־2', 'אותו ישר בדיוק ⇒ אינסוף פתרונות'] },
+
+    /* ADVANCED (6) */
+    { tier: 'advanced', type: 'pair', topic: 'שיטת ההצבה', sys: { a1: 2, b1: 1, c1: 5, a2: 1, b2: -1, c2: 1 }, showBoth: false, revealSol: true, prompt: 'פתרו בעזרת שיטת ההצבה:', ansX: 2, ansY: 1, hint: 'בודדו y ממשוואה ① (y = 5 − 2x) והציבו בתוך סוגריים ב־②.', sol: ['①: y = 5 − 2x', 'הצבה ב־②: x − (5 − 2x) = 1 ⇒ 3x = 6 ⇒ x = 2', 'y = 5 − 4 = 1 ⇒ (2, 1)'] },
+    { tier: 'advanced', type: 'pair', topic: 'כפל משוואה אחת', sys: { a1: 3, b1: 2, c1: 12, a2: 1, b2: -1, c2: -1 }, showBoth: false, revealSol: true, prompt: 'פתרו את המערכת (כפלו את ② ב־2):', ansX: 2, ansY: 3, hint: 'לאחר הכפלת ② ב־2 מקבלים 2x − 2y = −2 ומחברים עם ①.', sol: ['כפול ② ב־2: 2x − 2y = −2', 'חיבור עם ①: 5x = 10 ⇒ x = 2', 'הצבה ב־②: 2 − y = −1 ⇒ y = 3 ⇒ (2, 3)'] },
+    { tier: 'advanced', type: 'choice', topic: 'סיווג אלגברי', sys: { a1: 2, b1: -1, c1: 4, a2: 4, b2: -2, c2: 5 }, showBoth: false, revealSol: true, prompt: 'ללא ציור — כמה פתרונות יש למערכת?', opts: ['אין פתרון (מקבילים)', 'פתרון יחיד', 'אינסוף פתרונות', 'אי אפשר לדעת'], ans: 0, hint: 'השוו את היחסים a₁/a₂ , b₁/b₂ , c₁/c₂!', sol: ['2/4 = (−1)/(−2) = 1/2', 'אבל 4/5 ≠ 1/2', 'מקבילים ⇒ אין פתרון'] },
+    { tier: 'advanced', type: 'choice', topic: 'מלכודת סימן בהצבה', sys: { a1: 1, b1: 2, c1: 4, a2: 3, b2: -1, c2: 5 }, showBoth: false, revealSol: true, prompt: 'מהו הפתרון של המערכת?', opts: ['(2, 1)', '(1, 2)', '(−2, 3)', '(2, −1)'], ans: 0, hint: 'מ־①: x = 4 − 2y. הציבו ב־② בתוך סוגריים!', sol: ['3(4 − 2y) − y = 5 ⇒ 12 − 7y = 5 ⇒ y = 1', 'x = 4 − 2(1) = 2 ⇒ (2, 1)'] },
+    { tier: 'advanced', type: 'choice', topic: 'סיווג אלגברי', sys: { a1: 3, b1: 6, c1: 9, a2: 1, b2: 2, c2: 3 }, showBoth: false, revealSol: true, prompt: 'מהו מספר הפתרונות של המערכת?', opts: ['אינסוף פתרונות (מתלכדים)', 'אין פתרון (מקבילים)', 'פתרון יחיד (3, 0)', 'פתרון יחיד (0, 3)'], ans: 0, hint: 'חלקו את כל משוואה ① ב־3 והשוו למשוואה ②.', sol: ['① ÷ 3 נותן x + 2y = 3, זהה ל־②', 'אותו ישר בדיוק ⇒ אינסוף פתרונות'] },
+    { tier: 'advanced', type: 'pair', topic: 'פתרון שלילי', sys: { a1: 1, b1: 1, c1: -1, a2: 2, b2: -1, c2: -5 }, showBoth: false, revealSol: true, prompt: 'פתרו את המערכת (ייתכנו ערכים שליליים!):', ansX: -2, ansY: 1, hint: 'חברו ישירות את ① ו־② כדי לבטל את y.', sol: ['חיבור: 3x = −6 ⇒ x = −2', 'הצבה ב־①: −2 + y = −1 ⇒ y = 1', 'פתרון: (−2, 1)'] },
+
+    /* CHALLENGE (6) */
+    { tier: 'challenge', type: 'pair', topic: 'כפל שתי משוואות', sys: { a1: 2, b1: 3, c1: 12, a2: 3, b2: -2, c2: 5 }, showBoth: false, revealSol: true, prompt: 'פתרו באמצעות השוואת מקדמים (כפלו את שתי המשוואות):', ansX: 3, ansY: 2, hint: 'כפלו את ① ב־2 ואת ② ב־3 כדי לקבל ‎+6y ו־‎−6y.', sol: ['①×2: 4x + 6y = 24', '②×3: 9x − 6y = 15', 'חיבור: 13x = 39 ⇒ x = 3, ואז y = 2 ⇒ (3, 2)'] },
+    { tier: 'challenge', type: 'choice', topic: 'פרמטר — מקבילים', sys: { a1: 2, b1: 3, c1: 6, a2: 4, b2: 6, c2: 5 }, eqTxt: ['2x + 3y = 6', '4x + ky = 5'], showBoth: false, revealSol: true, prompt: 'עבור איזה ערך של k למערכת אין פתרון (מקבילים)?', opts: ['k = 6', 'k = 3', 'k = −6', 'k = 12'], ans: 0, hint: 'צריך ש־a₁/a₂ = b₁/b₂ (ואז לבדוק ש־c₁/c₂ שונה).', sol: ['2/4 = 3/k ⇒ k = 6', 'בודקים קבועים: 6/5 ≠ 1/2 ✓', 'לכן עבור k = 6 הישרים מקבילים (אין פתרון)'] },
+    { tier: 'challenge', type: 'choice', topic: 'פרמטר — מתלכדים', sys: { a1: 1, b1: -2, c1: 4, a2: 3, b2: -6, c2: 12 }, eqTxt: ['x − 2y = 4', '3x − 6y = m'], showBoth: false, revealSol: true, prompt: 'עבור איזה ערך של m יש למערכת אינסוף פתרונות?', opts: ['m = 12', 'm = 4', 'm = −12', 'm = 6'], ans: 0, hint: 'משוואה ② שווה ל־3 פעמים משוואה ①.', sol: ['a₂/a₁ = 3, b₂/b₁ = 3', 'לכן גם m = 3 · 4 = 12', 'עבור m = 12 הישרים מתלכדים'] },
+    { tier: 'challenge', type: 'choice', topic: 'פתרון עם שבר', sys: { a1: 2, b1: 1, c1: 3, a2: 1, b2: -1, c2: 1 }, showBoth: false, revealSol: true, prompt: 'מהו פתרון המערכת (שברים פשוטים)?', opts: ['(4/3, 1/3)', '(1/3, 4/3)', '(2, −1)', '(1, 1)'], ans: 0, hint: 'חברו את שתי המשוואות: ‎3x = 4.', sol: ['חיבור: 3x = 4 ⇒ x = 4/3', 'הצבה ב־②: 4/3 − y = 1 ⇒ y = 1/3', 'פתרון: (4/3, 1/3)'] },
+    { tier: 'challenge', type: 'pair', topic: 'שאלה מילולית', sys: { a1: 1, b1: 1, c1: 10, a2: 1, b2: -1, c2: 4 }, eqTxt: ['x + y = 10', 'x − y = 4'], showBoth: false, revealSol: true, range: 10, prompt: 'סכום שני מספרים הוא 10 וההפרש ביניהם הוא 4. מצאו את הגדול (x) והקטן (y):', ansX: 7, ansY: 3, hint: 'בנו מערכת: x+y=10 ו־x−y=4 וחברו את המשוואות.', sol: ['חיבור: 2x = 14 ⇒ x = 7', 'הצבה: 7 + y = 10 ⇒ y = 3', 'בדיקה: סכום 10, הפרש 4 ✓'] },
+    { tier: 'challenge', type: 'pair', topic: 'חיתוך ניצבים', sys: { a1: 1, b1: -2, c1: -2, a2: 2, b2: 1, c2: 6 }, showBoth: false, revealSol: true, prompt: 'מצאו את נקודת החיתוך של שני הישרים הניצבים:', ansX: 2, ansY: 2, hint: 'כפלו את ② ב־2 כדי לאפס את y: ‎4x+2y=12.', sol: ['②×2: 4x + 2y = 12', 'חיבור עם ①: 5x = 10 ⇒ x = 2', 'הצבה ב־②: 4 + y = 6 ⇒ y = 2 ⇒ (2, 2)'] }
+  ];
+
+  const prac = { tier: 'basic', queue: [], q: null, answered: false, score: 0, streak: 0, done: 0 };
+
+  function pickNextQuestion() {
+    if (!prac.queue.length) {
+      prac.queue = QUESTIONS.filter((x) => x.tier === prac.tier);
+      for (let i = prac.queue.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [prac.queue[i], prac.queue[j]] = [prac.queue[j], prac.queue[i]];
+      }
+    }
+    prac.q = prac.queue.pop();
+    prac.answered = false;
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = prac.q;
+    $('prac-topic-badge').textContent = q.topic;
+    $('prac-prompt').textContent = q.prompt;
+    const eq1 = q.eqTxt ? q.eqTxt[0] : fmtStdEq(q.sys.a1, q.sys.b1, q.sys.c1);
+    const eq2 = q.eqTxt ? q.eqTxt[1] : fmtStdEq(q.sys.a2, q.sys.b2, q.sys.c2);
+    $('prac-sys-box').innerHTML = `<span class="brace">{</span><div class="lines"><span>${eq1}</span><span>${eq2}</span></div>`;
+
+    drawPlaneSVG($('prac-svg'), q.sys, {
+      W: 460, H: 360, range: q.range || 6,
+      showL1: true, showL2: q.showBoth, showSol: false, hideLabels: !q.showBoth
+    });
+
+    $('prac-feedback').className = 'feedback-box hidden';
+    $('prac-solution').className = 'hidden';
+    $('btn-full-sol').disabled = true;
+
+    const area = $('prac-answer-area');
+    if (q.type === 'choice') {
+      const order = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
+      area.innerHTML = `<div class="opts-grid">${order.map((oi) => `<button class="opt-btn" data-oi="${oi}"><span class="${/^[א-ת]/.test(q.opts[oi]) ? '' : 'math-ltr'}">${q.opts[oi]}</span></button>`).join('')}</div>`;
+      area.querySelectorAll('.opt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => handleChoice(Number(btn.dataset.oi), btn));
+      });
+    } else {
+      area.innerHTML = `
+        <div class="pair-row">
+          <span class="math-ltr">x =</span><input type="number" step="any" class="num-input" id="in-x" placeholder="?">
+          <span class="math-ltr">y =</span><input type="number" step="any" class="num-input" id="in-y" placeholder="?">
+          <button class="btn btn-primary" id="btn-check-pair">בדוק פתרון</button>
+        </div>`;
+      $('btn-check-pair').addEventListener('click', handlePair);
+      ['in-x', 'in-y'].forEach((id) => $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') handlePair(); }));
+    }
+    updateStats();
+  }
+
+  function revealAfterAnswer(ok, msg) {
+    prac.answered = true; prac.done++;
+    if (ok) { prac.score += prac.tier === 'challenge' ? 20 : (prac.tier === 'advanced' ? 15 : 10); prac.streak++; }
+    else prac.streak = 0;
+
+    drawPlaneSVG($('prac-svg'), prac.q.sys, {
+      W: 460, H: 360, range: prac.q.range || 6,
+      showL1: true, showL2: true, showSol: true
+    });
+
+    const fb = $('prac-feedback');
+    fb.className = `feedback-box ${ok ? 'ok' : 'err'}`;
+    fb.innerHTML = msg;
+    $('btn-full-sol').disabled = false;
+    updateStats();
+  }
+
+  function handleChoice(oi, btn) {
+    if (prac.answered) return;
+    const q = prac.q;
+    const ok = oi === q.ans;
+    document.querySelectorAll('.opt-btn').forEach((b) => {
+      b.disabled = true;
+      const bi = Number(b.dataset.oi);
+      if (bi === q.ans) b.classList.add('correct');
+      else if (b === btn) b.classList.add('wrong');
+    });
+    revealAfterAnswer(ok, ok ? '✓ מצוין! בדקו בגרף — שני הישרים מסתדרים בדיוק.' : `✗ לא מדויק. התשובה הנכונה היא ${q.opts[q.ans]}.`);
+  }
+
+  function handlePair() {
+    if (prac.answered) return;
+    const rx = $('in-x').value.trim(), ry = $('in-y').value.trim();
+    if (rx === '' || ry === '') return;
+    const vx = Number(rx), vy = Number(ry);
+    const ok = Math.abs(vx - prac.q.ansX) < 1e-6 && Math.abs(vy - prac.q.ansY) < 1e-6;
+    $('in-x').disabled = $('in-y').disabled = $('btn-check-pair').disabled = true;
+    const ansStr = `(${normNeg(prac.q.ansX)}, ${normNeg(prac.q.ansY)})`;
+    revealAfterAnswer(ok, ok ? `✓ כל הכבוד! ${mSpan(ansStr)} היא נקודת החיתוך!` : `✗ כמעט! שימו לב לסדר ולסימנים — הפתרון הוא ${mSpan(ansStr)}.`);
+  }
+
+  function updateStats() {
+    $('stat-score').textContent = prac.score;
+    $('stat-streak').textContent = prac.streak;
+    $('stat-done').textContent = prac.done;
+    const pct = Math.min(100, (prac.done % 6) * (100 / 6) || (prac.done > 0 ? 100 : 0));
+    $('prac-progress').style.width = `${pct}%`;
+  }
+
+  function initPractice() {
+    $('prac-tier-bar').querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        prac.tier = b.dataset.tier; prac.queue = [];
+        $('prac-tier-bar').querySelectorAll('button').forEach((x) => x.classList.toggle('active', x === b));
+        pickNextQuestion();
+      });
+    });
+    $('btn-hint').addEventListener('click', () => {
+      const fb = $('prac-feedback');
+      fb.className = 'feedback-box hint';
+      fb.innerHTML = `💡 <strong>רמז:</strong> ${prac.q.hint}`;
+    });
+    $('btn-full-sol').addEventListener('click', () => {
+      const box = $('prac-solution');
+      box.className = '';
+      box.innerHTML = prac.q.sol.map((line, i) => `<div class="step-card${i === prac.q.sol.length - 1 ? ' good' : ' active'}"><div class="step-label">שלב ${i + 1}</div><div class="step-math">${line}</div></div>`).join('');
+    });
+    $('btn-next-q').addEventListener('click', pickNextQuestion);
+    pickNextQuestion();
+  }
+
+  /* ---------- Boot ---------- */
+  initLab();
+  initGuide();
+  initPractice();
+})();
+</script>
+</body>
+</html>

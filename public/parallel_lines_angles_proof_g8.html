@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ישרים מקבילים, זוויות וכתיבת הוכחה (כיתה ח׳ רמה א׳)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="/vl-embed.js"></script>
+<style>
+  :root {
+    --bg:#f6f3ec; --card:#ffffff; --tint:#efece4; --text:#16191d; --text-secondary:#434a54; --muted:#666e78;
+    --border:rgba(22,25,29,0.1); --border-strong:rgba(22,25,29,0.18);
+    --primary:#175676; --primary-hover:#12445e; --primary-soft:#eaf1f5; --accent-exam:#b84d24;
+    --success:#236647; --success-soft:#e8f3ed; --danger:#b84d24; --danger-soft:#f9ede7;
+    --warning:#b45309; --warning-soft:#fdf6e7; --purple:#6b3fa0; --purple-soft:#f3edf9;
+    --radius:16px; --shadow:0 1px 2px rgba(22,25,29,0.04), 0 4px 14px rgba(22,25,29,0.04);
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html.large-text { font-size:18px; }
+  body { margin:0; font-family:"Heebo","Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; overflow-x:hidden; }
+  h1,h2,h3,.card-title,.rubik { font-family:"Rubik","Heebo",system-ui,sans-serif; }
+  .math-ltr { direction:ltr; unicode-bidi:isolate; display:inline-block; font-family:"Rubik",sans-serif; font-weight:700; }
+
+  header { background:rgba(246,243,236,0.95); border-bottom:1px solid var(--border); padding:12px 16px; position:sticky; top:0; z-index:30; backdrop-filter:blur(8px); }
+  .header-inner { max-width:1240px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+  html.vl-embedded header { position:static; background:transparent; border-bottom:none; padding:4px 0 10px; backdrop-filter:none; }
+  html.vl-embedded .standalone-brand { display:none; }
+  html.vl-embedded .header-inner { justify-content:center; padding:0 2px; }
+  html.vl-embedded .container { margin-top:6px; padding:0 2px 16px; }
+
+  .standalone-brand { display:flex; align-items:center; gap:11px; }
+  .brand-icon { width:42px; height:42px; border-radius:11px; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-family:"Rubik",sans-serif; font-weight:800; font-size:1.05rem; flex-shrink:0; }
+  .standalone-brand h1 { margin:0; font-size:1.12rem; font-weight:800; line-height:1.25; }
+  .standalone-brand p { margin:0; font-size:0.78rem; color:var(--muted); }
+
+  .tabs { display:flex; gap:6px; background:var(--tint); padding:4px; border-radius:12px; border:1px solid var(--border); flex-wrap:wrap; }
+  .tab-btn { border:none; background:transparent; color:var(--text-secondary); font-family:inherit; font-size:0.9rem; font-weight:700; padding:9px 16px; min-height:40px; border-radius:9px; cursor:pointer; transition:all .15s ease; }
+  .tab-btn:hover { color:var(--text); background:rgba(255,255,255,.55); }
+  .tab-btn.active { background:var(--primary); color:#fff; box-shadow:var(--shadow); }
+
+  .container { max-width:1240px; margin:16px auto; padding:0 14px 36px; display:grid; grid-template-columns:1.15fr 1fr; gap:16px; align-items:start; }
+  @media (max-width:920px) { .container { grid-template-columns:1fr; } }
+
+  .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); }
+  .card-title { margin:0 0 12px; font-size:1.02rem; font-weight:700; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  .pill-badge { font-size:0.76rem; font-weight:700; padding:4px 10px; border-radius:999px; background:var(--primary-soft); color:var(--primary); border:1px solid rgba(23,86,118,.18); }
+
+  .stage-wrap { position:relative; width:100%; background:radial-gradient(circle at 50% 30%,#fff 0%,#f3efe6 100%); border:1px solid var(--border-strong); border-radius:13px; overflow:hidden; touch-action:none; user-select:none; }
+  .stage-wrap svg { display:block; width:100%; height:auto; direction:ltr; touch-action:none; }
+  .stage-tip { position:absolute; bottom:10px; left:10px; background:rgba(22,25,29,.78); color:#fff; font-size:.74rem; padding:4px 10px; border-radius:8px; pointer-events:none; }
+  .stage-status { position:absolute; top:10px; right:10px; background:rgba(255,255,255,.94); border:1px solid var(--border-strong); border-radius:999px; padding:4px 11px; font-size:.78rem; font-weight:700; pointer-events:none; }
+  .stage-status.ok { color:var(--success); border-color:rgba(35,102,71,.35); background:var(--success-soft); }
+  .stage-status.warn { color:var(--danger); border-color:rgba(184,77,36,.35); background:var(--danger-soft); }
+
+  .subtabs,.btn-row { display:flex; flex-wrap:wrap; gap:7px; }
+  .subtab,.btn { border:1px solid var(--border-strong); background:var(--card); color:var(--text); font-family:inherit; font-size:.86rem; font-weight:700; padding:8px 13px; min-height:40px; border-radius:10px; cursor:pointer; transition:all .14s ease; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+  .subtab:hover,.btn:hover { background:var(--tint); }
+  .subtab.active,.btn.primary { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .btn.primary:hover { background:var(--primary-hover); }
+  .btn.secondary { background:var(--primary-soft); color:var(--primary); border-color:rgba(23,86,118,.22); }
+  .btn.success { background:var(--success); color:#fff; border-color:var(--success); }
+  .btn.ghost { background:var(--tint); border-color:var(--border); color:var(--text-secondary); }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .subtab.chip-corr.active { background:#175676; border-color:#175676; }
+  .subtab.chip-alt.active { background:#b84d24; border-color:#b84d24; }
+  .subtab.chip-co.active { background:#6b3fa0; border-color:#6b3fa0; }
+  .subtab.chip-vert.active { background:#236647; border-color:#236647; }
+  .subtab.chip-supp.active { background:#b45309; border-color:#b45309; }
+
+  .ctrl-box { background:var(--tint); border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-top:12px; }
+  .slider-row { display:flex; flex-direction:column; gap:3px; margin-bottom:10px; }
+  .slider-row:last-child { margin-bottom:0; }
+  .slider-head { display:flex; justify-content:space-between; align-items:center; font-size:.86rem; font-weight:700; }
+  input[type="range"] { width:100%; accent-color:var(--primary); height:26px; cursor:pointer; }
+  .check-pill { display:inline-flex; align-items:center; gap:7px; background:var(--card); border:1px solid var(--border-strong); border-radius:10px; padding:7px 12px; min-height:40px; font-size:.84rem; font-weight:600; cursor:pointer; }
+  .check-pill input { accent-color:var(--primary); width:16px; height:16px; }
+
+  .info-panel { margin-top:12px; padding:13px 14px; border-radius:12px; border:1px solid var(--border); background:var(--primary-soft); font-size:.92rem; }
+  .info-panel.success { background:var(--success-soft); border-color:rgba(35,102,71,.28); }
+  .info-panel.danger { background:var(--danger-soft); border-color:rgba(184,77,36,.28); }
+  .info-panel.warning { background:var(--warning-soft); border-color:rgba(180,83,9,.28); }
+  .info-panel.purple { background:var(--purple-soft); border-color:rgba(107,63,160,.25); }
+  .info-panel strong.head { display:block; font-family:"Rubik",sans-serif; margin-bottom:4px; font-size:.95rem; }
+
+  .metrics-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(112px,1fr)); gap:8px; margin-top:12px; }
+  .metric-box { background:var(--card); border:1px solid var(--border); border-radius:11px; padding:9px 10px; text-align:center; }
+  .metric-label { font-size:.74rem; color:var(--muted); font-weight:600; }
+  .metric-val { font-size:1.03rem; font-weight:800; margin-top:2px; font-family:"Rubik",sans-serif; }
+
+  .proof-table { width:100%; border-collapse:separate; border-spacing:0; border:1px solid var(--border-strong); border-radius:12px; overflow:hidden; margin-top:10px; font-size:.87rem; }
+  .proof-table th { background:var(--primary); color:#fff; padding:9px 10px; text-align:right; font-weight:700; font-family:"Rubik",sans-serif; }
+  .proof-table td { padding:8px 9px; border-top:1px solid var(--border); vertical-align:middle; background:#fff; }
+  .proof-table tr.active-row td { background:var(--primary-soft); }
+  .proof-table tr.correct-row td { background:var(--success-soft); }
+  .proof-table tr.wrong-row td { background:var(--danger-soft); }
+  .proof-num { width:32px; text-align:center !important; font-weight:800; color:var(--muted); background:var(--tint) !important; }
+  .proof-slot { min-height:38px; border:1.5px dashed var(--border-strong); border-radius:8px; padding:6px 9px; background:#faf9f6; cursor:pointer; display:flex; align-items:center; font-weight:600; }
+  .proof-slot:hover,.proof-slot.selected { border-color:var(--primary); background:var(--primary-soft); }
+  .proof-slot.selected { border-style:solid; box-shadow:0 0 0 2px rgba(23,86,118,.18); }
+  .proof-slot.filled { border-style:solid; border-color:rgba(23,86,118,.35); background:#fff; }
+  .proof-slot.ok { border-color:var(--success); background:var(--success-soft); color:var(--success); }
+  .proof-slot.bad { border-color:var(--danger); background:var(--danger-soft); color:var(--danger); }
+
+  .bank-wrap { margin-top:10px; padding:10px; background:var(--tint); border:1px solid var(--border); border-radius:12px; }
+  .bank-title { font-size:.8rem; font-weight:700; color:var(--text-secondary); margin-bottom:7px; }
+  .bank-grid { display:flex; flex-wrap:wrap; gap:7px; }
+  .chip-btn { border:1px solid var(--border-strong); background:#fff; color:var(--text); font-family:inherit; font-size:.83rem; font-weight:600; padding:7px 11px; min-height:38px; border-radius:9px; cursor:pointer; text-align:right; }
+  .chip-btn:hover { border-color:var(--primary); background:var(--primary-soft); }
+  .chip-btn.used { opacity:.42; text-decoration:line-through; }
+
+  .step-dots { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+  .step-dot { width:34px; height:34px; border-radius:999px; border:1px solid var(--border-strong); background:var(--tint); color:var(--text-secondary); font-family:"Rubik",sans-serif; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+  .step-dot.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .step-dot.done { background:var(--success-soft); color:var(--success); border-color:rgba(35,102,71,.35); }
+  .rule-box { background:var(--card); border:1px solid var(--border); border-right:4px solid var(--primary); border-radius:10px; padding:10px 12px; margin:9px 0; font-size:.9rem; }
+  .pitfall-box { background:var(--warning-soft); border:1px solid rgba(180,83,9,.28); border-radius:10px; padding:10px 12px; margin-top:10px; font-size:.87rem; color:#6b3406; }
+
+  .stats-strip { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .stat-pill { background:var(--tint); border:1px solid var(--border); border-radius:999px; padding:5px 12px; font-size:.82rem; font-weight:700; }
+  .quiz-progress { height:7px; background:var(--tint); border-radius:999px; overflow:hidden; margin:10px 0 14px; border:1px solid var(--border); }
+  .quiz-progress > div { height:100%; background:var(--primary); transition:width .25s ease; }
+  .q-prompt { font-size:1rem; font-weight:700; margin:0 0 12px; line-height:1.55; }
+  .options-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:8px; margin-top:8px; }
+  .opt-btn { border:1.5px solid var(--border-strong); background:#fff; color:var(--text); border-radius:11px; padding:10px 12px; min-height:46px; font-family:inherit; font-size:.89rem; font-weight:700; cursor:pointer; text-align:center; }
+  .opt-btn:hover:not(:disabled) { border-color:var(--primary); background:var(--primary-soft); }
+  .opt-btn.correct { border-color:var(--success); background:var(--success-soft); color:var(--success); }
+  .opt-btn.wrong { border-color:var(--danger); background:var(--danger-soft); color:var(--danger); }
+  .num-input-wrap { display:flex; align-items:center; gap:8px; margin:10px 0; flex-wrap:wrap; }
+  .num-input { width:120px; min-height:44px; padding:8px 12px; border:1.5px solid var(--border-strong); border-radius:10px; font-family:"Rubik",sans-serif; font-size:1.05rem; font-weight:700; text-align:center; direction:ltr; color:var(--text); }
+  .num-input:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(23,86,118,.14); }
+  .solution-box { margin-top:12px; background:#faf9f6; border:1px solid var(--border-strong); border-radius:12px; padding:12px 14px; font-size:.88rem; }
+  .solution-box h4 { margin:0 0 8px; font-family:"Rubik",sans-serif; font-size:.92rem; color:var(--primary); }
+  .hidden { display:none !important; }
+  .divider { height:1px; background:var(--border); margin:12px 0; }
+  .legend-row { display:flex; flex-wrap:wrap; gap:10px; font-size:.8rem; margin-top:8px; color:var(--text-secondary); }
+  .dot-swatch { width:11px; height:11px; border-radius:50%; display:inline-block; vertical-align:middle; margin-left:4px; }
+  .drag-handle { cursor:grab; }
+  .drag-handle:active { cursor:grabbing; }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="standalone-brand">
+      <div class="brand-icon">F/Z</div>
+      <div>
+        <h1>ישרים מקבילים, זוויות וכתיבת הוכחה</h1>
+        <p>כיתה ח׳ רמה א׳ · מעבדת גיאומטריה אינטראקטיבית</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="מצבי למידה">
+      <button class="tab-btn active" data-tab="lab" role="tab" aria-selected="true">מעבדה ויזואלית</button>
+      <button class="tab-btn" data-tab="guide" role="tab" aria-selected="false">מדריך שלב-אחר-שלב</button>
+      <button class="tab-btn" data-tab="practice" role="tab" aria-selected="false">תרגול ואתגר</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="card" id="visualCard">
+    <div class="card-title">
+      <span id="stageTitle">ישרים מקבילים וישר חותך</span>
+      <span class="pill-badge" id="stageBadge">גרירה חופשית</span>
+    </div>
+    <div class="stage-wrap" id="stageWrap">
+      <svg id="mainSvg" viewBox="0 0 560 400" role="img" aria-label="תרשים גיאומטרי אינטראקטיבי"></svg>
+      <div class="stage-status ok hidden" id="stageStatus"></div>
+      <div class="stage-tip" id="stageTip">גררו את נקודות הקצה של החותך</div>
+    </div>
+    <div class="legend-row" id="stageLegend"></div>
+    <div class="metrics-grid" id="stageMetrics"></div>
+  </section>
+
+  <section class="card" id="panelCard">
+    <div id="tab-lab">
+      <div class="card-title"><span>חקר אינטראקטיבי</span><span class="pill-badge">מעבדה</span></div>
+      <div class="subtabs" id="labSubtabs">
+        <button class="subtab active" data-mode="parallel">מקבילים וחוצה (F/Z/C)</button>
+        <button class="subtab" data-mode="exterior">זווית חיצונית למשולש</button>
+        <button class="subtab" data-mode="proof">בונה הוכחה (טענה–נימוק)</button>
+      </div>
+      <div id="labControls"></div>
+    </div>
+
+    <div id="tab-guide" class="hidden">
+      <div class="card-title"><span>מדריך שלב-אחר-שלב</span><span class="pill-badge" id="guideCounter">שלב 1 מתוך 5</span></div>
+      <div class="step-dots" id="guideDots"></div>
+      <div id="guideContent"></div>
+      <div class="divider"></div>
+      <div class="btn-row" style="justify-content:space-between;">
+        <button class="btn ghost" id="guidePrev">הקודם</button>
+        <button class="btn primary" id="guideNext">לשלב הבא</button>
+      </div>
+    </div>
+
+    <div id="tab-practice" class="hidden">
+      <div class="card-title">
+        <span>תרגול ואתגר</span>
+        <div class="stats-strip">
+          <span class="stat-pill" id="statScore">ניקוד: 0</span>
+          <span class="stat-pill" id="statStreak">רצף: 0</span>
+        </div>
+      </div>
+      <div class="subtabs" id="diffTabs">
+        <button class="subtab active" data-diff="basic">בסיסי</button>
+        <button class="subtab" data-diff="advanced">מתקדם</button>
+        <button class="subtab" data-diff="challenge">אתגר</button>
+      </div>
+      <div class="quiz-progress"><div id="quizBar" style="width:0%;"></div></div>
+      <div id="quizBody"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const RAD = Math.PI / 180, DEG = 180 / Math.PI;
+  const el = (id) => document.getElementById(id);
+  const ml = (txt) => `<span class="math-ltr">${txt}</span>`;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const round0 = (v) => Math.round(v);
+  const esc = (s) => s.replace(/"/g, '&quot;');
+
+  function svgEl(tag, attrs = {}, parent = null) {
+    const n = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) if (v != null) n.setAttribute(k, String(v));
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  const clearSvg = (s) => { while (s.firstChild) s.removeChild(s.firstChild); };
+  const normA = (r) => { let a = r % (Math.PI * 2); return a < 0 ? a + Math.PI * 2 : a; };
+
+  function getSvgPoint(svg, evt) {
+    const rect = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+    return { x: ((evt.clientX - rect.left) / rect.width) * vb.width, y: ((evt.clientY - rect.top) / rect.height) * vb.height };
+  }
+  function sectorArc(cx, cy, r, a1, a2, closed) {
+    let s = normA(a1), e = normA(a2), d = normA(e - s);
+    if (d > Math.PI) { [s, e] = [e, s]; d = normA(e - s); }
+    const x1 = cx + r * Math.cos(s), y1 = cy + r * Math.sin(s);
+    const x2 = cx + r * Math.cos(e), y2 = cy + r * Math.sin(e);
+    return closed
+      ? `M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z`
+      : `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+  }
+  function bisector(a1, a2) {
+    let s = normA(a1), e = normA(a2), d = normA(e - s);
+    if (d > Math.PI) { [s, e] = [e, s]; d = normA(e - s); }
+    return s + d / 2;
+  }
+  function lineIntersect(p1, d1, p2, d2) {
+    const det = d1.x * d2.y - d1.y * d2.x;
+    if (Math.abs(det) < 1e-6) return { ...p1 };
+    const t = ((p2.x - p1.x) * d2.y - (p2.y - p1.y) * d2.x) / det;
+    return { x: p1.x + t * d1.x, y: p1.y + t * d1.y };
+  }
+  function addGrid(svg, w = 560, h = 400) {
+    const g = svgEl('g', { opacity: .34 }, svg);
+    for (let x = 28; x < w; x += 28) svgEl('line', { x1:x, y1:0, x2:x, y2:h, stroke:'#d8d2c5', 'stroke-width':.8 }, g);
+    for (let y = 28; y < h; y += 28) svgEl('line', { x1:0, y1:y, x2:w, y2:y, stroke:'#d8d2c5', 'stroke-width':.8 }, g);
+  }
+  function drawArrow(svg, x, y, ang, color = '#236647') {
+    const dx = Math.cos(ang), dy = Math.sin(ang), nx = -dy, ny = dx;
+    svgEl('polyline', {
+      points: `${(x - dx*6 + nx*5.5).toFixed(1)},${(y - dy*6 + ny*5.5).toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)} ${(x - dx*6 - nx*5.5).toFixed(1)},${(y - dy*6 - ny*5.5).toFixed(1)}`,
+      fill:'none', stroke:color, 'stroke-width':2.4, 'stroke-linecap':'round', 'stroke-linejoin':'round'
+    }, svg);
+  }
+  function badge(svg, x, y, text, color = '#16191d', bg = '#fff', stroke = 'rgba(22,25,29,.2)', size = 12.5) {
+    const w = Math.max(25, text.length * 7.6 + 11), h = size + 9;
+    const g = svgEl('g', {}, svg);
+    svgEl('rect', { x:x-w/2, y:y-h/2, width:w, height:h, rx:7, fill:bg, stroke, 'stroke-width':1.2 }, g);
+    const t = svgEl('text', { x, y:y+size*.35, 'text-anchor':'middle', fill:color, 'font-size':size, 'font-weight':700, 'font-family':'Rubik,Heebo,sans-serif' }, g);
+    t.textContent = text;
+  }
+  function triFromAngles(degA, degB) {
+    const degC = 180 - degA - degB;
+    const B = { x: 102, y: 294 }, C = { x: 356, y: 294 }, base = C.x - B.x;
+    const rawBA = base * Math.sin(degC * RAD) / Math.sin(degA * RAD);
+    const maxH = 212, h = rawBA * Math.sin(degB * RAD);
+    const sc = h > maxH ? maxH / h : 1;
+    const cLen = Math.min(base * (h > maxH ? maxH / h : 1), base);
+    const bx = 229 - cLen / 2, cx = 229 + cLen / 2;
+    const ba = rawBA * sc;
+    return { A: { x: bx + ba * Math.cos(degB * RAD), y: 294 - ba * Math.sin(degB * RAD) }, B: { x: bx, y: 294 }, C: { x: cx, y: 294 } };
+  }
+
+  /* ---------- State ---------- */
+  const state = {
+    tab:'lab', labMode:'parallel',
+    transDeg:118, tiltDeg:0, relType:'corr', pairIdx:0, showShape:true, showNumbers:true,
+    triA:{x:205,y:88}, triB:{x:98,y:295}, triC:{x:356,y:295}, extShowAux:false, extAnimT:0, extAnimTarget:0, extAnimId:null,
+    proofIdx:0, proofSel:{row:1,col:'stmt'}, proofAns:{}, proofChecked:false,
+    guideStep:0, guideDone:new Set([0]), guideMini:null,
+    diff:'basic', qIdx:0, score:0, streak:0, answered:{}, showHint:false, showSol:false, proofQAns:{}, proofQSel:null,
+    drag:null
+  };
+
+  /* ---------- Angle Relationships ---------- */
+  const PAIRS = {
+    corr: { label:'מתאימות (צורת F)', short:'מתאימות', letter:'F', color:'#175676', cls:'chip-corr',
+      rule:'באותו צד של החותך ובאותו מיקום יחסי (שתיהן מעל או מתחת). כאשר הישרים מקבילים — הן שוות.',
+      conv:'אם זוויות מתאימות שוות ⇒ הישרים מקבילים!',
+      pairs:[{a:1,b:5,s:'F-UR'},{a:2,b:6,s:'F-UL'},{a:4,b:8,s:'F-DR'},{a:3,b:7,s:'F-DL'}] },
+    alt:  { label:'מתחלפות (צורת Z)', short:'מתחלפות', letter:'Z', color:'#b84d24', cls:'chip-alt',
+      rule:'משני צידי הישר החותך (בצורה אלכסונית). כאשר הישרים מקבילים — הן שוות.',
+      conv:'אם זוויות מתחלפות שוות ⇒ הישרים מקבילים!',
+      pairs:[{a:3,b:5,s:'Z-1'},{a:4,b:6,s:'Z-2'},{a:1,b:7,s:'Z-3'},{a:2,b:8,s:'Z-4'}] },
+    co:   { label:'חד-צדדיות (צורת C)', short:'חד-צדדיות', letter:'C', color:'#6b3fa0', cls:'chip-co',
+      rule:'באותו צד של החותך ובין שני הישרים. כאשר הישרים מקבילים — סכומן 180°.',
+      conv:'אם סכום זוויות חד-צדדיות הוא 180° ⇒ הישרים מקבילים!',
+      pairs:[{a:4,b:5,s:'C-R'},{a:3,b:6,s:'C-L'}] },
+    vert: { label:'קודקודיות (צורת X)', short:'קודקודיות', letter:'X', color:'#236647', cls:'chip-vert',
+      rule:'נוצרות מחיתוך שני ישרים ותמיד שוות — גם ללא מקבילים!',
+      conv:'קודקודיות שוות תמיד (אינן מוכיחות הקבלה לבדן).',
+      pairs:[{a:1,b:3,s:''},{a:2,b:4,s:''},{a:5,b:7,s:''},{a:6,b:8,s:''}] },
+    supp: { label:'צמודות (קו ישר)', short:'צמודות', letter:'—', color:'#b45309', cls:'chip-supp',
+      rule:'חולקות שוק ויוצרות קו ישר, ולכן סכומן תמיד 180°.',
+      conv:'צמודות משלימות ל-180° תמיד (אינן מוכיחות הקבלה לבדן).',
+      pairs:[{a:1,b:2,s:''},{a:4,b:3,s:''},{a:5,b:6,s:''},{a:8,b:7,s:''}] }
+  };
+
+  /* ---------- Parallel Lines Renderer ---------- */
+  function computeParallel(transDeg, tiltDeg) {
+    const P = { x:280, y:122 }, bRef = { x:280, y:274 };
+    const tiltRad = tiltDeg * RAD, tRad = transDeg * RAD;
+    const dA = { x:1, y:0 }, dB = { x:Math.cos(tiltRad), y:Math.sin(tiltRad) }, dT = { x:Math.cos(tRad), y:Math.sin(tRad) };
+    const Q = lineIntersect(bRef, dB, P, dT);
+    const tDown = tRad, tUp = normA(tRad + Math.PI);
+    const sec = (c, r1, r2) => {
+      const d = normA(r2 - r1);
+      return { c, r1, r2, deg: (d > Math.PI ? Math.PI * 2 - d : d) * DEG };
+    };
+    return {
+      P, Q, dA, dB, dT, tiltRad, isPar: Math.abs(tiltDeg) < 0.5,
+      ang: {
+        1:sec(P,tUp,0), 2:sec(P,Math.PI,tUp), 3:sec(P,tDown,Math.PI), 4:sec(P,0,tDown),
+        5:sec(Q,tUp,tiltRad), 6:sec(Q,tiltRad+Math.PI,tUp), 7:sec(Q,tDown,tiltRad+Math.PI), 8:sec(Q,tiltRad,tDown)
+      }
+    };
+  }
+
+  function renderParallelSvg(svg, o = {}) {
+    clearSvg(svg); addGrid(svg);
+    const transDeg = o.transDeg ?? state.transDeg, tiltDeg = o.tiltDeg ?? state.tiltDeg;
+    const relType = o.relType ?? state.relType, pairIdx = o.pairIdx ?? state.pairIdx;
+    const showShape = o.showShape ?? state.showShape, showNumbers = o.showNumbers ?? state.showNumbers;
+    const m = computeParallel(transDeg, tiltDeg), { P, Q, dA, dB, dT, tiltRad, ang, isPar } = m;
+    const pDef = PAIRS[relType], pair = pDef.pairs[pairIdx % pDef.pairs.length];
+    const hl = o.hl ?? null;
+    const active = hl ? Object.keys(hl).map(Number) : [pair.a, pair.b];
+
+    for (let i = 1; i <= 8; i++) {
+      const a = ang[i], on = active.includes(i), col = hl?.[i] || pDef.color;
+      if (on) {
+        svgEl('path', { d:sectorArc(a.c.x,a.c.y,44,a.r1,a.r2,true), fill:col, opacity:.24 }, svg);
+        svgEl('path', { d:sectorArc(a.c.x,a.c.y,44,a.r1,a.r2,false), fill:'none', stroke:col, 'stroke-width':3 }, svg);
+      } else {
+        svgEl('path', { d:sectorArc(a.c.x,a.c.y,26,a.r1,a.r2,false), fill:'none', stroke:'rgba(22,25,29,.22)', 'stroke-width':1.3 }, svg);
+      }
+    }
+
+    const bC = { x:280, y:274 }, bS = { x:bC.x-dB.x*235, y:bC.y-dB.y*235 }, bE = { x:bC.x+dB.x*235, y:bC.y+dB.y*235 };
+    const tTop = { x:P.x-dT.x*100, y:P.y-dT.y*100 }, tBot = { x:Q.x+dT.x*100, y:Q.y+dT.y*100 };
+    svgEl('line', { x1:P.x-235, y1:P.y, x2:P.x+235, y2:P.y, stroke:'#16191d', 'stroke-width':3 }, svg);
+    svgEl('line', { x1:bS.x, y1:bS.y, x2:bE.x, y2:bE.y, stroke:isPar?'#16191d':'#b84d24', 'stroke-width':3 }, svg);
+    svgEl('line', { x1:tTop.x, y1:tTop.y, x2:tBot.x, y2:tBot.y, stroke:'#175676', 'stroke-width':2.8 }, svg);
+
+    if (isPar && !o.hideMarks) {
+      drawArrow(svg, P.x-195, P.y, 0, '#236647');
+      drawArrow(svg, bS.x+40*dB.x, bS.y+40*dB.y, tiltRad, '#236647');
+    }
+
+    if (showShape && pair.s && !hl) {
+      const L = 92, aR={x:P.x+L,y:P.y}, aL={x:P.x-L,y:P.y}, bR={x:Q.x+dB.x*L,y:Q.y+dB.y*L}, bL={x:Q.x-dB.x*L,y:Q.y-dB.y*L};
+      const uP={x:P.x-dT.x*66,y:P.y-dT.y*66}, dQ={x:Q.x+dT.x*66,y:Q.y+dT.y*66};
+      const map = {
+        'F-UR':[[uP,Q],[P,aR],[Q,bR]], 'F-UL':[[uP,Q],[P,aL],[Q,bL]], 'F-DR':[[P,dQ],[P,aR],[Q,bR]], 'F-DL':[[P,dQ],[P,aL],[Q,bL]],
+        'Z-1':[[aL,P],[P,Q],[Q,bR]], 'Z-2':[[aR,P],[P,Q],[Q,bL]], 'Z-3':[[aR,P],[P,Q],[Q,bL]], 'Z-4':[[aL,P],[P,Q],[Q,bR]],
+        'C-R':[[aR,P],[P,Q],[Q,bR]], 'C-L':[[aL,P],[P,Q],[Q,bL]]
+      };
+      (map[pair.s]||[]).forEach(([p1,p2]) => svgEl('line', { x1:p1.x, y1:p1.y, x2:p2.x, y2:p2.y, stroke:pDef.color, 'stroke-width':7.5, 'stroke-linecap':'round', opacity:.4 }, svg));
+      badge(svg, (P.x+Q.x)/2 + (pair.s.includes('R')||pair.s==='Z-1'?-28:28), (P.y+Q.y)/2, pDef.letter, '#fff', pDef.color, pDef.color, 13.5);
+    }
+
+    badge(svg, P.x+218, P.y-19, 'a', '#16191d', '#f6f3ec', 'rgba(22,25,29,.2)', 12.5);
+    badge(svg, bE.x-16, bE.y+21, 'b', isPar?'#16191d':'#b84d24', '#f6f3ec', 'rgba(22,25,29,.2)', 12.5);
+    badge(svg, tTop.x+18, tTop.y+8, 'c', '#175676', '#eaf1f5', 'rgba(23,86,118,.35)', 12.5);
+    svgEl('circle', { cx:P.x, cy:P.y, r:4.5, fill:'#16191d' }, svg);
+    svgEl('circle', { cx:Q.x, cy:Q.y, r:4.5, fill:'#16191d' }, svg);
+
+    for (let i = 1; i <= 8; i++) {
+      const a = ang[i], on = active.includes(i), mid = bisector(a.r1, a.r2), r = on ? 61 : 38;
+      const lx = a.c.x + Math.cos(mid)*r, ly = a.c.y + Math.sin(mid)*r;
+      const txt = o.labels?.[i] ?? (on && showNumbers ? `${round0(a.deg)}°` : (showNumbers && !o.labels ? `∠${i}` : ''));
+      if (!txt) continue;
+      if (on) badge(svg, lx, ly, txt, '#fff', hl?.[i]||pDef.color, hl?.[i]||pDef.color, 12);
+      else {
+        const t = svgEl('text', { x:lx, y:ly+4, 'text-anchor':'middle', fill:'#434a54', 'font-size':11.5, 'font-weight':700, 'font-family':'Rubik,sans-serif' }, svg);
+        t.textContent = txt;
+      }
+    }
+
+    if (o.interactive) {
+      [{ id:'trans-top', x:tTop.x, y:tTop.y, col:'#175676', ic:'↔' }, { id:'line-b', x:bE.x-10, y:bE.y, col:isPar?'#236647':'#b84d24', ic:'↕' }].forEach(h => {
+        const g = svgEl('g', { class:'drag-handle', 'data-handle':h.id }, svg);
+        svgEl('circle', { cx:h.x, cy:h.y, r:15, fill:'#fff', stroke:h.col, 'stroke-width':2.6 }, g);
+        const t = svgEl('text', { x:h.x, y:h.y+4.5, 'text-anchor':'middle', fill:h.col, 'font-size':12, 'font-weight':800 }, g);
+        t.textContent = h.ic;
+      });
+    }
+    return m;
+  }
+
+  /* ---------- Zigzag Auxiliary Line Renderer ---------- */
+  function renderZigzagSvg(svg, activeStep, lA, lC, lM1, lM2) {
+    clearSvg(svg); addGrid(svg);
+    const yA = 95, yM = 200, yB = 305;
+    const A = {x:185,y:yA}, M = {x:325,y:yM}, C = {x:165,y:yB};
+    svgEl('line', {x1:60,y1:yA,x2:500,y2:yA,stroke:'#16191d','stroke-width':3}, svg);
+    svgEl('line', {x1:60,y1:yB,x2:500,y2:yB,stroke:'#16191d','stroke-width':3}, svg);
+    drawArrow(svg, 95, yA, 0); drawArrow(svg, 95, yB, 0);
+    if (activeStep >= 0) {
+      svgEl('line', {x1:60,y1:yM,x2:500,y2:yM,stroke:'#6b3fa0','stroke-width':2.4,'stroke-dasharray':'7 4'}, svg);
+      drawArrow(svg, 95, yM, 0, '#6b3fa0');
+      badge(svg, 482, yM-16, 'k', '#6b3fa0', '#f3edf9', '#6b3fa0', 12);
+    }
+    const aAM = Math.atan2(M.y-A.y, M.x-A.x), aMA = Math.atan2(A.y-M.y, A.x-M.x);
+    const aMC = Math.atan2(C.y-M.y, C.x-M.x), aCM = Math.atan2(M.y-C.y, M.x-C.x);
+    svgEl('path', {d:sectorArc(A.x,A.y,40,Math.PI,aAM,true),fill:'#175676',opacity:.25}, svg);
+    svgEl('path', {d:sectorArc(A.x,A.y,40,Math.PI,aAM,false),fill:'none',stroke:'#175676','stroke-width':2.5}, svg);
+    svgEl('path', {d:sectorArc(C.x,C.y,40,aCM,Math.PI,true),fill:'#b84d24',opacity:.25}, svg);
+    svgEl('path', {d:sectorArc(C.x,C.y,40,aCM,Math.PI,false),fill:'none',stroke:'#b84d24','stroke-width':2.5}, svg);
+    if (activeStep >= 1) {
+      svgEl('path', {d:sectorArc(M.x,M.y,48,Math.PI,aMA,true),fill:'#175676',opacity:.26}, svg);
+      svgEl('path', {d:sectorArc(M.x,M.y,48,Math.PI,aMA,false),fill:'none',stroke:'#175676','stroke-width':2.8}, svg);
+    }
+    if (activeStep >= 2) {
+      svgEl('path', {d:sectorArc(M.x,M.y,48,aMC,Math.PI,true),fill:'#b84d24',opacity:.26}, svg);
+      svgEl('path', {d:sectorArc(M.x,M.y,48,aMC,Math.PI,false),fill:'none',stroke:'#b84d24','stroke-width':2.8}, svg);
+    }
+    svgEl('line', {x1:A.x,y1:A.y,x2:M.x,y2:M.y,stroke:'#175676','stroke-width':3}, svg);
+    svgEl('line', {x1:M.x,y1:M.y,x2:C.x,y2:C.y,stroke:'#b84d24','stroke-width':3}, svg);
+    badge(svg, A.x-42, A.y+22, lA, '#fff', '#175676', '#175676', 11.5);
+    badge(svg, C.x-40, C.y-22, lC, '#fff', '#b84d24', '#b84d24', 11.5);
+    badge(svg, M.x-78, M.y-20, lM1, '#175676', '#eaf1f5', '#175676', 11);
+    badge(svg, M.x-78, M.y+22, lM2, '#b84d24', '#f9ede7', '#b84d24', 11);
+    badge(svg, 482, yA-16, 'a', '#16191d', '#f6f3ec', 'rgba(22,25,29,.2)', 12);
+    badge(svg, 482, yB+18, 'b', '#16191d', '#f6f3ec', 'rgba(22,25,29,.2)', 12);
+    badge(svg, A.x, A.y-20, 'A', '#16191d', '#fff', 'rgba(22,25,29,.2)', 12);
+    badge(svg, M.x+22, M.y, 'M', '#16191d', '#fff', 'rgba(22,25,29,.2)', 12);
+    badge(svg, C.x, C.y+22, 'C', '#16191d', '#fff', 'rgba(22,25,29,.2)', 12);
+  }
+
+  /* ---------- Exterior Angle Renderer ---------- */
+  function renderExteriorSvg(svg, o = {}) {
+    clearSvg(svg); addGrid(svg);
+    const A = o.A ?? state.triA, B = o.B ?? state.triB, C = o.C ?? state.triC;
+    const showAux = o.showAux ?? state.extShowAux, animT = o.animT ?? state.extAnimT;
+    const lBC = Math.hypot(C.x-B.x, C.y-B.y) || 1, uBC = {x:(C.x-B.x)/lBC, y:(C.y-B.y)/lBC};
+    const D = { x: C.x + uBC.x * 145, y: C.y + uBC.y * 145 };
+    const aAB = Math.atan2(B.y-A.y,B.x-A.x), aAC = Math.atan2(C.y-A.y,C.x-A.x);
+    const aBA = Math.atan2(A.y-B.y,A.x-B.x), aBC = Math.atan2(C.y-B.y,C.x-B.x);
+    const aCA = Math.atan2(A.y-C.y,A.x-C.x), aCB = Math.atan2(B.y-C.y,B.x-C.x), aCD = Math.atan2(D.y-C.y,D.x-C.x);
+    const deg = (r1,r2) => { const d = normA(r2-r1); return (d>Math.PI?Math.PI*2-d:d)*DEG; };
+    const degA = deg(aAB,aAC), degB = deg(aBA,aBC), degC = deg(aCA,aCB), degExt = 180 - degC;
+
+    svgEl('polygon', { points:`${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill:'rgba(23,86,118,.06)' }, svg);
+    svgEl('path', { d:sectorArc(A.x,A.y,40,aAB,aAC,true), fill:'#175676', opacity:.25 }, svg);
+    svgEl('path', { d:sectorArc(A.x,A.y,40,aAB,aAC,false), fill:'none', stroke:'#175676', 'stroke-width':2.5 }, svg);
+    svgEl('path', { d:sectorArc(B.x,B.y,40,aBA,aBC,true), fill:'#b84d24', opacity:.25 }, svg);
+    svgEl('path', { d:sectorArc(B.x,B.y,40,aBA,aBC,false), fill:'none', stroke:'#b84d24', 'stroke-width':2.5 }, svg);
+    svgEl('path', { d:sectorArc(C.x,C.y,28,aCA,aCB,false), fill:'none', stroke:'#666e78', 'stroke-width':1.8, 'stroke-dasharray':'4 3' }, svg);
+    svgEl('path', { d:sectorArc(C.x,C.y,50,aCA,aCD,true), fill:'#236647', opacity:.14 }, svg);
+    svgEl('path', { d:sectorArc(C.x,C.y,50,aCA,aCD,false), fill:'none', stroke:'#236647', 'stroke-width':2.8 }, svg);
+
+    const lAB = Math.hypot(B.x-A.x,B.y-A.y) || 1, uAB = {x:(B.x-A.x)/lAB, y:(B.y-A.y)/lAB};
+    const aCEUp = Math.atan2(-uAB.y, -uAB.x);
+
+    if (animT > 0.01) {
+      const bp = {x:B.x+(C.x-B.x)*animT, y:B.y+(C.y-B.y)*animT};
+      const ap = {x:A.x+(C.x-A.x)*animT, y:A.y+(C.y-A.y)*animT}, rot = Math.PI * animT;
+      svgEl('path', { d:sectorArc(bp.x,bp.y,46,aBA,aBC,true), fill:'#b84d24', opacity:.35 }, svg);
+      svgEl('path', { d:sectorArc(bp.x,bp.y,46,aBA,aBC,false), fill:'none', stroke:'#b84d24', 'stroke-width':2.6 }, svg);
+      svgEl('path', { d:sectorArc(ap.x,ap.y,46,aAB+rot,aAC+rot,true), fill:'#175676', opacity:.35 }, svg);
+      svgEl('path', { d:sectorArc(ap.x,ap.y,46,aAB+rot,aAC+rot,false), fill:'none', stroke:'#175676', 'stroke-width':2.6 }, svg);
+    }
+
+    if (showAux) {
+      const E = { x:C.x - uAB.x*160, y:C.y - uAB.y*160 };
+      svgEl('line', { x1:E.x, y1:E.y, x2:C.x+uAB.x*40, y2:C.y+uAB.y*40, stroke:'#6b3fa0', 'stroke-width':2.5, 'stroke-dasharray':'7 4' }, svg);
+      drawArrow(svg, (A.x+B.x)/2, (A.y+B.y)/2, Math.atan2(B.y-A.y,B.x-A.x), '#6b3fa0');
+      drawArrow(svg, C.x-uAB.x*85, C.y-uAB.y*85, Math.atan2(uAB.y,uAB.x), '#6b3fa0');
+      badge(svg, E.x-10, E.y-12, 'E', '#6b3fa0', '#f3edf9', '#6b3fa0', 12);
+      svgEl('path', { d:sectorArc(C.x,C.y,38,aCA,aCEUp,false), fill:'none', stroke:'#175676', 'stroke-width':2.8 }, svg);
+      svgEl('path', { d:sectorArc(C.x,C.y,44,aCEUp,aCD,false), fill:'none', stroke:'#b84d24', 'stroke-width':2.8 }, svg);
+      badge(svg, C.x+Math.cos(bisector(aCA,aCEUp))*58, C.y+Math.sin(bisector(aCA,aCEUp))*58, 'α', '#fff', '#175676', '#175676', 11);
+      badge(svg, C.x+Math.cos(bisector(aCEUp,aCD))*66, C.y+Math.sin(bisector(aCEUp,aCD))*66, 'β', '#fff', '#b84d24', '#b84d24', 11);
+    }
+
+    svgEl('line', {x1:A.x,y1:A.y,x2:B.x,y2:B.y,stroke:'#16191d','stroke-width':3}, svg);
+    svgEl('line', {x1:A.x,y1:A.y,x2:C.x,y2:C.y,stroke:'#16191d','stroke-width':3}, svg);
+    svgEl('line', {x1:B.x,y1:B.y,x2:C.x,y2:C.y,stroke:'#16191d','stroke-width':3}, svg);
+    svgEl('line', {x1:C.x,y1:C.y,x2:D.x,y2:D.y,stroke:'#236647','stroke-width':2.8,'stroke-dasharray':'6 4'}, svg);
+
+    badge(svg, A.x+Math.cos(bisector(aAB,aAC))*56, A.y+Math.sin(bisector(aAB,aAC))*56, o.labels?.A ?? `α=${round0(degA)}°`, '#fff', '#175676', '#175676', 11.5);
+    badge(svg, B.x+Math.cos(bisector(aBA,aBC))*58, B.y+Math.sin(bisector(aBA,aBC))*58, o.labels?.B ?? `β=${round0(degB)}°`, '#fff', '#b84d24', '#b84d24', 11.5);
+    badge(svg, C.x+Math.cos(bisector(aCA,aCB))*44, C.y+Math.sin(bisector(aCA,aCB))*44, o.labels?.C ?? `${round0(degC)}°`, '#434a54', '#f6f3ec', 'rgba(22,25,29,.2)', 11);
+    if (!showAux) badge(svg, C.x+Math.cos(bisector(aCA,aCD))*74, C.y+Math.sin(bisector(aCA,aCD))*74, o.labels?.ext ?? `δ=${round0(degExt)}°`, '#fff', '#236647', '#236647', 12);
+
+    [{id:'A',p:A,ox:0,oy:-22},{id:'B',p:B,ox:-18,oy:18},{id:'C',p:C,ox:-6,oy:22},{id:'D',p:D,ox:14,oy:2,f:1}].forEach(v => {
+      if (o.interactive && !v.f) {
+        const g = svgEl('g', {class:'drag-handle','data-handle':`tri-${v.id}`}, svg);
+        svgEl('circle', {cx:v.p.x,cy:v.p.y,r:12,fill:'#fff',stroke:'#175676','stroke-width':2.6}, g);
+        svgEl('circle', {cx:v.p.x,cy:v.p.y,r:4,fill:'#175676'}, g);
+      } else svgEl('circle', {cx:v.p.x,cy:v.p.y,r:4.5,fill:v.f?'#236647':'#16191d'}, svg);
+      const t = svgEl('text', {x:v.p.x+v.ox,y:v.p.y+v.oy,'text-anchor':'middle',fill:'#16191d','font-size':14,'font-weight':800,'font-family':'Rubik,sans-serif'}, svg);
+      t.textContent = v.id;
+    });
+    return { degA, degB, degC, degExt };
+  }
+
+  /* ---------- Proof Builder Data ---------- */
+  const PROOFS = [
+    {
+      id:'prove-par', title:'הוכחת מקבילים דרך קודקודיות ומתאימות',
+      given:`נתון: ${ml('a, b')} נחתכים ע״י ${ml('c')}, ונתון ${ml('∠3 = 115°')}, ${ml('∠5 = 115°')}.`,
+      goal:`צ״ל: ${ml('a ∥ b')}`,
+      render(svg, st) {
+        renderParallelSvg(svg, {
+          transDeg:65, tiltDeg:0, relType:'corr', pairIdx:0, showShape:st>=2, hideMarks:st<3,
+          hl:st===3?null:(st===0?{3:'#236647',5:'#b84d24'}:st===1?{1:'#175676',3:'#236647'}:{1:'#175676',5:'#b84d24'}),
+          labels:{3:'115°',5:'115°',1:st>=1?'115°':'∠1'}
+        });
+      },
+      steps:[
+        {stmt:'∠3 = 115° ; ∠5 = 115°', reason:'נתון', pre:1},
+        {stmt:'∠1 = 115°', reason:'זוויות קודקודיות שוות זו לזו'},
+        {stmt:'∠1 = ∠5 (= 115°)', reason:'כלל המעבר'},
+        {stmt:'a ∥ b', reason:'אם זוויות מתאימות שוות, הישרים מקבילים'}
+      ],
+      bankS:['∠1 = 115°','∠1 = ∠5 (= 115°)','a ∥ b','∠1 + ∠5 = 180°'],
+      bankR:['זוויות קודקודיות שוות זו לזו','כלל המעבר','אם זוויות מתאימות שוות, הישרים מקבילים','זוויות צמודות משלימות ל-180°']
+    },
+    {
+      id:'zigzag', title:'זווית בין מקבילים עם קו שבור (עזר מקביל)',
+      given:`נתון: ${ml('a ∥ b')}, בונים ${ml('k ∥ a')} דרך ${ml('M')}. נתון ${ml('∠A = 38°')}, ${ml('∠C = 47°')}.`,
+      goal:`צ״ל: ${ml('∠AMC = 85°')}`,
+      render(svg, st) { renderZigzagSvg(svg, st, '38°', '47°', st>=1?'∠M₁=38°':'∠M₁', st>=2?'∠M₂=47°':'∠M₂'); },
+      steps:[
+        {stmt:'k ∥ a ∥ b (בניית עזר)', reason:'ישרים המקבילים לישר שלישי מקבילים זה לזה', pre:1},
+        {stmt:'∠M₁ = 38°', reason:'זוויות מתחלפות בין מקבילים a ∥ k שוות'},
+        {stmt:'∠M₂ = 47°', reason:'זוויות מתחלפות בין מקבילים k ∥ b שוות'},
+        {stmt:'∠AMC = 38° + 47° = 85°', reason:'חיבור זוויות סמוכות'}
+      ],
+      bankS:['∠M₁ = 38°','∠M₂ = 47°','∠AMC = 38° + 47° = 85°','∠M₁ = 142°'],
+      bankR:['זוויות מתחלפות בין מקבילים a ∥ k שוות','זוויות מתחלפות בין מקבילים k ∥ b שוות','חיבור זוויות סמוכות','זוויות חד-צדדיות משלימות ל-180°']
+    },
+    {
+      id:'ext-thm', title:'הוכחת משפט הזווית החיצונית למשולש',
+      given:`נתון: משולש ${ml('ΔABC')}, הארכת ${ml('BC')} עד ${ml('D')}, ובניית עזר ${ml('CE ∥ AB')}.`,
+      goal:`צ״ל: ${ml('∠ACD = ∠A + ∠B')}`,
+      render(svg) { const t = triFromAngles(55,60); renderExteriorSvg(svg, {...t, showAux:true, animT:0, labels:{A:'α',B:'β',C:'γ',ext:'∠ACD'}}); },
+      steps:[
+        {stmt:'CE ∥ AB', reason:'בניית עזר', pre:1},
+        {stmt:'∠ACE = ∠A (= α)', reason:'זוויות מתחלפות בין מקבילים AB ∥ CE שוות'},
+        {stmt:'∠ECD = ∠B (= β)', reason:'זוויות מתאימות בין מקבילים AB ∥ CE שוות'},
+        {stmt:'∠ACD = ∠A + ∠B', reason:'חיבור זוויות והצבה'}
+      ],
+      bankS:['∠ACE = ∠A (= α)','∠ECD = ∠B (= β)','∠ACD = ∠A + ∠B','∠ACD + ∠A = 180°'],
+      bankR:['זוויות מתחלפות בין מקבילים AB ∥ CE שוות','זוויות מתאימות בין מקבילים AB ∥ CE שוות','חיבור זוויות והצבה','זוויות קודקודיות שוות']
+    }
+  ];
+
+  /* ---------- Guide Data ---------- */
+  const GUIDE = [
+    {
+      title:'1. זיהוי צמד הזוויות: F, Z, C',
+      body:`כאשר ישר חותך (${ml('c')}) עובר דרך שני ישרים (${ml('a, b')}), נוצרות 8 זוויות. תמיד מזהים קודם את <strong>האות הגיאומטרית</strong>:`,
+      rules:[
+        `<strong>צורת F — מתאימות:</strong> באותו צד של החותך ובאותו מיקום. אם ${ml('a ∥ b')} ⇒ <strong>שוות</strong>.`,
+        `<strong>צורת Z — מתחלפות:</strong> משני צידי החותך ובין הישרים (או בחוץ). אם ${ml('a ∥ b')} ⇒ <strong>שוות</strong>.`,
+        `<strong>צורת C — חד-צדדיות:</strong> באותו צד ובין הישרים. אם ${ml('a ∥ b')} ⇒ <strong>סכומן ${ml('180°')}</strong>.`
+      ],
+      pitfall:'לא כל שתי זוויות קרובות שוות זו לזו! בדקו תמיד אם הזוג הוא צורת C / צמודות (סכום 180°) או F / Z / קודקודיות (שוות).',
+      mq:{ p:`${ml('∠4')} ו-${ml('∠5')} באותו צד של החותך ובין המקבילים. מה סוג הזוג?`, o:['מתאימות (F)','מתחלפות (Z)','חד-צדדיות (C)'], a:2 },
+      render:(s) => renderParallelSvg(s, {transDeg:118, tiltDeg:0, relType:'co', pairIdx:0, showShape:true})
+    },
+    {
+      title:'2. חישוב זוויות ונימוק מדויק',
+      body:`עם ישרים מקבילים יש רק <strong>שני גדלי זוויות</strong>: זווית חדה ${ml('α')} וזווית קהה ${ml('180° - α')}.`,
+      rules:[
+        `${ml('∠1 = 62°')} ⇒ ${ml('∠5 = 62°')} (מתאימות בין מקבילים).`,
+        `${ml('∠6 = 180° - 62° = 118°')} (צמודה ל-${ml('∠5')}).`,
+        `${ml('∠4 = 118°')} והיא מתחלפת ל-${ml('∠6')}!`
+      ],
+      pitfall:'בהוכחה תמיד כותבים גם את הנימוק ולא רק את המספר: למשל "זוויות מתאימות בין ישרים מקבילים שוות".',
+      mq:{ p:`אם ${ml('a ∥ b')} ו-${ml('∠1 = 62°')}, מה גודל החד-צדדית ${ml('∠4')}?`, o:['62°','118°','128°'], a:1 },
+      render:(s) => renderParallelSvg(s, {transDeg:118, tiltDeg:0, relType:'corr', hl:{1:'#175676',5:'#175676',4:'#b84d24',6:'#b84d24'}, labels:{1:'62°',5:'62°',4:'118°',6:'118°'}})
+    },
+    {
+      title:'3. הוכחת מקבילות (המשפט ההפוך)',
+      body:`כשצריך <strong>להוכיח ש-${ml('a ∥ b')}</strong> משתמשים במשפט ההפוך:`,
+      rules:[
+        `מתאימות שוות ⇒ ${ml('a ∥ b')}.`,
+        `מתחלפות שוות ⇒ ${ml('a ∥ b')}.`,
+        `סכום חד-צדדיות שווה ${ml('180°')} ⇒ ${ml('a ∥ b')}.`
+      ],
+      pitfall:`זוויות קודקודיות או צמודות <strong>אינן מספיקות לבדן</strong> להוכיח הקבלה — צריך קשר בין ישר ${ml('a')} לישר ${ml('b')}.`,
+      mq:{ p:`נתון ${ml('∠3 = 122°')} ו-${ml('∠5 = 114°')}. האם ${ml('a ∥ b')}?`, o:['כן, מתחלפות','לא, אינן שוות','אי אפשר לדעת'], a:1 },
+      render:(s) => renderParallelSvg(s, {transDeg:58, tiltDeg:-8, relType:'alt', pairIdx:0, showShape:true, hideMarks:true, labels:{3:'122°',5:'114°'}})
+    },
+    {
+      title:'4. משפט הזווית החיצונית למשולש',
+      body:`זווית חיצונית (${ml('∠ACD')}) נוצרת בין צלע המשולש להמשך הצלע הסמוכה.`,
+      rules:[
+        `<strong>המשפט:</strong> ${ml('∠ACD = ∠A + ∠B')} (סכום שתי הפנימיות <strong>שאינן צמודות לה</strong>).`,
+        `<strong>הסבר ויזואלי:</strong> בניית עזר ${ml('CE ∥ AB')} מפרקת את ${ml('∠ACD')} למתחלפת (${ml('α')}) ומתאימה (${ml('β')}).`,
+        `לכן הזווית החיצונית תמיד גדולה מכל אחת מהפנימיות הלא-צמודות לה!`
+      ],
+      pitfall:'אל תחברו עם ∠C! הזווית הצמודה ∠C משלימה את ∠ACD ל-180°.',
+      mq:{ p:`אם ${ml('∠A = 48°')} ו-${ml('∠B = 64°')}, מה גודל ${ml('∠ACD')}?`, o:['68°','112°','132°'], a:1 },
+      render:(s) => { const t = triFromAngles(48,64); renderExteriorSvg(s, {...t, showAux:true, animT:0, labels:{A:'48°',B:'64°',C:'68°',ext:'112°'}}); }
+    },
+    {
+      title:'5. כתיבת הוכחה בטבלת טענה–נימוק',
+      body:`כל הוכחה פורמלית כתובה בשתי עמודות: <strong>טענה</strong> (מה נכון) ו<strong>נימוק</strong> (למה זה נכון).`,
+      rules:[
+        `<strong>התחלה:</strong> כותבים את מה שמופיע ב<strong>נתון</strong>.`,
+        `<strong>אמצע:</strong> בונים שרשרת לוגית (קודקודיות, צמודות, מתאימות/מתחלפות, חיבור זוויות).`,
+        `<strong>סוף:</strong> מגיעים ל-<strong>צ״ל</strong> ומסיימים ב-<strong>מ.ש.ל</strong>.`
+      ],
+      pitfall:'לעולם אל תשתמשו ב-צ״ל כנימוק! כשמוכיחים a ∥ b, אסור לכתוב "מתחלפות בין מקבילים שוות".',
+      mq:{ p:'מה הנימוק הנכון למסקנה a ∥ b לאחר שהראינו ∠1 = ∠5 (מתאימות)?', o:['נתון','קודקודיות שוות','אם מתאימות שוות, הישרים מקבילים'], a:2 },
+      render:(s) => renderParallelSvg(s, {transDeg:65, tiltDeg:0, relType:'corr', pairIdx:0, showShape:true, labels:{3:'115°',1:'115°',5:'115°'}})
+    }
+  ];
+
+  /* ---------- Practice Bank (15 items across 3 tiers) ---------- */
+  const QUESTIONS = {
+    basic: [
+      { id:'b1', type:'mcq', prompt:`נתון ${ml('a ∥ b')}. כיצד נקרא צמד הזוויות המודגש (צורת ${ml('F')})?`, opts:['מתאימות','מתחלפות','חד-צדדיות','קודקודיות'], ans:0,
+        hint:'הן באותו צד של החותך ובאותו מיקום יחסי מעל הישר.', sol:[['∠1 ו-∠5 באותו צד ומיקום יחסי','הגדרת זוויות מתאימות']],
+        render:(s)=>renderParallelSvg(s,{transDeg:64,tiltDeg:0,relType:'corr',pairIdx:0,showShape:true,labels:{1:'∠1',5:'∠5'}}) },
+      { id:'b2', type:'num', unit:'°', prompt:`נתון ${ml('a ∥ b')} ו-${ml('∠3 = 122°')}. מצאו את ${ml('∠5')}.`, ans:122,
+        hint:'זהו את צורת ה-Z: זוויות מתחלפות בין מקבילים.', sol:[['a ∥ b, ∠3 = 122°','נתון'],['∠5 = 122°','מתחלפות בין מקבילים שוות']],
+        render:(s)=>renderParallelSvg(s,{transDeg:58,tiltDeg:0,relType:'alt',pairIdx:0,showShape:true,labels:{3:'122°',5:'?'}}) },
+      { id:'b3', type:'num', unit:'°', prompt:`נתון ${ml('a ∥ b')} ו-${ml('∠4 = 115°')}. מצאו את החד-צדדית ${ml('∠5')}.`, ans:65,
+        hint:'סכום חד-צדדיות (צורת C) הוא 180°.', sol:[['∠4 + ∠5 = 180°','חד-צדדיות בין מקבילים משלימות ל-180°'],['∠5 = 180° - 115° = 65°','חישוב']],
+        render:(s)=>renderParallelSvg(s,{transDeg:115,tiltDeg:0,relType:'co',pairIdx:0,showShape:true,labels:{4:'115°',5:'?'}}) },
+      { id:'b4', type:'num', unit:'°', prompt:`ב-${ml('ΔABC')} נתון ${ml('∠A = 52°')}, ${ml('∠B = 63°')}. מצאו את החיצונית ${ml('∠ACD')}.`, ans:115,
+        hint:'∠ACD = ∠A + ∠B.', sol:[['∠ACD = 52° + 63° = 115°','משפט הזווית החיצונית למשולש']],
+        render:(s)=>{ const t=triFromAngles(52,63); renderExteriorSvg(s,{...t,labels:{A:'52°',B:'63°',C:'γ',ext:'?'}}); } },
+      { id:'b5', type:'mcq', prompt:`נתון ${ml('∠1 = 74°')} ו-${ml('∠5 = 74°')}. מה נובע מכך?`, opts:['a ∥ b (מתאימות שוות)','a ∥ b (חד-צדדיות)','a ∦ b','לא ניתן לדעת'], ans:0,
+        hint:'הסתכלו על האות F והמשפט ההפוך למקבילים.', sol:[['∠1 = ∠5 = 74°','נתון + כלל המעבר'],['a ∥ b','אם מתאימות שוות, הישרים מקבילים']],
+        render:(s)=>renderParallelSvg(s,{transDeg:106,tiltDeg:0,relType:'corr',pairIdx:0,showShape:true,hideMarks:true,labels:{1:'74°',5:'74°'}}) }
+    ],
+    advanced: [
+      { id:'a1', type:'num', unit:'°', prompt:`נתון ${ml('a ∥ b')}, ${ml('∠1 = 3x - 10°')}, ${ml('∠5 = 2x + 20°')}. מצאו את ${ml('x')}.`, ans:30,
+        hint:'מתאימות שוות ⇒ בנו משוואה 3x - 10 = 2x + 20.', sol:[['3x - 10 = 2x + 20','מתאימות בין מקבילים שוות'],['x = 30','פתרון משוואה']],
+        render:(s)=>renderParallelSvg(s,{transDeg:100,tiltDeg:0,relType:'corr',pairIdx:0,showShape:true,labels:{1:'3x-10°',5:'2x+20°'}}) },
+      { id:'a2', type:'num', unit:'°', prompt:`נתון ${ml('a ∥ b')}, ${ml('∠4 = 4x + 10°')}, ${ml('∠5 = 2x + 20°')}. מצאו את ${ml('∠5')}.`, ans:70,
+        hint:'חד-צדדיות משלימות ל-180°, ובסוף הציבו את x ב-2x+20!', sol:[['(4x+10)+(2x+20)=180','חד-צדדיות משלימות ל-180°'],['6x+30=180 ⇒ x=25','פתרון משוואה'],['∠5 = 2(25)+20 = 70°','הצבה']],
+        render:(s)=>renderParallelSvg(s,{transDeg:110,tiltDeg:0,relType:'co',pairIdx:0,showShape:true,labels:{4:'4x+10°',5:'2x+20°'}}) },
+      { id:'a3', type:'num', unit:'°', prompt:`זווית חיצונית היא ${ml('128°')} וזווית פנימית לא-צמודה היא ${ml('∠B = 49°')}. מצאו את ${ml('∠A')}.`, ans:79,
+        hint:'∠A + 49° = 128°.', sol:[['∠A + 49° = 128°','משפט הזווית החיצונית'],['∠A = 79°','חיסור']],
+        render:(s)=>{ const t=triFromAngles(79,49); renderExteriorSvg(s,{...t,labels:{A:'?',B:'49°',C:'γ',ext:'128°'}}); } },
+      { id:'a4', type:'num', unit:'°', prompt:`נתון ${ml('a ∥ b')}. בקו השבור ${ml('∠A = 42°')} ו-${ml('∠C = 53°')}. מה גודל ${ml('∠AMC')}?`, ans:95,
+        hint:'העבירו קו עזר k ∥ a דרך M וחברו את שתי המתחלפות.', sol:[['k ∥ a ∥ b','בניית עזר'],['∠M₁=42°, ∠M₂=53°','מתחלפות בין מקבילים שוות'],['∠AMC = 95°','חיבור זוויות']],
+        render:(s)=>renderZigzagSvg(s, 2, '42°', '53°', '∠M₁', '∠M₂') },
+      { id:'a5', type:'mcq', prompt:`נתון ${ml('∠3 = 112°')} ו-${ml('∠6 = 58°')}. האם ${ml('a ∥ b')}?`, opts:['לא — סכומן 170° ≠ 180°','כן — משלימות ל-180°','כן — מתחלפות שוות','לא — קודקודיות'], ans:0,
+        hint:'חשבו את סכום הזוויות החד-צדדיות: 112° + 58°.', sol:[['∠3+∠6 = 170° ≠ 180°','בדיקת חד-צדדיות'],['a ∦ b','המשפט ההפוך לא מתקיים']],
+        render:(s)=>renderParallelSvg(s,{transDeg:68,tiltDeg:10,relType:'co',pairIdx:1,showShape:true,hideMarks:true,labels:{3:'112°',6:'58°'}}) }
+    ],
+    challenge: [
+      { id:'c1', type:'proof', prompt:`השלימו את ההוכחה: נתון ${ml('∠2 = 128°')}, ${ml('∠5 = 52°')}. הוכיחו כי ${ml('a ∥ b')}.`,
+        hint:'חשבו את ∠1 הצמודה ל-∠2 והשוו אותה ל-∠5 המתאימה.',
+        steps:[
+          {stmt:'∠2 = 128°, ∠5 = 52°', reason:'נתון', pre:1},
+          {stmt:'∠1 = 52°', reason:'זוויות צמודות משלימות ל-180°'},
+          {stmt:'∠1 = ∠5 (= 52°)', reason:'כלל המעבר'},
+          {stmt:'a ∥ b', reason:'אם זוויות מתאימות שוות, הישרים מקבילים'}
+        ],
+        bankS:['∠1 = 52°','∠1 = ∠5 (= 52°)','a ∥ b','∠1 = 128°'],
+        bankR:['זוויות צמודות משלימות ל-180°','כלל המעבר','אם זוויות מתאימות שוות, הישרים מקבילים','זוויות קודקודיות שוות'],
+        sol:[['∠2=128°, ∠5=52°','נתון'],['∠1=52°','צמודות משלימות ל-180°'],['∠1=∠5','כלל המעבר'],['a ∥ b','אם מתאימות שוות, הישרים מקבילים']],
+        render:(s)=>renderParallelSvg(s,{transDeg:128,tiltDeg:0,relType:'corr',pairIdx:0,showShape:false,hideMarks:true,hl:{2:'#b84d24',1:'#175676',5:'#236647'},labels:{2:'128°',5:'52°',1:'∠1'}}) },
+      { id:'c2', type:'num', unit:'°', prompt:`זווית חיצונית היא ${ml('4x + 5°')}, והפנימיות הלא-צמודות הן ${ml('x + 15°')} ו-${ml('2x + 10°')}. מצאו את ${ml('∠ACD')}.`, ans:85,
+        hint:'(x+15)+(2x+10)=4x+5 ⇒ מצאו x והציבו ב-4x+5.', sol:[['3x + 25 = 4x + 5','משפט הזווית החיצונית'],['x = 20','פתרון משוואה'],['∠ACD = 4(20)+5 = 85°','הצבה']],
+        render:(s)=>{ const t=triFromAngles(35,50); renderExteriorSvg(s,{...t,labels:{A:'x+15°',B:'2x+10°',C:'γ',ext:'4x+5°'}}); } },
+      { id:'c3', type:'num', unit:'°', prompt:`נתון ${ml('a ∥ b')}, ${ml('∠AMC = 104°')} ו-${ml('∠A = 46°')}. מצאו את ${ml('∠C')}.`, ans:58,
+        hint:'∠AMC = ∠A + ∠C ⇒ 104° - 46°.', sol:[['k ∥ a ∥ b','בניית עזר'],['∠M₁ = 46°','מתחלפות'],['∠C = ∠M₂ = 104° - 46° = 58°','חיסור + מתחלפות']],
+        render:(s)=>renderZigzagSvg(s, 2, '46°', '?', '46°', '104°-46°') },
+      { id:'c4', type:'proof', prompt:`השלימו את ההוכחה: נתון ${ml('∠3 = 110°')}, ${ml('∠6 = 70°')}. הוכיחו כי ${ml('a ∥ b')}.`,
+        hint:'הראו שסכום הזוויות החד-צדדיות הוא 180°.',
+        steps:[
+          {stmt:'∠3 = 110°, ∠6 = 70°', reason:'נתון', pre:1},
+          {stmt:'∠3 + ∠6 = 180°', reason:'חיבור זוויות (110° + 70° = 180°)'},
+          {stmt:'a ∥ b', reason:'אם סכום חד-צדדיות הוא 180°, הישרים מקבילים'}
+        ],
+        bankS:['∠3 + ∠6 = 180°','a ∥ b','∠3 = ∠6'],
+        bankR:['חיבור זוויות (110° + 70° = 180°)','אם סכום חד-צדדיות הוא 180°, הישרים מקבילים','מתחלפות שוות'],
+        sol:[['∠3=110°, ∠6=70°','נתון'],['∠3+∠6=180°','חיבור זוויות'],['a ∥ b','אם סכום חד-צדדיות 180°, הישרים מקבילים']],
+        render:(s)=>renderParallelSvg(s,{transDeg:70,tiltDeg:0,relType:'co',pairIdx:1,showShape:true,hideMarks:true,labels:{3:'110°',6:'70°'}}) },
+      { id:'c5', type:'mcq', prompt:'איזו טענה אינה מספיקה לבדה כדי להוכיח ש-a ∥ b?', opts:['∠1 = ∠3 (קודקודיות)','∠1 = ∠5 (מתאימות)','∠3 = ∠5 (מתחלפות)','∠4 + ∠5 = 180° (חד-צדדיות)'], ans:0,
+        hint:'איזה זוג שייך רק לישר a ללא קשר לישר b?', sol:[['∠1 ו-∠3 נוצרות רק ע״י a ו-c','שוות תמיד ללא קשר ל-b']],
+        render:(s)=>renderParallelSvg(s,{transDeg:118,tiltDeg:-11,relType:'vert',pairIdx:0,showShape:false,hideMarks:true,labels:{1:'62°',3:'62°'}}) }
+    ]
+  };
+
+  /* ---------- UI Helpers ---------- */
+  const setMetrics = (arr) => { el('stageMetrics').innerHTML = arr.map(i => `<div class="metric-box"><div class="metric-label">${i.l}</div><div class="metric-val" style="color:${i.c||'var(--text)'}">${i.v}</div></div>`).join(''); };
+  const setLegend = (arr) => { el('stageLegend').innerHTML = arr.map(i => `<span><span class="dot-swatch" style="background:${i.c}"></span>${i.l}</span>`).join(''); };
+  const setStatus = (txt, cls) => { const n = el('stageStatus'); if (!txt) n.classList.add('hidden'); else { n.className = `stage-status ${cls||''}`; n.textContent = txt; } };
+
+  function buildProofTable(sc, key, ans, sel, checked) {
+    const rows = sc.steps.map((st, r) => {
+      if (st.pre) return `<tr class="active-row"><td class="proof-num">${r+1}</td><td>${ml(st.stmt)}</td><td>${st.reason}</td></tr>`;
+      const sv = ans[`${key}-${r}-stmt`] || '', rv = ans[`${key}-${r}-reason`] || '';
+      const sOk = checked && sv === st.stmt, rOk = checked && rv === st.reason;
+      const rc = checked ? (sOk && rOk ? 'correct-row' : 'wrong-row') : (sel?.row === r ? 'active-row' : '');
+      const scCls = `proof-slot ${sel?.row===r&&sel?.col==='stmt'?'selected':''} ${sv?'filled':''} ${checked?(sOk?'ok':'bad'):''}`;
+      const rcCls = `proof-slot ${sel?.row===r&&sel?.col==='reason'?'selected':''} ${rv?'filled':''} ${checked?(rOk?'ok':'bad'):''}`;
+      return `<tr class="${rc}"><td class="proof-num">${r+1}</td><td><div class="${scCls}" data-slot="${r}:stmt">${sv?ml(sv):'לחצו לטענה...'}</div></td><td><div class="${rcCls}" data-slot="${r}:reason">${rv||'לחצו לנימוק...'}</div></td></tr>`;
+    }).join('');
+    const isStmt = !sel || sel.col === 'stmt';
+    const used = new Set(Object.entries(ans).filter(([k]) => k.startsWith(key+'-')).map(([,v]) => v));
+    const bank = (isStmt ? sc.bankS : sc.bankR).map(it => `<button class="chip-btn ${used.has(it)?'used':''}" data-pick="${esc(it)}">${isStmt?ml(it):it}</button>`).join('');
+    return `<table class="proof-table"><thead><tr><th class="proof-num">#</th><th>טענה</th><th>נימוק</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="bank-wrap"><div class="bank-title">${sel?`בנק ${isStmt?'טענות':'נימוקים'} לשורה ${sel.row+1}:`:'בחרו תיבה בטבלה'}</div><div class="bank-grid">${bank}</div></div>`;
+  }
+
+  function bindProofEvents(root, sc, key, ans, getSel, setSel, onRedraw) {
+    root.querySelectorAll('[data-slot]').forEach(n => n.addEventListener('click', () => {
+      const [r, c] = n.dataset.slot.split(':'); setSel({ row:+r, col:c }); onRedraw();
+    }));
+    root.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+      let sel = getSel();
+      if (!sel) { const f = sc.steps.findIndex((s,r)=>!s.pre&&!ans[`${key}-${r}-stmt`]); sel = { row:f>=0?f:1, col:'stmt' }; }
+      ans[`${key}-${sel.row}-${sel.col}`] = b.dataset.pick;
+      state.proofChecked = false;
+      if (sel.col === 'stmt' && !ans[`${key}-${sel.row}-reason`]) setSel({ row:sel.row, col:'reason' });
+      else if (sel.row + 1 < sc.steps.length) setSel({ row:sel.row+1, col:'stmt' });
+      onRedraw();
+    }));
+  }
+
+  /* ---------- Renderers ---------- */
+  function renderAll() {
+    document.querySelectorAll('.tab-btn').forEach(b => { const a = b.dataset.tab === state.tab; b.classList.toggle('active', a); b.setAttribute('aria-selected', a); });
+    ['lab','guide','practice'].forEach(t => el(`tab-${t}`).classList.toggle('hidden', state.tab !== t));
+    if (state.tab === 'lab') renderLab(); else if (state.tab === 'guide') renderGuide(); else renderPractice();
+  }
+
+  function renderLab() {
+    document.querySelectorAll('#labSubtabs .subtab').forEach(b => b.classList.toggle('active', b.dataset.mode === state.labMode));
+    const svg = el('mainSvg');
+    if (state.labMode === 'parallel') renderLabParallel(svg);
+    else if (state.labMode === 'exterior') renderLabExterior(svg);
+    else renderLabProof(svg);
+  }
+
+  function renderLabParallel(svg) {
+    el('stageTitle').textContent = 'ישרים מקבילים וישר חותך (F / Z / C)';
+    el('stageBadge').textContent = 'גרירה חופשית';
+    el('stageTip').textContent = 'גררו את החץ הכחול להטיית החותך או הירוק להטיית b';
+    const m = renderParallelSvg(svg, { interactive:true });
+    const pDef = PAIRS[state.relType], pair = pDef.pairs[state.pairIdx % pDef.pairs.length];
+    const d1 = round0(m.ang[pair.a].deg), d2 = round0(m.ang[pair.b].deg), sum = d1 + d2;
+    const isSum = state.relType === 'co' || state.relType === 'supp';
+    const met = isSum ? Math.abs(sum - 180) <= 1 : Math.abs(d1 - d2) <= 1;
+
+    setStatus(m.isPar ? 'a ∥ b (מקבילים!)' : `a ∦ b (הטיה ${round0(state.tiltDeg)}°)`, m.isPar ? 'ok' : 'warn');
+    setLegend([{c:'#175676',l:'חותך c'},{c:pDef.color,l:pDef.label},{c:m.isPar?'#236647':'#b84d24',l:m.isPar?'מקבילים':'לא מקבילים'}]);
+    setMetrics([
+      {l:`זווית ∠${pair.a}`, v:ml(`${d1}°`), c:pDef.color},
+      {l:`זווית ∠${pair.b}`, v:ml(`${d2}°`), c:pDef.color},
+      {l:isSum?'סכום':'הפרש', v:ml(isSum?`${sum}°`:`${Math.abs(d1-d2)}°`), c:met?'var(--success)':'var(--danger)'},
+      {l:'מצב', v:m.isPar?ml('a ∥ b'):ml('a ∦ b'), c:m.isPar?'var(--success)':'var(--danger)'}
+    ]);
+
+    const box = el('labControls');
+    box.innerHTML = `
+      <div class="ctrl-box">
+        <div class="bank-title">בחרו סוג זוג זוויות להדגשה:</div>
+        <div class="subtabs">${Object.entries(PAIRS).map(([k,v]) => `<button class="subtab ${v.cls} ${state.relType===k?'active':''}" data-rel="${k}">${v.short}${v.letter!=='—'?` (${v.letter})`:''}</button>`).join('')}</div>
+        <div class="btn-row" style="margin-top:10px;">
+          <button class="btn secondary" id="btnNextPair">זוג הבא (${(state.pairIdx%pDef.pairs.length)+1}/${pDef.pairs.length})</button>
+          <label class="check-pill"><input type="checkbox" id="chkShape" ${state.showShape?'checked':''}>צורת ${pDef.letter}</label>
+          <label class="check-pill"><input type="checkbox" id="chkNums" ${state.showNumbers?'checked':''}>מעלות</label>
+        </div>
+      </div>
+      <div class="ctrl-box">
+        <div class="slider-row">
+          <div class="slider-head"><span>זווית החותך ${ml('c')}</span>${ml(`${round0(state.transDeg)}°`)}</div>
+          <input type="range" id="rngTrans" min="35" max="145" value="${state.transDeg}">
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>הטיית הישר ${ml('b')} (משפט הפוך)</span>${ml(`${state.tiltDeg>0?'+':''}${round0(state.tiltDeg)}°`)}</div>
+          <input type="range" id="rngTilt" min="-16" max="16" value="${state.tiltDeg}">
+        </div>
+        <div class="btn-row" style="margin-top:6px;">
+          <button class="btn success" id="btnSnapPar">ישר למקבילים (0°)</button>
+          <button class="btn ghost" id="btnBreakPar">הטה לבדיקת אי-מקבילות</button>
+        </div>
+      </div>
+      <div class="info-panel ${m.isPar?(state.relType==='co'?'purple':'success'):'danger'}">
+        <strong class="head">${pDef.label} ${m.isPar?'— ישרים מקבילים':'— הישרים אינם מקבילים!'}</strong>
+        <div>${pDef.rule}</div>
+        <div style="margin-top:6px;font-weight:700;">${m.isPar
+          ? (isSum ? `${ml(`∠${pair.a}+∠${pair.b}=${d1}°+${d2}°=${sum}°`)} · ${pDef.conv}` : `${ml(`∠${pair.a}=∠${pair.b}=${d1}°`)} · ${pDef.conv}`)
+          : (isSum ? `${ml(`∠${pair.a}+∠${pair.b}=${sum}° ≠ 180°`)} ⇒ לא מקבילים!` : `${ml(`∠${pair.a}=${d1}° ≠ ${d2}°=∠${pair.b}`)} ⇒ ${ml('a ∦ b')}!`)}</div>
+      </div>`;
+    box.querySelectorAll('[data-rel]').forEach(b => b.addEventListener('click', () => { state.relType=b.dataset.rel; state.pairIdx=0; renderLabParallel(svg); }));
+    el('btnNextPair').addEventListener('click', () => { state.pairIdx=(state.pairIdx+1)%pDef.pairs.length; renderLabParallel(svg); });
+    el('chkShape').addEventListener('change', (e) => { state.showShape=e.target.checked; renderLabParallel(svg); });
+    el('chkNums').addEventListener('change', (e) => { state.showNumbers=e.target.checked; renderLabParallel(svg); });
+    el('rngTrans').addEventListener('input', (e) => { state.transDeg=+e.target.value; renderLabParallel(svg); });
+    el('rngTilt').addEventListener('input', (e) => { state.tiltDeg=+e.target.value; renderLabParallel(svg); });
+    el('btnSnapPar').addEventListener('click', () => { state.tiltDeg=0; renderLabParallel(svg); });
+    el('btnBreakPar').addEventListener('click', () => { state.tiltDeg=state.tiltDeg===0?-11:-state.tiltDeg; renderLabParallel(svg); });
+  }
+
+  function animateExt(target) {
+    if (state.extAnimId) cancelAnimationFrame(state.extAnimId);
+    state.extAnimTarget = target;
+    const s = state.extAnimT, t0 = performance.now();
+    (function tick(now) {
+      const p = clamp((now - t0) / 650, 0, 1);
+      state.extAnimT = s + (target - s) * (1 - Math.pow(1 - p, 3));
+      renderExteriorSvg(el('mainSvg'), { interactive:true });
+      state.extAnimId = p < 1 ? requestAnimationFrame(tick) : null;
+    })(t0);
+  }
+
+  function renderLabExterior(svg) {
+    el('stageTitle').textContent = 'משפט הזווית החיצונית למשולש';
+    el('stageBadge').textContent = 'גררו קודקודים';
+    el('stageTip').textContent = 'גררו את A, B או C לשינוי המשולש';
+    const d = renderExteriorSvg(svg, { interactive:true });
+    setStatus(`α + β = ${round0(d.degA)}° + ${round0(d.degB)}° = ${round0(d.degExt)}°`, 'ok');
+    setLegend([{c:'#175676',l:'α (פנימית)'},{c:'#b84d24',l:'β (פנימית)'},{c:'#236647',l:'δ = ∠ACD (חיצונית)'}]);
+    setMetrics([
+      {l:ml('∠A'), v:ml(`${round0(d.degA)}°`), c:'#175676'},
+      {l:ml('∠B'), v:ml(`${round0(d.degB)}°`), c:'#b84d24'},
+      {l:ml('∠C'), v:ml(`${round0(d.degC)}°`), c:'#666e78'},
+      {l:ml('∠ACD'), v:ml(`${round0(d.degExt)}°`), c:'#236647'}
+    ]);
+    el('labControls').innerHTML = `
+      <div class="ctrl-box">
+        <div class="bank-title">הדגמה והוכחה ויזואלית:</div>
+        <div class="btn-row">
+          <button class="btn primary" id="btnAnimExt">${state.extAnimTarget>.5?'החזר למשולש':'הזז α ו-β אל δ!'}</button>
+          <button class="btn secondary" id="btnAux">${state.extShowAux?'הסתר CE ∥ AB':'הצג קו עזר CE ∥ AB'}</button>
+          <button class="btn ghost" id="btnResetTri">איפוס</button>
+        </div>
+      </div>
+      <div class="info-panel success">
+        <strong class="head">משפט הזווית החיצונית למשולש</strong>
+        <div>זווית חיצונית שווה לסכום שתי הזוויות הפנימיות <strong>שאינן צמודות לה</strong>:</div>
+        <div style="margin-top:7px;font-size:1.05rem;text-align:center;">${ml('∠ACD = ∠A + ∠B')} ⇒ ${ml(`${round0(d.degExt)}° = ${round0(d.degA)}° + ${round0(d.degB)}°`)}</div>
+      </div>
+      <div class="info-panel">
+        <strong class="head">מדוע זה נכון? (קו עזר ${ml('CE ∥ AB')})</strong>
+        <ul style="margin:5px 0 0;padding-right:20px;">
+          <li>${ml('∠ACE = ∠A = α')} — <strong>מתחלפות</strong> בין ${ml('AB ∥ CE')}</li>
+          <li>${ml('∠ECD = ∠B = β')} — <strong>מתאימות</strong> בין ${ml('AB ∥ CE')}</li>
+          <li>מסקנה: ${ml('∠ACD = α + β')} וגדולה מכל אחת מהן!</li>
+        </ul>
+      </div>`;
+    el('btnAnimExt').addEventListener('click', () => { const n = state.extAnimTarget>.5?0:1; animateExt(n); el('btnAnimExt').textContent = n>.5?'החזר למשולש':'הזז α ו-β אל δ!'; });
+    el('btnAux').addEventListener('click', () => { state.extShowAux=!state.extShowAux; renderLabExterior(svg); });
+    el('btnResetTri').addEventListener('click', () => { state.triA={x:205,y:88}; state.triB={x:98,y:295}; state.triC={x:356,y:295}; state.extAnimT=0; state.extAnimTarget=0; renderLabExterior(svg); });
+  }
+
+  function renderLabProof(svg) {
+    const sc = PROOFS[state.proofIdx];
+    const row = state.proofSel?.row ?? 1;
+    el('stageTitle').textContent = sc.title;
+    el('stageBadge').textContent = 'טענה ונימוק';
+    el('stageTip').textContent = 'לחצו על שורה בטבלה והשרטוט ידגיש אותה';
+    setStatus('', ''); sc.render(svg, row);
+    setLegend([{c:'#175676',l:'זווית/שלב ראשון'},{c:'#b84d24',l:'זווית קשורה'},{c:'#6b3fa0',l:'קו עזר מקביל'}]);
+    setMetrics([{l:'שורות',v:sc.steps.length},{l:'שורה פעילה',v:row+1,c:'var(--primary)'},{l:'סטטוס',v:state.proofChecked?'נבדק':'בבנייה',c:state.proofChecked?'var(--success)':'var(--muted)'}]);
+
+    const allOk = state.proofChecked && sc.steps.every((st,r)=>st.pre||(state.proofAns[`${sc.id}-${r}-stmt`]===st.stmt&&state.proofAns[`${sc.id}-${r}-reason`]===st.reason));
+    const box = el('labControls');
+    box.innerHTML = `
+      <div class="ctrl-box">
+        <div class="subtabs">${PROOFS.map((p,i)=>`<button class="subtab ${i===state.proofIdx?'active':''}" data-sc="${i}">הוכחה ${i+1}</button>`).join('')}</div>
+        <div style="margin-top:9px;font-size:.9rem;"><div>${sc.given}</div><div style="margin-top:3px;font-weight:800;color:var(--primary);">${sc.goal}</div></div>
+      </div>
+      ${buildProofTable(sc, sc.id, state.proofAns, state.proofSel, state.proofChecked)}
+      <div class="btn-row" style="margin-top:11px;">
+        <button class="btn primary" id="btnCheckProof">בדוק הוכחה</button>
+        <button class="btn secondary" id="btnSolveProof">הצג פתרון</button>
+        <button class="btn ghost" id="btnClearProof">נקה</button>
+      </div>
+      ${state.proofChecked?`<div class="info-panel ${allOk?'success':'warning'}"><strong class="head">${allOk?'מעולה! הוכחה מלאה ונכונה — מ.ש.ל!':'בדקו את השורות המסומנות באדום.'}</strong></div>`:''}`;
+
+    box.querySelectorAll('[data-sc]').forEach(b => b.addEventListener('click', () => { state.proofIdx=+b.dataset.sc; state.proofSel={row:1,col:'stmt'}; state.proofChecked=false; renderLabProof(svg); }));
+    bindProofEvents(box, sc, sc.id, state.proofAns, ()=>state.proofSel, (v)=>{state.proofSel=v;}, ()=>renderLabProof(svg));
+    el('btnCheckProof').addEventListener('click', () => { state.proofChecked=true; renderLabProof(svg); });
+    el('btnSolveProof').addEventListener('click', () => { sc.steps.forEach((s,r)=>{if(!s.pre){state.proofAns[`${sc.id}-${r}-stmt`]=s.stmt;state.proofAns[`${sc.id}-${r}-reason`]=s.reason;}}); state.proofChecked=true; renderLabProof(svg); });
+    el('btnClearProof').addEventListener('click', () => { sc.steps.forEach((_,r)=>{delete state.proofAns[`${sc.id}-${r}-stmt`];delete state.proofAns[`${sc.id}-${r}-reason`];}); state.proofChecked=false; state.proofSel={row:1,col:'stmt'}; renderLabProof(svg); });
+  }
+
+  function renderGuide() {
+    const st = GUIDE[state.guideStep]; state.guideDone.add(state.guideStep);
+    el('guideCounter').textContent = `שלב ${state.guideStep+1} מתוך ${GUIDE.length}`;
+    el('stageTitle').textContent = st.title; el('stageBadge').textContent = 'מדריך חזותי'; el('stageTip').textContent = 'תרשים מותאם לשלב';
+    setStatus('',''); setLegend([]); st.render(el('mainSvg'));
+    setMetrics([{l:'שלב',v:`${state.guideStep+1}/${GUIDE.length}`,c:'var(--primary)'},{l:'הושלמו',v:state.guideDone.size,c:'var(--success)'}]);
+    el('guideDots').innerHTML = GUIDE.map((_,i)=>`<button class="step-dot ${i===state.guideStep?'active':(state.guideDone.has(i)?'done':'')}" data-gs="${i}">${i+1}</button>`).join('');
+    el('guideDots').querySelectorAll('[data-gs]').forEach(b=>b.addEventListener('click',()=>{state.guideStep=+b.dataset.gs;state.guideMini=null;renderGuide();}));
+    const mq = st.mq;
+    el('guideContent').innerHTML = `
+      <h3 style="margin:4px 0 8px;font-size:1.06rem;">${st.title}</h3>
+      <p style="margin:0 0 10px;">${st.body}</p>
+      ${st.rules.map(r=>`<div class="rule-box">${r}</div>`).join('')}
+      <div class="pitfall-box"><strong>שימו לב! </strong>${st.pitfall}</div>
+      <div class="ctrl-box">
+        <div class="bank-title">בדיקה מהירה:</div>
+        <div style="font-weight:700;margin-bottom:6px;font-size:.9rem;">${mq.p}</div>
+        <div class="options-grid">${mq.o.map((o,i)=>`<button class="opt-btn ${state.guideMini!==null?(i===mq.a?'correct':i===state.guideMini?'wrong':''):''}" data-mq="${i}">${o}</button>`).join('')}</div>
+        ${state.guideMini!==null?`<div style="margin-top:8px;font-size:.86rem;font-weight:700;color:${state.guideMini===mq.a?'var(--success)':'var(--danger)'}">${state.guideMini===mq.a?'נכון מאוד!':'לא מדויק — בדקו את הכלל למעלה.'}</div>`:''}
+      </div>`;
+    el('guideContent').querySelectorAll('[data-mq]').forEach(b=>b.addEventListener('click',()=>{state.guideMini=+b.dataset.mq;renderGuide();}));
+    el('guidePrev').disabled = state.guideStep === 0;
+    el('guideNext').textContent = state.guideStep === GUIDE.length-1 ? 'עברו לתרגול!' : 'לשלב הבא';
+  }
+
+  function renderPractice() {
+    document.querySelectorAll('#diffTabs .subtab').forEach(b=>b.classList.toggle('active', b.dataset.diff===state.diff));
+    const list = QUESTIONS[state.diff], q = list[state.qIdx], rec = state.answered[q.id];
+    const done = list.filter(i=>state.answered[i.id]?.ok).length;
+    el('statScore').textContent = `ניקוד: ${state.score}`; el('statStreak').textContent = `רצף: ${state.streak}`;
+    el('quizBar').style.width = `${Math.round((done/list.length)*100)}%`;
+    el('stageTitle').textContent = `שאלה ${state.qIdx+1} מתוך ${list.length}`;
+    el('stageBadge').textContent = state.diff==='basic'?'בסיסי':state.diff==='advanced'?'מתקדם':'אתגר';
+    el('stageTip').textContent = 'נתחו את התרשים וענו בפאנל';
+    setStatus(rec?(rec.ok?'תשובה נכונה!':'נסו שוב או צפו בפתרון'):'', rec?(rec.ok?'ok':'warn'):'');
+    setLegend([]); q.render(el('mainSvg'));
+    setMetrics([{l:'שאלה',v:`${state.qIdx+1}/${list.length}`,c:'var(--primary)'},{l:'הצלחה',v:`${done}/${list.length}`,c:'var(--success)'},{l:'רצף',v:state.streak,c:'var(--accent-exam)'}]);
+
+    let inp = '';
+    if (q.type === 'mcq') {
+      inp = `<div class="options-grid">${q.opts.map((o,i)=>`<button class="opt-btn ${rec?(i===q.ans?'correct':(i===rec.val&&!rec.ok?'wrong':'')):''}" data-opt="${i}" ${rec?.ok?'disabled':''}>${o}</button>`).join('')}</div>`;
+    } else if (q.type === 'num') {
+      inp = `<div class="num-input-wrap"><input type="number" id="quizNum" class="num-input" placeholder="?" value="${rec?rec.val:''}" inputmode="decimal"><span style="font-weight:800;font-size:1.1rem;">${q.unit||''}</span><button class="btn primary" id="btnCheckAns">בדוק</button></div>`;
+    } else {
+      inp = buildProofTable(q, q.id, state.proofQAns, state.proofQSel, state.proofChecked) + `<div class="btn-row" style="margin-top:10px;"><button class="btn primary" id="btnCheckProofQ">בדוק הוכחה</button></div>`;
+    }
+
+    const qb = el('quizBody');
+    qb.innerHTML = `
+      <p class="q-prompt">${q.prompt}</p>${inp}
+      <div class="btn-row" style="margin-top:12px;">
+        <button class="btn ghost" id="btnHint">${state.showHint?'הסתר רמז':'רמז'}</button>
+        <button class="btn secondary" id="btnSol">${state.showSol?'הסתר פתרון':'פתרון מלא'}</button>
+      </div>
+      ${state.showHint?`<div class="info-panel warning"><strong class="head">רמז:</strong>${q.hint}</div>`:''}
+      ${rec?`<div class="info-panel ${rec.ok?'success':'danger'}"><strong class="head">${rec.ok?'כל הכבוד! תשובה מדויקת.':'לא מדויק — בדקו את השרטוט או פתחו רמז.'}</strong></div>`:''}
+      ${state.showSol?`<div class="solution-box"><h4>פתרון מלא (טענה ונימוק)</h4><table class="proof-table"><thead><tr><th class="proof-num">#</th><th>טענה</th><th>נימוק</th></tr></thead><tbody>${q.sol.map((r,i)=>`<tr><td class="proof-num">${i+1}</td><td>${ml(r[0])}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>`:''}
+      <div class="divider"></div>
+      <div class="btn-row" style="justify-content:space-between;">
+        <button class="btn ghost" id="qPrev" ${state.qIdx===0?'disabled':''}>קודמת</button>
+        <button class="btn primary" id="qNext">${state.qIdx<list.length-1?'שאלה הבאה':(state.diff!=='challenge'?'לרמה הבאה':'התחל מחדש')}</button>
+      </div>`;
+
+    const submit = (ok, val) => {
+      const prev = state.answered[q.id];
+      state.answered[q.id] = { ok, val };
+      if (!prev?.ok) { if (ok) { state.score += state.diff==='basic'?10:state.diff==='advanced'?15:20; state.streak++; } else state.streak = 0; }
+      renderPractice();
+    };
+    if (q.type === 'mcq') qb.querySelectorAll('[data-opt]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.opt;submit(i===q.ans,i);}));
+    else if (q.type === 'num') {
+      const go = () => { const raw = el('quizNum').value.trim(); if (!raw) return; const v = +raw; if (!Number.isNaN(v)) submit(Math.abs(v-q.ans)<0.01, v); };
+      el('btnCheckAns').addEventListener('click', go);
+      el('quizNum').addEventListener('keydown', (e)=>{ if (e.key==='Enter') go(); });
+    } else {
+      bindProofEvents(qb, q, q.id, state.proofQAns, ()=>state.proofQSel, (v)=>{state.proofQSel=v;}, renderPractice);
+      el('btnCheckProofQ').addEventListener('click', ()=>{
+        state.proofChecked = true;
+        submit(q.steps.every((s,r)=>s.pre||(state.proofQAns[`${q.id}-${r}-stmt`]===s.stmt&&state.proofQAns[`${q.id}-${r}-reason`]===s.reason)), 'proof');
+      });
+    }
+    el('btnHint').addEventListener('click',()=>{state.showHint=!state.showHint;renderPractice();});
+    el('btnSol').addEventListener('click',()=>{state.showSol=!state.showSol;renderPractice();});
+    el('qPrev').addEventListener('click',()=>{state.qIdx=Math.max(0,state.qIdx-1);state.showHint=state.showSol=state.proofChecked=false;state.proofQSel=null;renderPractice();});
+    el('qNext').addEventListener('click',()=>{
+      state.showHint=state.showSol=state.proofChecked=false;state.proofQSel=null;
+      if (state.qIdx<list.length-1) state.qIdx++;
+      else if (state.diff==='basic'){state.diff='advanced';state.qIdx=0;}
+      else if (state.diff==='advanced'){state.diff='challenge';state.qIdx=0;}
+      else state.qIdx=0;
+      renderPractice();
+    });
+  }
+
+  /* ---------- Pointer Dragging ---------- */
+  const svg = el('mainSvg');
+  svg.addEventListener('pointerdown', (e) => {
+    const h = e.target.closest('[data-handle]'); if (!h) return;
+    state.drag = h.dataset.handle; svg.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!state.drag) return;
+    const pt = getSvgPoint(svg, e);
+    if (state.drag === 'trans-top') {
+      let deg = Math.atan2(122 - pt.y, 280 - pt.x) * DEG;
+      if (deg < 0) deg += 360;
+      state.transDeg = clamp(deg, 35, 145); renderLabParallel(svg);
+    } else if (state.drag === 'line-b') {
+      const tilt = Math.atan2(pt.y - 274, Math.max(60, pt.x - 280)) * DEG;
+      state.tiltDeg = Math.abs(tilt) < 2.2 ? 0 : clamp(tilt, -16, 16); renderLabParallel(svg);
+    } else if (state.drag.startsWith('tri-')) {
+      const v = state.drag[4];
+      if (v === 'A') state.triA = { x:clamp(pt.x,55,440), y:clamp(pt.y,45,220) };
+      else if (v === 'B') state.triB = { x:clamp(pt.x,42,Math.min(state.triC.x-100,320)), y:clamp(pt.y,240,345) };
+      else state.triC = { x:clamp(pt.x,Math.max(state.triB.x+100,220),400), y:clamp(pt.y,240,345) };
+      renderLabExterior(svg);
+    }
+  });
+  const stopDrag = (e) => { if (state.drag && e.pointerId != null) { try { svg.releasePointerCapture(e.pointerId); } catch {} } state.drag = null; };
+  svg.addEventListener('pointerup', stopDrag); svg.addEventListener('pointercancel', stopDrag);
+
+  /* ---------- Events ---------- */
+  document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{state.tab=b.dataset.tab;state.proofChecked=false;renderAll();}));
+  document.querySelectorAll('#labSubtabs .subtab').forEach(b=>b.addEventListener('click',()=>{state.labMode=b.dataset.mode;state.proofChecked=false;renderLab();}));
+  document.querySelectorAll('#diffTabs .subtab').forEach(b=>b.addEventListener('click',()=>{state.diff=b.dataset.diff;state.qIdx=0;state.showHint=state.showSol=state.proofChecked=false;state.proofQSel=null;renderPractice();}));
+  el('guidePrev').addEventListener('click',()=>{if(state.guideStep>0){state.guideStep--;state.guideMini=null;renderGuide();}});
+  el('guideNext').addEventListener('click',()=>{if(state.guideStep<GUIDE.length-1){state.guideStep++;state.guideMini=null;renderGuide();}else{state.tab='practice';renderAll();}});
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

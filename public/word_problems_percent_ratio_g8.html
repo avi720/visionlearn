@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>בעיות מילוליות – אחוזי שינוי, יחס ותנועה (כיתה ח׳ רמה א׳)</title>
+  <script src="/vl-embed.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#f6f3ec; --card:#ffffff; --tint:#efece4; --text:#16191d; --text-secondary:#434a54; --muted:#666e78;
+      --border:rgba(22,25,29,0.1); --border-strong:rgba(22,25,29,0.18);
+      --primary:#175676; --primary-hover:#12445e; --primary-soft:#eaf1f5; --accent-exam:#b84d24;
+      --success:#236647; --success-soft:#e8f3ed; --danger:#b84d24; --danger-soft:#f9ede7;
+      --warning:#b45309; --warning-soft:#fdf6e7; --radius:16px;
+      --shadow:0 1px 2px rgba(22,25,29,0.04), 0 4px 14px rgba(22,25,29,0.04);
+    }
+    *, *::before, *::after { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html { font-size:16px; }
+    html.large-text { font-size:18px; }
+    body { margin:0; font-family:'Heebo',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; overflow-x:hidden; }
+    html.vl-embedded body { background:transparent; }
+    h1,h2,h3,h4,.card-title { font-family:'Rubik','Heebo',sans-serif; margin:0; line-height:1.25; }
+    button,input,select { font-family:inherit; font-size:inherit; }
+    button { cursor:pointer; }
+    .math-ltr { direction:ltr; unicode-bidi:isolate; display:inline-block; font-family:'Rubik',sans-serif; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .hidden { display:none !important; }
+
+    header { background:rgba(246,243,236,0.95); border-bottom:1px solid var(--border); padding:12px 16px; position:sticky; top:0; z-index:30; backdrop-filter:blur(8px); }
+    html.vl-embedded header { position:static; background:transparent; border-bottom:none; padding:4px 0 10px; backdrop-filter:none; }
+    .header-inner { max-width:1240px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    html.vl-embedded .standalone-brand { display:none; }
+    html.vl-embedded .header-inner { justify-content:center; }
+    .standalone-brand { display:flex; align-items:center; gap:11px; }
+    .brand-badge { width:40px; height:40px; border-radius:12px; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Rubik',sans-serif; font-weight:800; font-size:1.15rem; flex-shrink:0; }
+    .standalone-brand h1 { font-size:1.12rem; font-weight:800; }
+    .standalone-brand p { margin:2px 0 0; font-size:0.8rem; color:var(--muted); }
+
+    .mode-tabs { display:flex; gap:5px; background:var(--tint); padding:4px; border-radius:13px; border:1px solid var(--border); flex-wrap:wrap; }
+    .tab-btn { border:none; background:transparent; color:var(--text-secondary); font-weight:700; font-size:0.9rem; padding:8px 16px; min-height:40px; border-radius:9px; transition:all 0.15s ease; }
+    .tab-btn:hover { color:var(--text); background:rgba(255,255,255,0.55); }
+    .tab-btn.active { background:var(--text); color:#fff; box-shadow:var(--shadow); }
+
+    main { max-width:1240px; margin:16px auto 32px; padding:0 14px; }
+    html.vl-embedded main { margin:4px auto 18px; padding:0 4px; }
+    .tab-panel { display:none; }
+    .tab-panel.active { display:block; }
+    .lab-grid { display:grid; grid-template-columns:1.15fr 1fr; gap:16px; align-items:start; }
+    @media (max-width:920px) { .lab-grid { grid-template-columns:1fr; } }
+
+    .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); }
+    .card-title { font-size:1.02rem; font-weight:800; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    .sub-pill-bar,.preset-row { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+    .preset-row { margin-top:8px; margin-bottom:0; }
+
+    .pill-btn { border:1px solid var(--border-strong); background:var(--card); color:var(--text-secondary); border-radius:999px; padding:7px 14px; min-height:40px; font-size:0.86rem; font-weight:700; transition:all 0.14s ease; }
+    .pill-btn:hover { border-color:var(--primary); color:var(--primary); }
+    .pill-btn.active { background:var(--primary); border-color:var(--primary); color:#fff; }
+    .pill-btn.exam.active { background:var(--accent-exam); border-color:var(--accent-exam); }
+    .pill-btn.soft { background:var(--tint); border-color:var(--border); font-size:0.82rem; padding:6px 12px; min-height:36px; }
+    .pill-btn.soft.active { background:var(--primary-soft); border-color:var(--primary); color:var(--primary); }
+
+    .btn { border:1px solid var(--border-strong); background:var(--card); color:var(--text); border-radius:10px; padding:8px 14px; min-height:40px; font-weight:700; font-size:0.88rem; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+    .btn:hover { background:var(--tint); }
+    .btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+    .btn-primary:hover { background:var(--primary-hover); }
+
+    .stage-box { background:#fbfaf6; border:1px solid var(--border); border-radius:13px; padding:10px; overflow:hidden; }
+    .stage-box svg { display:block; width:100%; height:auto; touch-action:none; user-select:none; }
+
+    .control-group { background:var(--tint); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:11px; }
+    .slider-row { margin-bottom:9px; }
+    .slider-row:last-child { margin-bottom:0; }
+    .slider-head { display:flex; justify-content:space-between; align-items:center; font-size:0.87rem; font-weight:700; margin-bottom:4px; gap:8px; }
+    .val-chip { background:var(--card); border:1px solid var(--border-strong); border-radius:8px; padding:2px 9px; font-size:0.84rem; font-weight:800; color:var(--primary); }
+    .val-chip.exam { color:var(--accent-exam); }
+    .val-chip.success { color:var(--success); }
+
+    input[type="range"] { -webkit-appearance:none; appearance:none; width:100%; height:10px; border-radius:999px; background:#d8d3c8; outline:none; touch-action:none; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance:none; width:24px; height:24px; border-radius:50%; background:var(--primary); border:3px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,0.22); cursor:pointer; }
+    input[type="range"].accent::-webkit-slider-thumb { background:var(--accent-exam); }
+    input[type="range"].green::-webkit-slider-thumb { background:var(--success); }
+    input[type="range"]::-moz-range-thumb { width:24px; height:24px; border-radius:50%; background:var(--primary); border:3px solid #fff; cursor:pointer; }
+
+    .dir-toggle { display:inline-flex; border:1px solid var(--border-strong); border-radius:8px; overflow:hidden; background:var(--card); }
+    .dir-toggle button { border:none; background:transparent; padding:4px 10px; min-height:32px; font-size:0.78rem; font-weight:700; color:var(--muted); }
+    .dir-toggle button.active-up { background:var(--success-soft); color:var(--success); }
+    .dir-toggle button.active-down { background:var(--danger-soft); color:var(--danger); }
+
+    .result-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; }
+    @media (max-width:520px) { .result-grid { grid-template-columns:1fr; } }
+    .stat-tile { background:var(--bg); border:1px solid var(--border); border-radius:11px; padding:8px 10px; text-align:center; }
+    .stat-tile .lbl { font-size:0.74rem; color:var(--muted); font-weight:600; }
+    .stat-tile .num { font-size:1.02rem; font-weight:800; margin-top:2px; }
+    .stat-tile.primary { background:var(--primary-soft); border-color:rgba(23,86,118,0.25); }
+    .stat-tile.primary .num { color:var(--primary); }
+    .stat-tile.success { background:var(--success-soft); border-color:rgba(35,102,71,0.25); }
+    .stat-tile.success .num { color:var(--success); }
+    .stat-tile.danger { background:var(--danger-soft); border-color:rgba(184,77,36,0.28); }
+    .stat-tile.danger .num { color:var(--danger); }
+
+    .callout { border-radius:12px; padding:11px 13px; font-size:0.9rem; margin-top:11px; border:1px solid var(--border); background:var(--primary-soft); }
+    .callout.warn { background:var(--warning-soft); border-color:rgba(180,83,9,0.28); }
+    .callout.danger { background:var(--danger-soft); border-color:rgba(184,77,36,0.28); }
+    .callout.success { background:var(--success-soft); border-color:rgba(35,102,71,0.28); }
+    .callout strong { color:var(--primary); }
+    .callout.warn strong { color:var(--warning); }
+    .callout.danger strong { color:var(--danger); }
+    .callout.success strong { color:var(--success); }
+
+    .math-table { width:100%; border-collapse:collapse; margin-top:10px; font-size:0.88rem; background:var(--card); border-radius:11px; overflow:hidden; border:1px solid var(--border); }
+    .math-table th,.math-table td { padding:9px 10px; border-bottom:1px solid var(--border); text-align:center; }
+    .math-table th { background:var(--tint); font-weight:800; font-size:0.8rem; color:var(--text-secondary); }
+    .math-table tr:last-child td { border-bottom:none; }
+    .row-a td:first-child { color:var(--primary); font-weight:800; }
+    .row-b td:first-child { color:var(--accent-exam); font-weight:800; }
+    .eq-box { background:#fbfaf6; border:1.5px dashed var(--border-strong); border-radius:11px; padding:10px 12px; margin-top:10px; font-size:0.92rem; line-height:1.7; }
+    .play-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; }
+    .play-bar .scrub-wrap { flex:1 1 180px; display:flex; align-items:center; gap:8px; }
+
+    .step-list { margin:8px 0 0; padding:0 20px 0 0; display:flex; flex-direction:column; gap:6px; font-size:0.92rem; }
+    .step-nav { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:16px; padding-top:12px; border-top:1px solid var(--border); }
+
+    .quiz-meta { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+    .stats-row { display:flex; gap:8px; flex-wrap:wrap; }
+    .mini-stat { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:5px 12px; font-size:0.84rem; font-weight:700; display:inline-flex; gap:6px; }
+    .mini-stat span { color:var(--primary); font-family:'Rubik',sans-serif; }
+    .q-dots { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+    .q-dot { width:34px; height:34px; border-radius:9px; border:1px solid var(--border-strong); background:var(--card); font-weight:800; font-size:0.84rem; color:var(--text-secondary); }
+    .q-dot.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .q-dot.ok { background:var(--success-soft); color:var(--success); border-color:rgba(35,102,71,0.4); }
+    .q-dot.bad { background:var(--danger-soft); color:var(--danger); border-color:rgba(184,77,36,0.4); }
+    .q-badge { display:inline-block; padding:3px 10px; border-radius:999px; background:var(--primary-soft); color:var(--primary); font-size:0.76rem; font-weight:800; margin-bottom:8px; }
+    .q-prompt { font-size:1.03rem; font-weight:700; line-height:1.6; margin-bottom:12px; }
+    .opts-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:10px; }
+    @media (max-width:520px) { .opts-grid { grid-template-columns:1fr; } }
+    .opt-btn { border:1.5px solid var(--border-strong); background:var(--card); color:var(--text); border-radius:12px; padding:11px 14px; min-height:48px; font-weight:700; }
+    .opt-btn:hover:not(:disabled) { border-color:var(--primary); background:var(--primary-soft); }
+    .opt-btn.correct { background:var(--success-soft); border-color:var(--success); color:var(--success); }
+    .opt-btn.wrong { background:var(--danger-soft); border-color:var(--danger); color:var(--danger); }
+    .num-input-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px; }
+    .num-input-row input { flex:1 1 130px; min-height:44px; border:1.5px solid var(--border-strong); border-radius:11px; padding:6px 12px; font-family:'Rubik',sans-serif; font-weight:700; direction:ltr; text-align:center; }
+    .num-input-row input:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-soft); }
+    .unit-tag { font-weight:700; color:var(--text-secondary); background:var(--tint); padding:9px 12px; border-radius:10px; min-height:44px; display:inline-flex; align-items:center; }
+    .q-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .sol-box { margin-top:12px; background:#fbfaf6; border:1px solid var(--border-strong); border-right:4px solid var(--primary); border-radius:11px; padding:12px 14px; font-size:0.9rem; line-height:1.7; }
+    .sol-box h4 { font-size:0.9rem; color:var(--primary); margin-bottom:6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="standalone-brand">
+        <div class="brand-badge">%</div>
+        <div>
+          <h1>בעיות מילוליות – אחוזי שינוי, יחס ותנועה</h1>
+          <p>כיתה ח׳ רמה א׳ · מעבדה אינטראקטיבית, שלבים ותרגול</p>
+        </div>
+      </div>
+      <nav class="mode-tabs" role="tablist" aria-label="מצבי למידה">
+        <button class="tab-btn active" data-tab="lab" role="tab" aria-selected="true">מעבדה ויזואלית</button>
+        <button class="tab-btn" data-tab="guide" role="tab" aria-selected="false">מדריך שלב-אחר-שלב</button>
+        <button class="tab-btn" data-tab="practice" role="tab" aria-selected="false">תרגול ואתגר</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="tab-lab" class="tab-panel active">
+      <div class="sub-pill-bar" id="lab-topic-bar">
+        <button class="pill-btn active" data-topic="percent">אחוזי שינוי ושינוי כפול</button>
+        <button class="pill-btn" data-topic="ratio">יחס, פרופורציה וגיל/מחיר</button>
+        <button class="pill-btn exam" data-topic="motion">סימולטור תנועה (v·t = s)</button>
+      </div>
+      <div class="lab-grid">
+        <div class="card">
+          <div class="card-title">
+            <span id="stage-title">ויזואליזציה של אחוזי שינוי</span>
+            <span class="val-chip" id="stage-chip">−4%</span>
+          </div>
+          <div class="stage-box" id="stage-svg-wrap"></div>
+          <div id="stage-below"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span id="ctrl-title">בחירת מצב ושינוי אחוזים</span></div>
+          <div id="ctrl-panel"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-guide" class="tab-panel">
+      <div class="sub-pill-bar" id="guide-pills"></div>
+      <div class="lab-grid">
+        <div class="card">
+          <div class="card-title">
+            <span id="guide-vis-title">המחשה ויזואלית</span>
+            <span class="val-chip" id="guide-step-badge">1 / 5</span>
+          </div>
+          <div class="stage-box" id="guide-svg-wrap"></div>
+        </div>
+        <div class="card">
+          <h2 id="guide-heading" style="font-size:1.15rem; margin-bottom:10px;"></h2>
+          <div id="guide-content"></div>
+          <div class="step-nav">
+            <button class="btn" id="guide-prev">→ השלב הקודם</button>
+            <button class="btn btn-primary" id="guide-next">השלב הבא ←</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-practice" class="tab-panel">
+      <div class="quiz-meta">
+        <div class="sub-pill-bar" style="margin-bottom:0;" id="diff-bar">
+          <button class="pill-btn active" data-diff="basic">בסיסי</button>
+          <button class="pill-btn" data-diff="advanced">מתקדם</button>
+          <button class="pill-btn exam" data-diff="challenge">אתגר</button>
+        </div>
+        <div class="stats-row">
+          <div class="mini-stat">ניקוד: <span id="stat-score">0</span></div>
+          <div class="mini-stat">רצף: <span id="stat-streak">0</span></div>
+          <div class="mini-stat">דיוק: <span id="stat-acc">0%</span></div>
+        </div>
+      </div>
+      <div class="q-dots" id="q-dots"></div>
+      <div class="lab-grid">
+        <div class="card">
+          <div class="card-title">
+            <span>תרשים השאלה</span>
+            <span class="val-chip" id="q-topic-chip">הנחה</span>
+          </div>
+          <div class="stage-box" id="q-svg-wrap"></div>
+        </div>
+        <div class="card">
+          <span class="q-badge" id="q-badge">שאלה 1 מתוך 5</span>
+          <div class="q-prompt" id="q-prompt"></div>
+          <div id="q-answer-area"></div>
+          <div class="q-actions">
+            <button class="btn" id="btn-hint">רמז</button>
+            <button class="btn" id="btn-solution">פתרון מלא</button>
+            <button class="btn btn-primary" id="btn-next-q">שאלה הבאה ←</button>
+          </div>
+          <div id="q-hint-box" class="callout warn hidden"></div>
+          <div id="q-feedback" class="callout hidden"></div>
+          <div id="q-solution-box" class="sol-box hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const fmt = (n, d = 2) => {
+      if (!Number.isFinite(n)) return '—';
+      const r = Math.round(n * 10 ** d) / 10 ** d;
+      return Object.is(r, -0) ? '0' : (Number.isInteger(r) ? String(r) : String(r).replace(/\.?0+$/, ''));
+    };
+    const ltr = s => `<span class="math-ltr">${s}</span>`;
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const sliderHtml = (id, label, val, min, max, step, chip, cls = '') => `
+      <div class="slider-row">
+        <div class="slider-head"><span>${label}</span><span class="val-chip ${cls}">${chip}</span></div>
+        <input type="range" id="${id}" class="${cls}" min="${min}" max="${max}" step="${step}" value="${val}">
+      </div>`;
+    const tileHtml = (lbl, val, cls = '') => `<div class="stat-tile ${cls}"><div class="lbl">${lbl}</div><div class="num">${val}</div></div>`;
+
+    const state = {
+      tab: 'lab', topic: 'percent',
+      pct: { mode: 'double', base: 500, finalRev: 204, p1: 20, d1: 1, p2: 20, d2: -1 },
+      ratio: { mode: 'split', a: 2, b: 3, total: 200, propA: 3, propB: 21, propC: 7, scenario: 'age', ageSon: 12, ageMult: 3, ageYears: 12, priceShirts: 3, pricePants: 2, shirtCost: 80 },
+      motion: { mode: 'approach', v1: 70, v2: 50, dist: 240, headStart: 30, totalTime: 5, t: 0, playing: false, rafId: null, lastTs: 0 },
+      guideStep: 0,
+      quiz: { diff: 'basic', idx: 0, score: 0, streak: 0, answered: 0, correct: 0, results: {} }
+    };
+
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+      state.tab = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach(b => { const on = b.dataset.tab === state.tab; b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${state.tab}`));
+      if (state.tab !== 'lab') stopMotion();
+      if (state.tab === 'guide') renderGuide();
+      else if (state.tab === 'practice') renderQuiz();
+      else renderLab();
+    }));
+
+    document.querySelectorAll('#lab-topic-bar .pill-btn').forEach(btn => btn.addEventListener('click', () => {
+      stopMotion(); state.topic = btn.dataset.topic;
+      document.querySelectorAll('#lab-topic-bar .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.topic === state.topic));
+      renderLab();
+    }));
+
+    /* ---------- SVG Generators ---------- */
+    function svgPercentBar({ title, bars, maxPct, ref100 = true }) {
+      const W = 540, H = 64 + bars.length * 64, x0 = 132, barMaxW = 340, sc = barMaxW / Math.max(maxPct, 100), x100 = x0 + 100 * sc;
+      let o = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}"><rect width="${W}" height="${H}" rx="10" fill="#fbfaf6"/>`;
+      o += `<text x="${W - 16}" y="26" text-anchor="end" font-family="Rubik,sans-serif" font-size="14" font-weight="800" fill="#16191d">${title}</text>`;
+      if (ref100) o += `<line x1="${x100}" y1="38" x2="${x100}" y2="${H - 18}" stroke="#16191d" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.45"/><text x="${x100}" y="${H - 5}" text-anchor="middle" font-family="Rubik,sans-serif" font-size="11" font-weight="700" fill="#434a54">100%</text>`;
+      bars.forEach((b, i) => {
+        const y = 48 + i * 62, bw = Math.max(2, b.pct * sc);
+        o += `<text x="122" y="${y + 21}" text-anchor="end" font-family="Heebo,sans-serif" font-size="12.5" font-weight="700" fill="#16191d">${b.label}</text>`;
+        o += `<rect x="${x0}" y="${y}" width="${barMaxW}" height="32" rx="7" fill="#efece4"/><rect x="${x0}" y="${y}" width="${Math.min(bw, barMaxW)}" height="32" rx="7" fill="${b.color}"/>`;
+        if (b.extraW > 0) o += `<rect x="${x0 + b.extraStart * sc}" y="${y}" width="${Math.min(b.extraW * sc, barMaxW - b.extraStart * sc)}" height="32" rx="5" fill="${b.extraColor}" opacity="0.9" stroke="#fff" stroke-width="1.5"/>`;
+        if (b.cutW > 0) { const cx = x0 + b.cutStart * sc; o += `<rect x="${cx}" y="${y + 2}" width="${b.cutW * sc}" height="28" rx="4" fill="none" stroke="#b84d24" stroke-width="2" stroke-dasharray="4 3"/><line x1="${cx}" y1="${y + 2}" x2="${cx + b.cutW * sc}" y2="${y + 30}" stroke="#b84d24" stroke-width="1.8" opacity="0.7"/>`; }
+        o += bw > 95
+          ? `<text x="${x0 + 10}" y="${y + 21}" font-family="Rubik,sans-serif" font-size="12.5" font-weight="800" fill="#fff">${b.innerText}</text>`
+          : `<text x="${Math.min(x0 + bw + 8, W - 12)}" y="${y + 21}" font-family="Rubik,sans-serif" font-size="12" font-weight="800" fill="${b.color}">${b.innerText}</text>`;
+        if (b.sub) o += `<text x="${x0}" y="${y + 46}" font-family="Heebo,sans-serif" font-size="11.2" font-weight="600" fill="#666e78">${b.sub}</text>`;
+      });
+      return o + `</svg>`;
+    }
+
+    function svgRatioStrip({ a, b, c = 0, total, labelA = 'חלק א׳', labelB = 'חלק ב׳', labelC = 'חלק ג׳', showValues = true }) {
+      const sum = a + b + c, W = 540, H = 164, pad = 28, barW = W - pad * 2, barY = 66, barH = 44, uW = barW / Math.max(sum, 1), k = total / Math.max(sum, 1);
+      let o = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="סרגל יחס"><rect width="${W}" height="${H}" rx="10" fill="#fbfaf6"/>`;
+      o += `<text x="${W / 2}" y="26" text-anchor="middle" font-family="Rubik,sans-serif" font-size="14" font-weight="800" fill="#16191d">סה״כ ${showValues ? fmt(total) : '?'} מתחלק ל-${sum} יחידות שוות</text>`;
+      const seg = (start, cnt, col, lbl, val) => {
+        if (!cnt) return;
+        const sx = pad + start * uW, sw = cnt * uW;
+        o += `<rect x="${sx}" y="${barY}" width="${sw}" height="${barH}" rx="7" fill="${col}" stroke="#fff" stroke-width="2"/>`;
+        for (let i = 1; i < cnt; i++) o += `<line x1="${sx + i * uW}" y1="${barY}" x2="${sx + i * uW}" y2="${barY + barH}" stroke="#fff" stroke-width="1.6" opacity="0.7"/>`;
+        o += `<text x="${sx + sw / 2}" y="${barY - 10}" text-anchor="middle" font-family="Heebo,sans-serif" font-size="12" font-weight="800" fill="${col}">${lbl} (${cnt})</text>`;
+        o += `<text x="${sx + sw / 2}" y="${barY + 27}" text-anchor="middle" font-family="Rubik,sans-serif" font-size="14" font-weight="800" fill="#fff">${showValues ? fmt(val) : '?'}</text>`;
+      };
+      seg(0, a, '#175676', labelA, a * k); seg(a, b, '#b84d24', labelB, b * k); if (c > 0) seg(a + b, c, '#236647', labelC, c * k);
+      o += `<path d="M${pad},${barY + barH + 12} v12 M${pad},${barY + barH + 18} h${barW} M${pad + barW},${barY + barH + 12} v12" stroke="#434a54" stroke-width="1.8" fill="none"/>`;
+      o += `<text x="${W / 2}" y="${barY + barH + 38}" text-anchor="middle" font-family="Rubik,sans-serif" font-size="12.5" font-weight="700" fill="#434a54">${showValues ? `יחידה אחת (k) = ${fmt(k)}` : `חלקו את הסה״כ ב-${sum} יחידות`}</text></svg>`;
+      return o;
+    }
+
+    function svgProportion(a, b, c, showX = true) {
+      const x = (b * c) / Math.max(a, 0.001), W = 540, H = 188;
+      let o = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="פרופורציה"><rect width="${W}" height="${H}" rx="10" fill="#fbfaf6"/><text x="${W / 2}" y="28" text-anchor="middle" font-family="Rubik,sans-serif" font-size="14" font-weight="800" fill="#16191d">כפל באלכסון (פרופורציה)</text>`;
+      o += `<line x1="145" y1="110" x2="225" y2="110" stroke="#16191d" stroke-width="2.5"/><line x1="315" y1="110" x2="395" y2="110" stroke="#16191d" stroke-width="2.5"/><text x="270" y="116" text-anchor="middle" font-family="Rubik,sans-serif" font-size="22" font-weight="800">=</text>`;
+      o += `<line x1="210" y1="86" x2="330" y2="134" stroke="#b84d24" stroke-width="2" stroke-dasharray="5 4" opacity="0.65"/><line x1="210" y1="134" x2="330" y2="86" stroke="#236647" stroke-width="2" stroke-dasharray="5 4" opacity="0.65"/>`;
+      [[185, 76, fmt(a), '#175676'], [185, 144, fmt(b), '#236647'], [355, 76, fmt(c), '#175676'], [355, 144, showX ? fmt(x) : 'x = ?', '#b84d24']].forEach(([cx, cy, val, col]) => {
+        o += `<rect x="${cx - 42}" y="${cy - 21}" width="84" height="40" rx="10" fill="#fff" stroke="${col}" stroke-width="2"/><text x="${cx}" y="${cy + 5}" text-anchor="middle" font-family="Rubik,sans-serif" font-size="16" font-weight="800" fill="${col}">${val}</text>`;
+      });
+      return o + `</svg>`;
+    }
+
+    function svgAgeBars(sonNow, mult, yrs) {
+      const dadNow = sonNow * mult, sonFut = sonNow + yrs, dadFut = dadNow + yrs, maxV = Math.max(dadFut + 6, 40), W = 540, H = 198, x0 = 110, sc = 365 / maxV;
+      let o = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="בעיית גיל"><rect width="${W}" height="${H}" rx="10" fill="#fbfaf6"/><text x="${W / 2}" y="24" text-anchor="middle" font-family="Rubik,sans-serif" font-size="13.5" font-weight="800" fill="#16191d">הפרש הגילאים קבוע תמיד (${dadNow - sonNow} שנים!)</text>`;
+      [['הבן עכשיו', sonNow, 0, '#175676', 46], ['האב עכשיו', dadNow, 0, '#2a7497', 80], [`הבן בעוד ${yrs}`, sonNow, yrs, '#175676', 122], [`האב בעוד ${yrs}`, dadNow, yrs, '#b84d24', 156]].forEach(([lbl, base, add, col, y]) => {
+        o += `<text x="100" y="${y + 18}" text-anchor="end" font-family="Heebo,sans-serif" font-size="12" font-weight="700" fill="#16191d">${lbl}</text><rect x="${x0}" y="${y}" width="${base * sc}" height="24" rx="5" fill="${col}"/>`;
+        if (add > 0) o += `<rect x="${x0 + base * sc}" y="${y}" width="${add * sc}" height="24" rx="4" fill="#d97706" opacity="0.88" stroke="#fff"/>`;
+        o += `<text x="${x0 + (base + add) * sc + 8}" y="${y + 17}" font-family="Rubik,sans-serif" font-size="12.5" font-weight="800" fill="#16191d">${base + add}</text>`;
+      });
+      const bx1 = x0 + sonFut * sc, bx2 = x0 + dadFut * sc;
+      return o + `<line x1="${bx1}" y1="186" x2="${bx2}" y2="186" stroke="#236647" stroke-width="2"/><text x="${(bx1 + bx2) / 2}" y="196" text-anchor="middle" font-family="Rubik,sans-serif" font-size="11" font-weight="800" fill="#236647">הפרש = ${dadNow - sonNow}</text></svg>`;
+    }
+
+    function getMotionDerived() {
+      const m = state.motion;
+      if (m.mode === 'approach') {
+        const meetT = m.dist / Math.max(m.v1 + m.v2, 0.1), t = clamp(m.t, 0, meetT);
+        return { meetT, maxT: meetT, t, pos1: m.v1 * t, pos2: m.dist - m.v2 * t, roadLen: m.dist, impossible: false, meetX: m.v1 * meetT };
+      }
+      if (m.mode === 'chase') {
+        const impossible = m.v1 <= m.v2, meetT = impossible ? 4 : m.headStart / (m.v1 - m.v2), t = clamp(m.t, 0, meetT);
+        return { meetT, maxT: meetT, t, pos1: m.v1 * t, pos2: m.headStart + m.v2 * t, roadLen: impossible ? Math.max(m.headStart + m.v2 * 4, 120) : Math.max(m.v1 * meetT, m.headStart + 40), impossible, meetX: m.v1 * meetT };
+      }
+      const t1 = (m.v2 * m.totalTime) / Math.max(m.v1 + m.v2, 0.1), t2 = m.totalTime - t1, d1 = m.v1 * t1, t = clamp(m.t, 0, m.totalTime);
+      return { meetT: t1, t2, maxT: m.totalTime, t, pos1: t <= t1 ? m.v1 * t : d1 - m.v2 * (t - t1), pos2: d1, roadLen: Math.max(d1, 20), impossible: false, meetX: d1, distOneWay: d1 };
+    }
+
+    function svgRoad(cfg) {
+      const { mode, roadLen, pos1, pos2, v1, v2, t, meetT, meetX, impossible, staticLabel, hideB } = cfg;
+      const W = 560, H = 200, xStart = 42, xEnd = 518, trackW = xEnd - xStart, roadY = 122;
+      const toX = km => xStart + clamp(km / Math.max(roadLen, 1), 0, 1) * trackW;
+      let o = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="סימולטור תנועה"><rect width="${W}" height="${H}" rx="10" fill="#fbfaf6"/>`;
+      o += `<text x="${W / 2}" y="25" text-anchor="middle" font-family="Rubik,sans-serif" font-size="13.5" font-weight="800" fill="#16191d">${staticLabel || `t = ${fmt(t)} שע׳ · מרחק כולל: ${fmt(roadLen)} ק״מ`}</text>`;
+      o += `<rect x="${xStart - 10}" y="${roadY - 14}" width="${trackW + 20}" height="34" rx="8" fill="#434a54"/><line x1="${xStart}" y1="${roadY + 3}" x2="${xEnd}" y2="${roadY + 3}" stroke="#f6f3ec" stroke-width="2" stroke-dasharray="10 9" opacity="0.8"/>`;
+      for (let i = 0; i <= 4; i++) {
+        const km = (roadLen * i) / 4, tx = toX(km);
+        o += `<line x1="${tx}" y1="${roadY + 20}" x2="${tx}" y2="${roadY + 28}" stroke="#666e78" stroke-width="1.5"/><text x="${tx}" y="${roadY + 42}" text-anchor="middle" font-family="Rubik,sans-serif" font-size="11" font-weight="700" fill="#666e78">${fmt(km, 0)}</text>`;
+      }
+      o += `<text x="${xEnd + 6}" y="${roadY + 42}" font-family="Heebo,sans-serif" font-size="10.5" fill="#666e78">ק״מ</text>`;
+      if (!impossible && Number.isFinite(meetX) && mode !== 'round' && !hideB) {
+        const mx = toX(meetX);
+        o += `<line x1="${mx}" y1="${roadY - 58}" x2="${mx}" y2="${roadY - 14}" stroke="#236647" stroke-width="2.2" stroke-dasharray="4 3"/><rect x="${mx - 34}" y="${roadY - 76}" width="68" height="22" rx="6" fill="#e8f3ed" stroke="#236647" stroke-width="1.4"/><text x="${mx}" y="${roadY - 61}" text-anchor="middle" font-family="Heebo,sans-serif" font-size="11" font-weight="800" fill="#236647">מפגש ${fmt(meetX, 0)}</text>`;
+      }
+      const x1 = toX(pos1), x2 = toX(pos2);
+      if (mode === 'approach') {
+        o += `<line x1="${xStart}" y1="62" x2="${x1}" y2="62" stroke="#175676" stroke-width="5" stroke-linecap="round"/><line x1="${xEnd}" y1="62" x2="${x2}" y2="62" stroke="#b84d24" stroke-width="5" stroke-linecap="round"/>`;
+        if (pos1 > 0.1) o += `<text x="${(xStart + x1) / 2}" y="53" text-anchor="middle" font-family="Rubik,sans-serif" font-size="11" font-weight="800" fill="#175676">${fmt(pos1)} ק״מ</text>`;
+        if (roadLen - pos2 > 0.1) o += `<text x="${(xEnd + x2) / 2}" y="53" text-anchor="middle" font-family="Rubik,sans-serif" font-size="11" font-weight="800" fill="#b84d24">${fmt(roadLen - pos2)} ק״מ</text>`;
+      } else if (mode === 'chase' && !hideB) {
+        o += `<line x1="${xStart}" y1="54" x2="${x1}" y2="54" stroke="#175676" stroke-width="4" stroke-linecap="round"/><line x1="${toX(cfg.headStart || 0)}" y1="66" x2="${x2}" y2="66" stroke="#b84d24" stroke-width="4" stroke-linecap="round"/>`;
+      } else if (mode === 'round') {
+        o += `<circle cx="${xEnd}" cy="${roadY + 3}" r="8" fill="#236647"/><text x="${xEnd}" y="${roadY - 26}" text-anchor="middle" font-family="Heebo,sans-serif" font-size="11.5" font-weight="800" fill="#236647">יעד</text><text x="${xStart}" y="${roadY - 26}" text-anchor="middle" font-family="Heebo,sans-serif" font-size="11.5" font-weight="800" fill="#175676">בית</text>`;
+      } else if (hideB) {
+        o += `<line x1="${xStart}" y1="64" x2="${x1}" y2="64" stroke="#175676" stroke-width="5" stroke-linecap="round"/>`;
+      }
+      const car = (cx, col, lbl, right, dy = 0) => {
+        const ax = right ? 22 : -22, ax2 = right ? 38 : -38;
+        return `<g transform="translate(${cx},${roadY - 20 + dy})"><rect x="-18" y="-10" width="36" height="20" rx="6" fill="${col}" stroke="#fff" stroke-width="2"/><circle cx="-10" cy="11" r="4.5" fill="#16191d" stroke="#fff"/><circle cx="10" cy="11" r="4.5" fill="#16191d" stroke="#fff"/><text x="0" y="4" text-anchor="middle" font-family="Rubik,sans-serif" font-size="11" font-weight="800" fill="#fff">${lbl}</text><line x1="${ax}" y1="0" x2="${ax2}" y2="0" stroke="${col}" stroke-width="2.5"/><polygon points="${ax2},0 ${right ? ax2 - 6 : ax2 + 6},-4 ${right ? ax2 - 6 : ax2 + 6},4" fill="${col}"/></g>`;
+      };
+      o += mode === 'round' ? car(x1, t <= meetT ? '#175676' : '#b84d24', t <= meetT ? 'הלוך' : 'חזור', t <= meetT, 4) : (car(x1, '#175676', 'A', true, hideB ? 4 : -6) + (hideB ? '' : car(x2, '#b84d24', 'B', mode === 'chase', 12)));
+      return o + `<text x="${W / 2}" y="${H - 12}" text-anchor="middle" font-family="Heebo,sans-serif" font-size="11.5" font-weight="700" fill="#434a54">${hideB ? `מהירות: ${v1} קמ״ש` : `A: ${v1} קמ״ש · B: ${v2} קמ״ש`}</text></svg>`;
+    }
+
+    /* ---------- Lab Renderers ---------- */
+    function renderLab() { if (state.topic === 'percent') renderPercentLab(); else if (state.topic === 'ratio') renderRatioLab(); else renderMotionLab(); }
+
+    function renderPercentLab() {
+      const p = state.pct, m1 = 1 + (p.d1 * p.p1) / 100, m2 = 1 + (p.d2 * p.p2) / 100;
+      $('stage-title').textContent = 'ויזואליזציה של אחוזי שינוי';
+      $('ctrl-title').textContent = 'בחירת מצב ושינוי אחוזים';
+      let svg = '', below = '', chip = '';
+
+      if (p.mode === 'single') {
+        const after = p.base * m1; chip = `×${fmt(m1)}`;
+        svg = svgPercentBar({ title: p.d1 > 0 ? `התייקרות של ${p.p1}%` : `הנחה של ${p.p1}%`, maxPct: Math.max(100, m1 * 100) + 15, bars: [
+          { label: 'מחיר בסיס (100%)', pct: 100, color: '#666e78', innerText: `${fmt(p.base)} ₪` },
+          { label: p.d1 > 0 ? 'אחרי העלאה' : 'אחרי הנחה', pct: m1 * 100, color: p.d1 > 0 ? '#236647' : '#175676', innerText: `${fmt(after)} ₪ (${fmt(m1 * 100)}%)`, extraStart: p.d1 > 0 ? 100 : 0, extraW: p.d1 > 0 ? p.p1 : 0, extraColor: '#2a7497', cutStart: p.d1 < 0 ? 100 - p.p1 : 0, cutW: p.d1 < 0 ? p.p1 : 0, sub: p.d1 > 0 ? `נוסף +${fmt(after - p.base)} ₪` : `ירד −${fmt(p.base - after)} ₪` }
+        ]});
+        below = `<div class="result-grid">${tileHtml('בסיס (100%)', ltr(fmt(p.base) + ' ₪'))}${tileHtml('מקדם הכפל', ltr('× ' + fmt(m1)), 'primary')}${tileHtml('מחיר חדש', ltr(fmt(after) + ' ₪'), p.d1 > 0 ? 'success' : 'danger')}</div>
+          <div class="eq-box">מכפילים במקדם אחד: ${ltr(`${fmt(p.base)} × (1 ${p.d1 > 0 ? '+' : '−'} ${p.p1}/100) = ${fmt(p.base)} × ${fmt(m1)} = ${fmt(after)} ₪`)}</div>`;
+      } else if (p.mode === 'reverse') {
+        const orig = p.finalRev / m1, trap = p.finalRev * (1 - (p.d1 * p.p1) / 100); chip = `÷${fmt(m1)}`;
+        svg = svgPercentBar({ title: 'שחזור המחיר המקורי (100%)', maxPct: Math.max(100, m1 * 100) + 15, bars: [
+          { label: 'מחיר מקורי (x)', pct: 100, color: '#236647', innerText: `${fmt(orig)} ₪ (100%)`, sub: 'זה השלם שאותו מחפשים!' },
+          { label: 'המחיר הידוע', pct: m1 * 100, color: '#175676', innerText: `${fmt(p.finalRev)} ₪ (${fmt(m1 * 100)}%)`, extraStart: p.d1 > 0 ? 100 : 0, extraW: p.d1 > 0 ? p.p1 : 0, extraColor: '#d97706', cutStart: p.d1 < 0 ? 100 - p.p1 : 0, cutW: p.d1 < 0 ? p.p1 : 0 }
+        ]});
+        below = `<div class="result-grid">${tileHtml('מחיר סופי ידוע', ltr(fmt(p.finalRev) + ' ₪'))}${tileHtml('משוואה', ltr(`${fmt(m1)}x = ${fmt(p.finalRev)}`), 'primary')}${tileHtml('המקורי (100%)', ltr(fmt(orig) + ' ₪'), 'success')}</div>
+          <div class="callout danger"><strong>מלכודת!</strong> חישוב הפוך על הסכום החדש (${ltr(`${fmt(p.finalRev)} × ${fmt(1 - (p.d1 * p.p1) / 100)} = ${fmt(trap)}`)}) <strong>שגוי</strong>. תמיד מחלקים במקדם: ${ltr(`x = ${fmt(p.finalRev)} ÷ ${fmt(m1)} = ${fmt(orig)} ₪`)}.</div>`;
+      } else {
+        const s1 = p.base * m1, s2 = s1 * m2, netMult = m1 * m2, netPct = (netMult - 1) * 100, naive = p.d1 * p.p1 + p.d2 * p.p2;
+        chip = `${netPct >= 0 ? '+' : ''}${fmt(netPct)}%`;
+        svg = svgPercentBar({ title: `מלכודת שינוי כפול: ${p.d1 > 0 ? '+' : '−'}${p.p1}% ואז ${p.d2 > 0 ? '+' : '−'}${p.p2}%`, maxPct: Math.max(100, m1 * 100, netMult * 100) + 15, bars: [
+          { label: 'שלב 0: בסיס', pct: 100, color: '#666e78', innerText: `${fmt(p.base)} ₪ (100%)` },
+          { label: `שלב 1 (${p.d1 > 0 ? '+' : '−'}${p.p1}%)`, pct: m1 * 100, color: '#175676', innerText: `${fmt(s1)} ₪ (${fmt(m1 * 100)}%)`, sub: `השינוי השני פועל על ${fmt(s1)} ₪ — לא על ${fmt(p.base)} ₪!` },
+          { label: `שלב 2 (${p.d2 > 0 ? '+' : '−'}${p.p2}%)`, pct: netMult * 100, color: netPct < -0.001 ? '#b84d24' : (netPct > 0.001 ? '#236647' : '#175676'), innerText: `${fmt(s2)} ₪ (${fmt(netMult * 100)}%)`, extraStart: netMult > 1 ? 100 : 0, extraW: netMult > 1 ? (netMult - 1) * 100 : 0, extraColor: '#2a7497', cutStart: netMult < 1 ? netMult * 100 : 0, cutW: netMult < 1 ? 100 - netMult * 100 : 0, sub: `שינוי כולל אמיתי: ${netPct >= 0 ? '+' : ''}${fmt(netPct)}% (ולא ${naive >= 0 ? '+' : ''}${naive}%)` }
+        ]});
+        below = `<div class="result-grid">${tileHtml('מכפלת מקדמים', ltr(`${fmt(m1)} × ${fmt(m2)}`))}${tileHtml('שינוי כולל אמיתי', ltr(`${netPct >= 0 ? '+' : ''}${fmt(netPct)}%`), netPct < 0 ? 'danger' : (netPct > 0 ? 'success' : 'primary'))}${tileHtml('תוצאה סופית', ltr(fmt(s2) + ' ₪'), 'primary')}</div>
+          <div class="callout ${Math.abs(netPct) < 0.01 ? 'success' : 'warn'}">${Math.abs(netPct) < 0.01 ? `<strong>מעולה!</strong> חזרנו ל-${ltr('100%')} כי ${ltr(`${fmt(m1)} × ${fmt(m2)} = 1`)}!` : `<strong>שים לב:</strong> ${ltr(`${p.d1 > 0 ? '+' : '-'}${p.p1}%`)} ואז ${ltr(`${p.d2 > 0 ? '+' : '-'}${p.p2}%`)} לא מתקזזים ל-${ltr(`${naive >= 0 ? '+' : ''}${naive}%`)}, אלא מוכפלים: ${ltr(`${fmt(m1)} × ${fmt(m2)} = ${fmt(netMult, 4)}`)}.`}</div>`;
+      }
+      $('stage-chip').textContent = chip; $('stage-svg-wrap').innerHTML = svg; $('stage-below').innerHTML = below;
+      $('ctrl-panel').innerHTML = `
+        <div class="sub-pill-bar">
+          <button class="pill-btn soft ${p.mode === 'single' ? 'active' : ''}" data-pmode="single">שינוי יחיד</button>
+          <button class="pill-btn soft ${p.mode === 'reverse' ? 'active' : ''}" data-pmode="reverse">מציאת 100%</button>
+          <button class="pill-btn soft ${p.mode === 'double' ? 'active' : ''}" data-pmode="double">מלכודת שינוי כפול</button>
+        </div>
+        <div class="control-group">${p.mode === 'reverse' ? sliderHtml('sl-final', 'המחיר הסופי (אחרי השינוי)', p.finalRev, 60, 600, 6, ltr(p.finalRev + ' ₪')) : sliderHtml('sl-base', 'מחיר בסיס (100%)', p.base, 100, 1000, 20, ltr(p.base + ' ₪'))}</div>
+        <div class="control-group">
+          <div class="slider-head"><span>שינוי ראשון</span><div class="dir-toggle"><button id="d1-up" class="${p.d1 > 0 ? 'active-up' : ''}">+ העלאה</button><button id="d1-dn" class="${p.d1 < 0 ? 'active-down' : ''}">− הנחה</button></div></div>
+          ${sliderHtml('sl-p1', 'גודל השינוי', p.p1, 5, 60, 5, ltr((p.d1 > 0 ? '+' : '-') + p.p1 + '%'), p.d1 > 0 ? 'success' : 'exam')}
+        </div>
+        ${p.mode === 'double' ? `<div class="control-group">
+          <div class="slider-head"><span>שינוי שני</span><div class="dir-toggle"><button id="d2-up" class="${p.d2 > 0 ? 'active-up' : ''}">+ העלאה</button><button id="d2-dn" class="${p.d2 < 0 ? 'active-down' : ''}">− הנחה</button></div></div>
+          ${sliderHtml('sl-p2', 'גודל השינוי', p.p2, 5, 60, 5, ltr((p.d2 > 0 ? '+' : '-') + p.p2 + '%'), p.d2 > 0 ? 'success accent' : 'exam accent')}
+          <div class="preset-row"><button class="pill-btn soft" data-preset="20,1,20,-1">+20% ואז −20%</button><button class="pill-btn soft" data-preset="20,-1,20,1">−20% ואז +20%</button><button class="pill-btn soft" data-preset="25,1,20,-1">+25% ואז −20% (100%!)</button><button class="pill-btn soft" data-preset="10,1,10,1">+10% ואז +10%</button></div>
+        </div>` : ''}
+        <div class="callout"><strong>טיפ מפתח:</strong> בשינוי כפול <strong>כופלים מקדמים</strong> (${ltr('(1 ± p₁/100)·(1 ± p₂/100)')}), ולא מחברים אחוזים!</div>`;
+
+      document.querySelectorAll('[data-pmode]').forEach(b => b.addEventListener('click', () => { p.mode = b.dataset.pmode; renderPercentLab(); }));
+      const bind = (id, fn) => { const el = $(id); if (el) el.addEventListener('input', e => { fn(+e.target.value); renderPercentLab(); }); };
+      bind('sl-base', v => p.base = v); bind('sl-final', v => p.finalRev = v); bind('sl-p1', v => p.p1 = v); bind('sl-p2', v => p.p2 = v);
+      $('d1-up').addEventListener('click', () => { p.d1 = 1; renderPercentLab(); }); $('d1-dn').addEventListener('click', () => { p.d1 = -1; renderPercentLab(); });
+      if ($('d2-up')) {
+        $('d2-up').addEventListener('click', () => { p.d2 = 1; renderPercentLab(); }); $('d2-dn').addEventListener('click', () => { p.d2 = -1; renderPercentLab(); });
+        document.querySelectorAll('[data-preset]').forEach(btn => btn.addEventListener('click', () => { [p.p1, p.d1, p.p2, p.d2] = btn.dataset.preset.split(',').map(Number); renderPercentLab(); }));
+      }
+    }
+
+    function renderRatioLab() {
+      const r = state.ratio;
+      $('stage-title').textContent = 'יחס, פרופורציה וטבלאות גיל/מחיר';
+      $('ctrl-title').textContent = 'בניית המשוואה והנתונים';
+      let svg = '', below = '', chip = '';
+
+      if (r.mode === 'split') {
+        const k = r.total / (r.a + r.b); chip = `${r.a}:${r.b}`;
+        svg = svgRatioStrip({ a: r.a, b: r.b, total: r.total });
+        below = `<div class="result-grid">${tileHtml(`חלק א׳ (${r.a}k)`, ltr(fmt(r.a * k)))}${tileHtml('יחידה אחת (k)', ltr(fmt(k)), 'primary')}${tileHtml(`חלק ב׳ (${r.b}k)`, ltr(fmt(r.b * k)), 'danger')}</div>
+          <div class="eq-box"><strong>משוואה:</strong> ${ltr(`${r.a}k + ${r.b}k = ${r.total}`)} ⇒ ${ltr(`${r.a + r.b}k = ${r.total}`)} ⇒ ${ltr(`k = ${fmt(k)}`)}</div>`;
+      } else if (r.mode === 'prop') {
+        const x = (r.propB * r.propC) / r.propA; chip = `x = ${fmt(x)}`;
+        svg = svgProportion(r.propA, r.propB, r.propC, true);
+        below = `<div class="result-grid">${tileHtml('ערך יחידה', ltr(fmt(r.propB / r.propA)))}${tileHtml('כפל באלכסון', ltr(`${r.propA}x = ${r.propB * r.propC}`), 'primary')}${tileHtml('תוצאה x', ltr(fmt(x)), 'success')}</div>
+          <div class="eq-box">אם ${r.propA} מחברות עולות ${ltr(r.propB + ' ₪')}, אז ${r.propC} מחברות עולות ${ltr(`${r.propB * r.propC} ÷ ${r.propA} = ${fmt(x)} ₪`)}.</div>`;
+      } else if (r.scenario === 'age') {
+        const dad = r.ageSon * r.ageMult, sf = r.ageSon + r.ageYears, df = dad + r.ageYears; chip = `הפרש ${dad - r.ageSon}`;
+        svg = svgAgeBars(r.ageSon, r.ageMult, r.ageYears);
+        below = `<table class="math-table"><thead><tr><th>מי</th><th>היום</th><th>בעוד ${r.ageYears} שנים</th></tr></thead><tbody>
+          <tr class="row-a"><td>הבן</td><td>${ltr(`x = ${r.ageSon}`)}</td><td>${ltr(`x + ${r.ageYears} = ${sf}`)}</td></tr>
+          <tr class="row-b"><td>האב</td><td>${ltr(`${r.ageMult}x = ${dad}`)}</td><td>${ltr(`${r.ageMult}x + ${r.ageYears} = ${df}`)}</td></tr></tbody></table>
+          <div class="eq-box">יחס היום: ${ltr(`${dad}/${r.ageSon} = ${fmt(dad / r.ageSon)}`)} · בעוד ${r.ageYears} שנים: ${ltr(`${df}/${sf} = ${fmt(df / sf)}`)}</div>`;
+      } else {
+        const pc = r.shirtCost * 1.5, ts = r.priceShirts * r.shirtCost, tp = r.pricePants * pc; chip = `${fmt(ts + tp)} ₪`;
+        svg = svgRatioStrip({ a: r.priceShirts * 2, b: r.pricePants * 3, total: ts + tp, labelA: 'חולצות', labelB: 'מכנסיים' });
+        below = `<table class="math-table"><thead><tr><th>פריט</th><th>כמות</th><th>מחיר ליחידה</th><th>סה״כ</th></tr></thead><tbody>
+          <tr class="row-a"><td>חולצה</td><td>${r.priceShirts}</td><td>${ltr(`x = ${r.shirtCost} ₪`)}</td><td>${ltr(`${fmt(ts)} ₪`)}</td></tr>
+          <tr class="row-b"><td>מכנסיים (פי 1.5)</td><td>${r.pricePants}</td><td>${ltr(`1.5x = ${fmt(pc)} ₪`)}</td><td>${ltr(`${fmt(tp)} ₪`)}</td></tr></tbody></table>
+          <div class="eq-box">משוואה: ${ltr(`${r.priceShirts}x + ${fmt(r.pricePants * 1.5)}x = ${fmt(ts + tp)}`)}</div>`;
+      }
+      $('stage-chip').textContent = chip; $('stage-svg-wrap').innerHTML = svg; $('stage-below').innerHTML = below;
+      $('ctrl-panel').innerHTML = `
+        <div class="sub-pill-bar">
+          <button class="pill-btn soft ${r.mode === 'split' ? 'active' : ''}" data-rmode="split">חלוקה ביחס</button>
+          <button class="pill-btn soft ${r.mode === 'prop' ? 'active' : ''}" data-rmode="prop">פרופורציה</button>
+          <button class="pill-btn soft ${r.mode === 'age' ? 'active' : ''}" data-rmode="age">טבלת גיל / מחיר</button>
+        </div>
+        ${r.mode === 'split' ? `<div class="control-group">${sliderHtml('r-a', 'חלקי א׳', r.a, 1, 8, 1, r.a)}${sliderHtml('r-b', 'חלקי ב׳', r.b, 1, 8, 1, r.b, 'exam accent')}${sliderHtml('r-tot', 'סה״כ', r.total, 20, 500, 10, r.total, 'success green')}</div>` : ''}
+        ${r.mode === 'prop' ? `<div class="control-group">${sliderHtml('rp-a', 'מונה ראשון (a)', r.propA, 1, 12, 1, r.propA)}${sliderHtml('rp-b', 'מכנה ראשון (b)', r.propB, 4, 60, 1, r.propB, 'success green')}${sliderHtml('rp-c', 'מונה שני (c)', r.propC, 1, 20, 1, r.propC, 'exam accent')}</div>` : ''}
+        ${r.mode === 'age' ? `<div class="sub-pill-bar"><button class="pill-btn soft ${r.scenario === 'age' ? 'active' : ''}" data-sc="age">גילאים</button><button class="pill-btn soft ${r.scenario === 'price' ? 'active' : ''}" data-sc="price">מחירים</button></div>
+          <div class="control-group">${r.scenario === 'age'
+            ? sliderHtml('ra-son', 'גיל הבן היום (x)', r.ageSon, 4, 20, 1, r.ageSon) + sliderHtml('ra-mult', 'פי כמה האב גדול?', r.ageMult, 2, 5, 1, r.ageMult, 'exam accent') + sliderHtml('ra-yrs', 'בעוד כמה שנים?', r.ageYears, 2, 25, 1, r.ageYears, 'success green')
+            : sliderHtml('rp-sh', 'מספר חולצות', r.priceShirts, 1, 8, 1, r.priceShirts) + sliderHtml('rp-pa', 'מספר מכנסיים', r.pricePants, 1, 6, 1, r.pricePants, 'exam accent') + sliderHtml('rp-cost', 'מחיר חולצה (x)', r.shirtCost, 40, 160, 10, ltr(r.shirtCost + ' ₪'), 'success green')}</div>` : ''}
+        <div class="callout"><strong>שיטת העבודה:</strong> ביחס מסמנים יחידת יחס ב-${ltr('k')}. בגילאים ומחירים בונים <strong>טבלה</strong> כדי לא לשכוח להוסיף שנים לשני המשתתפים!</div>`;
+
+      document.querySelectorAll('[data-rmode]').forEach(b => b.addEventListener('click', () => { r.mode = b.dataset.rmode; renderRatioLab(); }));
+      document.querySelectorAll('[data-sc]').forEach(b => b.addEventListener('click', () => { r.scenario = b.dataset.sc; renderRatioLab(); }));
+      [['r-a', v => r.a = v], ['r-b', v => r.b = v], ['r-tot', v => r.total = v], ['rp-a', v => r.propA = v], ['rp-b', v => r.propB = v], ['rp-c', v => r.propC = v], ['ra-son', v => r.ageSon = v], ['ra-mult', v => r.ageMult = v], ['ra-yrs', v => r.ageYears = v], ['rp-sh', v => r.priceShirts = v], ['rp-pa', v => r.pricePants = v], ['rp-cost', v => r.shirtCost = v]].forEach(([id, fn]) => { const el = $(id); if (el) el.addEventListener('input', e => { fn(+e.target.value); renderRatioLab(); }); });
+    }
+
+    function stopMotion() { state.motion.playing = false; if (state.motion.rafId) { cancelAnimationFrame(state.motion.rafId); state.motion.rafId = null; } }
+    function startMotionLoop() {
+      stopMotion(); state.motion.playing = true; state.motion.lastTs = performance.now();
+      if (state.motion.t >= getMotionDerived().maxT - 0.01) state.motion.t = 0;
+      const step = ts => {
+        if (!state.motion.playing || state.tab !== 'lab' || state.topic !== 'motion') return;
+        const dt = (ts - state.motion.lastTs) / 1000; state.motion.lastTs = ts;
+        const cur = getMotionDerived();
+        state.motion.t += dt * (cur.maxT / 4.5);
+        if (state.motion.t >= cur.maxT) { state.motion.t = cur.maxT; state.motion.playing = false; }
+        updateMotionFrame();
+        if (state.motion.playing) state.motion.rafId = requestAnimationFrame(step);
+        else if ($('btn-play-motion')) $('btn-play-motion').textContent = '▶ הפעל סימולציה';
+      };
+      state.motion.rafId = requestAnimationFrame(step);
+    }
+
+    function updateMotionFrame() {
+      const m = state.motion, d = getMotionDerived();
+      $('stage-chip').textContent = `t = ${fmt(d.t)} שע׳`;
+      $('stage-svg-wrap').innerHTML = svgRoad({ mode: m.mode, roadLen: d.roadLen, pos1: d.pos1, pos2: d.pos2, v1: m.v1, v2: m.v2, t: d.t, meetT: d.meetT, meetX: d.meetX, impossible: d.impossible, headStart: m.headStart });
+      if ($('m-scrub')) $('m-scrub').value = d.t;
+      if ($('m-scrub-lbl')) $('m-scrub-lbl').innerHTML = ltr(`${fmt(d.t)} / ${fmt(d.maxT)} h`);
+      const tbl = $('motion-table-body');
+      if (tbl) {
+        if (m.mode === 'approach') tbl.innerHTML = `<tr class="row-a"><td>A (משמאל)</td><td>${ltr(m.v1 + ' קמ״ש')}</td><td>${ltr(fmt(d.t))}</td><td>${ltr(fmt(m.v1 * d.t) + ' ק״מ')}</td></tr><tr class="row-b"><td>B (מימין)</td><td>${ltr(m.v2 + ' קמ״ש')}</td><td>${ltr(fmt(d.t))}</td><td>${ltr(fmt(m.v2 * d.t) + ' ק״מ')}</td></tr>`;
+        else if (m.mode === 'chase') tbl.innerHTML = `<tr class="row-a"><td>A (רודף)</td><td>${ltr(m.v1 + ' קמ״ש')}</td><td>${ltr(fmt(d.t))}</td><td>${ltr(fmt(m.v1 * d.t) + ' ק״מ')}</td></tr><tr class="row-b"><td>B (מוביל +${m.headStart})</td><td>${ltr(m.v2 + ' קמ״ש')}</td><td>${ltr(fmt(d.t))}</td><td>${ltr(fmt(m.headStart + m.v2 * d.t) + ' ק״מ')}</td></tr>`;
+        else { const t1L = Math.min(d.t, d.meetT), t2L = Math.max(0, d.t - d.meetT); tbl.innerHTML = `<tr class="row-a"><td>הלוך</td><td>${ltr(m.v1 + ' קמ״ש')}</td><td>${ltr(fmt(t1L))}</td><td>${ltr(fmt(m.v1 * t1L) + ' ק״מ')}</td></tr><tr class="row-b"><td>חזור</td><td>${ltr(m.v2 + ' קמ״ש')}</td><td>${ltr(fmt(t2L))}</td><td>${ltr(fmt(m.v2 * t2L) + ' ק״מ')}</td></tr>`; }
+      }
+    }
+
+    function renderMotionLab() {
+      const m = state.motion, d = getMotionDerived();
+      $('stage-title').textContent = 'סימולטור דרך–מהירות–זמן (v · t = s)';
+      $('ctrl-title').textContent = 'פרמטרי תנועה ומשוואת מפגש';
+      const eqHtml = m.mode === 'approach'
+        ? `<div class="callout success"><strong>התקרבות:</strong> ${ltr(`${m.v1}t + ${m.v2}t = ${m.dist}`)} ⇒ <strong>מפגש ב-${ltr(`t = ${fmt(d.meetT)} שע׳`)}</strong> (${fmt(d.meetT * 60, 0)} דק׳) בק״מ ${ltr(fmt(d.meetX))}.</div>`
+        : (m.mode === 'chase'
+          ? (d.impossible ? `<div class="callout danger"><strong>אין השגה!</strong> מהירות הרודף (${ltr(m.v1)}) ≤ מהירות המוביל (${ltr(m.v2)}).</div>` : `<div class="callout success"><strong>מרדף:</strong> ${ltr(`(${m.v1} − ${m.v2})t = ${m.headStart}`)} ⇒ <strong>השגה ב-${ltr(`t = ${fmt(d.meetT)} שע׳`)}</strong> (${fmt(d.meetT * 60, 0)} דק׳).</div>`)
+          : `<div class="callout success"><strong>הלוך וחזור:</strong> ${ltr(`${m.v1}t = ${m.v2}(${m.totalTime} − t)`)} ⇒ הלוך ${ltr(fmt(d.meetT) + ' שע׳')}, מרחק צד אחד ${ltr(fmt(d.distOneWay) + ' ק״מ')}.</div>`);
+
+      $('stage-below').innerHTML = `<div class="play-bar"><button class="btn btn-primary" id="btn-play-motion">${m.playing ? '⏸ השהה' : '▶ הפעל סימולציה'}</button><button class="btn" id="btn-reset-motion">↺ אפס</button><div class="scrub-wrap"><input type="range" id="m-scrub" min="0" max="${fmt(d.maxT, 2)}" step="0.02" value="${d.t}"><span class="val-chip" id="m-scrub-lbl"></span></div></div>
+        <table class="math-table"><thead><tr><th>נוסע / מקטע</th><th>מהירות (v)</th><th>זמן (t)</th><th>דרך (s = v·t)</th></tr></thead><tbody id="motion-table-body"></tbody></table>${eqHtml}`;
+      $('ctrl-panel').innerHTML = `
+        <div class="sub-pill-bar">
+          <button class="pill-btn soft ${m.mode === 'approach' ? 'active' : ''}" data-mmode="approach">זה לקראת זה</button>
+          <button class="pill-btn soft ${m.mode === 'chase' ? 'active' : ''}" data-mmode="chase">מרדף</button>
+          <button class="pill-btn soft ${m.mode === 'round' ? 'active' : ''}" data-mmode="round">הלוך וחזור</button>
+        </div>
+        <div class="control-group">
+          ${sliderHtml('m-v1', `מהירות ${m.mode === 'round' ? 'הלוך' : 'A'} (${ltr('v₁')})`, m.v1, 20, 120, 5, ltr(m.v1 + ' קמ״ש'))}
+          ${sliderHtml('m-v2', `מהירות ${m.mode === 'round' ? 'חזור' : 'B'} (${ltr('v₂')})`, m.v2, 15, 100, 5, ltr(m.v2 + ' קמ״ש'), 'exam accent')}
+          ${m.mode === 'approach' ? sliderHtml('m-dist', 'מרחק התחלתי (d)', m.dist, 60, 480, 20, ltr(m.dist + ' ק״מ'), 'success green') : ''}
+          ${m.mode === 'chase' ? sliderHtml('m-head', 'פור התחלתי', m.headStart, 10, 120, 5, ltr(m.headStart + ' ק״מ'), 'success green') : ''}
+          ${m.mode === 'round' ? sliderHtml('m-tt', 'זמן כולל (הלוך + חזור)', m.totalTime, 2, 10, 0.5, ltr(m.totalTime + ' שע׳'), 'success green') : ''}
+        </div>
+        <div class="preset-row"><button class="pill-btn soft" data-mp="approach,70,50,240">מפגש 2 שע׳</button><button class="pill-btn soft" data-mp="chase,80,50,30">מרדף 1 שע׳</button><button class="pill-btn soft" data-mp="round,60,40,5">הלוך-חזור 120 ק״מ</button></div>
+        <div class="callout"><strong>כלל התנועה:</strong> ב<strong>התקרבות</strong> מחברים מהירויות (${ltr('v₁+v₂')}); ב<strong>מרדף</strong> מחסרים (${ltr('v₁−v₂')}); ב<strong>הלוך וחזור</strong> הדרכים שוות!</div>`;
+      updateMotionFrame();
+      $('btn-play-motion').addEventListener('click', () => { if (state.motion.playing) { stopMotion(); $('btn-play-motion').textContent = '▶ הפעל סימולציה'; } else { $('btn-play-motion').textContent = '⏸ השהה'; startMotionLoop(); } });
+      $('btn-reset-motion').addEventListener('click', () => { stopMotion(); m.t = 0; renderMotionLab(); });
+      $('m-scrub').addEventListener('input', e => { stopMotion(); m.t = +e.target.value; updateMotionFrame(); if ($('btn-play-motion')) $('btn-play-motion').textContent = '▶ הפעל סימולציה'; });
+      document.querySelectorAll('[data-mmode]').forEach(b => b.addEventListener('click', () => { stopMotion(); m.mode = b.dataset.mmode; m.t = 0; renderMotionLab(); }));
+      document.querySelectorAll('[data-mp]').forEach(b => b.addEventListener('click', () => { stopMotion(); const [mode, v1, v2, x] = b.dataset.mp.split(','); m.mode = mode; m.v1 = +v1; m.v2 = +v2; m.t = 0; if (mode === 'approach') m.dist = +x; else if (mode === 'chase') m.headStart = +x; else m.totalTime = +x; renderMotionLab(); }));
+      [['m-v1', v => m.v1 = v], ['m-v2', v => m.v2 = v], ['m-dist', v => m.dist = v], ['m-head', v => m.headStart = v], ['m-tt', v => m.totalTime = v]].forEach(([id, fn]) => { const el = $(id); if (el) el.addEventListener('input', e => { stopMotion(); fn(+e.target.value); m.t = 0; renderMotionLab(); }); });
+    }
+
+    /* ---------- Guide ---------- */
+    const GUIDE_STEPS = [
+      { pill: '1. מקדם כפל', visTitle: 'מעבר למקדם הכפל', title: 'אחוזי שינוי בלחיצה אחת', svg: () => svgPercentBar({ title: 'הנחה של 20% = כפל ב-0.8', maxPct: 120, bars: [{ label: 'מחיר מקורי', pct: 100, color: '#666e78', innerText: '100% (x)' }, { label: 'אחרי 20% הנחה', pct: 80, color: '#175676', innerText: '80% (0.8x)', cutStart: 80, cutW: 20 }] }), html: `<p>ממירים כל שינוי באחוזים ל<strong>מקדם כפל</strong>:</p><ul class="step-list"><li>התייקרות ב-${ltr('p%')} ← מכפילים ב-${ltr('1 + p/100')} (למשל ${ltr('+15% ⇒ ×1.15')}).</li><li>הנחה ב-${ltr('p%')} ← מכפילים ב-${ltr('1 − p/100')} (למשל ${ltr('−20% ⇒ ×0.80')}).</li></ul>` },
+      { pill: '2. מציאת 100%', visTitle: 'חילוק במקדם', title: 'שחזור הכמות המקורית (100%)', svg: () => svgPercentBar({ title: 'אחרי 15% הנחה נותר 204 ₪', maxPct: 115, bars: [{ label: 'מקור (100%)', pct: 100, color: '#236647', innerText: 'x = 204 ÷ 0.85 = 240 ₪' }, { label: 'ידוע (85%)', pct: 85, color: '#175676', innerText: '204 ₪ (85%)', cutStart: 85, cutW: 15 }] }), html: `<p>המחיר החדש אינו ${ltr('100%')}!</p><ul class="step-list"><li>בנו משוואה: ${ltr('0.85x = 204')} ⇒ ${ltr('x = 204 ÷ 0.85 = 240 ₪')}.</li><li>הוספת ${ltr('15%')} ל-${ltr('204')} שגויה (${ltr('234.6 ₪')}) כי הבסיס קטן יותר.</li></ul>` },
+      { pill: '3. שינוי כפול', visTitle: '+20% ואז −20% ≠ 0%', title: 'מלכודת שינוי האחוזים הכפול', svg: () => svgPercentBar({ title: 'העלאה ב-20% ואז הורדה ב-20%', maxPct: 132, bars: [{ label: 'התחלה (100%)', pct: 100, color: '#666e78', innerText: '500 ₪' }, { label: 'אחרי +20%', pct: 120, color: '#175676', innerText: '600 ₪' }, { label: 'אחרי −20%', pct: 96, color: '#b84d24', innerText: '480 ₪ (96%)', cutStart: 96, cutW: 4, sub: 'הפסד נטו של 4%!' }] }), html: `<p>בשינוי כפול <strong>כופלים מקדמים</strong>:</p><ul class="step-list"><li>${ltr('1.2 × 0.8 = 0.96')} ← נותרו ${ltr('96%')} (<strong>ירידה של ${ltr('4%')}</strong>).</li><li>להחזרת ${ltr('+25%')} (${ltr('×1.25')}) מורידים ${ltr('20%')} (${ltr('×0.8')}).</li></ul>` },
+      { pill: '4. יחס וגיל', visTitle: 'יחידת היחס k', title: 'חלוקה ביחס וטבלת גילאים', svg: () => svgRatioStrip({ a: 2, b: 3, total: 180 }), html: `<p>מסמנים את יחידת היחס ב-${ltr('k')}:</p><ul class="step-list"><li><strong>יחס ${ltr('a:b')}:</strong> ${ltr('(a+b)k = סה״כ')}.</li><li><strong>גילאים:</strong> בונים עמודת ״היום״ ו״בעוד ${ltr('t')} שנים״ — מוסיפים ${ltr('+t')} לכולם!</li></ul>` },
+      { pill: '5. תנועה', visTitle: 'התקרבות מול מרדף', title: 'טבלת דרך–מהירות–זמן (v·t = s)', svg: () => svgRoad({ mode: 'approach', roadLen: 260, pos1: 140, pos2: 140, v1: 70, v2: 60, t: 2, meetT: 2, meetX: 140, staticLabel: 'מפגש אחרי 2 שעות: 140 + 120 = 260 ק״מ' }), html: `<p>נשענים על ${ltr('s = v·t')}:</p><ul class="step-list"><li><strong>התקרבות:</strong> ${ltr('v₁t + v₂t = d')}.</li><li><strong>מרדף:</strong> ${ltr('v₁t = v₂t + Δd')}.</li><li><strong>הלוך וחזור:</strong> ${ltr('v₁t₁ = v₂t₂')}.</li></ul>` }
+    ];
+
+    function renderGuide() {
+      const i = state.guideStep, g = GUIDE_STEPS[i];
+      $('guide-pills').innerHTML = GUIDE_STEPS.map((s, idx) => `<button class="pill-btn soft ${idx === i ? 'active' : ''}" data-gidx="${idx}">${s.pill}</button>`).join('');
+      document.querySelectorAll('[data-gidx]').forEach(b => b.addEventListener('click', () => { state.guideStep = +b.dataset.gidx; renderGuide(); }));
+      $('guide-vis-title').textContent = g.visTitle; $('guide-step-badge').textContent = `${i + 1} / 5`;
+      $('guide-svg-wrap').innerHTML = g.svg(); $('guide-heading').textContent = g.title; $('guide-content').innerHTML = g.html;
+      $('guide-prev').disabled = i === 0; $('guide-next').textContent = i === 4 ? 'לעבור לתרגול ←' : 'השלב הבא ←';
+    }
+    $('guide-prev').addEventListener('click', () => { if (state.guideStep > 0) { state.guideStep--; renderGuide(); } });
+    $('guide-next').addEventListener('click', () => { if (state.guideStep < 4) { state.guideStep++; renderGuide(); } else document.querySelector('[data-tab="practice"]').click(); });
+
+    /* ---------- Practice Bank (15 verified questions) ---------- */
+    const QUESTIONS = {
+      basic: [
+        { topic: 'הנחה', type: 'num', unit: '₪', ans: 180, prompt: `מחיר ז׳קט ${ltr('240 ₪')}. בהנחה ירד המחיר ב-${ltr('25%')}. מהו המחיר החדש?`, hint: `הכפילו ב-${ltr('0.75')}.`, sol: `${ltr('240 × 0.75 = 180 ₪')}.`, svg: () => svgPercentBar({ title: 'הנחה של 25%', maxPct: 115, bars: [{ label: 'מקורי', pct: 100, color: '#666e78', innerText: '240 ₪' }, { label: 'חדש', pct: 75, color: '#175676', innerText: '? (75%)', cutStart: 75, cutW: 25 }] }) },
+        { topic: 'התייקרות', type: 'num', unit: '₪', ans: 184, prompt: `מחיר משחק היה ${ltr('160 ₪')} והועלה ב-${ltr('15%')}. מהו המחיר המעודכן?`, hint: `הכפילו ב-${ltr('1.15')}.`, sol: `${ltr('160 × 1.15 = 184 ₪')}.`, svg: () => svgPercentBar({ title: 'התייקרות של 15%', maxPct: 130, bars: [{ label: 'בסיס', pct: 100, color: '#666e78', innerText: '160 ₪' }, { label: 'חדש', pct: 115, color: '#236647', innerText: '? (115%)', extraStart: 100, extraW: 15, extraColor: '#2a7497' }] }) },
+        { topic: 'חלוקה ביחס', type: 'num', unit: 'שוקולדים', ans: 108, prompt: `חילקו ${ltr('180')} שוקולדים ביחס ${ltr('2:3')}. כמה קיבל החבר בעל החלק <strong>הגדול</strong>?`, hint: `${ltr('2k + 3k = 180')}.`, sol: `${ltr('5k = 180 ⇒ k = 36 ⇒ 3k = 108')}.`, svg: () => svgRatioStrip({ a: 2, b: 3, total: 180, showValues: false }) },
+        { topic: 'פרופורציה', type: 'num', unit: '₪', ans: 49, prompt: `${ltr('3')} מחברות עולות ${ltr('21 ₪')}. כמה יעלו ${ltr('7')} מחברות?`, hint: `מצאו מחיר למחברת אחת או ${ltr('3/21 = 7/x')}.`, sol: `${ltr('21 ÷ 3 = 7 ₪')} ליחידה; ${ltr('7 × 7 = 49 ₪')}.`, svg: () => svgProportion(3, 21, 7, false) },
+        { topic: 'תנועה בסיסית', type: 'num', unit: 'ק״מ', ans: 150, prompt: `מכונית נוסעת ב-${ltr('60 קמ״ש')} במשך ${ltr('2.5')} שעות. מהי הדרך שעברה?`, hint: `${ltr('s = v · t')}.`, sol: `${ltr('60 × 2.5 = 150 ק״מ')}.`, svg: () => svgRoad({ mode: 'chase', hideB: true, roadLen: 180, pos1: 150, pos2: 180, v1: 60, v2: 0, t: 2.5, meetT: 3, impossible: true, staticLabel: 'מהירות 60 קמ״ש במשך 2.5 שעות' }) }
+      ],
+      advanced: [
+        { topic: 'מציאת 100%', type: 'num', unit: '₪', ans: 240, prompt: `לאחר הנחה של ${ltr('15%')}, שילמה דנה ${ltr('204 ₪')}. מה היה המחיר <strong>המקורי</strong>?`, hint: `${ltr('0.85x = 204')}.`, sol: `${ltr('x = 204 ÷ 0.85 = 240 ₪')}.`, svg: () => svgPercentBar({ title: 'שחזור המחיר המקורי', maxPct: 115, bars: [{ label: 'מקור', pct: 100, color: '#236647', innerText: 'x = ?' }, { label: 'אחרי −15%', pct: 85, color: '#175676', innerText: '204 ₪ (85%)', cutStart: 85, cutW: 15 }] }) },
+        { topic: 'מציאת 100%', type: 'num', unit: '₪', ans: 250, prompt: `מחיר מוצר עלה ב-${ltr('20%')} וכעת הוא ${ltr('300 ₪')}. מה היה המחיר לפני העלייה?`, hint: `${ltr('1.2x = 300')}.`, sol: `${ltr('x = 300 ÷ 1.2 = 250 ₪')}.`, svg: () => svgPercentBar({ title: 'לפני התייקרות של 20%', maxPct: 135, bars: [{ label: 'מקור', pct: 100, color: '#236647', innerText: 'x = ?' }, { label: 'אחרי +20%', pct: 120, color: '#b84d24', innerText: '300 ₪ (120%)', extraStart: 100, extraW: 20, extraColor: '#d97706' }] }) },
+        { topic: 'שינוי כפול', type: 'mcq', ans: 1, options: [`ללא שינוי (${ltr('0%')})`, `ירד ב-${ltr('4%')} (${ltr('480 ₪')})`, `עלה ב-${ltr('4%')} (${ltr('520 ₪')})`, `ירד ב-${ltr('2%')} (${ltr('490 ₪')})`], prompt: `אופניים עלו ${ltr('500 ₪')}, הועלו ב-${ltr('20%')} ואז הוזלו ב-${ltr('20%')}. מה קרה למחיר בסוף?`, hint: `חשבו ${ltr('1.2 × 0.8')}.`, sol: `${ltr('500 × 1.2 × 0.8 = 480 ₪')}, כלומר <strong>ירידה של ${ltr('4%')}</strong>.`, svg: () => svgPercentBar({ title: '+20% ואז −20%', maxPct: 135, bars: [{ label: 'התחלה', pct: 100, color: '#666e78', innerText: '500 ₪' }, { label: '+20%', pct: 120, color: '#175676', innerText: '600 ₪' }, { label: '−20%', pct: 96, color: '#b84d24', innerText: '? ₪' }] }) },
+        { topic: 'בעיית גילאים', type: 'num', unit: 'שנים', ans: 12, prompt: `גיל האב היום גדול פי ${ltr('3')} מגיל הבן. בעוד ${ltr('12')} שנים יהיה גדול פי ${ltr('2')}. בן כמה הבן היום?`, hint: `${ltr('3x + 12 = 2(x + 12)')}.`, sol: `${ltr('3x + 12 = 2x + 24 ⇒ x = 12')}.`, svg: () => svgAgeBars(12, 3, 12) },
+        { topic: 'מפגש', type: 'num', unit: 'שעות', ans: 2, prompt: `שתי ערים במרחק ${ltr('260 ק״מ')}. שתי מכוניות יוצאות זו לקראת זו ב-${ltr('70')} ו-${ltr('60 קמ״ש')}. אחרי כמה שעות ייפגשו?`, hint: `${ltr('(70 + 60)t = 260')}.`, sol: `${ltr('130t = 260 ⇒ t = 2')} שעות.`, svg: () => svgRoad({ mode: 'approach', roadLen: 260, pos1: 70, pos2: 200, v1: 70, v2: 60, t: 1, meetT: 2, meetX: 140, staticLabel: '260 ק״מ · 70 קמ״ש ↔ 60 קמ״ש' }) }
+      ],
+      challenge: [
+        { topic: 'החזרה ל-100%', type: 'num', unit: '%', ans: 20, prompt: `מחיר הועלה ב-${ltr('25%')}. בכמה <strong>אחוזים</strong> יש להוזילו כדי לחזור למחיר המקורי?`, hint: `${ltr('1.25 × m = 1')}.`, sol: `${ltr('m = 1 ÷ 1.25 = 0.80 ⇒')} הוזלה של ${ltr('20%')}.`, svg: () => svgPercentBar({ title: 'מ-125% חזרה ל-100%', maxPct: 140, bars: [{ label: 'מקורי', pct: 100, color: '#666e78', innerText: '100%' }, { label: '+25%', pct: 125, color: '#175676', innerText: '125%' }, { label: 'יעד', pct: 100, color: '#236647', innerText: 'ירידה של ?%' }] }) },
+        { topic: 'מרדף', type: 'num', unit: 'דקות', ans: 45, prompt: `רוכב אופניים יוצא ב-${ltr('15 קמ״ש')}. שעה אחריו יוצא קטנוע ב-${ltr('35 קמ״ש')}. תוך כמה <strong>דקות</strong> ישיג אותו?`, hint: `פור ${ltr('15 ק״מ')}. ${ltr('35t = 15t + 15')}.`, sol: `${ltr('20t = 15 ⇒ t = 0.75 h = 45')} דקות.`, svg: () => svgRoad({ mode: 'chase', roadLen: 35, pos1: 0, pos2: 15, headStart: 15, v1: 35, v2: 15, t: 0, meetT: 0.75, meetX: 26.25, staticLabel: 'פור 15 ק״מ · 35 קמ״ש רודף אחרי 15 קמ״ש' }) },
+        { topic: 'יחס משולש', type: 'num', unit: 'יחידות', ans: 80, prompt: `שלוש קופות ביחס ${ltr('2:3:5')}. ההפרש בין הגדולה לקטנה הוא ${ltr('24')}. מהו הסכום הכולל?`, hint: `${ltr('5k − 2k = 24')}.`, sol: `${ltr('3k = 24 ⇒ k = 8 ⇒ 10k = 80')}.`, svg: () => svgRatioStrip({ a: 2, b: 3, c: 5, total: 80, showValues: false }) },
+        { topic: 'הלוך וחזור', type: 'num', unit: 'ק״מ', ans: 120, prompt: `נסיעה הלוך ב-${ltr('60 קמ״ש')} וחזור ב-${ltr('40 קמ״ש')}, סה״כ ${ltr('5')} שעות. מהו המרחק בכיוון אחד?`, hint: `${ltr('60t = 40(5 − t)')}.`, sol: `${ltr('100t = 200 ⇒ t = 2 h ⇒ s = 120 ק״מ')}.`, svg: () => svgRoad({ mode: 'round', roadLen: 120, pos1: 60, pos2: 120, v1: 60, v2: 40, t: 1, meetT: 2, meetX: 120, staticLabel: 'הלוך 60 · חזור 40 · סה״כ 5 שעות' }) },
+        { topic: 'משוואת שינוי כפול', type: 'num', unit: '₪', ans: 400, prompt: `מחיר הועלה ב-${ltr('10%')} והוזל ב-${ltr('10%')}, ונמצא <strong>נמוך ב-${ltr('4 ₪')}</strong> מהמקור. מהו המחיר המקורי?`, hint: `${ltr('1.1 × 0.9 = 0.99 ⇒ x − 0.99x = 4')}.`, sol: `${ltr('0.01x = 4 ⇒ x = 400 ₪')}.`, svg: () => svgPercentBar({ title: '+10% ואז −10% ⇒ הפרש 4 ₪', maxPct: 120, bars: [{ label: 'מקורי (x)', pct: 100, color: '#666e78', innerText: 'x (100%)' }, { label: 'סופי (99%)', pct: 99, color: '#b84d24', innerText: '0.99x = x − 4', cutStart: 99, cutW: 1 }] }) }
+      ]
+    };
+
+    document.querySelectorAll('#diff-bar .pill-btn').forEach(b => b.addEventListener('click', () => {
+      state.quiz.diff = b.dataset.diff; state.quiz.idx = 0;
+      document.querySelectorAll('#diff-bar .pill-btn').forEach(x => x.classList.toggle('active', x.dataset.diff === state.quiz.diff));
+      renderQuiz();
+    }));
+    const updateQuizStats = () => {
+      $('stat-score').textContent = state.quiz.score; $('stat-streak').textContent = state.quiz.streak;
+      $('stat-acc').textContent = (state.quiz.answered ? Math.round((state.quiz.correct / state.quiz.answered) * 100) : 0) + '%';
+    };
+    function renderQuiz() {
+      const list = QUESTIONS[state.quiz.diff], q = list[state.quiz.idx], key = `${state.quiz.diff}:${state.quiz.idx}`;
+      $('q-dots').innerHTML = list.map((_, idx) => { const r = state.quiz.results[`${state.quiz.diff}:${idx}`]; return `<button class="q-dot ${idx === state.quiz.idx ? 'active' : (r === true ? 'ok' : (r === false ? 'bad' : ''))}" data-qidx="${idx}">${idx + 1}</button>`; }).join('');
+      document.querySelectorAll('[data-qidx]').forEach(b => b.addEventListener('click', () => { state.quiz.idx = +b.dataset.qidx; renderQuiz(); }));
+      $('q-badge').textContent = `שאלה ${state.quiz.idx + 1} מתוך ${list.length}`; $('q-topic-chip').textContent = q.topic;
+      $('q-svg-wrap').innerHTML = q.svg(); $('q-prompt').innerHTML = q.prompt;
+      ['q-hint-box', 'q-feedback', 'q-solution-box'].forEach(id => $(id).classList.add('hidden'));
+      const record = (ok, msg) => {
+        if (!(key in state.quiz.results)) { state.quiz.answered++; if (ok) { state.quiz.correct++; state.quiz.score += 10; state.quiz.streak++; } else state.quiz.streak = 0; }
+        state.quiz.results[key] = ok; updateQuizStats();
+        const fb = $('q-feedback'); fb.className = `callout ${ok ? 'success' : 'danger'}`; fb.innerHTML = msg; fb.classList.remove('hidden');
+        document.querySelectorAll('[data-qidx]')[state.quiz.idx]?.classList.add(ok ? 'ok' : 'bad');
+      };
+      if (q.type === 'mcq') {
+        $('q-answer-area').innerHTML = `<div class="opts-grid">${q.options.map((o, i) => `<button class="opt-btn" data-opt="${i}">${o}</button>`).join('')}</div>`;
+        document.querySelectorAll('[data-opt]').forEach(btn => btn.addEventListener('click', () => {
+          const ok = +btn.dataset.opt === q.ans;
+          document.querySelectorAll('[data-opt]').forEach(b => { b.disabled = true; if (+b.dataset.opt === q.ans) b.classList.add('correct'); });
+          if (!ok) btn.classList.add('wrong');
+          record(ok, ok ? `<strong>מעולה!</strong> תשובה נכונה.` : `<strong>לא מדויק.</strong> התשובה הנכונה מודגשת בירוק.`);
+        }));
+      } else {
+        $('q-answer-area').innerHTML = `<div class="num-input-row"><input type="number" id="q-num-in" step="any" placeholder="הקלידו תשובה..."><span class="unit-tag">${q.unit}</span><button class="btn btn-primary" id="btn-check-num">בדיקה</button></div>`;
+        const check = () => { const raw = $('q-num-in').value.trim(); if (!raw) return; const v = parseFloat(raw), ok = Math.abs(v - q.ans) < 0.05; record(ok, ok ? `<strong>כל הכבוד!</strong> התשובה ${ltr(fmt(q.ans))} ${q.unit} מדויקת!` : `<strong>לא מדויק.</strong> הקלדתם ${ltr(fmt(v))}, נסו שוב או לחצו ״רמז״.`); };
+        $('btn-check-num').addEventListener('click', check); $('q-num-in').addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+      }
+      updateQuizStats();
+    }
+    $('btn-hint').addEventListener('click', () => { const h = $('q-hint-box'); h.innerHTML = `<strong>רמז:</strong> ${QUESTIONS[state.quiz.diff][state.quiz.idx].hint}`; h.classList.remove('hidden'); });
+    $('btn-solution').addEventListener('click', () => { const s = $('q-solution-box'); s.innerHTML = `<h4>פתרון מלא שלב-אחר-שלב</h4><div>${QUESTIONS[state.quiz.diff][state.quiz.idx].sol}</div>`; s.classList.remove('hidden'); });
+    $('btn-next-q').addEventListener('click', () => { state.quiz.idx = (state.quiz.idx + 1) % QUESTIONS[state.quiz.diff].length; renderQuiz(); });
+
+    renderLab();
+  })();
+  </script>
+</body>
+</html>
