@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ממוצע חשבוני וחקר נתונים | VisionLearn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="/vl-embed.js"></script>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --card: #ffffff;
+      --tint: #efece4;
+      --text: #16191d;
+      --text-secondary: #434a54;
+      --muted: #666e78;
+      --border: rgba(22,25,29,0.1);
+      --border-strong: rgba(22,25,29,0.18);
+      --primary: #175676;
+      --primary-hover: #12445e;
+      --primary-soft: #eaf1f5;
+      --accent-exam: #b84d24;
+      --success: #236647;
+      --success-soft: #e8f3ed;
+      --danger: #b84d24;
+      --danger-soft: #f9ede7;
+      --warning: #b45309;
+      --warning-soft: #fdf6e7;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(22,25,29,0.04), 0 4px 14px rgba(22,25,29,0.035);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    html.large-text { font-size: 18px; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Rubik', 'Heebo', sans-serif;
+      margin: 0;
+    }
+
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Rubik', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, input, select { font-family: inherit; }
+
+    button {
+      cursor: pointer;
+      min-height: 40px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease, color 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    button:hover { background: var(--tint); }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.48; cursor: not-allowed; }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+    .btn-accent {
+      background: var(--accent-exam);
+      color: #fff;
+      border-color: var(--accent-exam);
+    }
+    .btn-accent:hover { background: #9c3f1c; border-color: #9c3f1c; }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .btn-success:hover { background: #1c5339; border-color: #1c5339; }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(23,86,118,0.22);
+    }
+    .btn-soft:hover { background: #dce8ef; }
+
+    .btn-warning-soft {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: rgba(180,83,9,0.25);
+    }
+
+    .app-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem 2.5rem;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246,243,236,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      margin: 0 -1rem 1rem;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .standalone-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(23,86,118,0.22);
+    }
+    .brand-title h1 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .brand-title p {
+      margin: 0.1rem 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Embedded mode */
+    html.vl-embedded .standalone-brand { display: none; }
+    html.vl-embedded .app-header {
+      position: static;
+      background: transparent;
+      backdrop-filter: none;
+      border-bottom: none;
+      padding: 0.45rem 0 0.35rem;
+      margin: 0 0 0.65rem;
+    }
+    html.vl-embedded .header-inner { justify-content: center; }
+
+    /* Top 3 mode tabs */
+    .mode-tabs {
+      display: inline-flex;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 14px;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .mode-tab {
+      min-height: 40px;
+      padding: 0.45rem 1rem;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .mode-tab:hover { background: rgba(255,255,255,0.55); color: var(--text); }
+    .mode-tab.active {
+      background: var(--card);
+      color: var(--primary);
+      border-color: var(--border);
+      box-shadow: 0 1px 3px rgba(22,25,29,0.08);
+    }
+
+    .mode-panel { display: none; }
+    .mode-panel.active { display: block; animation: fadeUp 0.22s ease; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sub-stations inside Visual Lab */
+    .station-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .station-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+    .station-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .station-panel { display: none; }
+    .station-panel.active { display: block; }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.15rem;
+    }
+    .card-tint {
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .card-subtitle {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 0.9rem; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill-btn {
+      min-height: 36px;
+      padding: 0.25rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--tint);
+      border-color: var(--border);
+      color: var(--text-secondary);
+    }
+    .pill-btn.active, .pill-btn:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(23,86,118,0.28);
+    }
+    .pill-btn.accent-pill {
+      background: var(--danger-soft);
+      color: var(--accent-exam);
+      border-color: rgba(184,77,36,0.25);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+
+    .svg-stage {
+      background: #fcfaf5;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+      user-select: none;
+    }
+    .svg-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .draggable-chart { touch-action: none; cursor: ns-resize; }
+
+    /* KPI grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55rem;
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi-box {
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.6rem 0.65rem;
+      text-align: center;
+    }
+    .kpi-box.highlight {
+      background: var(--primary-soft);
+      border-color: rgba(23,86,118,0.28);
+    }
+    .kpi-label { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+    .kpi-value {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+      font-family: 'Rubik', sans-serif;
+    }
+    .kpi-box.highlight .kpi-value { color: var(--primary); }
+
+    /* Bar stepper controls under chart */
+    .bar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      justify-content: center;
+      margin-top: 0.25rem;
+    }
+    .bar-ctrl-card {
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.35rem 0.45rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      min-width: 66px;
+    }
+    .bar-ctrl-name { font-size: 0.74rem; font-weight: 700; color: var(--text-secondary); }
+    .bar-ctrl-val { font-family: 'Rubik', sans-serif; font-size: 1.02rem; font-weight: 800; color: var(--primary); }
+    .mini-btn {
+      min-height: 28px;
+      width: 28px;
+      padding: 0;
+      border-radius: 7px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      border: 1px solid transparent;
+    }
+    .callout-primary { background: var(--primary-soft); border-color: rgba(23,86,118,0.2); color: #123e55; }
+    .callout-warning { background: var(--warning-soft); border-color: rgba(180,83,9,0.22); color: #7c3806; }
+    .callout-success { background: var(--success-soft); border-color: rgba(35,102,71,0.22); color: #174932; }
+    .callout-danger { background: var(--danger-soft); border-color: rgba(184,77,36,0.24); color: #7c3014; }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      justify-content: center;
+      margin-top: 0.45rem;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .legend-swatch { width: 13px; height: 13px; border-radius: 3px; display: inline-block; }
+
+    /* Data Table */
+    .data-table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+    table.data-table th {
+      background: var(--tint);
+      padding: 0.55rem 0.65rem;
+      text-align: right;
+      font-weight: 800;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 0.45rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+    table.data-table tbody tr { transition: background 0.14s; cursor: pointer; }
+    table.data-table tbody tr:hover,
+    table.data-table tbody tr.is-active { background: var(--primary-soft); }
+    table.data-table tr.is-max td:first-child { border-right: 3px solid var(--success); }
+    table.data-table tr.is-min td:first-child { border-right: 3px solid var(--accent-exam); }
+
+    .cell-num-input {
+      width: 64px;
+      min-height: 32px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 0.15rem 0.35rem;
+      text-align: center;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      direction: ltr;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 6px;
+    }
+    .num-input {
+      min-height: 42px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 0.4rem 0.7rem;
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      background: #fff;
+      direction: ltr;
+      text-align: center;
+      width: 140px;
+    }
+    select.styled-select {
+      min-height: 40px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Guided Walkthrough */
+    .guide-examples { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .guide-step-item {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .guide-step-item.current { border-color: var(--primary); background: var(--primary-soft); }
+    .guide-step-item.done { border-color: rgba(35,102,71,0.3); background: #f5faf7; }
+    .guide-step-item.locked { opacity: 0.55; }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--tint);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+    .guide-step-item.current .step-num { background: var(--primary); color: #fff; }
+    .guide-step-item.done .step-num { background: var(--success); color: #fff; }
+
+    /* Practice mode */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.55rem 0.75rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .stat-pill .lbl { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
+    .stat-pill .val { font-size: 1.25rem; font-weight: 800; font-family: 'Rubik', sans-serif; color: var(--primary); }
+    .diff-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .choice-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      justify-content: center;
+    }
+    .choice-btn.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .formula-pill {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.8rem;
+      text-align: center;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+
+    @media (max-width: 600px) {
+      .app-shell { padding: 0 0.7rem 2rem; }
+      .card { padding: 0.9rem; }
+      .bar-ctrl-card { min-width: 56px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="standalone-brand">
+          <div class="brand-badge">x̄</div>
+          <div class="brand-title">
+            <h1>ממוצע חשבוני וחקר נתונים</h1>
+            <p>מעבדה אינטראקטיבית במתמטיקה · כיתה ה׳</p>
+          </div>
+        </div>
+        <nav class="mode-tabs" role="tablist" aria-label="מצבי למידה">
+          <button class="mode-tab active" data-mode="lab" role="tab" aria-selected="true">מעבדה ויזואלית</button>
+          <button class="mode-tab" data-mode="guide" role="tab" aria-selected="false">מדריך שלב-אחר-שלב</button>
+          <button class="mode-tab" data-mode="practice" role="tab" aria-selected="false">תרגול ואתגר</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===================== MODE 1: VISUAL LAB ===================== -->
+    <section id="mode-lab" class="mode-panel active">
+      <div class="station-bar" role="tablist" aria-label="תחנות חקר">
+        <button class="station-btn active" data-station="balance">איזון עמודות (קו הממוצע)</button>
+        <button class="station-btn" data-station="missing">חיפוש ערך חסר</button>
+        <button class="station-btn" data-station="table">טבלת נתונים ודיאגרמה</button>
+      </div>
+
+      <!-- STATION 1: Interactive Bar-Chart Balancing -->
+      <div id="station-balance" class="station-panel active">
+        <div class="lab-grid">
+          <div class="card stack">
+            <div class="row-between">
+              <div>
+                <h2 class="card-title">הממוצע כ"קו השוויון"</h2>
+                <p class="card-subtitle">גררו כל עמודה למעלה או למטה — או לחצו "אזן את העמודות!" כדי לראות את הקוביות מתיישרות.</p>
+              </div>
+              <span id="balStatusBadge" class="badge badge-primary">מצב נתונים מקוריים</span>
+            </div>
+
+            <div class="svg-stage">
+              <div id="balSvgWrap" style="width:100%;"></div>
+              <div class="legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:#175676;"></span> מתחת / עד הממוצע</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#b84d24;"></span> עודף מעל הממוצע (<span class="math-ltr">+</span>)</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#fdf6e7;border:1.5px dashed #175676;"></span> חוסר מתחת לממוצע (<span class="math-ltr">−</span>)</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#236647;height:4px;"></span> קו הממוצע</span>
+              </div>
+            </div>
+
+            <div class="row" style="justify-content:center;">
+              <button id="balLevelBtn" class="btn-success">אזן את העמודות! (החלקת עודפים)</button>
+              <button id="balShowDevBtn" class="btn-soft">הסתר עודף/חוסר</button>
+            </div>
+
+            <div id="balBarControls" class="bar-controls"></div>
+          </div>
+
+          <div class="card stack">
+            <div class="row-between">
+              <div>
+                <h2 class="card-title">מדדי הנתונים בזמן אמת</h2>
+                <p class="card-subtitle">הוסיפו או הסירו עמודות ובדקו מה קורה לממוצע ולטווח.</p>
+              </div>
+              <div class="row">
+                <button id="balRemoveBarBtn" class="pill-btn">− הסר עמודה</button>
+                <button id="balAddBarBtn" class="pill-btn">+ הוסף עמודה</button>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:0.8rem;font-weight:700;color:var(--muted);margin-bottom:0.35rem;">מצבים מוכנים לבדיקה:</div>
+              <div class="pill-group" id="balPresets">
+                <button class="pill-btn" data-preset="classic">קלאסי (<span class="math-ltr">2, 5, 8, 9</span>)</button>
+                <button class="pill-btn" data-preset="balanced">מאוזן מראש</button>
+                <button class="pill-btn accent-pill" data-preset="outlier">ערך קיצוני (חריג!)</button>
+                <button class="pill-btn" data-preset="fraction">ממוצע לא שלם</button>
+                <button class="pill-btn" data-preset="random">אקראי</button>
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box highlight">
+                <div class="kpi-label">ממוצע חשבוני</div>
+                <div class="kpi-value math-ltr" id="balMeanVal">6</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">סכום הנתונים</div>
+                <div class="kpi-value math-ltr" id="balSumVal">24</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">מספר ערכים</div>
+                <div class="kpi-value math-ltr" id="balCountVal">4</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">מינימום</div>
+                <div class="kpi-value math-ltr" id="balMinVal">2</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">מקסימום</div>
+                <div class="kpi-value math-ltr" id="balMaxVal">9</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">טווח (<span class="math-ltr">Max−Min</span>)</div>
+                <div class="kpi-value math-ltr" id="balRangeVal">7</div>
+              </div>
+            </div>
+
+            <div class="card-tint stack" style="gap:0.5rem;">
+              <div style="font-size:0.8rem;font-weight:700;color:var(--muted);">נוסחת החישוב החיה:</div>
+              <div class="formula-pill math-ltr" id="balFormulaText"></div>
+            </div>
+
+            <div id="balInsightBox" class="callout callout-success"></div>
+            <div id="balOutlierNote" class="callout callout-warning" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATION 2: Finding Missing Value given Target Mean -->
+      <div id="station-missing" class="station-panel">
+        <div class="lab-grid">
+          <div class="card stack">
+            <div class="row-between">
+              <div>
+                <h2 class="card-title">השלימו את העמודה החסרה (<span class="math-ltr">?</span>)</h2>
+                <p class="card-subtitle">גררו את העמודה הכתומה (או השתמשו במחוון) עד שקו הממוצע בפועל יפגע בקו היעד!</p>
+              </div>
+              <span id="missStatusBadge" class="badge badge-warning">עדיין לא מאוזן</span>
+            </div>
+
+            <div class="svg-stage" id="missSvgWrap"></div>
+
+            <div class="card-tint">
+              <div class="row-between" style="margin-bottom:0.35rem;">
+                <label for="missSlider" style="font-weight:800;font-size:0.9rem;">גובה הערך החסר (<span class="math-ltr">?</span>):</label>
+                <div class="row">
+                  <button id="missMinusBtn" class="mini-btn">−</button>
+                  <span id="missValDisplay" class="math-ltr" style="font-size:1.35rem;font-weight:800;color:var(--accent-exam);min-width:34px;text-align:center;">4</span>
+                  <button id="missPlusBtn" class="mini-btn">+</button>
+                </div>
+              </div>
+              <input id="missSlider" type="range" min="0" max="15" value="4">
+            </div>
+
+            <div id="missSumStripWrap" class="svg-stage" style="display:none;"></div>
+          </div>
+
+          <div class="card stack">
+            <div class="row-between">
+              <div>
+                <h2 class="card-title">איך מוצאים ערך חסר מממוצע נתון?</h2>
+                <p class="card-subtitle">שתי שיטות שעובדות תמיד: סכום המטרה או קיזוז סטיות.</p>
+              </div>
+              <button id="missNewScenarioBtn" class="btn-soft">חידה חדשה ↻</button>
+            </div>
+
+            <div id="missScenarioText" class="callout callout-primary"></div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box highlight">
+                <div class="kpi-label">ממוצע היעד</div>
+                <div class="kpi-value math-ltr" id="missTargetVal">7</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">ממוצע נוכחי</div>
+                <div class="kpi-value math-ltr" id="missCurrMeanVal">6.2</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">סכום נדרש</div>
+                <div class="kpi-value math-ltr" id="missReqSumVal">35</div>
+              </div>
+            </div>
+
+            <div class="row">
+              <button id="missToggleStripBtn" class="btn-warning-soft" style="flex:1;">הצג פתרון בעזרת סכום המטרה</button>
+              <button id="missSolveBtn" class="btn-primary">הצג ערך מדויק</button>
+            </div>
+
+            <div id="missFeedbackBox" class="callout callout-warning"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATION 3: Data Table & Bar Chart Explorer -->
+      <div id="station-table" class="station-panel">
+        <div class="card stack" style="margin-bottom:1rem;padding:0.85rem 1rem;">
+          <div class="row-between">
+            <div class="pill-group" id="tblDatasetBtns"></div>
+            <div class="pill-group">
+              <button class="pill-btn tbl-sort-btn active" data-sort="orig">סדר מקורי</button>
+              <button class="pill-btn tbl-sort-btn" data-sort="asc">מהקטן לגדול</button>
+              <button class="pill-btn tbl-sort-btn" data-sort="desc">מהגדול לקטן</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <div class="card stack">
+            <div class="row-between">
+              <div>
+                <h2 class="card-title" id="tblChartTitle"></h2>
+                <p class="card-subtitle" id="tblChartSubtitle"></p>
+              </div>
+              <span class="badge badge-primary" id="tblUnitBadge"></span>
+            </div>
+            <div class="svg-stage" id="tblChartWrap"></div>
+            <div id="tblInsightsRow" class="stack" style="gap:0.45rem;"></div>
+          </div>
+
+          <div class="card stack">
+            <div>
+              <h2 class="card-title">טבלת הנתונים (ניתנת לעריכה!)</h2>
+              <p class="card-subtitle">לחצו על שורה להדגשה בגרף, או שנו מספרים בטבלה כדי לראות כיצד המדדים מתעדכנים.</p>
+            </div>
+
+            <div class="data-table-wrap" id="tblWrap"></div>
+
+            <div id="tblStatsArea"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MODE 2: GUIDED WALKTHROUGH ===================== -->
+    <section id="mode-guide" class="mode-panel">
+      <div class="guide-examples" id="guideExampleTabs"></div>
+      <div class="lab-grid">
+        <div class="card stack">
+          <div class="row-between">
+            <h2 class="card-title" id="guideTitle"></h2>
+            <span class="badge badge-primary" id="guideStepBadge"></span>
+          </div>
+          <p class="card-subtitle" id="guideSubtitle" style="margin-bottom:0.2rem;"></p>
+          <div class="svg-stage" id="guideVisualStage" style="min-height:260px;"></div>
+          <div class="row-between">
+            <button id="guidePrevBtn">→ שלב קודם</button>
+            <span id="guideProgressDots" style="font-size:0.85rem;color:var(--muted);font-weight:700;"></span>
+            <button id="guideNextBtn" class="btn-primary">שלב הבא ←</button>
+          </div>
+        </div>
+        <div class="card stack">
+          <h3 style="font-size:1rem;font-weight:800;">שלבי הפתרון</h3>
+          <div id="guideStepsList" class="stack" style="gap:0.55rem;"></div>
+          <div id="guideSummaryBox" class="callout callout-success" style="display:none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MODE 3: PRACTICE & CHALLENGE ===================== -->
+    <section id="mode-practice" class="mode-panel">
+      <div class="stats-strip">
+        <div class="stat-pill"><div class="lbl">ניקוד</div><div class="val" id="prScore">0</div></div>
+        <div class="stat-pill"><div class="lbl">רצף הצלחות</div><div class="val" id="prStreak" style="color:var(--warning);">0</div></div>
+        <div class="stat-pill"><div class="lbl">נענו</div><div class="val" id="prTotal" style="color:var(--text);">0</div></div>
+        <div class="stat-pill"><div class="lbl">דיוק</div><div class="val" id="prAccuracy" style="color:var(--success);">—</div></div>
+      </div>
+
+      <div class="card stack" style="margin-bottom:1rem;padding:0.85rem 1rem;">
+        <div class="row-between">
+          <div class="row">
+            <span style="font-size:0.84rem;font-weight:800;color:var(--text-secondary);">רמת קושי:</span>
+            <div class="pill-group" id="prDiffBtns">
+              <button class="pill-btn diff-btn active" data-diff="basic">בסיסי</button>
+              <button class="pill-btn diff-btn" data-diff="advanced">מתקדם</button>
+              <button class="pill-btn diff-btn" data-diff="challenge">אתגר</button>
+            </div>
+          </div>
+          <div class="row">
+            <span style="font-size:0.84rem;font-weight:800;color:var(--text-secondary);">נושא:</span>
+            <select id="prTopicSelect" class="styled-select">
+              <option value="all">הכול מעורב</option>
+              <option value="mean">חישוב ממוצע</option>
+              <option value="missing">מציאת ערך חסר</option>
+              <option value="table">טבלה ודיאגרמה</option>
+              <option value="word">בעיות מילוליות</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-grid">
+        <div class="card stack">
+          <div class="row-between">
+            <span class="badge badge-primary" id="prTopicBadge"></span>
+            <span class="badge badge-warning" id="prDiffBadge"></span>
+          </div>
+          <div class="svg-stage" id="prDiagramStage" style="min-height:240px;"></div>
+        </div>
+
+        <div class="card stack">
+          <h2 id="prQuestionText" style="font-size:1.08rem;font-weight:800;line-height:1.55;"></h2>
+          <div id="prQuestionSub" style="font-size:0.88rem;color:var(--text-secondary);"></div>
+
+          <div id="prInputArea" class="card-tint stack" style="align-items:center;padding:1rem;"></div>
+
+          <div class="row">
+            <button id="prCheckBtn" class="btn-primary" style="flex:1;">בדוק תשובה</button>
+            <button id="prHintBtn" class="btn-warning-soft">רמז</button>
+            <button id="prNextBtn" class="btn-soft">תרגיל חדש ←</button>
+          </div>
+
+          <div id="prHintBox" class="callout callout-warning" style="display:none;"></div>
+          <div id="prFeedbackBox" class="callout" style="display:none;"></div>
+          <div id="prSolutionBox" class="card-tint stack" style="display:none;gap:0.4rem;">
+            <div style="font-weight:800;font-size:0.92rem;color:var(--primary);">פתרון מלא שלב-אחר-שלב:</div>
+            <div id="prSolutionText" style="font-size:0.88rem;line-height:1.6;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+<script>
+(function() {
+  'use strict';
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, s => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[s]));
+  }
+  function ml(text) { return `<span class="math-ltr">${text}</span>`; }
+  function fmtNum(n, maxDec = 2) {
+    const fixed = Number(n).toFixed(maxDec);
+    return fixed.replace(/\.?0+$/, '') || '0';
+  }
+  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function parseNum(raw) {
+    const c = String(raw ?? '').trim().replace(',', '.').replace(/\s+/g, '');
+    if (!c || !/^-?\d*(\.\d*)?$/.test(c) || c === '.' || c === '-') return NaN;
+    const v = Number(c);
+    return Number.isFinite(v) ? v : NaN;
+  }
+
+  function statsOf(arr) {
+    const n = arr.length;
+    const sum = arr.reduce((a, b) => a + b, 0);
+    const mean = n ? sum / n : 0;
+    const min = n ? Math.min(...arr) : 0;
+    const max = n ? Math.max(...arr) : 0;
+    const range = max - min;
+    return { n, sum, mean, min, max, range };
+  }
+
+  /* ---------- Top Tabs & Station Navigation ---------- */
+  $$('.mode-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const m = btn.dataset.mode;
+      $$('.mode-tab').forEach(b => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-selected', String(b === btn));
+      });
+      $$('.mode-panel').forEach(p => p.classList.toggle('active', p.id === `mode-${m}`));
+    });
+  });
+
+  $$('.station-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const st = btn.dataset.station;
+      $$('.station-btn').forEach(b => b.classList.toggle('active', b === btn));
+      $$('.station-panel').forEach(p => p.classList.toggle('active', p.id === `station-${st}`));
+    });
+  });
+
+  /* ---------- Shared Stacked-Block Bar Chart SVG Builder ---------- */
+  function buildBlockBarChartSVG(opts) {
+    const {
+      labels,
+      values,
+      maxY = 14,
+      leveled = false,
+      showMeanLine = true,
+      targetMean = null,
+      showDev = true,
+      mysteryIdx = -1,
+      svgId = 'blkChart',
+      width = 520,
+      height = 310,
+      interactive = false
+    } = opts;
+
+    const st = statsOf(values);
+    const displayMean = targetMean !== null ? targetMean : st.mean;
+    const yTop = 28;
+    const yBot = height - 42;
+    const padL = 42;
+    const padR = 24;
+    const chartW = width - padL - padR;
+    const chartH = yBot - yTop;
+    const unitH = chartH / maxY;
+    const n = values.length;
+    const slotW = chartW / n;
+    const barW = Math.min(62, slotW * 0.64);
+
+    let svg = `<svg id="${svgId}" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg" ${interactive ? 'class="draggable-chart"' : ''} role="img" aria-label="דיאגרמת עמודות לאיזון ממוצע">`;
+
+    // Horizontal grid lines
+    const yStep = maxY > 12 ? 2 : 1;
+    for (let yv = 0; yv <= maxY; yv += yStep) {
+      const py = yBot - yv * unitH;
+      svg += `<line x1="${padL}" y1="${py}" x2="${width - padR}" y2="${py}" stroke="rgba(22,25,29,0.08)" stroke-width="1"/>`;
+      svg += `<text x="${padL - 8}" y="${py + 4}" text-anchor="end" font-family="Rubik,sans-serif" font-size="10.5" font-weight="600" fill="#666e78">${yv}</text>`;
+    }
+
+    // Axes
+    svg += `<line x1="${padL}" y1="${yTop - 6}" x2="${padL}" y2="${yBot}" stroke="#434a54" stroke-width="1.8"/>`;
+    svg += `<line x1="${padL}" y1="${yBot}" x2="${width - padR}" y2="${yBot}" stroke="#434a54" stroke-width="2"/>`;
+
+    // Bars (either original stacked blocks or leveled to exact mean!)
+    for (let i = 0; i < n; i++) {
+      const cx = padL + i * slotW + slotW / 2;
+      const bx = cx - barW / 2;
+      const isMystery = i === mysteryIdx;
+      const drawVal = leveled ? st.mean : values[i];
+
+      // Invisible interactive hit column
+      if (interactive) {
+        svg += `<rect class="drag-col" data-idx="${i}" x="${padL + i * slotW}" y="${yTop}" width="${slotW}" height="${chartH + 10}" fill="transparent"/>`;
+      }
+
+      if (leveled) {
+        const fullUnits = Math.floor(drawVal + 1e-9);
+        const frac = drawVal - fullUnits;
+        for (let u = 0; u < fullUnits; u++) {
+          const by = yBot - (u + 1) * unitH;
+          svg += `<rect x="${bx}" y="${by + 1.5}" width="${barW}" height="${Math.max(2, unitH - 2.5)}" rx="4" fill="#236647" fill-opacity="0.86" stroke="#ffffff" stroke-width="1" pointer-events="none"/>`;
+        }
+        if (frac > 0.02) {
+          const fh = frac * unitH;
+          const by = yBot - fullUnits * unitH - fh;
+          svg += `<rect x="${bx}" y="${by}" width="${barW}" height="${fh}" rx="3" fill="#236647" fill-opacity="0.62" stroke="#16422d" stroke-width="1" stroke-dasharray="3 2" pointer-events="none"/>`;
+        }
+        svg += `<text x="${cx}" y="${yBot - drawVal * unitH - 8}" text-anchor="middle" font-family="Rubik,sans-serif" font-size="11.5" font-weight="800" fill="#236647" pointer-events="none">${fmtNum(st.mean, 2)}</text>`;
+      } else {
+        const val = values[i];
+        const baseColor = isMystery ? '#b84d24' : '#175676';
+        // Draw each integer block
+        for (let u = 0; u < val; u++) {
+          const by = yBot - (u + 1) * unitH;
+          const isExcess = !isMystery && showDev && targetMean === null && u + 1 > st.mean + 1e-9 && u >= Math.floor(st.mean);
+          const blockFill = isExcess ? '#b84d24' : baseColor;
+          svg += `<rect x="${bx}" y="${by + 1.5}" width="${barW}" height="${Math.max(2, unitH - 2.5)}" rx="4" fill="${blockFill}" fill-opacity="${isExcess ? 0.9 : 0.88}" stroke="#ffffff" stroke-width="1" pointer-events="none"/>`;
+        }
+
+        // If fractional mean cuts inside a block, tint upper portion in terracotta
+        if (!isMystery && showDev && targetMean === null && val > st.mean + 1e-9) {
+          const fracStart = Math.floor(st.mean);
+          if (val > fracStart && st.mean - fracStart > 0.02) {
+            const cutY = yBot - st.mean * unitH;
+            const topOfUnit = yBot - (fracStart + 1) * unitH + 1.5;
+            const hh = Math.max(0, cutY - topOfUnit);
+            svg += `<rect x="${bx}" y="${topOfUnit}" width="${barW}" height="${hh}" rx="2" fill="#b84d24" fill-opacity="0.9" pointer-events="none"/>`;
+          }
+        }
+
+        // Deficit ghost slot under mean line
+        if (!isMystery && showDev && val < displayMean - 1e-9) {
+          const topY = yBot - displayMean * unitH;
+          const botY = yBot - val * unitH;
+          svg += `<rect x="${bx + 1}" y="${topY}" width="${barW - 2}" height="${Math.max(0, botY - topY)}" rx="3" fill="#fdf6e7" fill-opacity="0.65" stroke="${targetMean !== null ? '#b45309' : '#175676'}" stroke-width="1.3" stroke-dasharray="4 3" pointer-events="none"/>`;
+        }
+
+        // Drag handle pill on top of bar
+        if (interactive && (!isMystery || mysteryIdx === i)) {
+          const handleY = yBot - val * unitH;
+          svg += `<line x1="${bx + 10}" y1="${handleY + 5}" x2="${bx + barW - 10}" y2="${handleY + 5}" stroke="rgba(255,255,255,0.65)" stroke-width="2" stroke-linecap="round" pointer-events="none"/>`;
+        }
+
+        // Value label & optional deviation badge
+        const valLabelY = yBot - val * unitH - 8;
+        svg += `<text x="${cx}" y="${Math.max(yTop - 6, valLabelY)}" text-anchor="middle" font-family="Rubik,sans-serif" font-size="12" font-weight="800" fill="${isMystery ? '#b84d24' : '#16191d'}" pointer-events="none">${isMystery ? `? (${val})` : val}</text>`;
+
+        if (showDev && !isMystery) {
+          const dev = val - displayMean;
+          if (Math.abs(dev) > 0.01) {
+            const devStr = (dev > 0 ? '+' : '') + fmtNum(dev, 1);
+            const devColor = dev > 0 ? '#b84d24' : '#175676';
+            const devY = Math.max(12, valLabelY - 17);
+            svg += `<text x="${cx}" y="${devY}" text-anchor="middle" font-family="Rubik,sans-serif" font-size="9.5" font-weight="800" fill="${devColor}" pointer-events="none">${devStr}</text>`;
+          }
+        }
+      }
+
+      // X-axis category label
+      svg += `<text x="${cx}" y="${yBot + 20}" text-anchor="middle" font-family="Heebo,sans-serif" font-size="11.5" font-weight="700" fill="${isMystery ? '#b84d24' : '#434a54'}" pointer-events="none">${escapeHtml(labels[i])}</text>`;
+    }
+
+    // Arc arrows hinting redistribution when leveled
+    if (leveled) {
+      svg += `<rect x="${padL + 6}" y="${yBot - st.mean * unitH - 3}" width="${chartW - 12}" height="6" rx="3" fill="rgba(35,102,71,0.16)" pointer-events="none"/>`;
+    }
+
+    // Actual Mean Line
+    if (showMeanLine) {
+      const my = yBot - st.mean * unitH;
+      const lineCol = leveled ? '#236647' : (targetMean !== null ? '#175676' : '#236647');
+      svg += `<line x1="${padL - 4}" y1="${my}" x2="${width - padR + 4}" y2="${my}" stroke="${lineCol}" stroke-width="2.6" stroke-dasharray="${leveled ? 'none' : '7 4'}" pointer-events="none"/>`;
+      const tagW = 86;
+      const tagX = width - padR - tagW;
+      const tagY = Math.max(2, my - 23);
+      if (targetMean === null) {
+        svg += `<rect x="${tagX}" y="${tagY}" width="${tagW}" height="20" rx="10" fill="#236647" pointer-events="none"/>`;
+        svg += `<text x="${tagX + tagW / 2}" y="${tagY + 14}" text-anchor="middle" font-family="Heebo,sans-serif" font-size="10.5" font-weight="800" fill="#fff" pointer-events="none">ממוצע: ${fmtNum(st.mean, 2)}</text>`;
+      }
+    }
+
+    // Target Mean Line (Missing Value mode)
+    if (targetMean !== null) {
+      const ty = yBot - targetMean * unitH;
+      svg += `<line x1="${padL - 4}" y1="${ty}" x2="${width - padR + 4}" y2="${ty}" stroke="#236647" stroke-width="2.6" stroke-dasharray="6 4" pointer-events="none"/>`;
+      svg += `<rect x="${padL + 4}" y="${Math.max(2, ty - 22)}" width="74" height="19" rx="9" fill="#236647" pointer-events="none"/>`;
+      svg += `<text x="${padL + 41}" y="${Math.max(15, ty - 9)}" text-anchor="middle" font-family="Heebo,sans-serif" font-size="10.2" font-weight="800" fill="#fff" pointer-events="none">יעד: ${targetMean}</text>`;
+    }
+
+    svg += `</svg>`;
+    return svg;
+  }
+
+  /* ---------- STATION 1: Bar-Chart Balancing ---------- */
+  const DAY_LABELS = ['יום א׳', 'יום ב׳', 'יום ג׳', 'יום ד׳', 'יום ה׳', 'יום ו׳', 'שבת'];
+  const balState = {
+    values: [2, 5, 8, 9],
+    leveled: false,
+    showDev: true,
+    dragIdx: -1
+  };
+
+  let activeChartDrag = null;
+  window.addEventListener('pointermove', (e) => {
+    if (!activeChartDrag) return;
+    const svgEl = document.getElementById(activeChartDrag.svgId);
+    if (!svgEl) return;
+    const height = 310, yTop = 28, yBot = height - 42, chartH = yBot - yTop;
+    const rect = svgEl.getBoundingClientRect();
+    const scaleY = height / rect.height;
+    const py = (e.clientY - rect.top) * scaleY;
+    const raw = (yBot - py) / (chartH / activeChartDrag.maxY);
+    const val = Math.max(0, Math.min(activeChartDrag.maxY, Math.round(raw)));
+    activeChartDrag.onUpdate(activeChartDrag.idx, val);
+  });
+  window.addEventListener('pointerup', () => { activeChartDrag = null; });
+  window.addEventListener('pointercancel', () => { activeChartDrag = null; });
+
+  function bindChartDrag(svgEl, maxY, onUpdate, onlyIdx = -1) {
+    if (!svgEl) return;
+    const height = 310, yTop = 28, yBot = height - 42, chartH = yBot - yTop;
+    const getValFromEvent = (e) => {
+      const rect = svgEl.getBoundingClientRect();
+      const scaleY = height / rect.height;
+      const py = (e.clientY - rect.top) * scaleY;
+      const raw = (yBot - py) / (chartH / maxY);
+      return Math.max(0, Math.min(maxY, Math.round(raw)));
+    };
+    $$('.drag-col', svgEl).forEach(col => {
+      const idx = Number(col.dataset.idx);
+      if (onlyIdx !== -1 && idx !== onlyIdx) return;
+      col.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        activeChartDrag = { svgId: svgEl.id, idx, maxY, onUpdate };
+        onUpdate(idx, getValFromEvent(e));
+      });
+    });
+  }
+
+  function renderBalanceStation() {
+    const labels = DAY_LABELS.slice(0, balState.values.length);
+    const maxY = Math.max(12, Math.max(...balState.values) + 1);
+    const st = statsOf(balState.values);
+
+    $('#balSvgWrap').innerHTML = buildBlockBarChartSVG({
+      labels,
+      values: balState.values,
+      maxY,
+      leveled: balState.leveled,
+      showDev: balState.showDev,
+      svgId: 'balMainSvg',
+      interactive: !balState.leveled
+    });
+
+    if (!balState.leveled) {
+      bindChartDrag($('#balMainSvg'), maxY, (idx, v) => {
+        if (balState.values[idx] !== v) {
+          balState.values[idx] = v;
+          renderBalanceStation();
+        }
+      });
+    }
+
+    $('#balStatusBadge').textContent = balState.leveled ? 'מצב מאוזן (חלוקה שווה!)' : 'מצב נתונים מקוריים';
+    $('#balStatusBadge').className = balState.leveled ? 'badge badge-success' : 'badge badge-primary';
+    $('#balLevelBtn').textContent = balState.leveled ? 'הצג נתונים מקוריים ↺' : 'אזן את העמודות! (החלקת עודפים)';
+    $('#balShowDevBtn').textContent = balState.showDev ? 'הסתר עודף/חוסר' : 'הצג עודף/חוסר';
+
+    // Steppers under chart
+    $('#balBarControls').innerHTML = balState.values.map((v, i) => `
+      <div class="bar-ctrl-card">
+        <span class="bar-ctrl-name">${labels[i]}</span>
+        <span class="bar-ctrl-val">${v}</span>
+        <div class="row" style="gap:0.2rem;">
+          <button class="mini-btn" data-bidx="${i}" data-delta="1" aria-label="הוסף ל${labels[i]}">+</button>
+          <button class="mini-btn" data-bidx="${i}" data-delta="-1" aria-label="הפחת מ${labels[i]}">−</button>
+        </div>
+      </div>
+    `).join('');
+
+    $$('#balBarControls .mini-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.bidx);
+        const delta = Number(btn.dataset.delta);
+        balState.leveled = false;
+        balState.values[idx] = Math.max(0, Math.min(15, balState.values[idx] + delta));
+        renderBalanceStation();
+      });
+    });
+
+    // KPIs
+    $('#balMeanVal').textContent = fmtNum(st.mean, 2);
+    $('#balSumVal').textContent = String(st.sum);
+    $('#balCountVal').textContent = String(st.n);
+    $('#balMinVal').textContent = String(st.min);
+    $('#balMaxVal').textContent = String(st.max);
+    $('#balRangeVal').textContent = String(st.range);
+    $('#balFormulaText').textContent = `(${balState.values.join(' + ')}) ÷ ${st.n} = ${st.sum} ÷ ${st.n} = ${fmtNum(st.mean, 2)}`;
+
+    // Balance proof: excess = deficit
+    const excess = balState.values.reduce((acc, v) => acc + Math.max(0, v - st.mean), 0);
+    const deficit = balState.values.reduce((acc, v) => acc + Math.max(0, st.mean - v), 0);
+    if (excess < 1e-6) {
+      $('#balInsightBox').innerHTML = `<strong>איזון מושלם!</strong> כל הנתונים כבר שווים בדיוק לממוצע (${ml(fmtNum(st.mean, 2))}).`;
+    } else {
+      $('#balInsightBox').innerHTML = `<strong>בדיקת איזון העודפים:</strong> מעל קו הממוצע יש ${ml(`+${fmtNum(excess, 2)}`)} יחידות, ומתחתיו חסרות בדיוק ${ml(`−${fmtNum(deficit, 2)}`)} יחידות. כשמחליקים את העודפים למטה, כל עמודה מגיעה בדיוק ל-${ml(fmtNum(st.mean, 2))}!`;
+    }
+
+    // Outlier check
+    const outlierBox = $('#balOutlierNote');
+    const farFromRest = balState.values.filter(v => v >= st.mean + 4);
+    if (farFromRest.length > 0 && st.n >= 3) {
+      const idxMax = balState.values.indexOf(st.max);
+      const withoutMax = balState.values.filter((_, i) => i !== idxMax);
+      const mWithout = statsOf(withoutMax).mean;
+      if (st.mean - mWithout >= 1) {
+        outlierBox.style.display = 'block';
+        outlierBox.innerHTML = `<strong>שימו לב לערך החריג (${ml(st.max)})!</strong> הוא מושך את הממוצע למעלה מ-${ml(fmtNum(mWithout, 2))} ל-${ml(fmtNum(st.mean, 2))}!`;
+      } else {
+        outlierBox.style.display = 'none';
+      }
+    } else {
+      outlierBox.style.display = 'none';
+    }
+
+    $('#balRemoveBarBtn').disabled = balState.values.length <= 3;
+    $('#balAddBarBtn').disabled = balState.values.length >= 7;
+  }
+
+  $('#balLevelBtn').addEventListener('click', () => {
+    balState.leveled = !balState.leveled;
+    renderBalanceStation();
+  });
+  $('#balShowDevBtn').addEventListener('click', () => {
+    balState.showDev = !balState.showDev;
+    renderBalanceStation();
+  });
+  $('#balAddBarBtn').addEventListener('click', () => {
+    if (balState.values.length < 7) {
+      balState.leveled = false;
+      balState.values.push(randInt(2, 9));
+      renderBalanceStation();
+    }
+  });
+  $('#balRemoveBarBtn').addEventListener('click', () => {
+    if (balState.values.length > 3) {
+      balState.leveled = false;
+      balState.values.pop();
+      renderBalanceStation();
+    }
+  });
+  $$('#balPresets .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      balState.leveled = false;
+      const p = btn.dataset.preset;
+      if (p === 'classic') balState.values = [2, 5, 8, 9];
+      else if (p === 'balanced') balState.values = [6, 6, 6, 6];
+      else if (p === 'outlier') balState.values = [3, 4, 3, 4, 15];
+      else if (p === 'fraction') balState.values = [3, 5, 7, 4];
+      else balState.values = Array.from({ length: randInt(4, 6) }, () => randInt(1, 11));
+      renderBalanceStation();
+    });
+  });
+
+  /* ---------- STATION 2: Missing Value Finder ---------- */
+  const missState = {
+    known: [5, 9, 4, 8],
+    targetMean: 7,
+    guess: 4,
+    showStrip: false
+  };
+
+  function generateMissingScenario() {
+    const count = randInt(4, 5);
+    const target = randInt(5, 9);
+    const targetSum = count * target;
+    let known = [];
+    let tries = 0;
+    while (tries < 50) {
+      tries++;
+      known = Array.from({ length: count - 1 }, () => randInt(Math.max(1, target - 4), Math.min(13, target + 4)));
+      const kSum = known.reduce((a, b) => a + b, 0);
+      const ans = targetSum - kSum;
+      if (ans >= 1 && ans <= 14) {
+        missState.known = known;
+        missState.targetMean = target;
+        missState.guess = Math.max(0, Math.min(14, ans + pick([-3, -2, 2, 3])));
+        break;
+      }
+    }
+    renderMissingStation();
+  }
+
+  function renderMissingStation() {
+    const allVals = [...missState.known, missState.guess];
+    const labels = [...missState.known.map((_, i) => `נתון ${i + 1}`), 'חסר (?)'];
+    const st = statsOf(allVals);
+    const reqSum = missState.targetMean * allVals.length;
+    const knownSum = missState.known.reduce((a, b) => a + b, 0);
+    const ans = reqSum - knownSum;
+    const isHit = missState.guess === ans;
+    const maxY = Math.max(12, missState.targetMean + 4, ...allVals, ans) + 1;
+
+    $('#missSvgWrap').innerHTML = buildBlockBarChartSVG({
+      labels,
+      values: allVals,
+      maxY: Math.min(16, maxY),
+      showMeanLine: true,
+      targetMean: missState.targetMean,
+      showDev: true,
+      mysteryIdx: allVals.length - 1,
+      svgId: 'missMainSvg',
+      interactive: true
+    });
+
+    bindChartDrag($('#missMainSvg'), Math.min(16, maxY), (idx, v) => {
+      if (idx === allVals.length - 1 && missState.guess !== v) {
+        missState.guess = v;
+        renderMissingStation();
+      }
+    }, allVals.length - 1);
+
+    $('#missSlider').max = String(Math.min(15, maxY));
+    $('#missSlider').value = String(missState.guess);
+    $('#missValDisplay').textContent = String(missState.guess);
+    $('#missTargetVal').textContent = String(missState.targetMean);
+    $('#missCurrMeanVal').textContent = fmtNum(st.mean, 2);
+    $('#missReqSumVal').textContent = String(reqSum);
+
+    $('#missScenarioText').innerHTML = `לפניכם ${ml(allVals.length)} נתונים. ${ml(missState.known.length)} מהם ידועים: ${ml(missState.known.join(', '))}. <strong>מה צריך להיות הערך החסר כדי שהממוצע יהיה בדיוק ${ml(missState.targetMean)}?</strong>`;
+
+    $('#missStatusBadge').textContent = isHit ? 'בול במטרה! מאוזן ✓' : (missState.guess < ans ? 'נמוך מדי — העלו ↑' : 'גבוה מדי — הורידו ↓');
+    $('#missStatusBadge').className = isHit ? 'badge badge-success' : 'badge badge-warning';
+
+    const fb = $('#missFeedbackBox');
+    if (isHit) {
+      fb.className = 'callout callout-success';
+      fb.innerHTML = `<strong>מדויק!</strong> הערך החסר הוא ${ml(ans)}.<br>סכום כולל: ${ml(`${knownSum} + ${ans} = ${reqSum}`)}, ולכן הממוצע הוא ${ml(`${reqSum} ÷ ${allVals.length} = ${missState.targetMean}`)}!`;
+    } else {
+      const diff = ans - missState.guess;
+      fb.className = 'callout callout-warning';
+      fb.innerHTML = `עם הניחוש ${ml(missState.guess)}, הסכום הוא ${ml(st.sum)} והממוצע ${ml(fmtNum(st.mean, 2))}. ${diff > 0 ? `חסרות עוד ${ml(diff)} יחידות כדי להגיע ליעד.` : `יש עודף של ${ml(-diff)} יחידות מעל היעד.`}`;
+    }
+
+    // Target sum comparison strip SVG
+    const stripWrap = $('#missSumStripWrap');
+    $('#missToggleStripBtn').textContent = missState.showStrip ? 'הסתר סרט סכום המטרה' : 'הצג פתרון בעזרת סכום המטרה';
+    if (missState.showStrip) {
+      stripWrap.style.display = 'flex';
+      const w = 480, barW = 410, sx = 35;
+      const kW = (knownSum / Math.max(reqSum, knownSum + 1)) * barW;
+      const aW = Math.max(0, (ans / Math.max(reqSum, knownSum + 1)) * barW);
+      stripWrap.innerHTML = `
+        <div style="font-size:0.84rem;font-weight:800;color:var(--primary);margin-bottom:0.35rem;">שיטת סכום המטרה: ${ml(`${missState.targetMean} × ${allVals.length} = ${reqSum}`)}</div>
+        <svg viewBox="0 0 ${w} 118" width="${w}" height="118" xmlns="http://www.w3.org/2000/svg">
+          <rect x="${sx}" y="16" width="${barW}" height="32" rx="6" fill="#236647" fill-opacity="0.88"/>
+          <text x="${sx + barW / 2}" y="37" text-anchor="middle" font-family="Heebo,sans-serif" font-size="12" font-weight="800" fill="#fff">סכום נדרש: ${missState.targetMean} × ${allVals.length} = ${reqSum}</text>
+          <rect x="${sx}" y="66" width="${kW}" height="32" rx="6" fill="#175676" fill-opacity="0.88"/>
+          <text x="${sx + kW / 2}" y="87" text-anchor="middle" font-family="Heebo,sans-serif" font-size="11.5" font-weight="800" fill="#fff">ידוע: ${knownSum}</text>
+          <rect x="${sx + kW + 2}" y="66" width="${Math.max(18, aW - 2)}" height="32" rx="6" fill="#f9ede7" stroke="#b84d24" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="${sx + kW + Math.max(18, aW - 2) / 2}" y="87" text-anchor="middle" font-family="Rubik,sans-serif" font-size="12" font-weight="800" fill="#b84d24">${isHit ? ans : '?'}</text>
+        </svg>
+        <div style="font-size:0.84rem;color:var(--text-secondary);">מחסרים מהסכום הנדרש: ${ml(`${reqSum} − ${knownSum} = ${isHit ? ans : '?'}`)}</div>
+      `;
+    } else {
+      stripWrap.style.display = 'none';
+    }
+  }
+
+  $('#missSlider').addEventListener('input', () => {
+    missState.guess = Number($('#missSlider').value);
+    renderMissingStation();
+  });
+  $('#missMinusBtn').addEventListener('click', () => {
+    missState.guess = Math.max(0, missState.guess - 1);
+    renderMissingStation();
+  });
+  $('#missPlusBtn').addEventListener('click', () => {
+    missState.guess = Math.min(15, missState.guess + 1);
+    renderMissingStation();
+  });
+  $('#missToggleStripBtn').addEventListener('click', () => {
+    missState.showStrip = !missState.showStrip;
+    renderMissingStation();
+  });
+  $('#missSolveBtn').addEventListener('click', () => {
+    const reqSum = missState.targetMean * (missState.known.length + 1);
+    const knownSum = missState.known.reduce((a, b) => a + b, 0);
+    missState.guess = reqSum - knownSum;
+    missState.showStrip = true;
+    renderMissingStation();
+  });
+  $('#missNewScenarioBtn').addEventListener('click', generateMissingScenario);
+
+  /* ---------- STATION 3: Data Table & Bar Chart Explorer ---------- */
+  const DATASETS = [
+    {
+      id: 'books',
+      label: 'ספרים בספרייה',
+      title: 'השאלת ספרים בספריית בית הספר',
+      subtitle: 'כמה ספרים הושאלו בכל יום בשבוע?',
+      unit: 'ספרים',
+      compare: false,
+      rows: [
+        { name: 'יום א׳', a: 18 },
+        { name: 'יום ב׳', a: 24 },
+        { name: 'יום ג׳', a: 15 },
+        { name: 'יום ד׳', a: 30 },
+        { name: 'יום ה׳', a: 21 },
+        { name: 'יום ו׳', a: 12 }
+      ]
+    },
+    {
+      id: 'pops',
+      label: 'מכירת ארטיקים',
+      title: 'מכירת ארטיקים בקיוסק (ימים א׳–ו׳)',
+      subtitle: 'השוו בין ימים חמים לימים שקטים וגלו את הטווח והממוצע.',
+      unit: 'ארטיקים',
+      compare: false,
+      rows: [
+        { name: 'יום א׳', a: 32 },
+        { name: 'יום ב׳', a: 28 },
+        { name: 'יום ג׳', a: 45 },
+        { name: 'יום ד׳', a: 50 },
+        { name: 'יום ה׳', a: 40 },
+        { name: 'יום ו׳', a: 65 }
+      ]
+    },
+    {
+      id: 'compare2',
+      label: 'השוואת נועה ותמר',
+      title: 'השוואת סלים שקלעו נועה ותמר ב-5 אימונים',
+      subtitle: 'אותו סכום ואותו ממוצע — אך פיזור וטווח שונים לגמרי!',
+      unit: 'סלים',
+      compare: true,
+      seriesA: 'נועה',
+      seriesB: 'תמר',
+      rows: [
+        { name: 'אימון 1', a: 8, b: 2 },
+        { name: 'אימון 2', a: 9, b: 14 },
+        { name: 'אימון 3', a: 8, b: 4 },
+        { name: 'אימון 4', a: 7, b: 15 },
+        { name: 'אימון 5', a: 8, b: 5 }
+      ]
+    }
+  ];
+
+  const tblState = {
+    dsIdx: 0,
+    sort: 'orig',
+    activeIdx: -1
+  };
+
+  function getSortedRows(ds) {
+    const indexed = ds.rows.map((r, origIdx) => ({ ...r, origIdx }));
+    if (tblState.sort === 'asc') indexed.sort((x, y) => x.a - y.a);
+    else if (tblState.sort === 'desc') indexed.sort((x, y) => y.a - x.a);
+    return indexed;
+  }
+
+  function buildDataBarChartSVG(ds, rows, activeIdx) {
+    const width = 520, height = 270;
+    const padL = 44, padR = 20, yTop = 26, yBot = height - 42;
+    const chartW = width - padL - padR, chartH = yBot - yTop;
+    const allVals = ds.compare ? rows.flatMap(r => [r.a, r.b]) : rows.map(r => r.a);
+    const maxRaw = Math.max(10, ...allVals);
+    const step = maxRaw > 40 ? 10 : maxRaw > 15 ? 5 : 2;
+    const maxY = Math.ceil(maxRaw / step) * step + step;
+    const stA = statsOf(rows.map(r => r.a));
+    const slotW = chartW / rows.length;
+
+    let svg = `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(ds.title)}">`;
+    for (let v = 0; v <= maxY; v += step) {
+      const py = yBot - (v / maxY) * chartH;
+      svg += `<line x1="${padL}" y1="${py}" x2="${width - padR}" y2="${py}" stroke="rgba(22,25,29,0.08)" stroke-width="1"/>`;
+      svg += `<text x="${padL - 8}" y="${py + 4}" text-anchor="end" font-family="Rubik,sans-serif" font-size="10.5" font-weight="600" fill="#666e78">${v}</text>`;
+    }
+    svg += `<line x1="${padL}" y1="${yTop - 6}" x2="${padL}" y2="${yBot}" stroke="#434a54" stroke-width="1.8"/>`;
+    svg += `<line x1="${padL}" y1="${yBot}" x2="${width - padR}" y2="${yBot}" stroke="#434a54" stroke-width="2"/>`;
+
+    rows.forEach((r, i) => {
+      const cx = padL + i * slotW + slotW / 2;
+      const isAct = r.origIdx === activeIdx;
+      if (ds.compare) {
+        const bw = Math.min(26, slotW * 0.32);
+        const hA = (r.a / maxY) * chartH;
+        const hB = (r.b / maxY) * chartH;
+        svg += `<g class="tbl-bar-group" data-orig="${r.origIdx}" style="cursor:pointer;">`;
+        svg += `<rect x="${cx - bw - 2}" y="${yBot - hA}" width="${bw}" height="${hA}" rx="4" fill="#175676" fill-opacity="${isAct ? 1 : 0.85}" stroke="${isAct ? '#16191d' : 'none'}" stroke-width="1.6"/>`;
+        svg += `<text x="${cx - bw / 2 - 2}" y="${yBot - hA - 5}" text-anchor="middle" font-family="Rubik,sans-serif" font-size="10" font-weight="800" fill="#175676">${r.a}</text>`;
+        svg += `<rect x="${cx + 2}" y="${yBot - hB}" width="${bw}" height="${hB}" rx="4" fill="#b84d24" fill-opacity="${isAct ? 1 : 0.85}" stroke="${isAct ? '#16191d' : 'none'}" stroke-width="1.6"/>`;
+        svg += `<text x="${cx + bw / 2 + 2}" y="${yBot - hB - 5}" text-anchor="middle" font-family="Rubik,sans-serif" font-size="10" font-weight="800" fill="#b84d24">${r.b}</text>`;
+        svg += `</g>`;
+      } else {
+        const bw = Math.min(48, slotW * 0.6);
+        const hA = (r.a / maxY) * chartH;
+        const isMax = r.a === stA.max;
+        const isMin = r.a === stA.min;
+        const col = isMax ? '#236647' : isMin ? '#b84d24' : '#175676';
+        svg += `<g class="tbl-bar-group" data-orig="${r.origIdx}" style="cursor:pointer;">`;
+        svg += `<rect x="${cx - bw / 2}" y="${yBot - hA}" width="${bw}" height="${hA}" rx="5" fill="${col}" fill-opacity="${isAct ? 1 : 0.84}" stroke="${isAct ? '#16191d' : 'none'}" stroke-width="2"/>`;
+        svg += `<text x="${cx}" y="${yBot - hA - 6}" text-anchor="middle" font-family="Rubik,sans-serif" font-size="11.5" font-weight="800" fill="${col}">${r.a}</text>`;
+        svg += `</g>`;
+      }
+      svg += `<text x="${cx}" y="${yBot + 20}" text-anchor="middle" font-family="Heebo,sans-serif" font-size="11" font-weight="${isAct ? 800 : 700}" fill="${isAct ? '#16191d' : '#434a54'}">${escapeHtml(r.name)}</text>`;
+    });
+
+    // Mean dashed line for single series (or A)
+    const my = yBot - (stA.mean / maxY) * chartH;
+    svg += `<line x1="${padL}" y1="${my}" x2="${width - padR}" y2="${my}" stroke="#236647" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+    svg += `<rect x="${width - padR - 92}" y="${Math.max(2, my - 21)}" width="92" height="19" rx="9" fill="#236647"/>`;
+    svg += `<text x="${width - padR - 46}" y="${Math.max(15, my - 8)}" text-anchor="middle" font-family="Heebo,sans-serif" font-size="10" font-weight="800" fill="#fff">ממוצע: ${fmtNum(stA.mean, 1)}</text>`;
+    svg += `</svg>`;
+    return svg;
+  }
+
+  function renderTableStation() {
+    $('#tblDatasetBtns').innerHTML = DATASETS.map((d, i) =>
+      `<button class="pill-btn ${i === tblState.dsIdx ? 'active' : ''}" data-ds="${i}">${escapeHtml(d.label)}</button>`
+    ).join('');
+    $$('#tblDatasetBtns .pill-btn').forEach(btn => btn.addEventListener('click', () => {
+      tblState.dsIdx = Number(btn.dataset.ds);
+      tblState.activeIdx = -1;
+      renderTableStation();
+    }));
+
+    const ds = DATASETS[tblState.dsIdx];
+    const rows = getSortedRows(ds);
+    const stA = statsOf(ds.rows.map(r => r.a));
+    const stB = ds.compare ? statsOf(ds.rows.map(r => r.b)) : null;
+
+    $('#tblChartTitle').textContent = ds.title;
+    $('#tblChartSubtitle').textContent = ds.subtitle;
+    $('#tblUnitBadge').textContent = `יחידה: ${ds.unit}`;
+
+    let chartHtml = buildDataBarChartSVG(ds, rows, tblState.activeIdx);
+    if (ds.compare) {
+      chartHtml += `<div class="legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:#175676;"></span> ${ds.seriesA}</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#b84d24;"></span> ${ds.seriesB}</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#236647;height:4px;"></span> ממוצע ${ds.seriesA}</span>
+      </div>`;
+    } else {
+      chartHtml += `<div class="legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:#236647;"></span> מקסימום</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#b84d24;"></span> מינימום</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#175676;"></span> יתר הימים</span>
+      </div>`;
+    }
+    $('#tblChartWrap').innerHTML = chartHtml;
+    $$('.tbl-bar-group', $('#tblChartWrap')).forEach(g => {
+      g.addEventListener('click', () => {
+        const oi = Number(g.dataset.orig);
+        tblState.activeIdx = tblState.activeIdx === oi ? -1 : oi;
+        renderTableStation();
+      });
+    });
+
+    // Editable table
+    let tblHtml = `<table class="data-table"><thead><tr><th>קטגוריה</th><th>${ds.compare ? ds.seriesA : ds.unit}</th>${ds.compare ? `<th>${ds.seriesB}</th>` : '<th>ביחס לממוצע</th>'}</tr></thead><tbody>`;
+    rows.forEach(r => {
+      const isAct = r.origIdx === tblState.activeIdx;
+      const cls = [
+        isAct ? 'is-active' : '',
+        !ds.compare && r.a === stA.max ? 'is-max' : '',
+        !ds.compare && r.a === stA.min ? 'is-min' : ''
+      ].join(' ');
+      const diff = r.a - stA.mean;
+      const badge = diff > 0.05 ? `<span class="badge badge-success math-ltr">+${fmtNum(diff, 1)}</span>`
+                  : diff < -0.05 ? `<span class="badge badge-danger math-ltr">${fmtNum(diff, 1)}</span>`
+                  : `<span class="badge badge-primary">בממוצע!</span>`;
+      tblHtml += `<tr class="${cls}" data-orig="${r.origIdx}">
+        <td><strong>${escapeHtml(r.name)}</strong></td>
+        <td><input class="cell-num-input" data-orig="${r.origIdx}" data-col="a" type="number" min="0" max="150" value="${r.a}"></td>
+        ${ds.compare ? `<td><input class="cell-num-input" data-orig="${r.origIdx}" data-col="b" type="number" min="0" max="150" value="${r.b}"></td>` : `<td>${badge}</td>`}
+      </tr>`;
+    });
+    tblHtml += `</tbody></table>`;
+    $('#tblWrap').innerHTML = tblHtml;
+
+    $$('#tblWrap tbody tr').forEach(tr => {
+      tr.addEventListener('click', (e) => {
+        if (e.target.tagName === 'INPUT') return;
+        const oi = Number(tr.dataset.orig);
+        tblState.activeIdx = tblState.activeIdx === oi ? -1 : oi;
+        renderTableStation();
+      });
+    });
+    $$('#tblWrap .cell-num-input').forEach(inp => {
+      inp.addEventListener('change', () => {
+        const oi = Number(inp.dataset.orig);
+        const col = inp.dataset.col;
+        const v = Math.max(0, Math.min(150, Math.round(Number(inp.value) || 0)));
+        DATASETS[tblState.dsIdx].rows[oi][col] = v;
+        renderTableStation();
+      });
+      inp.addEventListener('input', () => {
+        if (inp.value === '') return;
+        const oi = Number(inp.dataset.orig);
+        const col = inp.dataset.col;
+        const v = Math.max(0, Math.min(150, Math.round(Number(inp.value) || 0)));
+        DATASETS[tblState.dsIdx].rows[oi][col] = v;
+        renderTableStation();
+        const nextInp = $(`#tblWrap .cell-num-input[data-orig="${oi}"][data-col="${col}"]`);
+        if (nextInp) {
+          nextInp.focus();
+          const len = nextInp.value.length;
+          try { nextInp.setSelectionRange(len, len); } catch {}
+        }
+      });
+    });
+
+    if (ds.compare) {
+      $('#tblStatsArea').innerHTML = `
+        <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);">
+          <div class="card-tint stack" style="gap:0.35rem;border-color:rgba(23,86,118,0.28);">
+            <strong style="color:var(--primary);">${ds.seriesA}</strong>
+            <div style="font-size:0.86rem;">סכום: ${ml(stA.sum)} · ממוצע: ${ml(fmtNum(stA.mean, 1))}</div>
+            <div style="font-size:0.86rem;">מינ׳: ${ml(stA.min)} · מקס׳: ${ml(stA.max)} · טווח: ${ml(stA.range)}</div>
+          </div>
+          <div class="card-tint stack" style="gap:0.35rem;border-color:rgba(184,77,36,0.28);">
+            <strong style="color:var(--accent-exam);">${ds.seriesB}</strong>
+            <div style="font-size:0.86rem;">סכום: ${ml(stB.sum)} · ממוצע: ${ml(fmtNum(stB.mean, 1))}</div>
+            <div style="font-size:0.86rem;">מינ׳: ${ml(stB.min)} · מקס׳: ${ml(stB.max)} · טווח: ${ml(stB.range)}</div>
+          </div>
+        </div>
+      `;
+      const moreConsistent = stA.range < stB.range ? ds.seriesA : stB.range < stA.range ? ds.seriesB : 'שתיהן באותה יציבות';
+      $('#tblInsightsRow').innerHTML = `
+        <div class="callout callout-primary"><strong>תובנה חשובה!</strong> ${Math.abs(stA.mean - stB.mean) < 0.05 ? `ל-${ds.seriesA} ול-${ds.seriesB} יש <strong>אותו ממוצע בדיוק (${ml(fmtNum(stA.mean, 1))})</strong>!` : `ממוצע ${ds.seriesA}: ${ml(fmtNum(stA.mean, 1))} מול ממוצע ${ds.seriesB}: ${ml(fmtNum(stB.mean, 1))}.`} אבל <strong>מי יציבה יותר?</strong> ${moreConsistent} (טווח ${ml(Math.min(stA.range, stB.range))} לעומת ${ml(Math.max(stA.range, stB.range))}).</div>
+      `;
+    } else {
+      const aboveCount = ds.rows.filter(r => r.a > stA.mean).length;
+      const maxDay = ds.rows.find(r => r.a === stA.max)?.name || '';
+      const minDay = ds.rows.find(r => r.a === stA.min)?.name || '';
+      $('#tblStatsArea').innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi-box highlight"><div class="kpi-label">ממוצע</div><div class="kpi-value math-ltr">${fmtNum(stA.mean, 1)}</div></div>
+          <div class="kpi-box"><div class="kpi-label">סכום</div><div class="kpi-value math-ltr">${stA.sum}</div></div>
+          <div class="kpi-box"><div class="kpi-label">טווח</div><div class="kpi-value math-ltr">${stA.range}</div></div>
+          <div class="kpi-box"><div class="kpi-label">מינימום</div><div class="kpi-value math-ltr">${stA.min}</div></div>
+          <div class="kpi-box"><div class="kpi-label">מקסימום</div><div class="kpi-value math-ltr">${stA.max}</div></div>
+          <div class="kpi-box"><div class="kpi-label">מעל הממוצע</div><div class="kpi-value math-ltr">${aboveCount}/${stA.n}</div></div>
+        </div>
+      `;
+      $('#tblInsightsRow').innerHTML = `
+        <div class="callout callout-success">היום הגבוה ביותר הוא <strong>${maxDay}</strong> (${ml(stA.max)}), והנמוך ביותר הוא <strong>${minDay}</strong> (${ml(stA.min)}). ההפרש ביניהם (<strong>הטווח</strong>) הוא ${ml(`${stA.max} − ${stA.min} = ${stA.range}`)} ${ds.unit}.</div>
+      `;
+    }
+  }
+
+  $$('.tbl-sort-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      tblState.sort = btn.dataset.sort;
+      $$('.tbl-sort-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderTableStation();
+    });
+  });
+
+  /* ---------- MODE 2: Guided Walkthrough ---------- */
+  const GUIDE_EXAMPLES = [
+    {
+      tab: 'מהו ממוצע? איזון קוביות',
+      title: 'ממוצע חשבוני כ"חלוקה שווה": 2, 5, 8, 9',
+      subtitle: 'נבין למה חישוב ממוצע שווה להעברת קוביות מהעמודות הגבוהות לנמוכות.',
+      summary: 'הממוצע של 2, 5, 8, 9 הוא 6: שמים את כל הקוביות בערימה אחת (24) ומחלקים שווה בשווה בין 4 עמודות!',
+      steps: [
+        {
+          title: 'מציגים את הנתונים המקוריים',
+          text: `ב-4 ימים קראנו ${ml('2, 5, 8, 9')} עמודים. העמודות לא שוות בגובהן.`,
+          render: () => buildBlockBarChartSVG({ labels: ['יום א׳', 'יום ב׳', 'יום ג׳', 'יום ד׳'], values: [2, 5, 8, 9], maxY: 11, showMeanLine: false, showDev: false })
+        },
+        {
+          title: 'מחברים את כל הנתונים לסכום אחד',
+          text: `סוכמים כמה קוביות יש בסך הכול: ${ml('2 + 5 + 8 + 9 = 24')}.`,
+          render: () => `<div style="text-align:center;padding:1.4rem;">
+            <div class="math-ltr" style="font-size:1.8rem;font-weight:800;color:var(--primary);">2 + 5 + 8 + 9 = 24</div>
+            <div style="margin-top:0.65rem;font-size:0.95rem;color:var(--text-secondary);">יש לנו ${ml('24')} קוביות בסך הכול ו-${ml('4')} עמודות.</div>
+          </div>`
+        },
+        {
+          title: 'מחלקים למספר הנתונים ומסמנים עודף/חוסר',
+          text: `מחלקים ${ml('24 ÷ 4 = 6')}. שימו לב: מעל קו ${ml('6')} יש עודף ${ml('+2 + 3 = +5')}, ומתחת לקו חסרות בדיוק ${ml('−4 − 1 = −5')}!`,
+          render: () => buildBlockBarChartSVG({ labels: ['יום א׳', 'יום ב׳', 'יום ג׳', 'יום ד׳'], values: [2, 5, 8, 9], maxY: 11, showMeanLine: true, showDev: true })
+        },
+        {
+          title: 'מחליקים את העודפים — כל העמודות בגובה 6!',
+          text: `לאחר העברת ${ml('5')} הקוביות מהגבוהים לנמוכים, כל עמודה מגיעה בדיוק לגובה הממוצע: ${ml('6')}!`,
+          render: () => buildBlockBarChartSVG({ labels: ['יום א׳', 'יום ב׳', 'יום ג׳', 'יום ד׳'], values: [2, 5, 8, 9], maxY: 11, leveled: true, showMeanLine: true })
+        }
+      ]
+    },
+    {
+      tab: 'השפעת ערך קיצוני (חריג)',
+      title: 'איך נתון אחד חריג משנה את הממוצע?',
+      subtitle: 'נשווה את הממוצע לפני ואחרי הוספת יום אחד יוצא דופן.',
+      summary: 'ערך קיצוני גבוה מאוד מושך את הממוצע כלפי מעלה — גם אם רוב הימים נמוכים בהרבה ממנו!',
+      steps: [
+        {
+          title: 'נתונים רגילים בלי חריגים',
+          text: `ב-4 ימים הצלחות החידון היו: ${ml('4, 5, 6, 5')}. הממוצע הוא ${ml('20 ÷ 4 = 5')} — ממש באמצע הנתונים.`,
+          render: () => buildBlockBarChartSVG({ labels: ['יום א׳', 'יום ב׳', 'יום ג׳', 'יום ד׳'], values: [4, 5, 6, 5], maxY: 16, showMeanLine: true, showDev: true })
+        },
+        {
+          title: 'מוסיפים יום ה׳ קיצוני: 15',
+          text: `ביום ה׳ הושגו ${ml('15')} נקודות! הסכום קופץ ל-${ml('20 + 15 = 35')}.`,
+          render: () => buildBlockBarChartSVG({ labels: ['יום א׳', 'יום ב׳', 'יום ג׳', 'יום ד׳', 'יום ה׳'], values: [4, 5, 6, 5, 15], maxY: 16, showMeanLine: true, showDev: true })
+        },
+        {
+          title: 'מחשבים ממוצע חדש: 35 ÷ 5 = 7',
+          text: `הממוצע עלה מ-${ml('5')} ל-${ml('7')} — שימו לב ש-<strong>4 מתוך 5 הימים נמוכים מהממוצע!</strong>`,
+          render: () => buildBlockBarChartSVG({ labels: ['יום א׳', 'יום ב׳', 'יום ג׳', 'יום ד׳', 'יום ה׳'], values: [4, 5, 6, 5, 15], maxY: 16, leveled: true, showMeanLine: true })
+        }
+      ]
+    },
+    {
+      tab: 'מציאת ערך חסר מממוצע',
+      title: 'חיפוש ציון חסר כדי להגיע לממוצע 80',
+      subtitle: 'ב-4 מבחנים רוצים ממוצע 80. ידועים הציונים: 72, 85, 78. מהו הרביעי?',
+      summary: 'שני שלבים פשוטים: (1) סכום מטרה = ממוצע × כמות. (2) מחסרים את כל הנתונים הידועים!',
+      steps: [
+        {
+          title: 'מזהים מה ידוע ומה היעד',
+          text: `כמות המבחנים: ${ml('4')}. ממוצע רצוי: ${ml('80')}. ידועים: ${ml('72, 85, 78')}.`,
+          render: () => `<div style="text-align:center;padding:1.25rem;">
+            <div class="math-ltr" style="font-size:1.45rem;font-weight:800;color:var(--primary);">72 , 85 , 78 , [ ? ]  →  ממוצע 80</div>
+          </div>`
+        },
+        {
+          title: 'מחשבים את סכום המטרה (הכפלה!)',
+          text: `כדי שממוצע של ${ml('4')} מבחנים יהיה ${ml('80')}, הסכום הכולל חייב להיות: ${ml('80 × 4 = 320')}.`,
+          render: () => `<div style="text-align:center;padding:1rem;">
+            <svg viewBox="0 0 460 72" width="460" height="72" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="16" width="420" height="40" rx="8" fill="#236647"/>
+              <text x="230" y="42" text-anchor="middle" font-family="Heebo,sans-serif" font-size="14" font-weight="800" fill="#fff">סכום נדרש: 80 × 4 = 320</text>
+            </svg>
+          </div>`
+        },
+        {
+          title: 'מחברים את הנתונים הידועים ומחסרים',
+          text: `סכום שלושת המבחנים הידועים: ${ml('72 + 85 + 78 = 235')}. מחסרים: ${ml('320 − 235 = 85')}.`,
+          render: () => `<div style="text-align:center;padding:1rem;">
+            <svg viewBox="0 0 460 112" width="460" height="112" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="10" width="420" height="36" rx="7" fill="#236647"/>
+              <text x="230" y="34" text-anchor="middle" font-family="Heebo,sans-serif" font-size="13" font-weight="800" fill="#fff">סכום נדרש: 320</text>
+              <rect x="20" y="58" width="308" height="36" rx="7" fill="#175676"/>
+              <text x="174" y="82" text-anchor="middle" font-family="Heebo,sans-serif" font-size="13" font-weight="800" fill="#fff">ידועים: 235</text>
+              <rect x="331" y="58" width="109" height="36" rx="7" fill="#b84d24"/>
+              <text x="385" y="82" text-anchor="middle" font-family="Rubik,sans-serif" font-size="14" font-weight="800" fill="#fff">? = 85</text>
+            </svg>
+          </div>`
+        },
+        {
+          title: 'בדיקה בשיטת הסטיות!',
+          text: `יחסית ל-${ml('80')}: ${ml('72')} זה ${ml('−8')}, ${ml('85')} זה ${ml('+5')}, ${ml('78')} זה ${ml('−2')}. יחד: ${ml('−8 + 5 − 2 = −5')}. לכן המבחן הרביעי חייב לתת ${ml('+5')}, כלומר ${ml('80 + 5 = 85')}!`,
+          render: () => `<div style="text-align:center;padding:1.25rem;">
+            <div class="math-ltr" style="font-size:1.7rem;font-weight:800;color:#236647;">(72 + 85 + 78 + 85) ÷ 4 = 320 ÷ 4 = 80 ✓</div>
+          </div>`
+        }
+      ]
+    },
+    {
+      tab: 'קריאת דיאגרמה: טווח וממוצע',
+      title: 'ניתוח טבלת גשם/ספרים שבועית',
+      subtitle: 'מחלצים מינימום, מקסימום, טווח וממוצע ישירות מהגרף.',
+      summary: 'הטווח מודד עד כמה הנתונים מפוזרים (מקסימום פחות מינימום), ואילו הממוצע מתאר את הגובה ה"טיפוסי" המאוזן.',
+      steps: [
+        {
+          title: 'מזהים את המקסימום והמינימום',
+          text: `בדיאגרמה שלמטה: היום הגבוה הוא יום ד׳ (${ml('10')}) והנמוך הוא יום ה׳ (${ml('2')}).`,
+          render: () => buildBlockBarChartSVG({ labels: ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳'], values: [4, 8, 6, 10, 2], maxY: 12, showMeanLine: false, showDev: false })
+        },
+        {
+          title: 'מחשבים את הטווח (Range)',
+          text: `הטווח הוא ההפרש בין הערך הגדול לקטן: ${ml('10 − 2 = 8')}.`,
+          render: () => `<div style="text-align:center;padding:1.25rem;">
+            <div class="math-ltr" style="font-size:1.9rem;font-weight:800;color:#b84d24;">טווח = 10 − 2 = 8</div>
+          </div>`
+        },
+        {
+          title: 'מחשבים את הסכום ואת הממוצע',
+          text: `סכום: ${ml('4 + 8 + 6 + 10 + 2 = 30')}. ממוצע: ${ml('30 ÷ 5 = 6')}.`,
+          render: () => buildBlockBarChartSVG({ labels: ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳'], values: [4, 8, 6, 10, 2], maxY: 12, showMeanLine: true, showDev: true })
+        }
+      ]
+    }
+  ];
+
+  const guideState = { exIdx: 0, stepIdx: 0 };
+  function renderGuide() {
+    $('#guideExampleTabs').innerHTML = GUIDE_EXAMPLES.map((ex, i) =>
+      `<button class="pill-btn ${i === guideState.exIdx ? 'active' : ''}" data-ex="${i}">${escapeHtml(ex.tab)}</button>`
+    ).join('');
+    $$('#guideExampleTabs .pill-btn').forEach(b => b.addEventListener('click', () => {
+      guideState.exIdx = Number(b.dataset.ex);
+      guideState.stepIdx = 0;
+      renderGuide();
+    }));
+
+    const ex = GUIDE_EXAMPLES[guideState.exIdx];
+    const st = ex.steps[guideState.stepIdx];
+    $('#guideTitle').textContent = ex.title;
+    $('#guideSubtitle').textContent = ex.subtitle;
+    $('#guideStepBadge').textContent = `שלב ${guideState.stepIdx + 1} מתוך ${ex.steps.length}`;
+    $('#guideProgressDots').textContent = ex.steps.map((_, i) => i === guideState.stepIdx ? '●' : '○').join(' ');
+    $('#guideVisualStage').innerHTML = st.render();
+    $('#guidePrevBtn').disabled = guideState.stepIdx === 0;
+    $('#guideNextBtn').textContent = guideState.stepIdx === ex.steps.length - 1 ? 'סיימתם ✓' : 'שלב הבא ←';
+    $('#guideNextBtn').disabled = guideState.stepIdx === ex.steps.length - 1;
+
+    $('#guideStepsList').innerHTML = ex.steps.map((s, i) => {
+      const cls = i === guideState.stepIdx ? 'current' : (i < guideState.stepIdx ? 'done' : 'locked');
+      return `<div class="guide-step-item ${cls}" data-st="${i}">
+        <div class="row" style="gap:0.55rem;align-items:flex-start;">
+          <span class="step-num">${i < guideState.stepIdx ? '✓' : i + 1}</span>
+          <div style="flex:1;">
+            <div style="font-weight:800;font-size:0.9rem;">${s.title}</div>
+            ${i <= guideState.stepIdx ? `<div style="font-size:0.84rem;color:var(--text-secondary);margin-top:0.2rem;line-height:1.5;">${s.text}</div>` : ''}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    $$('#guideStepsList .guide-step-item').forEach(el => el.addEventListener('click', () => {
+      guideState.stepIdx = Number(el.dataset.st);
+      renderGuide();
+    }));
+    $('#guideSummaryBox').style.display = guideState.stepIdx === ex.steps.length - 1 ? 'block' : 'none';
+    $('#guideSummaryBox').innerHTML = `<strong>סיכום:</strong> ${ex.summary}`;
+  }
+  $('#guidePrevBtn').addEventListener('click', () => { guideState.stepIdx = Math.max(0, guideState.stepIdx - 1); renderGuide(); });
+  $('#guideNextBtn').addEventListener('click', () => {
+    guideState.stepIdx = Math.min(GUIDE_EXAMPLES[guideState.exIdx].steps.length - 1, guideState.stepIdx + 1);
+    renderGuide();
+  });
+
+  /* ---------- MODE 3: Infinite Dynamic Practice Generator ---------- */
+  const prState = {
+    diff: 'basic',
+    topic: 'all',
+    score: 0,
+    streak: 0,
+    total: 0,
+    correctCount: 0,
+    current: null,
+    answered: false,
+    pickedChoice: null
+  };
+
+  function buildMiniTableHTML(labels, vals, headerLabel = 'ערך') {
+    let h = `<div class="data-table-wrap" style="width:100%;max-width:440px;"><table class="data-table"><thead><tr>`;
+    labels.forEach(l => h += `<th style="text-align:center;">${escapeHtml(l)}</th>`);
+    h += `</tr></thead><tbody><tr>`;
+    vals.forEach(v => h += `<td style="text-align:center;font-family:'Rubik',sans-serif;font-weight:800;font-size:1.05rem;">${escapeHtml(v)}</td>`);
+    h += `</tr></tbody></table></div>`;
+    return h;
+  }
+
+  function generateProblem() {
+    const diff = prState.diff;
+    const topics = prState.topic === 'all' ? ['mean', 'missing', 'table', 'word'] : [prState.topic];
+    const t = pick(topics);
+
+    if (t === 'mean') {
+      if (diff === 'basic') {
+        const count = pick([3, 4, 5]);
+        const target = randInt(3, 9);
+        const targetSum = count * target;
+        let vals = [];
+        for (let i = 0; i < 60; i++) {
+          const tmp = Array.from({ length: count - 1 }, () => randInt(1, 11));
+          const rem = targetSum - tmp.reduce((a, b) => a + b, 0);
+          if (rem >= 1 && rem <= 12) { vals = [...tmp, rem]; break; }
+        }
+        if (!vals.length) vals = Array(count).fill(target);
+        const lbls = DAY_LABELS.slice(0, count);
+        return {
+          topicName: 'חישוב ממוצע',
+          inputType: 'number',
+          answer: target,
+          question: `מהו הממוצע של הנתונים המוצגים בדיאגרמה?`,
+          sub: `חברו את כל העמודות וחלקו במספר הימים (${ml(count)}).`,
+          svg: buildBlockBarChartSVG({ labels: lbls, values: vals, maxY: Math.max(...vals) + 2, showMeanLine: false, showDev: false }),
+          hint: `סכום העמודות הוא ${ml(targetSum)}. כעת חלקו ב-${ml(count)}.`,
+          solution: `שלב 1 (סכום): ${ml(`${vals.join(' + ')} = ${targetSum}`)}.<br>שלב 2 (חילוק): ${ml(`${targetSum} ÷ ${count} = ${target}`)}.`
+        };
+      } else if (diff === 'advanced') {
+        const count = pick([4, 5]);
+        const vals = Array.from({ length: count }, () => randInt(3, 14));
+        const st = statsOf(vals);
+        const lbls = DAY_LABELS.slice(0, count);
+        return {
+          topicName: 'חישוב ממוצע',
+          inputType: 'number',
+          answer: +st.mean.toFixed(2),
+          question: `חשבו את הממוצע המדויק (אפשר כמספר עשרוני!):`,
+          sub: `ערכים: ${ml(vals.join(', '))}`,
+          svg: buildBlockBarChartSVG({ labels: lbls, values: vals, maxY: Math.max(...vals) + 2, showMeanLine: false, showDev: false }),
+          hint: `הסכום הוא ${ml(st.sum)}. חלקו ב-${ml(count)} (ייתכן חצי או רבע/עשיריות!).`,
+          solution: `סכום: ${ml(`${vals.join(' + ')} = ${st.sum}`)}.<br>ממוצע: ${ml(`${st.sum} ÷ ${count} = ${fmtNum(st.mean, 2)}`)}.`
+        };
+      } else {
+        // Challenge: adding a new value to an existing average!
+        const n = pick([4, 5]);
+        const oldMean = randInt(6, 12);
+        const addVal = oldMean + (n + 1) * pick([1, 2, -1]);
+        const oldSum = n * oldMean;
+        const newSum = oldSum + addVal;
+        const newMean = newSum / (n + 1);
+        return {
+          topicName: 'חישוב ממוצע',
+          inputType: 'number',
+          answer: newMean,
+          question: `הממוצע של ${ml(n)} מספרים הוא ${ml(oldMean)}. הוסיפו להם את המספר ${ml(addVal)}. מהו הממוצע החדש?`,
+          sub: 'זהירות! לא עושים ממוצע של הממוצע והמספר החדש — מוצאים תחילה את הסכום!',
+          svg: `<div class="stack" style="align-items:center;padding:0.75rem;">
+            ${buildMiniTableHTML(['כמות ישנה', 'ממוצע ישן', 'סכום ישן', 'נוסף'], [n, oldMean, '?', addVal])}
+            <div style="font-size:0.84rem;color:var(--muted);">כעת יש ${ml(n + 1)} מספרים!</div>
+          </div>`,
+          hint: `תחילה מצאו את הסכום המקורי: ${ml(`${n} × ${oldMean} = ${oldSum}`)}. הוסיפו ${ml(addVal)} וחלקו ב-${ml(n + 1)}.`,
+          solution: `סכום מקורי: ${ml(`${n} × ${oldMean} = ${oldSum}`)}.<br>סכום חדש: ${ml(`${oldSum} + ${addVal} = ${newSum}`)}.<br>ממוצע חדש: ${ml(`${newSum} ÷ ${n + 1} = ${fmtNum(newMean, 2)}`)}.`
+        };
+      }
+    }
+
+    if (t === 'missing') {
+      const count = diff === 'basic' ? 3 : diff === 'advanced' ? 4 : 5;
+      const target = diff === 'basic' ? randInt(5, 10) : randInt(7, 15);
+      const reqSum = count * target;
+      let known = [];
+      for (let i = 0; i < 60; i++) {
+        const tmp = Array.from({ length: count - 1 }, () => randInt(Math.max(1, target - 5), target + 5));
+        const ans = reqSum - tmp.reduce((a, b) => a + b, 0);
+        if (ans >= 1 && ans <= target + 8) { known = tmp; break; }
+      }
+      if (!known.length) known = Array(count - 1).fill(target);
+      const knownSum = known.reduce((a, b) => a + b, 0);
+      const ans = reqSum - knownSum;
+      const lbls = Array.from({ length: count }, (_, i) => i === count - 1 ? 'חסר' : `#${i + 1}`);
+      if (diff === 'challenge') {
+        // Two equal missing values!
+        const nKnown = 3;
+        const totalN = 5;
+        const tMean = randInt(8, 16);
+        const tSum = totalN * tMean;
+        const k1 = tMean - 2, k2 = tMean + 4, k3 = tMean - 2 + (tSum % 2 === 0 ? 0 : 0);
+        const knownArr = [tMean - randInt(1, 3), tMean + randInt(1, 4)];
+        const remEven = tSum - knownArr.reduce((a, b) => a + b, 0);
+        const adjust = (remEven - (tMean - 1)) % 2 !== 0 ? 1 : 0;
+        knownArr.push(tMean - 1 + adjust);
+        const kSum = knownArr.reduce((a, b) => a + b, 0);
+        const pairSum = tSum - kSum;
+        const each = pairSum / 2;
+        if (Number.isInteger(each) && each > 0) {
+          return {
+            topicName: 'מציאת ערך חסר',
+            inputType: 'number',
+            answer: each,
+            question: `אתגר! הממוצע של ${ml(5)} ציונים הוא ${ml(tMean)}. שלושת הראשונים הם ${ml(knownArr.join(', '))}, ושני האחרונים שווים זה לזה. מה ערך כל אחד מהם?`,
+            sub: 'מצאו מה חסר לסכום המטרה, ואז חלקו בין שני הערכים השווים!',
+            svg: buildMiniTableHTML(['#1', '#2', '#3', '#4', '#5'], [...knownArr, '?', '?']),
+            hint: `סכום מטרה: ${ml(`${tMean} × 5 = ${tSum}`)}. סכום 3 הידועים: ${ml(kSum)}.`,
+            solution: `סכום נדרש: ${ml(`${tMean} × 5 = ${tSum}`)}.<br>נותר לשני האחרונים יחד: ${ml(`${tSum} − ${kSum} = ${pairSum}`)}.<br>מכיוון שהם שווים: ${ml(`${pairSum} ÷ 2 = ${each}`)}.`
+          };
+        }
+      }
+      return {
+        topicName: 'מציאת ערך חסר',
+        inputType: 'number',
+        answer: ans,
+        question: `הממוצע של ${ml(count)} נתונים הוא ${ml(target)}. הנתונים הידועים הם: ${ml(known.join(', '))}. מהו הערך החסר?`,
+        sub: 'השתמשו בשיטת סכום המטרה: ממוצע × כמות!',
+        svg: buildMiniTableHTML(lbls, [...known, '?']),
+        hint: `סכום המטרה הוא ${ml(`${target} × ${count} = ${reqSum}`)}. חסרו ממנו את סכום הידועים (${ml(knownSum)}).`,
+        solution: `שלב 1: סכום נדרש = ${ml(`${target} × ${count} = ${reqSum}`)}.<br>שלב 2: סכום ידועים = ${ml(`${known.join(' + ')} = ${knownSum}`)}.<br>שלב 3: ערך חסר = ${ml(`${reqSum} − ${knownSum} = ${ans}`)}.`
+      };
+    }
+
+    if (t === 'table') {
+      const count = pick([5, 6]);
+      const lbls = DAY_LABELS.slice(0, count);
+      const vals = Array.from({ length: count }, () => randInt(diff === 'basic' ? 4 : 10, diff === 'basic' ? 14 : 45));
+      const st = statsOf(vals);
+      const askType = pick(diff === 'basic' ? ['range', 'sum', 'diffMaxMin'] : ['range', 'aboveMean', 'mean']);
+      if (askType === 'range' || askType === 'diffMaxMin') {
+        return {
+          topicName: 'טבלה ודיאגרמה',
+          inputType: 'number',
+          answer: st.range,
+          question: 'לפי הטבלה, מהו טווח הנתונים (ההפרש בין היום הגבוה לנמוך)?',
+          sub: 'מצאו תחילה את המקסימום ואת המינימום.',
+          svg: buildDataBarChartSVG({ title: 'נתונים', compare: false, rows: lbls.map((name, i) => ({ name, a: vals[i], origIdx: i })) }, lbls.map((name, i) => ({ name, a: vals[i], origIdx: i })), -1),
+          hint: `הערך הגבוה ביותר הוא ${ml(st.max)}, והנמוך ביותר הוא ${ml(st.min)}.`,
+          solution: `מקסימום: ${ml(st.max)}. מינימום: ${ml(st.min)}.<br>טווח: ${ml(`${st.max} − ${st.min} = ${st.range}`)}.`
+        };
+      }
+      if (askType === 'aboveMean') {
+        const cntAbove = vals.filter(v => v > st.mean).length;
+        return {
+          topicName: 'טבלה ודיאגרמה',
+          inputType: 'number',
+          answer: cntAbove,
+          question: 'בכמה ימים הערך גדול מהממוצע?',
+          sub: `נתוני הטבלה: ${ml(vals.join(', '))}`,
+          svg: buildMiniTableHTML(lbls, vals),
+          hint: `חשבו תחילה את הממוצע: סכום ${ml(st.sum)} לחלק ל-${ml(count)} = ${ml(fmtNum(st.mean, 2))}.`,
+          solution: `ממוצע: ${ml(`${st.sum} ÷ ${count} = ${fmtNum(st.mean, 2)}`)}.<br>סופרים כמה ערכים גדולים מ-${ml(fmtNum(st.mean, 2))}: ${ml(cntAbove)} ימים (${ml(vals.filter(v => v > st.mean).join(', '))}).`
+        };
+      }
+      if (askType === 'sum') {
+        return {
+          topicName: 'טבלה ודיאגרמה',
+          inputType: 'number',
+          answer: st.sum,
+          question: 'מהו הסכום הכולל של כל הנתונים בטבלה?',
+          sub: 'חברו את כל הימים בזהירות!',
+          svg: buildMiniTableHTML(lbls, vals),
+          hint: `נסו לקבץ זוגות נוחים לחיבור: ${ml(vals.join(' + '))}.`,
+          solution: `${ml(`${vals.join(' + ')} = ${st.sum}`)}.`
+        };
+      }
+      return {
+        topicName: 'טבלה ודיאגרמה',
+        inputType: 'number',
+        answer: +st.mean.toFixed(2),
+        question: 'מהו הממוצע של הנתונים בדיאגרמה (אפשר מספר עשרוני)?',
+        sub: `מספר ימים: ${ml(count)}`,
+        svg: buildDataBarChartSVG({ title: 'נתונים', compare: false, rows: lbls.map((name, i) => ({ name, a: vals[i], origIdx: i })) }, lbls.map((name, i) => ({ name, a: vals[i], origIdx: i })), -1),
+        hint: `הסכום הוא ${ml(st.sum)}. חלקו ב-${ml(count)}.`,
+        solution: `סכום: ${ml(st.sum)}. ממוצע: ${ml(`${st.sum} ÷ ${count} = ${fmtNum(st.mean, 2)}`)}.`
+      };
+    }
+
+    // Word problems
+    if (diff === 'challenge') {
+      // Combined weighted average!
+      const n1 = pick([2, 3]);
+      const n2 = pick([2, 3]);
+      const m1 = pick([70, 75, 80, 85]);
+      const m2 = m1 + (n1 + n2) * pick([1, 2]) * pick([1, -1]);
+      if (m2 > 50 && m2 <= 100 && Number.isInteger((n1 * m1 + n2 * m2) / (n1 + n2))) {
+        const s1 = n1 * m1, s2 = n2 * m2, totS = s1 + s2, totN = n1 + n2, ans = totS / totN;
+        return {
+          topicName: 'בעיות מילוליות',
+          inputType: 'number',
+          answer: ans,
+          question: `בקבוצה א׳ יש ${ml(n1)} תלמידים עם ציון ממוצע ${ml(m1)}. בקבוצה ב׳ יש ${ml(n2)} תלמידים עם ציון ממוצע ${ml(m2)}. מהו הממוצע של כל ${ml(totN)} התלמידים יחד?`,
+          sub: 'שימו לב! משקלי הקבוצות לא תמיד שווים — מצאו סכום לכל קבוצה!',
+          svg: buildMiniTableHTML(['קבוצה א׳', 'קבוצה ב׳'], [`${n1} תלמ׳ · ממוצע ${m1}`, `${n2} תלמ׳ · ממוצע ${m2}`]),
+          hint: `מצאו את סכום הציונים בכל קבוצה: ${ml(`${n1} × ${m1} = ${s1}`)} ו-${ml(`${n2} × ${m2} = ${s2}`)}.`,
+          solution: `סכום א׳: ${ml(`${n1} × ${m1} = ${s1}`)}.<br>סכום ב׳: ${ml(`${n2} × ${m2} = ${s2}`)}.<br>סה״כ: ${ml(`${s1} + ${s2} = ${totS}`)} לחלק ל-${ml(totN)} תלמידים = ${ml(ans)}.`
+        };
+      }
+    }
+
+    // Standard multi-step word problem
+    const days = pick([4, 5]);
+    const avg = randInt(8, 22);
+    const total = days * avg;
+    const firstPart = Array.from({ length: days - 1 }, () => randInt(Math.max(4, avg - 5), avg + 5));
+    const lastDay = total - firstPart.reduce((a, b) => a + b, 0);
+    if (lastDay > 0) {
+      const fSum = firstPart.reduce((a, b) => a + b, 0);
+      return {
+        topicName: 'בעיות מילוליות',
+        inputType: 'number',
+        answer: lastDay,
+        question: `דנה קראה במשך ${ml(days)} ימים בממוצע ${ml(avg)} עמודים ליום. ב-${ml(days - 1)} הימים הראשונים קראה ${ml(firstPart.join(', '))} עמודים. כמה עמודים קראה ביום האחרון?`,
+        sub: 'פרקו את הבעיה: כמה עמודים קראה בסך הכול, וכמה כבר ידועים?',
+        svg: buildMiniTableHTML(DAY_LABELS.slice(0, days), [...firstPart, '?']),
+        hint: `סה״כ עמודים ב-${ml(days)} ימים: ${ml(`${days} × ${avg} = ${total}`)}.`,
+        solution: `שלב 1: סה״כ עמודים = ${ml(`${days} × ${avg} = ${total}`)}.<br>שלב 2: בימים הראשונים = ${ml(`${firstPart.join(' + ')} = ${fSum}`)}.<br>שלב 3: ביום האחרון = ${ml(`${total} − ${fSum} = ${lastDay}`)} עמודים.`
+      };
+    }
+    return {
+      topicName: 'בעיות מילוליות',
+      inputType: 'number',
+      answer: 8,
+      question: `הממוצע של 4 חידונים הוא 8. בשלושת הראשונים הצליחה נועה ב-6, 9 ו-9 שאלות. בכמה שאלות הצליחה ברביעי?`,
+      sub: 'השתמשו בשיטת סכום המטרה.',
+      svg: buildMiniTableHTML(['חידון 1', 'חידון 2', 'חידון 3', 'חידון 4'], [6, 9, 9, '?']),
+      hint: `סכום מטרה: ${ml('4 × 8 = 32')}.`,
+      solution: `${ml('4 × 8 = 32')}, וידועים ${ml('6 + 9 + 9 = 24')}, לכן ${ml('32 − 24 = 8')}.`
+    };
+  }
+
+  function loadNewProblem() {
+    prState.current = generateProblem();
+    prState.answered = false;
+    const q = prState.current;
+    $('#prTopicBadge').textContent = q.topicName;
+    $('#prDiffBadge').textContent = prState.diff === 'basic' ? 'רמה: בסיסי' : prState.diff === 'advanced' ? 'רמה: מתקדם' : 'רמה: אתגר';
+    $('#prDiagramStage').innerHTML = q.svg;
+    $('#prQuestionText').innerHTML = q.question;
+    $('#prQuestionSub').innerHTML = q.sub;
+    $('#prHintBox').style.display = 'none';
+    $('#prFeedbackBox').style.display = 'none';
+    $('#prSolutionBox').style.display = 'none';
+    $('#prCheckBtn').disabled = false;
+
+    $('#prInputArea').innerHTML = `
+      <label for="prNumInput" style="font-size:0.86rem;font-weight:700;color:var(--text-secondary);">הקלידו את התשובה:</label>
+      <input id="prNumInput" class="num-input" type="text" inputmode="decimal" placeholder="לדוגמה: 8" autocomplete="off">
+    `;
+    $('#prNumInput').addEventListener('keydown', e => { if (e.key === 'Enter') checkAnswer(); });
+  }
+
+  function updatePrStats() {
+    $('#prScore').textContent = String(prState.score);
+    $('#prStreak').textContent = String(prState.streak);
+    $('#prTotal').textContent = String(prState.total);
+    $('#prAccuracy').textContent = prState.total === 0 ? '—' : `${Math.round((prState.correctCount / prState.total) * 100)}%`;
+  }
+
+  function showFeedback(type, html) {
+    const b = $('#prFeedbackBox');
+    b.style.display = 'block';
+    b.className = `callout callout-${type}`;
+    b.innerHTML = html;
+  }
+
+  function checkAnswer() {
+    const q = prState.current;
+    if (!q || prState.answered) return;
+    const val = parseNum($('#prNumInput').value);
+    if (Number.isNaN(val)) {
+      showFeedback('danger', 'נא להזין מספר תקין.');
+      return;
+    }
+    prState.answered = true;
+    prState.total++;
+    $('#prCheckBtn').disabled = true;
+    const ok = Math.abs(val - q.answer) < 0.02;
+    if (ok) {
+      const pts = prState.diff === 'basic' ? 10 : prState.diff === 'advanced' ? 15 : 25;
+      prState.score += pts;
+      prState.streak++;
+      prState.correctCount++;
+      showFeedback('success', `כל הכבוד! תשובה מדויקת! (+${ml(pts)} נקודות${prState.streak >= 3 ? ` · רצף ${ml(prState.streak)}! 🔥` : ''})`);
+    } else {
+      prState.streak = 0;
+      showFeedback('danger', `לא בדיוק — התשובה הנכונה היא ${ml(fmtNum(q.answer, 2))}. עיינו בפתרון המלא!`);
+    }
+    $('#prSolutionBox').style.display = 'flex';
+    $('#prSolutionText').innerHTML = q.solution;
+    updatePrStats();
+  }
+
+  $('#prCheckBtn').addEventListener('click', checkAnswer);
+  $('#prHintBtn').addEventListener('click', () => {
+    if (!prState.current) return;
+    $('#prHintBox').style.display = 'block';
+    $('#prHintBox').innerHTML = `<strong>רמז:</strong> ${prState.current.hint}`;
+  });
+  $('#prNextBtn').addEventListener('click', loadNewProblem);
+  $$('#prDiffBtns .diff-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      prState.diff = btn.dataset.diff;
+      $$('#prDiffBtns .diff-btn').forEach(b => b.classList.toggle('active', b === btn));
+      loadNewProblem();
+    });
+  });
+  $('#prTopicSelect').addEventListener('change', () => {
+    prState.topic = $('#prTopicSelect').value;
+    loadNewProblem();
+  });
+
+  /* ---------- Init ---------- */
+  renderBalanceStation();
+  renderMissingStation();
+  renderTableStation();
+  renderGuide();
+  loadNewProblem();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2703 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>חיבור וחיסור שברים וחלק מכמות | VisionLearn</title>
+  <script src="/vl-embed.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --card: #ffffff;
+      --tint: #efece4;
+      --text: #16191d;
+      --text-secondary: #434a54;
+      --muted: #666e78;
+      --border: rgba(22, 25, 29, 0.1);
+      --border-strong: rgba(22, 25, 29, 0.18);
+      --primary: #175676;
+      --primary-hover: #12445e;
+      --primary-soft: #eaf1f5;
+      --accent-exam: #b84d24;
+      --success: #236647;
+      --success-soft: #e8f3ed;
+      --danger: #b84d24;
+      --danger-soft: #f9ede7;
+      --warning: #b45309;
+      --warning-soft: #fdf6e7;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(22, 25, 29, 0.04), 0 4px 14px rgba(22, 25, 29, 0.035);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html.large-text {
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    html.vl-embedded body {
+      min-height: auto;
+      background-color: var(--bg);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Rubik', 'Heebo', sans-serif;
+      margin: 0;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Strict bidi math isolation */
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Rubik', sans-serif;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .math-row {
+      display: inline-flex;
+      direction: ltr;
+      unicode-bidi: isolate;
+      align-items: center;
+      justify-content: center;
+      gap: 0.38em;
+      font-family: 'Rubik', sans-serif;
+      font-variant-numeric: tabular-nums;
+      flex-wrap: wrap;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin: 0 0.14em;
+      font-weight: 700;
+    }
+
+    .frac .num,
+    .frac .den {
+      padding: 0 0.24em;
+      min-width: 1.2em;
+      text-align: center;
+      display: block;
+    }
+
+    .frac .num {
+      border-bottom: 2px solid currentColor;
+      padding-bottom: 0.12em;
+      margin-bottom: 0.1em;
+    }
+
+    .frac.frac-lg {
+      font-size: 1.32rem;
+    }
+
+    .frac.frac-lg .num {
+      border-bottom-width: 2.5px;
+    }
+
+    .frac.frac-sm {
+      font-size: 0.88rem;
+    }
+
+    .frac.frac-sm .num {
+      border-bottom-width: 1.5px;
+    }
+
+    .mixed {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.16em;
+      vertical-align: middle;
+    }
+
+    .mixed .whole-num {
+      font-weight: 800;
+      font-size: 1.26em;
+    }
+
+    .frac-color-a { color: var(--primary); }
+    .frac-color-b { color: var(--accent-exam); }
+    .frac-color-ok { color: var(--success); }
+    .frac-color-warn { color: var(--warning); }
+
+    /* Shell & Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 243, 236, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    html.vl-embedded .app-header {
+      position: static;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-bottom: none;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    html.vl-embedded .header-inner {
+      padding: 0.45rem 0.75rem 0.5rem;
+      gap: 0;
+    }
+
+    .standalone-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    html.vl-embedded .standalone-brand {
+      display: none;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      width: fit-content;
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid rgba(23, 86, 118, 0.15);
+    }
+
+    .brand-titles h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-titles p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* EXACTLY 3 Top Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      background: var(--tint);
+      padding: 0.35rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    html.vl-embedded .mode-tabs {
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .mode-tab {
+      min-height: 44px;
+      padding: 0.55rem 0.8rem;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .mode-tab:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .mode-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(23, 86, 118, 0.24);
+    }
+
+    .mode-tab svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Main Layout */
+    .main-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem 2.5rem;
+    }
+
+    html.vl-embedded .main-wrap {
+      padding: 0.5rem 0.75rem 1.25rem;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sub-tool switcher inside Lab */
+    .subtool-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .subtool-btn {
+      min-height: 42px;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.16s ease;
+      box-shadow: 0 1px 2px rgba(22, 25, 29, 0.03);
+    }
+
+    .subtool-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .subtool-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.2rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title { font-size: 1.1rem; font-weight: 800; }
+    .card-subtitle { font-size: 0.85rem; color: var(--muted); }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--tint);
+      color: var(--text-secondary);
+    }
+
+    .pill-tag.primary { background: var(--primary-soft); color: var(--primary); }
+    .pill-tag.success { background: var(--success-soft); color: var(--success); }
+    .pill-tag.warning { background: var(--warning-soft); color: var(--warning); }
+    .pill-tag.danger { background: var(--danger-soft); color: var(--danger); }
+
+    .visual-stage {
+      background: #fbfaf7;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .svg-box { width: 100%; overflow: hidden; }
+    .svg-box svg { display: block; width: 100%; height: auto; }
+
+    .group-clickable {
+      cursor: pointer;
+      transition: opacity 0.18s ease, stroke-width 0.18s ease;
+    }
+
+    .group-clickable:hover { opacity: 0.9; }
+
+    /* Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .control-group:last-child { margin-bottom: 0; }
+
+    .control-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn {
+      min-height: 40px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    .btn-accent {
+      background: var(--accent-exam);
+      border-color: var(--accent-exam);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: #9c401d;
+      border-color: #9c401d;
+      color: #ffffff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #1b5138;
+      border-color: #1b5138;
+      color: #ffffff;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      border-color: var(--warning);
+      color: #ffffff;
+    }
+
+    .btn-warning:hover:not(:disabled) {
+      background: #92400e;
+      border-color: #92400e;
+      color: #ffffff;
+    }
+
+    .btn-soft {
+      background: var(--tint);
+      border-color: transparent;
+      color: var(--text-secondary);
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(23, 86, 118, 0.25);
+    }
+
+    .btn-icon {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .btn-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+
+    .chip-btn {
+      min-height: 36px;
+      min-width: 40px;
+      padding: 0.3rem 0.65rem;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .chip-btn.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    input[type="range"].accent-range { accent-color: var(--accent-exam); }
+
+    .value-pill {
+      min-width: 42px;
+      text-align: center;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 8px;
+      background: var(--tint);
+      color: var(--text);
+    }
+
+    .equation-box {
+      background: var(--primary-soft);
+      border: 1.5px solid rgba(23, 86, 118, 0.2);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      text-align: center;
+      font-size: 1.12rem;
+      color: var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .equation-box.warm {
+      background: var(--warning-soft);
+      border-color: rgba(180, 83, 9, 0.24);
+      color: var(--warning);
+    }
+
+    .equation-box.success {
+      background: var(--success-soft);
+      border-color: rgba(35, 102, 71, 0.26);
+      color: var(--success);
+    }
+
+    .equation-box.neutral {
+      background: var(--tint);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .insight-note {
+      background: var(--tint);
+      border-right: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 0.7rem 0.95rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .insight-note.warning {
+      background: var(--warning-soft);
+      border-right-color: var(--warning);
+      color: #6b340a;
+    }
+
+    .insight-note.success {
+      background: var(--success-soft);
+      border-right-color: var(--success);
+      color: #184932;
+    }
+
+    .dual-frac-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 520px) {
+      .dual-frac-controls { grid-template-columns: 1fr; }
+    }
+
+    .mini-panel {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 0.72rem;
+      background: #fbfaf7;
+    }
+
+    .mini-panel.panel-a {
+      border-color: rgba(23, 86, 118, 0.35);
+      background: rgba(234, 241, 245, 0.45);
+    }
+
+    .mini-panel.panel-b {
+      border-color: rgba(184, 77, 36, 0.35);
+      background: rgba(249, 237, 231, 0.45);
+    }
+
+    .mini-panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .mini-panel.panel-a .mini-panel-title { color: var(--primary); }
+    .mini-panel.panel-b .mini-panel-title { color: var(--accent-exam); }
+
+    .step-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.35rem;
+    }
+
+    @media (max-width: 560px) {
+      .step-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stage-step-btn {
+      min-height: 40px;
+      padding: 0.4rem 0.5rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .stage-step-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .pulse-warn {
+      animation: pulseWarn 1.7s infinite;
+    }
+
+    @keyframes pulseWarn {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.42); }
+      50% { box-shadow: 0 0 0 7px rgba(180, 83, 9, 0); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.76); opacity: 0.2; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .anim-pop {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: popIn 0.38s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    @keyframes slideBorrow {
+      0% { transform: translateX(-18px) translateY(-12px); opacity: 0.35; }
+      100% { transform: translateX(0) translateY(0); opacity: 1; }
+    }
+
+    .anim-borrow {
+      animation: slideBorrow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes shakeErr {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .anim-shake { animation: shakeErr 0.32s ease; }
+
+    /* Guided Walkthrough */
+    .guide-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .guide-card-btn {
+      text-align: right;
+      padding: 0.72rem 0.9rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      transition: all 0.16s ease;
+      box-shadow: 0 1px 2px rgba(22, 25, 29, 0.03);
+    }
+
+    .guide-card-btn:hover { border-color: var(--primary); }
+    .guide-card-btn.active { border-color: var(--primary); background: var(--primary-soft); }
+    .guide-card-btn .g-num { font-size: 0.74rem; font-weight: 700; color: var(--primary); }
+    .guide-card-btn .g-title { font-size: 0.92rem; font-weight: 800; color: var(--text); }
+    .guide-card-btn .g-ex { font-size: 0.86rem; color: var(--muted); }
+
+    .step-dots { display: flex; gap: 0.38rem; align-items: center; flex-wrap: wrap; }
+
+    .step-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-dot.done { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .step-dot.active { background: var(--primary); border-color: var(--primary); color: #ffffff; transform: scale(1.08); }
+
+    .step-content-box {
+      background: #fbfaf7;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .step-content-box h3 { font-size: 1.06rem; margin-bottom: 0.45rem; color: var(--primary); }
+    .step-content-box p { margin: 0; color: var(--text-secondary); font-size: 0.95rem; }
+
+    .step-nav { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+
+    /* Practice */
+    .practice-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding: 0.8rem 1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .stats-row { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+
+    .stat-badge {
+      padding: 0.35rem 0.75rem;
+      border-radius: 10px;
+      background: var(--tint);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .stat-badge strong { font-family: 'Rubik', sans-serif; color: var(--text); font-size: 0.98rem; }
+    .stat-badge.streak strong { color: var(--accent-exam); }
+    .stat-badge.score strong { color: var(--success); }
+
+    .diff-pills {
+      display: inline-flex;
+      background: var(--tint);
+      padding: 0.25rem;
+      border-radius: 10px;
+      gap: 0.25rem;
+    }
+
+    .diff-btn {
+      min-height: 36px;
+      padding: 0.3rem 0.8rem;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .diff-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(22, 25, 29, 0.1);
+    }
+
+    .topic-filters { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+
+    .problem-prompt {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .answer-area {
+      background: #fbfaf7;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .frac-input-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.32rem;
+      direction: ltr;
+    }
+
+    .num-input {
+      width: 72px;
+      min-height: 44px;
+      text-align: center;
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      border: 2px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--text);
+      padding: 0.25rem;
+    }
+
+    .num-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(23, 86, 118, 0.15);
+    }
+
+    .num-input.whole-input { width: 76px; min-height: 54px; font-size: 1.38rem; }
+    .frac-input-bar { width: 76px; height: 3px; background: var(--text); border-radius: 2px; }
+
+    .practice-actions { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+
+    .feedback-box {
+      margin-top: 0.9rem;
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      display: none;
+    }
+
+    .feedback-box.show { display: block; animation: fadeIn 0.2s ease; }
+    .feedback-box.correct { background: var(--success-soft); border-color: rgba(35, 102, 71, 0.3); color: #16442f; }
+    .feedback-box.wrong { background: var(--danger-soft); border-color: rgba(184, 77, 36, 0.3); color: #7c3114; }
+    .feedback-box.hint { background: var(--warning-soft); border-color: rgba(180, 83, 9, 0.3); color: #6b340a; }
+
+    .solution-steps {
+      margin-top: 0.7rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(22, 25, 29, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.92rem;
+    }
+
+    .solution-step-item { display: flex; align-items: baseline; gap: 0.45rem; }
+
+    .step-bullet {
+      display: inline-flex;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: rgba(22, 25, 29, 0.1);
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .subtool-panel { display: none; }
+    .subtool-panel.active { display: block; }
+    .divider { height: 1px; background: var(--border); margin: 0.85rem 0; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 600px) {
+      .mode-tab {
+        font-size: 0.82rem;
+        padding: 0.45rem 0.35rem;
+        flex-direction: column;
+        gap: 0.2rem;
+        min-height: 54px;
+      }
+      .card { padding: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="standalone-brand">
+        <div class="brand-titles">
+          <span class="brand-badge">כיתה ה׳ • פעולות בשברים</span>
+          <h1>חיבור וחיסור שברים וחלק מכמות</h1>
+          <p>מעבדה ויזואלית למכנה משותף, חיסור מספרים מעורבים עם פריטה משלם, כפל שבר בשלם וחלק מכמות.</p>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="מצבי למידה">
+        <button class="mode-tab active" data-tab="lab" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>מעבדה ויזואלית</span>
+        </button>
+        <button class="mode-tab" data-tab="guide" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>מדריך שלב-אחר-שלב</span>
+        </button>
+        <button class="mode-tab" data-tab="practice" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>תרגול ואתגר</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- ==================== TAB 1: VISUAL LAB ==================== -->
+    <section id="tab-lab" class="tab-panel active">
+      <div class="subtool-bar" role="group" aria-label="כלי מעבדה">
+        <button class="subtool-btn active" data-subtool="addsub">חיבור וחיסור שברים</button>
+        <button class="subtool-btn" data-subtool="borrow">חיסור מעורב ופריטה משלם</button>
+        <button class="subtool-btn" data-subtool="part">כפל בשלם וחלק מכמות</button>
+      </div>
+
+      <!-- SUBTOOL 1: ADD & SUBTRACT FRACTIONS -->
+      <div id="subtool-addsub" class="subtool-panel active">
+        <div class="lab-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">פסי חלוקה למכנה משותף</h2>
+                <div class="card-subtitle">עברו בין השלבים כדי לראות כיצד החלקים הופכים לאותו גודל</div>
+              </div>
+              <button class="btn btn-primary" id="as-play-btn">הפעל אנימציה</button>
+            </div>
+
+            <div class="visual-stage">
+              <div class="step-strip" id="as-step-strip">
+                <button class="stage-step-btn active" data-as-step="1">1. מקורי</button>
+                <button class="stage-step-btn" data-as-step="2">2. מכנה משותף</button>
+                <button class="stage-step-btn" data-as-step="3">3. חיבור / חיסור</button>
+                <button class="stage-step-btn" data-as-step="4">4. פישוט תוצאה</button>
+              </div>
+              <div id="as-svg-wrap" class="svg-box"></div>
+              <div id="as-eq-box" class="equation-box"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">בניית תרגיל חיבור או חיסור</h2>
+            </div>
+
+            <div class="control-group">
+              <div class="practice-actions">
+                <button class="btn btn-primary" id="as-op-add" style="flex:1;">חיבור (+)</button>
+                <button class="btn btn-soft" id="as-op-sub" style="flex:1;">חיסור (−)</button>
+              </div>
+            </div>
+
+            <div class="dual-frac-controls" style="margin-bottom:0.9rem;">
+              <div class="mini-panel panel-a">
+                <div class="mini-panel-title"><span>שבר ראשון</span><span id="as-a-disp" class="math-ltr"></span></div>
+                <div class="control-label"><span>מונה</span><span id="as-an-v">1</span></div>
+                <div class="stepper-row" style="margin-bottom:0.4rem;">
+                  <button class="btn btn-icon" id="as-an-dec">−</button>
+                  <input type="range" id="as-an" min="1" max="11" value="1">
+                  <button class="btn btn-icon" id="as-an-inc">+</button>
+                </div>
+                <div class="control-label"><span>מכנה</span><span id="as-ad-v">2</span></div>
+                <div class="stepper-row">
+                  <button class="btn btn-icon" id="as-ad-dec">−</button>
+                  <input type="range" id="as-ad" min="2" max="10" value="2">
+                  <button class="btn btn-icon" id="as-ad-inc">+</button>
+                </div>
+              </div>
+
+              <div class="mini-panel panel-b">
+                <div class="mini-panel-title"><span>שבר שני</span><span id="as-b-disp" class="math-ltr"></span></div>
+                <div class="control-label"><span>מונה</span><span id="as-bn-v">1</span></div>
+                <div class="stepper-row" style="margin-bottom:0.4rem;">
+                  <button class="btn btn-icon" id="as-bn-dec">−</button>
+                  <input type="range" id="as-bn" class="accent-range" min="1" max="11" value="1">
+                  <button class="btn btn-icon" id="as-bn-inc">+</button>
+                </div>
+                <div class="control-label"><span>מכנה</span><span id="as-bd-v">3</span></div>
+                <div class="stepper-row">
+                  <button class="btn btn-icon" id="as-bd-dec">−</button>
+                  <input type="range" id="as-bd" class="accent-range" min="2" max="10" value="3">
+                  <button class="btn btn-icon" id="as-bd-inc">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label"><span>דוגמאות מהירות</span></div>
+              <div class="btn-chip-row" id="as-presets"></div>
+            </div>
+
+            <div id="as-insight" class="insight-note"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTOOL 2: SUBTRACTING MIXED NUMBERS WITH BORROWING -->
+      <div id="subtool-borrow" class="subtool-panel">
+        <div class="lab-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">פריטה משלם (<span class="math-ltr">1 → d/d</span>)</h2>
+                <div class="card-subtitle">ראו כיצד שלם אחד נפתח לשברים כדי לאפשר את החיסור</div>
+              </div>
+              <span id="br-need-badge" class="pill-tag warning">צריך לפרוט שלם!</span>
+            </div>
+
+            <div class="visual-stage">
+              <div id="br-svg-wrap" class="svg-box"></div>
+              <div class="practice-actions" style="justify-content:center;">
+                <button class="btn btn-warning" id="br-btn-borrow">1. פרוט שלם!</button>
+                <button class="btn btn-primary" id="br-btn-sub">2. בצע חיסור</button>
+                <button class="btn btn-soft" id="br-btn-reset">אפס תצוגה</button>
+              </div>
+              <div id="br-eq-box" class="equation-box warm"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">הגדרת המספרים המעורבים</h2>
+            </div>
+
+            <div class="dual-frac-controls" style="margin-bottom:0.9rem;">
+              <div class="mini-panel panel-a">
+                <div class="mini-panel-title"><span>המחוסר (ממנו מחסרים)</span><span id="br-a-disp" class="math-ltr"></span></div>
+                <div class="control-label"><span>שלמים</span><span id="br-w1-v">3</span></div>
+                <div class="stepper-row" style="margin-bottom:0.35rem;">
+                  <button class="btn btn-icon" id="br-w1-dec">−</button>
+                  <input type="range" id="br-w1" min="1" max="4" value="3">
+                  <button class="btn btn-icon" id="br-w1-inc">+</button>
+                </div>
+                <div class="control-label"><span>מונה</span><span id="br-n1-v">1</span></div>
+                <div class="stepper-row" style="margin-bottom:0.35rem;">
+                  <button class="btn btn-icon" id="br-n1-dec">−</button>
+                  <input type="range" id="br-n1" min="0" max="9" value="1">
+                  <button class="btn btn-icon" id="br-n1-inc">+</button>
+                </div>
+                <div class="control-label"><span>מכנה</span><span id="br-d1-v">4</span></div>
+                <div class="stepper-row">
+                  <button class="btn btn-icon" id="br-d1-dec">−</button>
+                  <input type="range" id="br-d1" min="2" max="10" value="4">
+                  <button class="btn btn-icon" id="br-d1-inc">+</button>
+                </div>
+              </div>
+
+              <div class="mini-panel panel-b">
+                <div class="mini-panel-title"><span>המחסר (אותו מורידים)</span><span id="br-b-disp" class="math-ltr"></span></div>
+                <div class="control-label"><span>שלמים</span><span id="br-w2-v">1</span></div>
+                <div class="stepper-row" style="margin-bottom:0.35rem;">
+                  <button class="btn btn-icon" id="br-w2-dec">−</button>
+                  <input type="range" id="br-w2" class="accent-range" min="0" max="3" value="1">
+                  <button class="btn btn-icon" id="br-w2-inc">+</button>
+                </div>
+                <div class="control-label"><span>מונה</span><span id="br-n2-v">3</span></div>
+                <div class="stepper-row" style="margin-bottom:0.35rem;">
+                  <button class="btn btn-icon" id="br-n2-dec">−</button>
+                  <input type="range" id="br-n2" class="accent-range" min="1" max="9" value="3">
+                  <button class="btn btn-icon" id="br-n2-inc">+</button>
+                </div>
+                <div class="control-label"><span>מכנה</span><span id="br-d2-v">4</span></div>
+                <div class="stepper-row">
+                  <button class="btn btn-icon" id="br-d2-dec">−</button>
+                  <input type="range" id="br-d2" class="accent-range" min="2" max="10" value="4">
+                  <button class="btn btn-icon" id="br-d2-inc">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label"><span>תרגילי פריטה נפוצים</span></div>
+              <div class="btn-chip-row" id="br-presets"></div>
+            </div>
+
+            <div id="br-insight" class="insight-note warning"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTOOL 3: MULTIPLY BY WHOLE & PART OF A QUANTITY -->
+      <div id="subtool-part" class="subtool-panel">
+        <div class="lab-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="pt-vis-title">חלק מכמות — קבוצות שוות</h2>
+                <div class="card-subtitle" id="pt-vis-sub">לחצו על קבוצה כדי לבחור או לבטל בחירה, או הפעילו שלב אחר שלב</div>
+              </div>
+              <span class="pill-tag primary" id="pt-mode-badge">חלק מכמות</span>
+            </div>
+
+            <div class="visual-stage">
+              <div id="pt-svg-wrap" class="svg-box"></div>
+              <div id="pt-eq-box" class="equation-box"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">סוג פעולה ונתונים</h2>
+            </div>
+
+            <div class="control-group">
+              <div class="practice-actions">
+                <button class="btn btn-primary" id="pt-mode-qty" style="flex:1;">חלק מכמות</button>
+                <button class="btn btn-soft" id="pt-mode-mul" style="flex:1;">כפל שבר בשלם</button>
+              </div>
+            </div>
+
+            <!-- Controls for Part of Quantity -->
+            <div id="pt-qty-controls">
+              <div class="control-group">
+                <div class="control-label"><span>שלבי ההבנה</span></div>
+                <div class="btn-chip-row" id="pt-stage-btns">
+                  <button class="chip-btn" data-pt-stage="1">1. הכמות</button>
+                  <button class="chip-btn" data-pt-stage="2">2. חלוקה לקבוצות</button>
+                  <button class="chip-btn active" data-pt-stage="3">3. הדגשת החלק</button>
+                </div>
+              </div>
+
+              <div class="dual-frac-controls" style="margin-bottom:0.85rem;">
+                <div class="mini-panel panel-a">
+                  <div class="mini-panel-title"><span>השבר (מונה / מכנה)</span><span id="pt-frac-disp" class="math-ltr"></span></div>
+                  <div class="control-label"><span>מונה (כמה קבוצות)</span><span id="pt-a-v">2</span></div>
+                  <div class="stepper-row" style="margin-bottom:0.35rem;">
+                    <button class="btn btn-icon" id="pt-a-dec">−</button>
+                    <input type="range" id="pt-a" min="1" max="3" value="2">
+                    <button class="btn btn-icon" id="pt-a-inc">+</button>
+                  </div>
+                  <div class="control-label"><span>מכנה (סך הקבוצות)</span><span id="pt-b-v">3</span></div>
+                  <div class="stepper-row">
+                    <button class="btn btn-icon" id="pt-b-dec">−</button>
+                    <input type="range" id="pt-b" min="2" max="8" value="3">
+                    <button class="btn btn-icon" id="pt-b-inc">+</button>
+                  </div>
+                </div>
+
+                <div class="mini-panel panel-b">
+                  <div class="mini-panel-title"><span>הכמות השלמה</span><span id="pt-q-v" class="value-pill">24</span></div>
+                  <div class="control-label"><span>כמות (מתחלקת ב-<span id="pt-div-hint">3</span>)</span></div>
+                  <div class="stepper-row" style="margin-top:0.5rem;">
+                    <button class="btn btn-icon" id="pt-q-dec">−</button>
+                    <input type="range" id="pt-q-mult" class="accent-range" min="1" max="9" value="8">
+                    <button class="btn btn-icon" id="pt-q-inc">+</button>
+                  </div>
+                  <div style="font-size:0.82rem;color:var(--muted);margin-top:0.45rem;">בכל קבוצה: <strong id="pt-per-group">8</strong> דסקיות</div>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label"><span>דוגמאות מהירות</span></div>
+                <div class="btn-chip-row" id="pt-qty-presets"></div>
+              </div>
+            </div>
+
+            <!-- Controls for Multiply Fraction by Whole -->
+            <div id="pt-mul-controls" class="hidden">
+              <div class="control-group">
+                <div class="practice-actions">
+                  <button class="btn btn-primary" id="pm-btn-separate" style="flex:1;">הצג כעותקים</button>
+                  <button class="btn btn-success" id="pm-btn-combine" style="flex:1;">אחד לשלמים!</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label"><span>המספר השלם (כמה פעמים חוזרים על השבר)</span><span id="pm-k-v" class="value-pill">4</span></div>
+                <div class="stepper-row">
+                  <button class="btn btn-icon" id="pm-k-dec">−</button>
+                  <input type="range" id="pm-k" min="1" max="6" value="4">
+                  <button class="btn btn-icon" id="pm-k-inc">+</button>
+                </div>
+              </div>
+
+              <div class="dual-frac-controls" style="margin-bottom:0.85rem;">
+                <div class="mini-panel panel-a">
+                  <div class="mini-panel-title"><span>מונה</span><span id="pm-a-v">2</span></div>
+                  <div class="stepper-row">
+                    <button class="btn btn-icon" id="pm-a-dec">−</button>
+                    <input type="range" id="pm-a" min="1" max="5" value="2">
+                    <button class="btn btn-icon" id="pm-a-inc">+</button>
+                  </div>
+                </div>
+                <div class="mini-panel panel-a">
+                  <div class="mini-panel-title"><span>מכנה</span><span id="pm-b-v">3</span></div>
+                  <div class="stepper-row">
+                    <button class="btn btn-icon" id="pm-b-dec">−</button>
+                    <input type="range" id="pm-b" min="2" max="8" value="3">
+                    <button class="btn btn-icon" id="pm-b-inc">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label"><span>דוגמאות מהירות</span></div>
+                <div class="btn-chip-row" id="pm-presets"></div>
+              </div>
+            </div>
+
+            <div id="pt-insight" class="insight-note"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: GUIDED WALKTHROUGH ==================== -->
+    <section id="tab-guide" class="tab-panel">
+      <div class="guide-selector" id="guide-selector"></div>
+
+      <div class="lab-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">תרשים שלב</h2>
+              <div class="card-subtitle">עקבו אחר החלוקות, הפריטה והקבוצות בכל שלב</div>
+            </div>
+            <span class="pill-tag primary" id="guide-step-pill">שלב 1 מתוך 4</span>
+          </div>
+          <div class="visual-stage">
+            <div id="guide-svg-wrap" class="svg-box"></div>
+            <div id="guide-eq-box" class="equation-box"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="guide-ex-heading">דוגמה מודרכת</h2>
+            <div class="step-dots" id="guide-step-dots"></div>
+          </div>
+
+          <div class="step-content-box">
+            <h3 id="guide-step-title">כותרת השלב</h3>
+            <p id="guide-step-desc">תיאור השלב</p>
+          </div>
+
+          <div id="guide-tip-box" class="insight-note" style="margin-bottom:1rem;"></div>
+
+          <div class="step-nav">
+            <button class="btn" id="guide-prev-btn">→ השלב הקודם</button>
+            <button class="btn btn-primary" id="guide-next-btn">השלב הבא ←</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PRACTICE & CHALLENGE ==================== -->
+    <section id="tab-practice" class="tab-panel">
+      <div class="practice-topbar">
+        <div class="diff-pills" role="group" aria-label="רמת קושי">
+          <button class="diff-btn active" data-diff="basic">בסיסי</button>
+          <button class="diff-btn" data-diff="advanced">מתקדם</button>
+          <button class="diff-btn" data-diff="challenge">אתגר</button>
+        </div>
+
+        <div class="stats-row">
+          <span class="stat-badge score">ניקוד: <strong id="stat-score">0</strong></span>
+          <span class="stat-badge streak">רצף: <strong id="stat-streak">0</strong> 🔥</span>
+          <span class="stat-badge">נענו: <strong id="stat-total">0</strong></span>
+        </div>
+      </div>
+
+      <div class="topic-filters" id="practice-topic-filters">
+        <button class="chip-btn active" data-topic="all">כל הנושאים</button>
+        <button class="chip-btn" data-topic="addsub">חיבור וחיסור</button>
+        <button class="chip-btn" data-topic="borrow">פריטה משלם</button>
+        <button class="chip-btn" data-topic="partmul">כפל וחלק מכמות</button>
+      </div>
+
+      <div class="lab-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">תרשים לשאלה</h2>
+              <div class="card-subtitle">היעזרו במודל הוויזואלי לחישוב מדויק</div>
+            </div>
+            <span class="pill-tag primary" id="prac-topic-badge">חיבור שברים</span>
+          </div>
+          <div class="visual-stage">
+            <div id="prac-svg-wrap" class="svg-box"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">שאלה פעילה</h2>
+            <span class="pill-tag" id="prac-diff-badge">בסיסי</span>
+          </div>
+
+          <div class="problem-prompt" id="prac-prompt"></div>
+
+          <div class="answer-area" id="prac-answer-area"></div>
+
+          <div class="practice-actions">
+            <button class="btn btn-primary" id="prac-check-btn">בדוק תשובה</button>
+            <button class="btn btn-soft" id="prac-hint-btn">רמז</button>
+            <button class="btn btn-success hidden" id="prac-next-btn">שאלה הבאה ←</button>
+          </div>
+
+          <div id="prac-hint-box" class="feedback-box hint"></div>
+          <div id="prac-feedback-box" class="feedback-box"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= MATH & HTML HELPERS ================= */
+      const gcd = (a, b) => {
+        a = Math.abs(Math.round(a));
+        b = Math.abs(Math.round(b));
+        while (b !== 0) { const t = b; b = a % b; a = t; }
+        return a || 1;
+      };
+      const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
+      const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+      function simplifyFrac(n, d) {
+        if (n === 0) return { n: 0, d: 1, g: d };
+        const g = gcd(n, d);
+        return { n: n / g, d: d / g, g };
+      }
+
+      function rawFrac(n, d, opts = {}) {
+        const cls = ['frac'];
+        if (opts.size === 'lg') cls.push('frac-lg');
+        if (opts.size === 'sm') cls.push('frac-sm');
+        if (opts.color) cls.push(opts.color);
+        return `<span class="${cls.join(' ')}"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+      }
+
+      function rawMixed(w, n, d, opts = {}) {
+        const colorCls = opts.color ? ` class="${opts.color}"` : '';
+        if (w === 0 && n === 0) return `<span${colorCls} style="font-weight:800;font-size:1.2em;">0</span>`;
+        if (n === 0) return `<span${colorCls} style="font-weight:800;font-size:1.2em;">${w}</span>`;
+        if (w === 0) return rawFrac(n, d, opts);
+        const sz = opts.size === 'lg' ? ' frac-lg' : opts.size === 'sm' ? ' frac-sm' : '';
+        const col = opts.color ? ` ${opts.color}` : '';
+        return `<span class="mixed${col}"><span class="whole-num">${w}</span><span class="frac${sz}"><span class="num">${n}</span><span class="den">${d}</span></span></span>`;
+      }
+
+      function fracHTML(n, d, opts = {}) {
+        return `<span class="math-ltr">${rawFrac(n, d, opts)}</span>`;
+      }
+
+      function mixedHTML(w, n, d, opts = {}) {
+        return `<span class="math-ltr">${rawMixed(w, n, d, opts)}</span>`;
+      }
+
+      function formatExact(n, d, opts = {}) {
+        const s = simplifyFrac(n, d);
+        if (s.n === 0) return `<span class="math-ltr" style="font-weight:800;">0</span>`;
+        if (s.n >= s.d) {
+          const w = Math.floor(s.n / s.d);
+          const r = s.n % s.d;
+          return mixedHTML(w, r, s.d, opts);
+        }
+        return fracHTML(s.n, s.d, opts);
+      }
+
+      /* ================= SVG HELPERS ================= */
+      const COLORS = {
+        a: '#175676',
+        aSoft: '#cfe1ec',
+        b: '#b84d24',
+        bSoft: '#f2d3c6',
+        ok: '#236647',
+        okSoft: '#cde5d8',
+        warn: '#b45309',
+        warnSoft: '#fae7be',
+        empty: '#f3f0e9',
+        stroke: '#58626e',
+        ink: '#16191d',
+        muted: '#666e78'
+      };
+
+      function svgBar(x, y, w, h, n, d, opts = {}) {
+        const wholes = opts.wholes || Math.max(1, Math.ceil(Math.max(n, 1) / d));
+        const fill = opts.fill || COLORS.a;
+        const gap = opts.gap ?? 12;
+        const unitW = (w - gap * (wholes - 1)) / wholes;
+        const sliceW = unitW / d;
+        const extraDiv = opts.extraDiv || 1;
+        const crossFrom = opts.crossFrom ?? Infinity; // slices >= crossFrom get X/faded (1-indexed)
+        let out = '';
+
+        for (let wh = 0; wh < wholes; wh++) {
+          const bx = x + wh * (unitW + gap);
+          out += `<rect x="${bx}" y="${y}" width="${unitW}" height="${h}" rx="7" fill="${COLORS.empty}" stroke="${COLORS.ink}" stroke-width="1.8"/>`;
+
+          for (let i = 0; i < d; i++) {
+            const idx = wh * d + i + 1;
+            const sx = bx + i * sliceW;
+            let sf = 'transparent';
+            let op = 0;
+            if (opts.segments) {
+              // segments: [{from, to, color}] 1-indexed inclusive
+              const seg = opts.segments.find((s) => idx >= s.from && idx <= s.to);
+              if (seg) { sf = seg.color; op = seg.opacity ?? 0.92; }
+            } else if (idx <= n) {
+              sf = fill;
+              op = idx >= crossFrom ? 0.28 : (opts.opacity ?? 0.9);
+            }
+            const rx = (i === 0 || i === d - 1) ? 4 : 0;
+            out += `<rect x="${sx + 0.5}" y="${y + 0.5}" width="${Math.max(0, sliceW - 1)}" height="${h - 1}" rx="${rx}" fill="${sf}" fill-opacity="${op}" stroke="${COLORS.stroke}" stroke-opacity="0.52" stroke-width="1"/>`;
+            if (idx <= n && idx >= crossFrom) {
+              out += `<line x1="${sx + 3}" y1="${y + 4}" x2="${sx + sliceW - 3}" y2="${y + h - 4}" stroke="${COLORS.b}" stroke-width="2.2"/>`;
+              out += `<line x1="${sx + sliceW - 3}" y1="${y + 4}" x2="${sx + 3}" y2="${y + h - 4}" stroke="${COLORS.b}" stroke-width="2.2"/>`;
+            }
+          }
+
+          if (extraDiv > 1) {
+            const subW = sliceW / extraDiv;
+            for (let i = 1; i < d * extraDiv; i++) {
+              if (i % extraDiv === 0) continue;
+              const lx = bx + i * subW;
+              out += `<line x1="${lx.toFixed(2)}" y1="${y}" x2="${lx.toFixed(2)}" y2="${y + h}" stroke="${COLORS.warn}" stroke-width="1.3" stroke-dasharray="3.5 2.5" opacity="0.85"/>`;
+            }
+          }
+
+          out += `<rect x="${bx}" y="${y}" width="${unitW}" height="${h}" rx="7" fill="none" stroke="${opts.frameColor || COLORS.ink}" stroke-width="${opts.frameW || 1.9}"/>`;
+          if (opts.showLabels) {
+            if (wh === 0) out += `<text x="${bx}" y="${y + h + 15}" font-size="11" font-weight="700" fill="${COLORS.muted}" text-anchor="middle" font-family="Rubik, sans-serif">0</text>`;
+            out += `<text x="${bx + unitW}" y="${y + h + 15}" font-size="11" font-weight="700" fill="${COLORS.muted}" text-anchor="middle" font-family="Rubik, sans-serif">${wh + 1}</text>`;
+          }
+        }
+        return out;
+      }
+
+      /* ================= TAB SWITCHING ================= */
+      const modeTabs = document.querySelectorAll('.mode-tab');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      modeTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          modeTabs.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          tabPanels.forEach((p) => p.classList.toggle('active', p.id === `tab-${target}`));
+        });
+      });
+
+      const subtoolBtns = document.querySelectorAll('.subtool-btn');
+      const subtoolPanels = document.querySelectorAll('.subtool-panel');
+      subtoolBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.subtool;
+          subtoolBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          subtoolPanels.forEach((p) => p.classList.toggle('active', p.id === `subtool-${id}`));
+        });
+      });
+
+      /* ================= SUBTOOL 1: ADD & SUBTRACT FRACTIONS ================= */
+      const asState = {
+        op: 'add',
+        aN: 1, aD: 2,
+        bN: 1, bD: 3,
+        step: 1,
+        timer: null
+      };
+
+      function stopAsAnim() {
+        if (asState.timer) { clearInterval(asState.timer); asState.timer = null; }
+      }
+
+      function clampAs() {
+        asState.aD = Math.max(2, Math.min(10, asState.aD));
+        asState.bD = Math.max(2, Math.min(10, asState.bD));
+        asState.aN = Math.max(1, Math.min(asState.aD, asState.aN));
+        asState.bN = Math.max(1, Math.min(asState.bD, asState.bN));
+        if (asState.op === 'sub' && (asState.aN / asState.aD) < (asState.bN / asState.bD)) {
+          // auto-swap so subtraction stays non-negative for Grade 5
+          [asState.aN, asState.bN] = [asState.bN, asState.aN];
+          [asState.aD, asState.bD] = [asState.bD, asState.aD];
+        }
+      }
+
+      const asPresets = document.getElementById('as-presets');
+      [
+        { label: '2/7 + 3/7', op: 'add', aN: 2, aD: 7, bN: 3, bD: 7 },
+        { label: '1/2 + 1/3', op: 'add', aN: 1, aD: 2, bN: 1, bD: 3 },
+        { label: '3/4 + 2/3', op: 'add', aN: 3, aD: 4, bN: 2, bD: 3 },
+        { label: '5/6 − 1/3', op: 'sub', aN: 5, aD: 6, bN: 1, bD: 3 },
+        { label: '3/4 − 1/6', op: 'sub', aN: 3, aD: 4, bN: 1, bD: 6 },
+        { label: '7/8 − 3/8', op: 'sub', aN: 7, aD: 8, bN: 3, bD: 8 }
+      ].forEach((p) => {
+        const b = document.createElement('button');
+        b.className = 'chip-btn';
+        b.innerHTML = `<span class="math-ltr">${p.label}</span>`;
+        b.addEventListener('click', () => {
+          stopAsAnim();
+          asState.op = p.op; asState.aN = p.aN; asState.aD = p.aD; asState.bN = p.bN; asState.bD = p.bD;
+          asState.step = 2;
+          renderAs();
+        });
+        asPresets.appendChild(b);
+      });
+
+      document.getElementById('as-op-add').addEventListener('click', () => { stopAsAnim(); asState.op = 'add'; renderAs(); });
+      document.getElementById('as-op-sub').addEventListener('click', () => { stopAsAnim(); asState.op = 'sub'; clampAs(); renderAs(); });
+
+      document.querySelectorAll('[data-as-step]').forEach((b) => {
+        b.addEventListener('click', () => {
+          stopAsAnim();
+          asState.step = Number(b.dataset.asStep);
+          renderAs();
+        });
+      });
+
+      document.getElementById('as-play-btn').addEventListener('click', () => {
+        stopAsAnim();
+        asState.step = 1;
+        renderAs();
+        asState.timer = setInterval(() => {
+          if (asState.step >= 4) { stopAsAnim(); return; }
+          asState.step += 1;
+          renderAs();
+        }, 1150);
+      });
+
+      function bindAsInput(id, key, delta) {
+        const el = document.getElementById(id);
+        if (delta === undefined) {
+          el.addEventListener('input', () => { stopAsAnim(); asState[key] = Number(el.value); clampAs(); renderAs(); });
+        } else {
+          el.addEventListener('click', () => { stopAsAnim(); asState[key] += delta; clampAs(); renderAs(); });
+        }
+      }
+      bindAsInput('as-an', 'aN'); bindAsInput('as-an-dec', 'aN', -1); bindAsInput('as-an-inc', 'aN', 1);
+      bindAsInput('as-ad', 'aD'); bindAsInput('as-ad-dec', 'aD', -1); bindAsInput('as-ad-inc', 'aD', 1);
+      bindAsInput('as-bn', 'bN'); bindAsInput('as-bn-dec', 'bN', -1); bindAsInput('as-bn-inc', 'bN', 1);
+      bindAsInput('as-bd', 'bD'); bindAsInput('as-bd-dec', 'bD', -1); bindAsInput('as-bd-inc', 'bD', 1);
+
+      function renderAs() {
+        clampAs();
+        const { op, aN, aD, bN, bD, step } = asState;
+        document.getElementById('as-op-add').className = op === 'add' ? 'btn btn-primary' : 'btn btn-soft';
+        document.getElementById('as-op-sub').className = op === 'sub' ? 'btn btn-primary' : 'btn btn-soft';
+        document.querySelectorAll('[data-as-step]').forEach((b) => b.classList.toggle('active', Number(b.dataset.asStep) === step));
+
+        document.getElementById('as-an').max = aD;
+        document.getElementById('as-bn').max = bD;
+        document.getElementById('as-an').value = aN;
+        document.getElementById('as-ad').value = aD;
+        document.getElementById('as-bn').value = bN;
+        document.getElementById('as-bd').value = bD;
+        document.getElementById('as-an-v').textContent = aN;
+        document.getElementById('as-ad-v').textContent = aD;
+        document.getElementById('as-bn-v').textContent = bN;
+        document.getElementById('as-bd-v').textContent = bD;
+        document.getElementById('as-a-disp').innerHTML = rawFrac(aN, aD, { size: 'sm' });
+        document.getElementById('as-b-disp').innerHTML = rawFrac(bN, bD, { size: 'sm' });
+
+        const sameDen = aD === bD;
+        const L = lcm(aD, bD);
+        const kA = L / aD;
+        const kB = L / bD;
+        const ea = aN * kA;
+        const eb = bN * kB;
+        const resN = op === 'add' ? ea + eb : ea - eb;
+        const resSimp = simplifyFrac(resN, L);
+        const resW = Math.floor(resSimp.n / resSimp.d);
+        const resR = resSimp.n % resSimp.d;
+        const wholes = op === 'add' && resN > L ? 2 : 1;
+
+        const W = 560;
+        const bx = 24;
+        const bw = W - 48;
+        let svg = '';
+
+        // Bar A
+        svg += `<text x="${W - 24}" y="19" font-size="12" font-weight="700" fill="${COLORS.a}" text-anchor="end">שבר א׳: ${aN}/${aD}${step >= 2 && !sameDen ? `  →  ${ea}/${L}` : ''}</text>`;
+        svg += svgBar(bx, 27, bw, 40, aN, aD, {
+          wholes,
+          fill: COLORS.a,
+          extraDiv: step >= 2 && !sameDen && L <= 36 ? kA : 1,
+          showLabels: false
+        });
+
+        // Bar B
+        svg += `<text x="${W - 24}" y="90" font-size="12" font-weight="700" fill="${COLORS.b}" text-anchor="end">שבר ב׳ (${op === 'add' ? 'להוסיף' : 'להחסיר'}): ${bN}/${bD}${step >= 2 && !sameDen ? `  →  ${eb}/${L}` : ''}</text>`;
+        svg += svgBar(bx, 98, bw, 40, bN, bD, {
+          wholes,
+          fill: COLORS.b,
+          extraDiv: step >= 2 && !sameDen && L <= 36 ? kB : 1,
+          showLabels: step < 3
+        });
+
+        // Result Bar (step >= 3)
+        if (step >= 3) {
+          svg += `<line x1="${bx}" y1="154" x2="${W - 24}" y2="154" stroke="${COLORS.border ? '#cfd5dc' : '#ccc'}" stroke-width="1.5"/>`;
+          if (op === 'add') {
+            const labelTxt = step === 4 && (resSimp.g > 1 || resW > 0)
+              ? `תוצאה מפושטת: ${resN}/${L} = ${resW > 0 ? (resR > 0 ? `${resW} ${resR}/${resSimp.d}` : resW) : `${resSimp.n}/${resSimp.d}`}`
+              : `תוצאת החיבור: ${ea}/${L} + ${eb}/${L} = ${resN}/${L}`;
+            svg += `<text x="${W - 24}" y="176" font-size="12" font-weight="800" fill="${COLORS.ok}" text-anchor="end">${labelTxt}</text>`;
+            if (step === 4 && resSimp.g > 1 && resSimp.d !== L) {
+              svg += svgBar(bx, 184, bw, 44, resSimp.n, resSimp.d, {
+                wholes,
+                fill: COLORS.ok,
+                extraDiv: resSimp.g,
+                showLabels: true
+              });
+            } else {
+              svg += svgBar(bx, 184, bw, 44, resN, L, {
+                wholes,
+                segments: [
+                  { from: 1, to: ea, color: COLORS.a },
+                  { from: ea + 1, to: ea + eb, color: COLORS.b }
+                ],
+                showLabels: true
+              });
+            }
+          } else {
+            const labelTxt = step === 4 && resSimp.g > 1 && resN > 0
+              ? `נשאר אחרי החיסור: ${resN}/${L} = ${resSimp.n}/${resSimp.d}`
+              : `חיסור על הפס: מורידים ${eb}/${L} מתוך ${ea}/${L} → נשאר ${resN}/${L}`;
+            svg += `<text x="${W - 24}" y="176" font-size="12" font-weight="800" fill="${COLORS.ok}" text-anchor="end">${labelTxt}</text>`;
+            if (step === 4 && resSimp.g > 1 && resN > 0) {
+              svg += svgBar(bx, 184, bw, 44, resSimp.n, resSimp.d, {
+                wholes: 1,
+                fill: COLORS.ok,
+                extraDiv: resSimp.g,
+                showLabels: true
+              });
+            } else {
+              svg += svgBar(bx, 184, bw, 44, ea, L, {
+                wholes: 1,
+                fill: COLORS.ok,
+                crossFrom: resN + 1,
+                showLabels: true
+              });
+            }
+          }
+        }
+
+        const H = step >= 3 ? 254 : 162;
+        document.getElementById('as-svg-wrap').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="חיבור וחיסור שברים">${svg}</svg>`;
+
+        const opSym = op === 'add' ? '+' : '−';
+        const eqBox = document.getElementById('as-eq-box');
+        let eqHtml = `${rawFrac(aN, aD, { color: 'frac-color-a' })}<span>${opSym}</span>${rawFrac(bN, bD, { color: 'frac-color-b' })}`;
+        if (step >= 2 && !sameDen) {
+          eqHtml += `<span>=</span>${rawFrac(ea, L, { color: 'frac-color-a' })}<span>${opSym}</span>${rawFrac(eb, L, { color: 'frac-color-b' })}`;
+        }
+        if (step >= 3) {
+          eqHtml += `<span>=</span>${resN === 0 ? '<strong>0</strong>' : rawFrac(resN, L, { color: 'frac-color-ok' })}`;
+        }
+        if (step === 4 && resN > 0 && (resSimp.g > 1 || resW > 0)) {
+          eqHtml += `<span>=</span>${resW > 0 ? rawMixed(resW, resR, resSimp.d, { size: 'lg', color: 'frac-color-ok' }) : rawFrac(resSimp.n, resSimp.d, { size: 'lg', color: 'frac-color-ok' })}`;
+        }
+        eqBox.className = step >= 3 ? 'equation-box success' : 'equation-box';
+        eqBox.innerHTML = `<div class="math-row" style="font-size:1.15rem;">${eqHtml}</div>`;
+
+        const ins = document.getElementById('as-insight');
+        if (sameDen) {
+          ins.className = 'insight-note success';
+          ins.innerHTML = `<strong>מכנים זהים (${aD})!</strong> איזה כיף — החלקים כבר באותו גודל. פשוט ${op === 'add' ? 'מחברים' : 'מחסרים'} את המונים: <span class="math-ltr"><strong>${aN} ${opSym} ${bN} = ${resN}</strong></span> ומשאירים את המכנה <strong>${aD}</strong>.`;
+        } else {
+          ins.className = 'insight-note';
+          ins.innerHTML = `<strong>מכנים שונים (${aD} ו-${bD}):</strong> מוצאים מכנה משותף קטן ביותר: <span class="math-ltr"><strong>${L}</strong></span>. מרחיבים את ${fracHTML(aN, aD, { size: 'sm' })} ב-<strong>${kA}</strong> ל-${fracHTML(ea, L, { size: 'sm' })} ואת ${fracHTML(bN, bD, { size: 'sm' })} ב-<strong>${kB}</strong> ל-${fracHTML(eb, L, { size: 'sm' })}.`;
+        }
+      }
+
+      /* ================= SUBTOOL 2: MIXED SUBTRACTION WITH BORROWING ================= */
+      const brState = {
+        w1: 3, n1: 1, d1: 4,
+        w2: 1, n2: 3, d2: 4,
+        stage: 0 // 0=initial, 1=borrowed, 2=subtracted
+      };
+
+      function clampBr() {
+        brState.d1 = Math.max(2, Math.min(10, brState.d1));
+        brState.d2 = Math.max(2, Math.min(10, brState.d2));
+        brState.w1 = Math.max(1, Math.min(4, brState.w1));
+        brState.n1 = Math.max(0, Math.min(brState.d1 - 1, brState.n1));
+        brState.w2 = Math.max(0, Math.min(brState.w1, brState.w2));
+        brState.n2 = Math.max(1, Math.min(brState.d2 - 1, brState.n2));
+        const valA = brState.w1 + brState.n1 / brState.d1;
+        const valB = brState.w2 + brState.n2 / brState.d2;
+        if (valA < valB) {
+          brState.w2 = Math.max(0, brState.w1 - 1);
+        }
+      }
+
+      const brPresets = document.getElementById('br-presets');
+      [
+        { label: '3¼ − 1¾', w1: 3, n1: 1, d1: 4, w2: 1, n2: 3, d2: 4 },
+        { label: '4 − 1⅖', w1: 4, n1: 0, d1: 5, w2: 1, n2: 2, d2: 5 },
+        { label: '3⅖ − 1⅘', w1: 3, n1: 2, d1: 5, w2: 1, n2: 4, d2: 5 },
+        { label: '2⅙ − ⅚', w1: 2, n1: 1, d1: 6, w2: 0, n2: 5, d2: 6 },
+        { label: '3⅓ − 1½', w1: 3, n1: 1, d1: 3, w2: 1, n2: 1, d2: 2 },
+        { label: '3⅝ − 1⅜', w1: 3, n1: 5, d1: 8, w2: 1, n2: 3, d2: 8 }
+      ].forEach((p) => {
+        const b = document.createElement('button');
+        b.className = 'chip-btn';
+        b.innerHTML = `<span class="math-ltr">${p.label}</span>`;
+        b.addEventListener('click', () => {
+          Object.assign(brState, { w1: p.w1, n1: p.n1, d1: p.d1, w2: p.w2, n2: p.n2, d2: p.d2, stage: 0 });
+          renderBr();
+        });
+        brPresets.appendChild(b);
+      });
+
+      function bindBr(id, key, delta) {
+        const el = document.getElementById(id);
+        if (delta === undefined) {
+          el.addEventListener('input', () => { brState[key] = Number(el.value); brState.stage = 0; clampBr(); renderBr(); });
+        } else {
+          el.addEventListener('click', () => { brState[key] += delta; brState.stage = 0; clampBr(); renderBr(); });
+        }
+      }
+      bindBr('br-w1', 'w1'); bindBr('br-w1-dec', 'w1', -1); bindBr('br-w1-inc', 'w1', 1);
+      bindBr('br-n1', 'n1'); bindBr('br-n1-dec', 'n1', -1); bindBr('br-n1-inc', 'n1', 1);
+      bindBr('br-d1', 'd1'); bindBr('br-d1-dec', 'd1', -1); bindBr('br-d1-inc', 'd1', 1);
+      bindBr('br-w2', 'w2'); bindBr('br-w2-dec', 'w2', -1); bindBr('br-w2-inc', 'w2', 1);
+      bindBr('br-n2', 'n2'); bindBr('br-n2-dec', 'n2', -1); bindBr('br-n2-inc', 'n2', 1);
+      bindBr('br-d2', 'd2'); bindBr('br-d2-dec', 'd2', -1); bindBr('br-d2-inc', 'd2', 1);
+
+      document.getElementById('br-btn-borrow').addEventListener('click', () => {
+        brState.stage = 1;
+        renderBr();
+      });
+      document.getElementById('br-btn-sub').addEventListener('click', () => {
+        brState.stage = 2;
+        renderBr();
+      });
+      document.getElementById('br-btn-reset').addEventListener('click', () => {
+        brState.stage = 0;
+        renderBr();
+      });
+
+      function renderBr() {
+        clampBr();
+        const { w1, n1, d1, w2, n2, d2, stage } = brState;
+        document.getElementById('br-w1').value = w1;
+        document.getElementById('br-n1').max = d1 - 1; document.getElementById('br-n1').value = n1;
+        document.getElementById('br-d1').value = d1;
+        document.getElementById('br-w2').max = Math.max(0, w1); document.getElementById('br-w2').value = w2;
+        document.getElementById('br-n2').max = d2 - 1; document.getElementById('br-n2').value = n2;
+        document.getElementById('br-d2').value = d2;
+
+        document.getElementById('br-w1-v').textContent = w1;
+        document.getElementById('br-n1-v').textContent = n1;
+        document.getElementById('br-d1-v').textContent = d1;
+        document.getElementById('br-w2-v').textContent = w2;
+        document.getElementById('br-n2-v').textContent = n2;
+        document.getElementById('br-d2-v').textContent = d2;
+
+        document.getElementById('br-a-disp').innerHTML = rawMixed(w1, n1, d1, { size: 'sm' });
+        document.getElementById('br-b-disp').innerHTML = rawMixed(w2, n2, d2, { size: 'sm' });
+
+        const L = lcm(d1, d2);
+        const e1 = n1 * (L / d1);
+        const e2 = n2 * (L / d2);
+        const needBorrow = e1 < e2;
+        const badge = document.getElementById('br-need-badge');
+        const borrowBtn = document.getElementById('br-btn-borrow');
+
+        if (needBorrow) {
+          badge.className = 'pill-tag warning';
+          badge.textContent = stage === 0 ? 'צריך פריטה משלם!' : stage === 1 ? 'שלם אחד נפרט!' : 'החיסור בוצע!';
+          borrowBtn.classList.toggle('pulse-warn', stage === 0);
+          borrowBtn.disabled = false;
+        } else {
+          badge.className = 'pill-tag success';
+          badge.textContent = 'אין צורך בפריטה (n₁ ≥ n₂)';
+          borrowBtn.classList.remove('pulse-warn');
+          borrowBtn.disabled = true;
+        }
+
+        const rw = needBorrow ? w1 - 1 : w1;
+        const rn = needBorrow ? e1 + L : e1;
+        const resW = rw - w2;
+        const resN = rn - e2;
+        const resSimp = simplifyFrac(resN, L);
+
+        // Draw SVG: row of whole blocks + fraction part
+        const W = 560;
+        const boxW = 94;
+        const boxH = 58;
+        const gap = 14;
+        let svg = '';
+
+        // Header line
+        svg += `<text x="${W - 22}" y="20" font-size="12" font-weight="700" fill="${COLORS.muted}" text-anchor="end">`;
+        if (stage === 0) svg += `מצב התחלתי: ${w1} שלמים${n1 > 0 ? ` ו-${n1}/${d1}` : ''}${d1 !== d2 ? ` (מכנה משותף: ${L})` : ''}`;
+        else if (stage === 1 && needBorrow) svg += `לאחר פריטה: ${rw} שלמים ו-${rn}/${L} (שלם אחד הפך ל-${L}/${L})`;
+        else if (stage === 1) svg += `החלק השברי מספיק לחיסור! (${e1}/${L} ≥ ${e2}/${L})`;
+        else svg += `לאחר חיסור ${w2 > 0 ? `${w2} שלמים ו-` : ''}${n2}/${d2}: נשארו ${resW} שלמים ו-${resN}/${L}`;
+        svg += `</text>`;
+
+        const startX = 24;
+        const wholesY = 38;
+
+        // Render wholes
+        for (let i = 0; i < w1; i++) {
+          const bx = startX + i * (boxW + gap);
+          const isBorrowedTile = needBorrow && i === w1 - 1 && stage >= 1;
+          const isRemovedWhole = stage === 2 && i < w2;
+
+          if (isBorrowedTile) {
+            // Split into L slices visually!
+            const showSlices = Math.min(L, 12);
+            const sw = boxW / showSlices;
+            svg += `<g class="anim-borrow">`;
+            svg += `<rect x="${bx}" y="${wholesY}" width="${boxW}" height="${boxH}" rx="8" fill="${COLORS.warnSoft}" stroke="${COLORS.warn}" stroke-width="2.4" stroke-dasharray="5 3"/>`;
+            for (let s = 0; s < showSlices; s++) {
+              const lx = bx + s * sw;
+              const isCrossed = stage === 2 && s >= showSlices - Math.min(showSlices, Math.round((Math.max(0, e2 - e1) / L) * showSlices));
+              svg += `<rect x="${lx + 0.8}" y="${wholesY + 1}" width="${Math.max(0, sw - 1.6)}" height="${boxH - 2}" rx="2" fill="${isCrossed ? COLORS.bSoft : COLORS.warn}" fill-opacity="${isCrossed ? 0.45 : 0.78}" stroke="#ffffff" stroke-width="1"/>`;
+              if (isCrossed) {
+                svg += `<line x1="${lx + 2}" y1="${wholesY + 6}" x2="${lx + sw - 2}" y2="${wholesY + boxH - 6}" stroke="${COLORS.b}" stroke-width="1.8"/>`;
+                svg += `<line x1="${lx + sw - 2}" y1="${wholesY + 6}" x2="${lx + 2}" y2="${wholesY + boxH - 6}" stroke="${COLORS.b}" stroke-width="1.8"/>`;
+              }
+            }
+            svg += `<text x="${bx + boxW / 2}" y="${wholesY + boxH + 17}" font-size="11" font-weight="800" fill="${COLORS.warn}" text-anchor="middle" font-family="Rubik, sans-serif">1 = ${L}/${L}</text>`;
+            svg += `</g>`;
+          } else {
+            svg += `<rect x="${bx}" y="${wholesY}" width="${boxW}" height="${boxH}" rx="8" fill="${isRemovedWhole ? '#e7e2d9' : stage === 2 ? COLORS.ok : COLORS.a}" fill-opacity="${isRemovedWhole ? 0.65 : 0.92}" stroke="${COLORS.ink}" stroke-width="1.9"/>`;
+            svg += `<text x="${bx + boxW / 2}" y="${wholesY + 35}" font-size="20" font-weight="800" fill="${isRemovedWhole ? COLORS.muted : '#ffffff'}" text-anchor="middle" font-family="Rubik, sans-serif">1</text>`;
+            if (isRemovedWhole) {
+              svg += `<line x1="${bx + 10}" y1="${wholesY + 8}" x2="${bx + boxW - 10}" y2="${wholesY + boxH - 8}" stroke="${COLORS.b}" stroke-width="3.5" stroke-linecap="round"/>`;
+              svg += `<line x1="${bx + boxW - 10}" y1="${wholesY + 8}" x2="${bx + 10}" y2="${wholesY + boxH - 8}" stroke="${COLORS.b}" stroke-width="3.5" stroke-linecap="round"/>`;
+              svg += `<text x="${bx + boxW / 2}" y="${wholesY + boxH + 17}" font-size="11" font-weight="700" fill="${COLORS.b}" text-anchor="middle">הורדנו</text>`;
+            } else {
+              svg += `<text x="${bx + boxW / 2}" y="${wholesY + boxH + 17}" font-size="11" font-weight="700" fill="${COLORS.muted}" text-anchor="middle">שלם</text>`;
+            }
+          }
+        }
+
+        // Fractional bar section below wholes
+        const fracY = 148;
+        const fracBarWholes = needBorrow && stage >= 1 ? 2 : 1;
+        const fracBarN = needBorrow && stage >= 1 ? rn : e1;
+        const fracBarD = L;
+        const fracCrossFrom = stage === 2 ? resN + 1 : Infinity;
+
+        svg += `<text x="${W - 22}" y="${fracY - 10}" font-size="12" font-weight="700" fill="${stage >= 1 && needBorrow ? COLORS.warn : COLORS.a}" text-anchor="end">`;
+        if (stage === 0) svg += `החלק השברי ההתחלתי: ${n1}/${d1}${d1 !== d2 ? ` (= ${e1}/${L})` : ''}`;
+        else if (stage === 1 && needBorrow) svg += `אחרי שחיברנו את השלם שנפרט (${L}/${L}): יש לנו ${rn}/${L}!`;
+        else if (stage === 1) svg += `החלק השברי: ${e1}/${L}`;
+        else svg += `מחלקים ומורידים ${e2}/${L} מתוך ${rn}/${L} → נשאר ${resN}/${L}`;
+        svg += `</text>`;
+
+        svg += svgBar(24, fracY, W - 48, 46, fracBarN, fracBarD, {
+          wholes: fracBarWholes,
+          fill: stage === 2 ? COLORS.ok : stage === 1 && needBorrow ? COLORS.warn : COLORS.a,
+          segments: (stage === 1 && needBorrow)
+            ? [
+                { from: 1, to: e1, color: COLORS.a },
+                { from: e1 + 1, to: rn, color: COLORS.warn }
+              ]
+            : undefined,
+          crossFrom: fracCrossFrom,
+          showLabels: true
+        });
+
+        document.getElementById('br-svg-wrap').innerHTML = `<svg viewBox="0 0 ${W} 228" role="img" aria-label="פריטה משלם בחיסור מספרים מעורבים">${svg}</svg>`;
+
+        const eqBox = document.getElementById('br-eq-box');
+        let lines = `<div class="math-row" style="font-size:1.15rem;">${rawMixed(w1, n1, d1, { color: 'frac-color-a' })}<span>−</span>${rawMixed(w2, n2, d2, { color: 'frac-color-b' })}`;
+        if (d1 !== d2 && stage >= 1) {
+          lines += `<span>=</span>${rawMixed(w1, e1, L, { color: 'frac-color-a' })}<span>−</span>${rawMixed(w2, e2, L, { color: 'frac-color-b' })}`;
+        }
+        lines += `</div>`;
+        if (needBorrow && stage >= 1) {
+          lines += `<div class="math-row" style="font-size:1.08rem;"><span>=</span>${rawMixed(rw, rn, L, { color: 'frac-color-warn' })}<span>−</span>${rawMixed(w2, e2, L, { color: 'frac-color-b' })}</div>`;
+        }
+        if (stage === 2) {
+          const finalHtml = resN === 0
+            ? `<strong style="font-size:1.35rem;">${resW}</strong>`
+            : rawMixed(resW, resSimp.n, resSimp.d, { size: 'lg', color: 'frac-color-ok' });
+          lines += `<div class="math-row" style="font-size:1.12rem;"><span>=</span>${rawMixed(resW, resN, L, { color: 'frac-color-ok' })}${(resN > 0 && resSimp.g > 1) ? `<span>=</span>${finalHtml}` : ''}</div>`;
+        }
+        eqBox.className = stage === 2 ? 'equation-box success' : 'equation-box warm';
+        eqBox.innerHTML = lines;
+
+        const ins = document.getElementById('br-insight');
+        if (needBorrow) {
+          ins.className = 'insight-note warning';
+          ins.innerHTML = `<strong>למה חייבים לפרוט שלם?</strong> אי אפשר לחסר ${fracHTML(e2, L, { size: 'sm' })} מתוך ${fracHTML(e1, L, { size: 'sm' })} כי המונה <strong>${e1}</strong> קטן מ-<strong>${e2}</strong>. לוקחים <strong>1</strong> מהשלמים (${w1} → ${rw}) והופכים אותו ל-${fracHTML(L, L, { size: 'sm' })}. עכשיו יש ${mixedHTML(rw, rn, L, { size: 'sm' })} — ואפשר לחסר בקלות!`;
+        } else {
+          ins.className = 'insight-note success';
+          ins.innerHTML = `כאן ${fracHTML(e1, L, { size: 'sm' })} גדול או שווה ל-${fracHTML(e2, L, { size: 'sm' })}, לכן <strong>לא צריך לפרוט שלם</strong>! מחסרים שלמים משלמים ושברים משברים.`;
+        }
+      }
+
+      /* ================= SUBTOOL 3: PART OF QUANTITY & MULTIPLY BY WHOLE ================= */
+      const ptState = {
+        mode: 'qty', // 'qty' | 'mul'
+        a: 2, b: 3, mult: 8, stage: 3,
+        selectedGroups: new Set([0, 1]),
+        k: 4, pmA: 2, pmB: 3, combined: false
+      };
+
+      document.getElementById('pt-mode-qty').addEventListener('click', () => {
+        ptState.mode = 'qty';
+        renderPt();
+      });
+      document.getElementById('pt-mode-mul').addEventListener('click', () => {
+        ptState.mode = 'mul';
+        renderPt();
+      });
+
+      document.querySelectorAll('[data-pt-stage]').forEach((b) => {
+        b.addEventListener('click', () => {
+          ptState.stage = Number(b.dataset.ptStage);
+          renderPt();
+        });
+      });
+
+      function syncSelectedGroups() {
+        ptState.selectedGroups = new Set();
+        for (let i = 0; i < Math.min(ptState.a, ptState.b); i++) ptState.selectedGroups.add(i);
+      }
+
+      const ptQtyPresets = document.getElementById('pt-qty-presets');
+      [
+        { a: 2, b: 3, mult: 8 },
+        { a: 3, b: 4, mult: 5 },
+        { a: 2, b: 5, mult: 3 },
+        { a: 5, b: 6, mult: 3 },
+        { a: 3, b: 8, mult: 4 },
+        { a: 1, b: 4, mult: 3 }
+      ].forEach((p) => {
+        const b = document.createElement('button');
+        b.className = 'chip-btn';
+        b.innerHTML = `<span class="math-ltr">${p.a}/${p.b} · ${p.b * p.mult}</span>`;
+        b.addEventListener('click', () => {
+          ptState.a = p.a; ptState.b = p.b; ptState.mult = p.mult; ptState.stage = 3;
+          syncSelectedGroups();
+          renderPt();
+        });
+        ptQtyPresets.appendChild(b);
+      });
+
+      const pmPresets = document.getElementById('pm-presets');
+      [
+        { k: 4, a: 2, b: 3 },
+        { k: 3, a: 3, b: 4 },
+        { k: 5, a: 1, b: 2 },
+        { k: 6, a: 2, b: 5 }
+      ].forEach((p) => {
+        const b = document.createElement('button');
+        b.className = 'chip-btn';
+        b.innerHTML = `<span class="math-ltr">${p.k} × ${p.a}/${p.b}</span>`;
+        b.addEventListener('click', () => {
+          ptState.k = p.k; ptState.pmA = p.a; ptState.pmB = p.b; ptState.combined = false;
+          renderPt();
+        });
+        pmPresets.appendChild(b);
+      });
+
+      function updatePtQty(na, nb, nm) {
+        ptState.b = Math.max(2, Math.min(8, nb));
+        ptState.a = Math.max(1, Math.min(ptState.b, na));
+        ptState.mult = Math.max(1, Math.min(9, nm));
+        syncSelectedGroups();
+        renderPt();
+      }
+      document.getElementById('pt-a').addEventListener('input', (e) => updatePtQty(Number(e.target.value), ptState.b, ptState.mult));
+      document.getElementById('pt-b').addEventListener('input', (e) => updatePtQty(ptState.a, Number(e.target.value), ptState.mult));
+      document.getElementById('pt-q-mult').addEventListener('input', (e) => updatePtQty(ptState.a, ptState.b, Number(e.target.value)));
+      document.getElementById('pt-a-dec').addEventListener('click', () => updatePtQty(ptState.a - 1, ptState.b, ptState.mult));
+      document.getElementById('pt-a-inc').addEventListener('click', () => updatePtQty(ptState.a + 1, ptState.b, ptState.mult));
+      document.getElementById('pt-b-dec').addEventListener('click', () => updatePtQty(ptState.a, ptState.b - 1, ptState.mult));
+      document.getElementById('pt-b-inc').addEventListener('click', () => updatePtQty(ptState.a, ptState.b + 1, ptState.mult));
+      document.getElementById('pt-q-dec').addEventListener('click', () => updatePtQty(ptState.a, ptState.b, ptState.mult - 1));
+      document.getElementById('pt-q-inc').addEventListener('click', () => updatePtQty(ptState.a, ptState.b, ptState.mult + 1));
+
+      document.getElementById('pm-btn-separate').addEventListener('click', () => { ptState.combined = false; renderPt(); });
+      document.getElementById('pm-btn-combine').addEventListener('click', () => { ptState.combined = true; renderPt(); });
+
+      function updatePm(nk, na, nb) {
+        ptState.k = Math.max(1, Math.min(6, nk));
+        ptState.pmB = Math.max(2, Math.min(8, nb));
+        ptState.pmA = Math.max(1, Math.min(ptState.pmB, na));
+        renderPt();
+      }
+      document.getElementById('pm-k').addEventListener('input', (e) => updatePm(Number(e.target.value), ptState.pmA, ptState.pmB));
+      document.getElementById('pm-a').addEventListener('input', (e) => updatePm(ptState.k, Number(e.target.value), ptState.pmB));
+      document.getElementById('pm-b').addEventListener('input', (e) => updatePm(ptState.k, ptState.pmA, Number(e.target.value)));
+      document.getElementById('pm-k-dec').addEventListener('click', () => updatePm(ptState.k - 1, ptState.pmA, ptState.pmB));
+      document.getElementById('pm-k-inc').addEventListener('click', () => updatePm(ptState.k + 1, ptState.pmA, ptState.pmB));
+      document.getElementById('pm-a-dec').addEventListener('click', () => updatePm(ptState.k, ptState.pmA - 1, ptState.pmB));
+      document.getElementById('pm-a-inc').addEventListener('click', () => updatePm(ptState.k, ptState.pmA + 1, ptState.pmB));
+      document.getElementById('pm-b-dec').addEventListener('click', () => updatePm(ptState.k, ptState.pmA, ptState.pmB - 1));
+      document.getElementById('pm-b-inc').addEventListener('click', () => updatePm(ptState.k, ptState.pmA, ptState.pmB + 1));
+
+      function drawCountersGrouped(W, b, mult, stage, selectedSet) {
+        const Q = b * mult;
+        let svg = '';
+        if (stage === 1) {
+          // Flat neat grid of Q counters
+          const cols = Math.min(Q, Q > 24 ? 10 : 8);
+          const rows = Math.ceil(Q / cols);
+          const r = Q > 36 ? 10 : 13;
+          const sp = r * 2.55;
+          const gridW = (cols - 1) * sp;
+          const sx0 = (W - gridW) / 2;
+          const sy0 = 60;
+          svg += `<text x="${W / 2}" y="26" font-size="13" font-weight="800" fill="${COLORS.ink}" text-anchor="middle">הכמות השלמה: ${Q} דסקיות</text>`;
+          for (let i = 0; i < Q; i++) {
+            const c = i % cols;
+            const rw = Math.floor(i / cols);
+            svg += `<circle cx="${sx0 + c * sp}" cy="${sy0 + rw * sp}" r="${r}" fill="${COLORS.a}" fill-opacity="0.88" stroke="#ffffff" stroke-width="2"/>`;
+          }
+          const H = sy0 + rows * sp + 28;
+          return { svg, H };
+        }
+
+        // Grouped trays: b equal groups of mult counters
+        const traysPerRow = b <= 4 ? b : Math.ceil(b / 2);
+        const rows = Math.ceil(b / traysPerRow);
+        const trayGap = 14;
+        const padX = 20;
+        const trayW = (W - padX * 2 - trayGap * (traysPerRow - 1)) / traysPerRow;
+        const innerCols = mult <= 3 ? mult : mult <= 6 ? 3 : 3;
+        const innerRows = Math.ceil(mult / innerCols);
+        const rDot = mult > 6 || traysPerRow >= 4 ? 9 : 11;
+        const dotSp = rDot * 2.38;
+        const trayH = Math.max(76, innerRows * dotSp + 40);
+
+        svg += `<text x="${W / 2}" y="22" font-size="12.5" font-weight="700" fill="${COLORS.muted}" text-anchor="middle">${stage === 2 ? `חולק ל-${b} קבוצות שוות (${mult} בכל קבוצה)` : `נבחרו ${selectedSet.size} מתוך ${b} קבוצות (סה״כ ${selectedSet.size * mult} דסקיות)`}</text>`;
+
+        for (let g = 0; g < b; g++) {
+          const gr = Math.floor(g / traysPerRow);
+          const gc = g % traysPerRow;
+          const rowCount = gr === rows - 1 ? b - gr * traysPerRow : traysPerRow;
+          const rowSpan = rowCount * trayW + (rowCount - 1) * trayGap;
+          const tx = (W - rowSpan) / 2 + gc * (trayW + trayGap);
+          const ty = 38 + gr * (trayH + 18);
+          const isSel = stage === 3 && selectedSet.has(g);
+
+          svg += `<g class="group-clickable" data-grp="${g}">`;
+          svg += `<rect x="${tx}" y="${ty}" width="${trayW}" height="${trayH}" rx="12" fill="${isSel ? COLORS.okSoft : '#f3f0e9'}" stroke="${isSel ? COLORS.ok : COLORS.stroke}" stroke-width="${isSel ? 2.6 : 1.5}" stroke-dasharray="${stage === 2 ? '5 3' : 'none'}"/>`;
+          svg += `<text x="${tx + trayW / 2}" y="${ty + trayH - 10}" font-size="11" font-weight="800" fill="${isSel ? COLORS.ok : COLORS.muted}" text-anchor="middle" font-family="Rubik, sans-serif">${mult}</text>`;
+
+          const gridW = (innerCols - 1) * dotSp;
+          const dx0 = tx + (trayW - gridW) / 2;
+          const dy0 = ty + 20;
+          for (let i = 0; i < mult; i++) {
+            const ic = i % innerCols;
+            const ir = Math.floor(i / innerCols);
+            svg += `<circle cx="${dx0 + ic * dotSp}" cy="${dy0 + ir * dotSp}" r="${rDot}" fill="${isSel ? COLORS.ok : stage === 2 ? COLORS.a : '#9aa2ac'}" stroke="#ffffff" stroke-width="1.6"/>`;
+          }
+          svg += `</g>`;
+        }
+        const H = 44 + rows * (trayH + 18);
+        return { svg, H };
+      }
+
+      function renderPt() {
+        const isQty = ptState.mode === 'qty';
+        document.getElementById('pt-mode-qty').className = isQty ? 'btn btn-primary' : 'btn btn-soft';
+        document.getElementById('pt-mode-mul').className = !isQty ? 'btn btn-primary' : 'btn btn-soft';
+        document.getElementById('pt-qty-controls').classList.toggle('hidden', !isQty);
+        document.getElementById('pt-mul-controls').classList.toggle('hidden', isQty);
+        document.getElementById('pt-mode-badge').textContent = isQty ? 'חלק מכמות' : 'כפל שבר בשלם';
+
+        const W = 560;
+        if (isQty) {
+          const { a, b, mult, stage } = ptState;
+          const Q = b * mult;
+          document.getElementById('pt-vis-title').textContent = 'חלק מכמות — קבוצות שוות';
+          document.getElementById('pt-vis-sub').textContent = 'לחצו על כל קבוצה בתרשים כדי לבחור או לבטל בחירה';
+          document.getElementById('pt-a').max = b;
+          document.getElementById('pt-a').value = a;
+          document.getElementById('pt-b').value = b;
+          document.getElementById('pt-q-mult').value = mult;
+          document.getElementById('pt-a-v').textContent = a;
+          document.getElementById('pt-b-v').textContent = b;
+          document.getElementById('pt-q-v').textContent = Q;
+          document.getElementById('pt-div-hint').textContent = b;
+          document.getElementById('pt-per-group').textContent = mult;
+          document.getElementById('pt-frac-disp').innerHTML = rawFrac(a, b, { size: 'sm' });
+          document.querySelectorAll('[data-pt-stage]').forEach((el) => el.classList.toggle('active', Number(el.dataset.ptStage) === stage));
+
+          const activeCount = stage === 3 ? ptState.selectedGroups.size : a;
+          const { svg, H } = drawCountersGrouped(W, b, mult, stage, ptState.selectedGroups);
+          const wrap = document.getElementById('pt-svg-wrap');
+          wrap.innerHTML = `<svg viewBox="0 0 ${W} ${Math.max(150, H)}" role="img" aria-label="חלק מכמות">${svg}</svg>`;
+          wrap.querySelectorAll('.group-clickable').forEach((gEl) => {
+            gEl.addEventListener('click', () => {
+              if (ptState.stage !== 3) ptState.stage = 3;
+              const idx = Number(gEl.dataset.grp);
+              if (ptState.selectedGroups.has(idx)) ptState.selectedGroups.delete(idx);
+              else ptState.selectedGroups.add(idx);
+              ptState.a = Math.max(1, ptState.selectedGroups.size || 1);
+              renderPt();
+            });
+          });
+
+          const ans = activeCount * mult;
+          const eqBox = document.getElementById('pt-eq-box');
+          eqBox.className = 'equation-box success';
+          eqBox.innerHTML = `<div class="math-row" style="font-size:1.18rem;">${rawFrac(activeCount, b, { color: 'frac-color-a' })}<span>×</span><strong style="color:var(--text);">${Q}</strong><span>=</span><span style="color:var(--muted);">(${Q} ÷ ${b}) × ${activeCount}</span><span>=</span><span style="color:var(--warn);">${mult} × ${activeCount}</span><span>=</span><strong style="font-size:1.4rem;color:var(--success);">${ans}</strong></div>`;
+
+          document.getElementById('pt-insight').className = 'insight-note success';
+          document.getElementById('pt-insight').innerHTML = `<strong>הסוד לחישוב מהיר:</strong> קודם מחלקים את הכמות <strong>${Q}</strong> במכנה <strong>${b}</strong> (כדי למצוא כמה יש בקבוצה אחת: <strong>${mult}</strong>), ואז כופלים במונה <strong>${activeCount}</strong>!`;
+        } else {
+          const { k, pmA, pmB, combined } = ptState;
+          document.getElementById('pt-vis-title').textContent = 'כפל שבר במספר שלם';
+          document.getElementById('pt-vis-sub').textContent = 'ראו חיבור חוזר של שברים ואיחודם לשלמים מלאים';
+          document.getElementById('pm-k').value = k;
+          document.getElementById('pm-a').max = pmB;
+          document.getElementById('pm-a').value = pmA;
+          document.getElementById('pm-b').value = pmB;
+          document.getElementById('pm-k-v').textContent = k;
+          document.getElementById('pm-a-v').textContent = pmA;
+          document.getElementById('pm-b-v').textContent = pmB;
+
+          const totN = k * pmA;
+          const simp = simplifyFrac(totN, pmB);
+          const w = Math.floor(simp.n / simp.d);
+          const r = simp.n % simp.d;
+
+          let svg = '';
+          let H = 0;
+          if (!combined) {
+            svg += `<text x="${W - 22}" y="20" font-size="12" font-weight="700" fill="${COLORS.muted}" text-anchor="end">${k} עותקים של ${pmA}/${pmB} (סה״כ ${totN} חלקים בגודל 1/${pmB})</text>`;
+            const barH = 30;
+            const rowGap = 10;
+            for (let i = 0; i < k; i++) {
+              const y = 32 + i * (barH + rowGap);
+              svg += svgBar(60, y, W - 96, barH, pmA, pmB, {
+                wholes: 1,
+                fill: i % 2 === 0 ? COLORS.a : COLORS.b,
+                showLabels: i === k - 1
+              });
+              svg += `<text x="38" y="${y + 20}" font-size="13" font-weight="800" fill="${COLORS.ink}" text-anchor="middle" font-family="Rubik, sans-serif">#${i + 1}</text>`;
+            }
+            H = 44 + k * (barH + rowGap) + 18;
+          } else {
+            const wholes = Math.max(1, Math.ceil(totN / pmB));
+            svg += `<text x="${W - 22}" y="22" font-size="12.5" font-weight="800" fill="${COLORS.ok}" text-anchor="end">איחדנו את כל ${totN} החלקים לשלמים: ${w > 0 ? (r > 0 ? `${w} שלמים ו-${r}/${simp.d}` : `${w} שלמים`) : `${simp.n}/${simp.d}`}</text>`;
+            const segs = [];
+            for (let i = 0; i < k; i++) {
+              segs.push({ from: i * pmA + 1, to: (i + 1) * pmA, color: i % 2 === 0 ? COLORS.a : COLORS.b });
+            }
+            svg += svgBar(24, 46, W - 48, 52, totN, pmB, { wholes, segments, showLabels: true });
+            H = 138;
+          }
+
+          document.getElementById('pt-svg-wrap').innerHTML = `<svg viewBox="0 0 ${W} ${Math.max(140, H)}" role="img" aria-label="כפל שבר בשלם">${svg}</svg>`;
+
+          const eqBox = document.getElementById('pt-eq-box');
+          eqBox.className = 'equation-box';
+          const mixedPart = w > 0 ? rawMixed(w, r, simp.d, { size: 'lg', color: 'frac-color-ok' }) : rawFrac(simp.n, simp.d, { size: 'lg', color: 'frac-color-ok' });
+          eqBox.innerHTML = `<div class="math-row" style="font-size:1.18rem;"><strong style="color:var(--text);">${k}</strong><span>×</span>${rawFrac(pmA, pmB, { color: 'frac-color-a' })}<span>=</span>${rawFrac(`${k}×${pmA}`, pmB, { color: 'frac-color-warn' })}<span>=</span>${rawFrac(totN, pmB, { color: 'frac-color-a' })}${(w > 0 || simp.g > 1) ? `<span>=</span>${mixedPart}` : ''}</div>`;
+
+          document.getElementById('pt-insight').className = 'insight-note';
+          document.getElementById('pt-insight').innerHTML = `<strong>כלל כפל שבר בשלם:</strong> כופלים <strong>רק את המונה</strong> במספר השלם ומשאירים את המכנה ללא שינוי, כי גודל כל חלק (${fracHTML(1, pmB, { size: 'sm' })}) לא השתנה!`;
+        }
+      }
+
+      /* ================= TAB 2: GUIDED WALKTHROUGH ================= */
+      const GUIDE_EXAMPLES = [
+        {
+          title: 'חיבור עם מכנים שונים',
+          exText: '1/2 + 1/3 = 5/6',
+          steps: [
+            {
+              title: 'רואים שני שברים בגדלים שונים',
+              desc: 'אי אפשר לחבר ישירות חצי ושליש כי החלקים לא באותו גודל.',
+              tip: 'תמיד בודקים תחילה אם המכנים שווים.',
+              eq: `${rawFrac(1, 2, { color: 'frac-color-a' })}<span>+</span>${rawFrac(1, 3, { color: 'frac-color-b' })}`,
+              draw: () => svgBar(24, 34, 512, 42, 1, 2, { wholes: 1, fill: COLORS.a }) + svgBar(24, 102, 512, 42, 1, 3, { wholes: 1, fill: COLORS.b })
+            },
+            {
+              title: 'מוצאים מכנה משותף: 6',
+              desc: 'חותכים כל חצי ל-3 חלקים (→ 3/6) וכל שליש ל-2 חלקים (→ 2/6). עכשיו כולם שישיות!',
+              tip: 'המכנה המשותף של 2 ו-3 הוא 6.',
+              eq: `${rawFrac(3, 6, { color: 'frac-color-a' })}<span>+</span>${rawFrac(2, 6, { color: 'frac-color-b' })}`,
+              draw: () => svgBar(24, 34, 512, 42, 1, 2, { wholes: 1, fill: COLORS.a, extraDiv: 3 }) + svgBar(24, 102, 512, 42, 1, 3, { wholes: 1, fill: COLORS.b, extraDiv: 2 })
+            },
+            {
+              title: 'מחברים מונים ומקבלים 5/6',
+              desc: 'מצרפים 3 שישיות + 2 שישיות ומקבלים יחד 5 שישיות של שלם!',
+              tip: 'המכנה נשאר 6 — לא מחברים מכנים!',
+              eq: `${rawFrac(3, 6, { color: 'frac-color-a' })}<span>+</span>${rawFrac(2, 6, { color: 'frac-color-b' })}<span>=</span>${rawFrac(5, 6, { size: 'lg', color: 'frac-color-ok' })}`,
+              draw: () => svgBar(24, 70, 512, 52, 5, 6, { wholes: 1, segments: [{ from: 1, to: 3, color: COLORS.a }, { from: 4, to: 5, color: COLORS.b }], showLabels: true })
+            }
+          ]
+        },
+        {
+          title: 'חיסור מספרים מעורבים (פריטה)',
+          exText: '3¼ − 1¾ = 1½',
+          steps: [
+            {
+              title: 'בודקים את החלק השברי',
+              desc: 'צריך לחסר 3/4 מתוך 1/4 — אבל 1/4 קטן מ-3/4! אי אפשר לחסר ישירות.',
+              tip: 'כאשר n₁ < n₂, פורטים שלם אחד מהמחוסר.',
+              eq: `${rawMixed(3, 1, 4, { color: 'frac-color-a' })}<span>−</span>${rawMixed(1, 3, 4, { color: 'frac-color-b' })}`,
+              draw: () => svgBar(24, 58, 512, 48, 13, 4, { wholes: 4, fill: COLORS.a, showLabels: true })
+            },
+            {
+              title: 'פורטים שלם אחד ל-4 רבעים',
+              desc: 'לוקחים שלם אחד מתוך ה-3 והופכים אותו ל-4/4. עכשיו יש 2 שלמים ו-5 רבעים (2 5/4)!',
+              tip: '3¼ שווה בדיוק ל-2 5/4 — אותו ערך, צורה נוחה לחיסור!',
+              eq: `${rawMixed(2, 5, 4, { color: 'frac-color-warn' })}<span>−</span>${rawMixed(1, 3, 4, { color: 'frac-color-b' })}`,
+              draw: () => svgBar(24, 58, 512, 48, 13, 4, { wholes: 4, segments: [{ from: 1, to: 8, color: COLORS.a }, { from: 9, to: 12, color: COLORS.warn }, { from: 13, to: 13, color: COLORS.a }], showLabels: true })
+            },
+            {
+              title: 'מחסרים שלמים ושברים',
+              desc: 'מחסרים שלמים: 2 − 1 = 1. מחסרים רבעים: 5/4 − 3/4 = 2/4 = 1/2.',
+              tip: 'תמיד בסוף בודקים אם אפשר לצמצם!',
+              eq: `${rawMixed(1, 2, 4, { color: 'frac-color-ok' })}<span>=</span>${rawMixed(1, 1, 2, { size: 'lg', color: 'frac-color-ok' })}`,
+              draw: () => svgBar(24, 58, 512, 48, 6, 4, { wholes: 2, fill: COLORS.ok, showLabels: true })
+            }
+          ]
+        },
+        {
+          title: 'חלק מכמות',
+          exText: '2/3 מתוך 24 = 16',
+          steps: [
+            {
+              title: 'מתחילים מהכמות השלמה',
+              desc: 'לפנינו 24 דסקיות. אנחנו רוצים למצוא מהם שני-שלישים (2/3) מהן.',
+              tip: 'המכנה אומר לכמה קבוצות שוות לחלק.',
+              eq: `${rawFrac(2, 3, { color: 'frac-color-a' })}<span>×</span><strong>24</strong>`,
+              draw: () => drawCountersGrouped(560, 3, 8, 1, new Set()).svg
+            },
+            {
+              title: 'מחלקים ל-3 קבוצות שוות',
+              desc: '24 ÷ 3 = 8! בכל קבוצה יש בדיוק 8 דסקיות (כל קבוצה היא 1/3).',
+              tip: 'קודם מחלקים במכנה!',
+              eq: `<strong>24 ÷ 3 = 8</strong>`,
+              draw: () => drawCountersGrouped(560, 3, 8, 2, new Set()).svg
+            },
+            {
+              title: 'בוחרים 2 קבוצות (המונה)',
+              desc: 'מדגישים 2 מתוך 3 הקבוצות: 8 + 8 = 16 דסקיות!',
+              tip: 'אחר כך כופלים במונה: 8 × 2 = 16.',
+              eq: `<strong>8 × 2 = 16</strong>`,
+              draw: () => drawCountersGrouped(560, 3, 8, 3, new Set([0, 1])).svg
+            }
+          ]
+        },
+        {
+          title: 'כפל שבר במספר שלם',
+          exText: '4 × 2/3 = 2⅔',
+          steps: [
+            {
+              title: 'מציירים 4 עותקים של 2/3',
+              desc: 'כפל ב-4 פירושו לחבר את השבר 2/3 ארבע פעמים.',
+              tip: '4 × 2/3 = 2/3 + 2/3 + 2/3 + 2/3.',
+              eq: `<strong>4</strong><span>×</span>${rawFrac(2, 3, { color: 'frac-color-a' })}`,
+              draw: () => {
+                let s = '';
+                for (let i = 0; i < 4; i++) s += svgBar(48, 20 + i * 40, 470, 28, 2, 3, { wholes: 1, fill: i % 2 === 0 ? COLORS.a : COLORS.b });
+                return s;
+              }
+            },
+            {
+              title: 'סופרים כמה שלישים יש יחד',
+              desc: '4 × 2 = 8 שלישים (8/3). מאחדים אותם לתוך שלמים מלאים.',
+              tip: 'כופלים רק את המונה במספר השלם.',
+              eq: `${rawFrac(8, 3, { color: 'frac-color-warn' })}<span>=</span>${rawMixed(2, 2, 3, { size: 'lg', color: 'frac-color-ok' })}`,
+              draw: () => svgBar(24, 62, 512, 52, 8, 3, { wholes: 3, fill: COLORS.ok, showLabels: true })
+            }
+          ]
+        }
+      ];
+
+      let guideIdx = 0;
+      let guideStep = 0;
+
+      const guideSelector = document.getElementById('guide-selector');
+      GUIDE_EXAMPLES.forEach((ex, i) => {
+        const b = document.createElement('button');
+        b.className = `guide-card-btn${i === 0 ? ' active' : ''}`;
+        b.innerHTML = `<span class="g-num">דוגמה ${i + 1}</span><span class="g-title">${ex.title}</span><span class="g-ex math-ltr">${ex.exText}</span>`;
+        b.addEventListener('click', () => { guideIdx = i; guideStep = 0; renderGuide(); });
+        guideSelector.appendChild(b);
+      });
+
+      document.getElementById('guide-prev-btn').addEventListener('click', () => { if (guideStep > 0) { guideStep--; renderGuide(); } });
+      document.getElementById('guide-next-btn').addEventListener('click', () => {
+        const ex = GUIDE_EXAMPLES[guideIdx];
+        if (guideStep < ex.steps.length - 1) { guideStep++; renderGuide(); }
+        else if (guideIdx < GUIDE_EXAMPLES.length - 1) { guideIdx++; guideStep = 0; renderGuide(); }
+      });
+
+      function renderGuide() {
+        const ex = GUIDE_EXAMPLES[guideIdx];
+        const st = ex.steps[guideStep];
+        Array.from(guideSelector.children).forEach((b, i) => b.classList.toggle('active', i === guideIdx));
+        document.getElementById('guide-ex-heading').textContent = ex.title;
+        document.getElementById('guide-step-pill').textContent = `שלב ${guideStep + 1} מתוך ${ex.steps.length}`;
+        document.getElementById('guide-step-title').textContent = st.title;
+        document.getElementById('guide-step-desc').textContent = st.desc;
+        document.getElementById('guide-tip-box').innerHTML = `<strong>טיפ לזכירה:</strong> ${st.tip}`;
+        document.getElementById('guide-eq-box').innerHTML = `<div class="math-row" style="font-size:1.18rem;">${st.eq}</div>`;
+        document.getElementById('guide-svg-wrap').innerHTML = `<svg viewBox="0 0 560 198" role="img" aria-label="${st.title}">${st.draw()}</svg>`;
+
+        const dots = document.getElementById('guide-step-dots');
+        dots.innerHTML = '';
+        ex.steps.forEach((_, idx) => {
+          const d = document.createElement('button');
+          d.className = `step-dot${idx === guideStep ? ' active' : idx < guideStep ? ' done' : ''}`;
+          d.textContent = idx + 1;
+          d.addEventListener('click', () => { guideStep = idx; renderGuide(); });
+          dots.appendChild(d);
+        });
+        document.getElementById('guide-prev-btn').disabled = guideStep === 0;
+        const nextBtn = document.getElementById('guide-next-btn');
+        if (guideStep === ex.steps.length - 1) {
+          nextBtn.textContent = guideIdx < GUIDE_EXAMPLES.length - 1 ? 'לדוגמה הבאה ←' : 'סיימתם את המדריך!';
+          nextBtn.disabled = guideIdx === GUIDE_EXAMPLES.length - 1;
+        } else {
+          nextBtn.textContent = 'השלב הבא ←';
+          nextBtn.disabled = false;
+        }
+      }
+
+      /* ================= TAB 3: PRACTICE & CHALLENGE ================= */
+      const pracState = {
+        diff: 'basic',
+        topic: 'all',
+        score: 0,
+        streak: 0,
+        total: 0,
+        answered: false,
+        hintShown: false,
+        current: null
+      };
+
+      document.querySelectorAll('.diff-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          pracState.diff = b.dataset.diff;
+          document.querySelectorAll('.diff-btn').forEach((x) => x.classList.toggle('active', x === b));
+          generateProblem();
+        });
+      });
+
+      document.querySelectorAll('#practice-topic-filters .chip-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          pracState.topic = b.dataset.topic;
+          document.querySelectorAll('#practice-topic-filters .chip-btn').forEach((x) => x.classList.toggle('active', x === b));
+          generateProblem();
+        });
+      });
+
+      function generateProblem() {
+        pracState.answered = false;
+        pracState.hintShown = false;
+        document.getElementById('prac-hint-box').className = 'feedback-box hint';
+        document.getElementById('prac-feedback-box').className = 'feedback-box';
+        document.getElementById('prac-check-btn').classList.remove('hidden');
+        document.getElementById('prac-next-btn').classList.add('hidden');
+        document.getElementById('prac-diff-badge').textContent = pracState.diff === 'basic' ? 'בסיסי' : pracState.diff === 'advanced' ? 'מתקדם' : 'אתגר';
+
+        const pool = pracState.topic === 'all' ? ['addsub', 'borrow', 'partmul'] : [pracState.topic];
+        const chosen = pick(pool);
+        const diff = pracState.diff;
+        let p;
+
+        if (chosen === 'addsub') {
+          const op = Math.random() < 0.55 ? 'add' : 'sub';
+          let aN, aD, bN, bD;
+          if (diff === 'basic') {
+            aD = bD = pick([4, 5, 6, 7, 8]);
+            if (op === 'add') { aN = randInt(1, aD - 2); bN = randInt(1, aD - 1); }
+            else { aN = randInt(2, aD - 1); bN = randInt(1, aN - 1); }
+          } else {
+            const pairs = diff === 'advanced'
+              ? [[1, 2, 1, 4], [1, 3, 1, 6], [2, 3, 1, 6], [1, 2, 1, 3], [3, 4, 1, 8], [2, 5, 1, 10]]
+              : [[2, 3, 3, 4], [3, 4, 1, 6], [5, 6, 1, 4], [3, 5, 1, 2], [5, 8, 1, 3], [4, 5, 2, 3]];
+            [aN, aD, bN, bD] = pick(pairs);
+            if (op === 'sub' && (aN / aD) < (bN / bD)) [aN, aD, bN, bD] = [bN, bD, aN, aD];
+          }
+          const L = lcm(aD, bD);
+          const ea = aN * (L / aD);
+          const eb = bN * (L / bD);
+          const resN = op === 'add' ? ea + eb : ea - eb;
+          const opSym = op === 'add' ? '+' : '−';
+          const simp = simplifyFrac(resN, L);
+          p = {
+            topicLabel: op === 'add' ? 'חיבור שברים' : 'חיסור שברים',
+            answerType: 'frac_or_mixed',
+            expNum: simp.n,
+            expDen: simp.d,
+            svgH: 198,
+            promptHTML: `חשבו: <span class="math-row" style="margin:0 0.3rem;">${rawFrac(aN, aD, { size: 'lg', color: 'frac-color-a' })}<span>${opSym}</span>${rawFrac(bN, bD, { size: 'lg', color: 'frac-color-b' })}<span>=</span><span>?</span></span>`,
+            hint: aD === bD ? `המכנים זהים (${aD}) — ${op === 'add' ? 'חברו' : 'חסרו'} את המונים.` : `מצאו מכנה משותף ל-${aD} ו-${bD} (למשל <span class="math-ltr"><strong>${L}</strong></span>).`,
+            steps: [
+              aD === bD ? `המכנה המשותף כבר ${L}.` : `מרחיבים למכנה משותף ${L}: ${fracHTML(ea, L, { color: 'frac-color-a' })} <span class="math-ltr">${opSym}</span> ${fracHTML(eb, L, { color: 'frac-color-b' })}.`,
+              `מחשבים מונה: <span class="math-ltr">${ea} ${opSym} ${eb} = ${resN}</span>, ומקבלים ${fracHTML(resN, L)}.`,
+              `תוצאה מפושטת: ${formatExact(resN, L, { color: 'frac-color-ok' })}.`
+            ],
+            draw: (rev) => {
+              const wh = Math.max(1, Math.ceil(Math.max(aN / aD, bN / bD, rev && op === 'add' ? resN / L : 1)));
+              let s = svgBar(24, 24, 512, 38, aN, aD, { wholes: wh, fill: COLORS.a, extraDiv: rev && aD !== bD && L <= 30 ? L / aD : 1 });
+              s += svgBar(24, 82, 512, 38, bN, bD, { wholes: wh, fill: COLORS.b, extraDiv: rev && aD !== bD && L <= 30 ? L / bD : 1 });
+              if (rev) {
+                s += svgBar(24, 138, 512, 36, resN, L, { wholes: wh, fill: COLORS.ok, showLabels: true });
+              }
+              return s;
+            }
+          };
+        } else if (chosen === 'borrow') {
+          const d = diff === 'basic' ? pick([3, 4, 5]) : diff === 'advanced' ? pick([4, 5, 6, 8]) : pick([6, 8, 9, 10]);
+          const w1 = randInt(2, 4);
+          const w2 = randInt(0, w1 - 1);
+          const n1 = diff === 'basic' ? 1 : randInt(0, Math.max(1, d - 3));
+          const n2 = randInt(Math.min(d - 1, n1 + 1), d - 1);
+          const totalA = w1 * d + n1;
+          const totalB = w2 * d + n2;
+          const diffN = totalA - totalB;
+          const simp = simplifyFrac(diffN, d);
+          p = {
+            topicLabel: 'חיסור עם פריטה',
+            answerType: 'frac_or_mixed',
+            expNum: simp.n,
+            expDen: simp.d,
+            svgH: 170,
+            promptHTML: `חשבו (שימו לב — צריך לפרוט שלם!): <span class="math-row" style="margin:0 0.3rem;">${rawMixed(w1, n1, d, { size: 'lg', color: 'frac-color-a' })}<span>−</span>${rawMixed(w2, n2, d, { size: 'lg', color: 'frac-color-b' })}<span>=</span><span>?</span></span>`,
+            hint: `פרטו שלם אחד מ-${w1} ל-${fracHTML(d, d, { size: 'sm' })} כך שתקבלו ${mixedHTML(w1 - 1, n1 + d, d, { size: 'sm' })}.`,
+            steps: [
+              `אי אפשר לחסר ${fracHTML(n2, d)} מתוך ${fracHTML(n1, d)}, לכן פורטים שלם אחד.`,
+              `${mixedHTML(w1, n1, d)} הופך ל-${mixedHTML(w1 - 1, n1 + d, d, { color: 'frac-color-warn' })}.`,
+              `מחסרים שלמים ושברים: <span class="math-ltr">(${w1 - 1} − ${w2}) + (${n1 + d} − ${n2})/${d}</span> = ${formatExact(diffN, d, { color: 'frac-color-ok' })}.`
+            ],
+            draw: (rev) => {
+              let s = '';
+              const bx0 = 24;
+              for (let i = 0; i < w1; i++) {
+                const bx = bx0 + i * 96;
+                const borrowed = rev && i === w1 - 1;
+                s += `<rect x="${bx}" y="26" width="84" height="50" rx="8" fill="${borrowed ? COLORS.warnSoft : COLORS.a}" stroke="${borrowed ? COLORS.warn : COLORS.ink}" stroke-width="${borrowed ? 2.4 : 1.8}" stroke-dasharray="${borrowed ? '5 3' : 'none'}"/>`;
+                s += `<text x="${bx + 42}" y="57" font-size="${borrowed ? 13 : 18}" font-weight="800" fill="${borrowed ? COLORS.warn : '#fff'}" text-anchor="middle" font-family="Rubik, sans-serif">${borrowed ? `${d}/${d}` : '1'}</text>`;
+              }
+              s += svgBar(24, 102, 512, 42, rev ? n1 + d : n1, d, { wholes: rev ? 2 : 1, fill: rev ? COLORS.warn : COLORS.a, showLabels: true });
+              return s;
+            }
+          };
+        } else {
+          // Part of quantity OR Multiply fraction by whole
+          if (Math.random() < 0.6) {
+            const b = diff === 'basic' ? pick([2, 3, 4, 5]) : pick([3, 4, 5, 6, 8]);
+            const a = randInt(1, b - 1);
+            const mult = diff === 'basic' ? randInt(2, 5) : diff === 'advanced' ? randInt(3, 7) : randInt(4, 9);
+            const Q = b * mult;
+            const ans = a * mult;
+            const measured = drawCountersGrouped(560, b, mult, 2, new Set());
+            p = {
+              topicLabel: 'חלק מכמות',
+              answerType: 'whole',
+              expected: ans,
+              svgH: Math.max(160, measured.H),
+              promptHTML: `כמה הם ${fracHTML(a, b, { size: 'lg', color: 'frac-color-a' })} מתוך <strong>${Q}</strong>?`,
+              hint: `חלקו קודם <span class="math-ltr"><strong>${Q} ÷ ${b}</strong></span> כדי למצוא כמה יש בקבוצה אחת, ואז כפלו ב-<strong>${a}</strong>.`,
+              steps: [
+                `מחלקים את הכמות ל-${b} קבוצות שוות: <span class="math-ltr">${Q} ÷ ${b} = ${mult}</span> בכל קבוצה.`,
+                `לוקחים ${a} קבוצות: <span class="math-ltr">${mult} × ${a} = ${ans}</span>.`,
+                `התשובה: <strong style="color:var(--success);">${ans}</strong>.`
+              ],
+              draw: (rev) => {
+                const set = new Set();
+                if (rev) for (let i = 0; i < a; i++) set.add(i);
+                return drawCountersGrouped(560, b, mult, rev ? 3 : 2, set).svg;
+              }
+            };
+          } else {
+            const b = diff === 'basic' ? pick([3, 4, 5]) : pick([3, 4, 5, 6, 8]);
+            const a = randInt(1, b - 1);
+            const k = randInt(2, diff === 'basic' ? 4 : 6);
+            const simp = simplifyFrac(k * a, b);
+            p = {
+              topicLabel: 'כפל שבר בשלם',
+              answerType: 'frac_or_mixed',
+              expNum: simp.n,
+              expDen: simp.d,
+              svgH: Math.max(150, 32 + k * 34),
+              promptHTML: `חשבו: <span class="math-row" style="margin:0 0.3rem;"><strong>${k}</strong><span>×</span>${rawFrac(a, b, { size: 'lg', color: 'frac-color-a' })}<span>=</span><span>?</span></span>`,
+              hint: `כפלו רק את המונה במספר השלם: <span class="math-ltr">(${k} × ${a}) / ${b}</span>.`,
+              steps: [
+                `כופלים את המונה בשלם ומשאירים את המכנה: <span class="math-ltr">(${k} × ${a}) / ${b} = ${k * a}/${b}</span>.`,
+                `ממירים למספר מעורב / מצמצמים: ${formatExact(k * a, b, { color: 'frac-color-ok' })}.`
+              ],
+              draw: (rev) => {
+                if (rev) {
+                  return svgBar(24, 52, 512, 48, k * a, b, { wholes: Math.max(1, Math.ceil((k * a) / b)), fill: COLORS.ok, showLabels: true });
+                }
+                let s = '';
+                for (let i = 0; i < k; i++) s += svgBar(36, 16 + i * 32, 490, 24, a, b, { wholes: 1, fill: i % 2 === 0 ? COLORS.a : COLORS.b });
+                return s;
+              }
+            };
+          }
+        }
+
+        pracState.current = p;
+        renderPractice();
+      }
+
+      function renderPractice() {
+        const p = pracState.current;
+        document.getElementById('prac-topic-badge').textContent = p.topicLabel;
+        document.getElementById('prac-prompt').innerHTML = p.promptHTML;
+        document.getElementById('prac-svg-wrap').innerHTML = `<svg viewBox="0 0 560 ${p.svgH}" role="img" aria-label="${p.topicLabel}">${p.draw(pracState.answered || pracState.hintShown)}</svg>`;
+
+        const area = document.getElementById('prac-answer-area');
+        if (p.answerType === 'whole') {
+          area.innerHTML = `<div class="math-row" style="font-size:1.1rem;"><span>תשובה:</span><input type="number" class="num-input whole-input" id="ans-whole" inputmode="numeric" aria-label="תשובה שלמה"></div>`;
+        } else {
+          area.innerHTML = `<div style="font-size:0.84rem;color:var(--muted);">אפשר לכתוב מספר מעורב (השאירו את השלם ריק אם אין שלמים) או שבר מדומה</div>
+            <div class="math-row" style="gap:0.75rem;">
+              <input type="number" class="num-input whole-input" id="ans-w" placeholder="שלם" inputmode="numeric" aria-label="שלמים">
+              <div class="frac-input-stack">
+                <input type="number" class="num-input" id="ans-n" placeholder="מונה" inputmode="numeric" aria-label="מונה">
+                <div class="frac-input-bar"></div>
+                <input type="number" class="num-input" id="ans-d" placeholder="מכנה" inputmode="numeric" aria-label="מכנה">
+              </div>
+            </div>`;
+        }
+        area.querySelectorAll('input').forEach((inp) => {
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !pracState.answered) checkPractice();
+          });
+        });
+      }
+
+      document.getElementById('prac-hint-btn').addEventListener('click', () => {
+        if (!pracState.current) return;
+        pracState.hintShown = true;
+        const hBox = document.getElementById('prac-hint-box');
+        hBox.innerHTML = `<strong>רמז:</strong> ${pracState.current.hint}`;
+        hBox.className = 'feedback-box hint show';
+        document.getElementById('prac-svg-wrap').innerHTML = `<svg viewBox="0 0 560 ${pracState.current.svgH}" role="img" aria-label="${pracState.current.topicLabel}">${pracState.current.draw(true)}</svg>`;
+      });
+
+      function checkPractice() {
+        const p = pracState.current;
+        if (!p || pracState.answered) return;
+        let missing = false;
+        let isCorrect = false;
+        let simplifyNote = '';
+
+        if (p.answerType === 'whole') {
+          const val = document.getElementById('ans-whole').value.trim();
+          if (val === '') missing = true;
+          else isCorrect = Number(val) === p.expected;
+        } else {
+          const wv = document.getElementById('ans-w').value.trim();
+          const nv = document.getElementById('ans-n').value.trim();
+          const dv = document.getElementById('ans-d').value.trim();
+          if (wv === '' && (nv === '' || dv === '')) missing = true;
+          else {
+            const wi = wv === '' ? 0 : Number(wv);
+            const ni = nv === '' ? 0 : Number(nv);
+            const di = dv === '' ? 1 : Number(dv);
+            if (di <= 0) missing = true;
+            else {
+              const userVal = wi + ni / di;
+              const expVal = p.expNum / p.expDen;
+              isCorrect = Math.abs(userVal - expVal) < 1e-9;
+              if (isCorrect && (ni >= di || (ni > 0 && gcd(ni, di) > 1))) {
+                simplifyNote = `<div style="margin-top:0.35rem;font-size:0.88rem;color:var(--primary);">טיפ: התשובה נכונה לגמרי! בצורה מפושטת/מעורבת כותבים ${formatExact(p.expNum, p.expDen, { color: 'frac-color-ok' })}.</div>`;
+              }
+            }
+          }
+        }
+
+        const fb = document.getElementById('prac-feedback-box');
+        if (missing) {
+          fb.className = 'feedback-box hint show anim-shake';
+          fb.innerHTML = 'הזינו תשובה תקינה לפני הבדיקה.';
+          return;
+        }
+
+        pracState.answered = true;
+        pracState.total += 1;
+        if (isCorrect) {
+          pracState.score += pracState.diff === 'basic' ? 10 : pracState.diff === 'advanced' ? 15 : 20;
+          pracState.streak += 1;
+        } else {
+          pracState.streak = 0;
+        }
+
+        document.getElementById('stat-score').textContent = pracState.score;
+        document.getElementById('stat-streak').textContent = pracState.streak;
+        document.getElementById('stat-total').textContent = pracState.total;
+
+        document.getElementById('prac-svg-wrap').innerHTML = `<svg viewBox="0 0 560 ${p.svgH}" role="img" aria-label="${p.topicLabel}">${p.draw(true)}</svg>`;
+
+        const stepsHtml = p.steps.map((s, idx) => `<div class="solution-step-item"><span class="step-bullet">${idx + 1}</span><span>${s}</span></div>`).join('');
+        fb.className = `feedback-box ${isCorrect ? 'correct' : 'wrong'} show`;
+        fb.innerHTML = `<strong>${isCorrect ? 'כל הכבוד! תשובה מדויקת.' : 'לא מדויק — הנה הפתרון המלא:'}</strong>${simplifyNote}<div class="solution-steps"><strong style="font-size:0.86rem;">פתרון מלא:</strong>${stepsHtml}</div>`;
+
+        document.getElementById('prac-check-btn').classList.add('hidden');
+        document.getElementById('prac-next-btn').classList.remove('hidden');
+      }
+
+      document.getElementById('prac-check-btn').addEventListener('click', checkPractice);
+      document.getElementById('prac-next-btn').addEventListener('click', generateProblem);
+
+      /* ================= INITIAL RENDER ================= */
+      renderAs();
+      renderBr();
+      renderPt();
+      renderGuide();
+      generateProblem();
+    })();
+  </script>
+</body>
+</html>

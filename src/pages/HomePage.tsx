@@ -41,21 +41,82 @@ const SECTION_THEME_MAP: Record<string, PageTheme> = {
   'english-grades': 'english',
 };
 
+const LEVEL_PILL_LABELS: Record<string, string> = {
+  'grade-5': 'כיתה ה׳',
+  'grade-6': 'כיתה ו׳',
+  'grade-7': 'כיתה ז׳',
+  'grade-8': 'כיתה ח׳',
+  'grade-9': 'כיתה ט׳',
+  'grade-10': 'כיתה י׳',
+  'exam-371': '371',
+  'exam-372': '372',
+  'exam-471': '471',
+  'exam-472': '472',
+  'exam-571': '571',
+  'exam-572': '572',
+  'english-3': 'אנגלית ג׳',
+  'english-4': 'אנגלית ד׳',
+  'english-5': 'אנגלית ה׳',
+};
+
 export function HomePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const mode: BrowseMode = searchParams.get('view') === 'grades' ? 'grades' : 'topics';
 
   const [query, setQuery] = useState('');
   const [subjectFilter, setSubjectFilter] = useState<SubjectFilter>('all');
+  const [levelFilter, setLevelFilter] = useState<string>('all');
   const activeApps = useMemo(() => getAllActiveApps(), []);
 
   useEffect(() => {
     document.title = 'VisionLearn — מה מתרגלים היום?';
   }, []);
 
+  const { appToPages, availableLevels } = useMemo(() => {
+    const map = new Map<string, Set<string>>();
+    const levels: { id: string; label: string; count: number; theme: PageTheme }[] = [];
+
+    for (const section of CATALOG_SECTIONS) {
+      for (const pageId of section.pageIds) {
+        const page = GRADE_PAGES[pageId];
+        if (!page) continue;
+        const appSet = new Set<string>();
+        for (const group of page.groups) {
+          for (const topic of group.topics) {
+            for (const appId of topic.appIds) {
+              appSet.add(appId);
+              if (!map.has(appId)) map.set(appId, new Set());
+              map.get(appId)!.add(pageId);
+            }
+          }
+        }
+        if (appSet.size > 0) {
+          levels.push({
+            id: pageId,
+            label: LEVEL_PILL_LABELS[pageId] ?? page.title,
+            count: appSet.size,
+            theme: page.theme,
+          });
+        }
+      }
+    }
+    return { appToPages: map, availableLevels: levels };
+  }, []);
+
+  const visibleLevels = useMemo(() => {
+    if (subjectFilter === 'all') return availableLevels;
+    return availableLevels.filter((lv) => lv.theme === subjectFilter);
+  }, [availableLevels, subjectFilter]);
+
   const handleModeChange = (nextMode: BrowseMode) => {
     setSearchParams(nextMode === 'grades' ? { view: 'grades' } : {}, { replace: true });
     setSubjectFilter('all');
+    setLevelFilter('all');
+  };
+
+  const handleSubjectChange = (nextSubject: SubjectFilter) => {
+    setSubjectFilter(nextSubject);
+    setLevelFilter('all');
   };
 
   const normalizedQuery = query.trim().toLowerCase();
@@ -63,6 +124,10 @@ export function HomePage() {
   const filteredApps = useMemo(() => {
     return activeApps.filter((app) => {
       if (subjectFilter !== 'all' && app.theme !== subjectFilter) return false;
+      if (levelFilter !== 'all') {
+        const pages = appToPages.get(app.id);
+        if (!pages || !pages.has(levelFilter)) return false;
+      }
       if (!normalizedQuery) return true;
       return (
         app.title.toLowerCase().includes(normalizedQuery) ||
@@ -70,7 +135,7 @@ export function HomePage() {
         app.subjectLabel.toLowerCase().includes(normalizedQuery)
       );
     });
-  }, [activeApps, subjectFilter, normalizedQuery]);
+  }, [activeApps, subjectFilter, levelFilter, appToPages, normalizedQuery]);
 
   const filteredSections = useMemo(() => {
     return CATALOG_SECTIONS.filter(
@@ -137,7 +202,7 @@ export function HomePage() {
               role="tab"
               aria-selected={subjectFilter === tab.id}
               className={`filter-tab ${subjectFilter === tab.id ? 'active' : ''}`}
-              onClick={() => setSubjectFilter(tab.id)}
+              onClick={() => handleSubjectChange(tab.id)}
             >
               {tab.label}
             </button>
@@ -172,6 +237,34 @@ export function HomePage() {
         </div>
       </div>
 
+      {/* Secondary grade/exam level filter pills in topics mode */}
+      {mode === 'topics' && visibleLevels.length > 1 && (
+        <div className="level-filter-strip" role="group" aria-label="סינון לפי כיתה או שאלון">
+          <button
+            type="button"
+            className={`level-pill ${levelFilter === 'all' ? 'active' : ''}`}
+            onClick={() => setLevelFilter('all')}
+            aria-pressed={levelFilter === 'all'}
+          >
+            כל הרמות
+          </button>
+          {visibleLevels.map((lv) => (
+            <button
+              key={lv.id}
+              type="button"
+              id={`level-pill-${lv.id}`}
+              className={`level-pill ${levelFilter === lv.id ? 'active' : ''}`}
+              data-theme={lv.theme}
+              onClick={() => setLevelFilter(lv.id)}
+              aria-pressed={levelFilter === lv.id}
+            >
+              <span>{lv.label}</span>
+              <span className="level-pill-count">{lv.count}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* MODE 1: Practice by Topic (Active Interactive Labs) */}
       {mode === 'topics' ? (
         <section className="content-band" aria-labelledby="active-apps-heading">
@@ -182,6 +275,9 @@ export function HomePage() {
               </h2>
               <p className="band-sub">
                 פתחו ישירות בדפדפן, במחשב או בנייד — ללא התקנה וללא הרשמה.
+                {filteredApps.length !== activeApps.length && (
+                  <> · מוצגות {filteredApps.length} מתוך {activeApps.length} מעבדות</>
+                )}
               </p>
             </div>
             <button
@@ -203,7 +299,7 @@ export function HomePage() {
                   className="lab-card"
                   id={`featured-app-${app.id}`}
                 >
-                  <AppPreviewPlate appId={app.id} theme={app.theme} />
+                  <AppPreviewPlate appId={app.id} theme={app.theme} previewKind={app.previewKind} />
                   <div className="lab-card-body">
                     <span className="lab-card-kicker" data-theme={app.theme}>
                       {app.subjectLabel}
@@ -232,6 +328,7 @@ export function HomePage() {
                   onClick={() => {
                     setQuery('');
                     setSubjectFilter('all');
+                    setLevelFilter('all');
                   }}
                 >
                   הצג את כל המעבדות

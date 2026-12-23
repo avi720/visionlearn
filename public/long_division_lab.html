@@ -1,0 +1,2988 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>חילוק ארוך שלב אחר שלב — VisionLearn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="/vl-embed.js"></script>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --card: #ffffff;
+      --tint: #efece4;
+      --text: #16191d;
+      --text-secondary: #434a54;
+      --muted: #666e78;
+      --border: rgba(22,25,29,0.1);
+      --border-strong: rgba(22,25,29,0.18);
+      --primary: #175676;
+      --primary-hover: #12445e;
+      --primary-soft: #eaf1f5;
+      --accent-exam: #b84d24;
+      --success: #236647;
+      --success-soft: #e8f3ed;
+      --danger: #b84d24;
+      --danger-soft: #f9ede7;
+      --warning: #b45309;
+      --warning-soft: #fdf6e7;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(22,25,29,0.04), 0 4px 14px rgba(22,25,29,0.035);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    html.large-text {
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Rubik', 'Heebo', sans-serif;
+      margin: 0;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Rubik', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Header & Embed Handling */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 243, 236, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    html.vl-embedded .app-header {
+      position: static;
+      background: transparent;
+      backdrop-filter: none;
+      border-bottom: none;
+    }
+
+    html.vl-embedded .standalone-brand {
+      display: none !important;
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    html.vl-embedded .header-inner {
+      padding: 0.35rem 1rem 0.5rem;
+    }
+
+    .standalone-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      box-shadow: 0 2px 8px rgba(23,86,118,0.22);
+      flex-shrink: 0;
+    }
+
+    .brand-title-group h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .brand-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .grade-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      border: 1px solid rgba(23,86,118,0.16);
+    }
+
+    /* Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      background: var(--tint);
+      padding: 0.3rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-tab {
+      min-height: 42px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: 10px;
+      padding: 0.45rem 0.75rem;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .mode-tab:hover {
+      background: rgba(255,255,255,0.6);
+      color: var(--text);
+    }
+
+    .mode-tab.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(22,25,29,0.09);
+      border: 1px solid var(--border);
+    }
+
+    .mode-tab:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.9rem 1rem 2.5rem;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.75); }
+      70% { opacity: 1; transform: scale(1.06); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(184, 77, 36, 0.35); }
+      50% { box-shadow: 0 0 0 5px rgba(184, 77, 36, 0); }
+    }
+
+    /* 2-Column Layout */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.1rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+      .mode-tab {
+        font-size: 0.84rem;
+        padding: 0.45rem 0.4rem;
+      }
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.1rem 1.2rem;
+    }
+
+    .card-tint {
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.05rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-neutral { background: var(--tint); color: var(--text-secondary); }
+
+    /* Buttons */
+    .btn {
+      min-height: 40px;
+      padding: 0.48rem 0.95rem;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all 0.14s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--tint);
+      border-color: rgba(22,25,29,0.28);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #1c5339;
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(23,86,118,0.2);
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: #dbe8ef;
+    }
+
+    .btn-warning-soft {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: rgba(180,83,9,0.22);
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: rgba(184,77,36,0.22);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    /* Cycle Strip */
+    .cycle-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .cycle-step {
+      text-align: center;
+      padding: 0.4rem 0.3rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--tint);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+
+    .cycle-step .sym {
+      display: block;
+      font-family: 'Rubik', sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .cycle-step.active-divide {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .cycle-step.active-multiply {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning);
+      transform: translateY(-1px);
+    }
+
+    .cycle-step.active-subtract {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+      transform: translateY(-1px);
+    }
+
+    .cycle-step.active-bringdown {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success);
+      transform: translateY(-1px);
+    }
+
+    /* Long Division SVG Stage */
+    .bracket-stage {
+      background: #fcfaf5;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: auto;
+      position: relative;
+    }
+
+    .bracket-equation-banner {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0 0.35rem 0.65rem;
+      border-bottom: 1px dashed var(--border-strong);
+      margin-bottom: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .eq-large {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .bracket-svg {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      display: block;
+    }
+
+    /* Place Value Blocks SVG */
+    .blocks-stage {
+      background: #fcfaf5;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.7rem;
+      overflow-x: auto;
+    }
+
+    .blocks-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .regroup-banner {
+      margin-top: 0.55rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 10px;
+      background: var(--warning-soft);
+      border: 1px solid rgba(180,83,9,0.22);
+      color: var(--warning);
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: none;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .regroup-banner.show {
+      display: flex;
+    }
+
+    /* Verification Strip */
+    .check-box {
+      border-radius: 12px;
+      padding: 0.7rem 0.9rem;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+
+    .check-box.verified {
+      background: var(--success-soft);
+      border-color: rgba(35,102,71,0.28);
+      color: var(--success);
+    }
+
+    /* Controls & Inputs */
+    .control-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 480px) {
+      .control-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field label {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .field input[type="number"],
+    .answer-input {
+      min-height: 42px;
+      padding: 0.45rem 0.7rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-align: center;
+      direction: ltr;
+      unicode-bidi: isolate;
+      width: 100%;
+    }
+
+    .field input[type="number"]:focus,
+    .answer-input:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .chip-btn {
+      min-height: 40px;
+      padding: 0.35rem 0.72rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip-btn:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(23,86,118,0.28);
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      height: 8px;
+      background: var(--tint);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 0.65rem 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Step Explanation */
+    .step-explain-box {
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      border: 1.5px solid var(--border);
+      border-right: 5px solid var(--primary);
+      background: #fff;
+      min-height: 108px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .step-explain-box.phase-divide { border-right-color: var(--primary); }
+    .step-explain-box.phase-multiply { border-right-color: var(--warning); }
+    .step-explain-box.phase-subtract { border-right-color: var(--danger); }
+    .step-explain-box.phase-bringdown { border-right-color: var(--success); }
+    .step-explain-box.phase-done { border-right-color: var(--success); background: #f4faf6; }
+
+    .step-explain-title {
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .step-math-pill {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      background: var(--tint);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      align-self: flex-start;
+    }
+
+    /* Multiples Helper Grid */
+    .multiples-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.35rem;
+      margin-top: 0.5rem;
+    }
+
+    .mult-cell {
+      padding: 0.3rem 0.4rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .mult-cell.active {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+      color: var(--warning);
+      transform: scale(1.03);
+    }
+
+    /* Guided Example Cards */
+    .example-selector {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .example-selector {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .example-btn {
+      min-height: 54px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      padding: 0.55rem 0.7rem;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      transition: all 0.15s ease;
+    }
+
+    .example-btn strong {
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .example-btn span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .example-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 2px 8px rgba(23,86,118,0.12);
+    }
+
+    .example-btn.active strong {
+      color: var(--primary);
+    }
+
+    .step-timeline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.65rem;
+    }
+
+    .step-dot {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0 0.5rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--muted);
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .step-dot.done {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: rgba(35,102,71,0.3);
+    }
+
+    .step-dot.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Practice Section */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .stat-box {
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.55rem 0.7rem;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .problem-story {
+      background: #fcfaf5;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.65;
+      margin-bottom: 0.85rem;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      margin-top: 0.45rem;
+    }
+
+    @media (max-width: 560px) {
+      .choice-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .choice-btn {
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: #fff;
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 0.4rem 0.6rem;
+      cursor: pointer;
+    }
+
+    .choice-btn.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .feedback-box {
+      margin-top: 0.85rem;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-weight: 600;
+      font-size: 0.94rem;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+      animation: popIn 0.24s ease;
+    }
+
+    .feedback-box.correct {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1.5px solid rgba(35,102,71,0.3);
+    }
+
+    .feedback-box.incorrect {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1.5px solid rgba(184,77,36,0.3);
+    }
+
+    .hint-box {
+      margin-top: 0.7rem;
+      border-radius: 12px;
+      padding: 0.75rem 0.95rem;
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid rgba(180,83,9,0.28);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .hint-box.show {
+      display: block;
+    }
+
+    .solution-panel {
+      margin-top: 0.9rem;
+      padding: 0.9rem;
+      border-radius: 14px;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .solution-panel.show {
+      display: block;
+    }
+
+    .solution-steps-list {
+      margin: 0.6rem 0 0;
+      padding: 0 1.2rem 0 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .takeaway-box {
+      background: var(--primary-soft);
+      border: 1px solid rgba(23,86,118,0.18);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+
+    .takeaway-box strong {
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.45rem;
+      justify-content: center;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      margin-left: 0.25rem;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="standalone-brand">
+        <div class="brand-title-group">
+          <div class="brand-mark"><span class="math-ltr">:</span></div>
+          <div>
+            <h1>חילוק ארוך שלב אחר שלב</h1>
+            <div class="brand-subtitle">אלגוריתם חילוק, פריטה בבלוקי מבנה עשרוני, שאריות ובדיקה בכפל</div>
+          </div>
+        </div>
+        <span class="grade-pill">מתמטיקה · כיתה ה׳–ו׳</span>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="מצבי למידה">
+        <button class="mode-tab active" role="tab" aria-selected="true" data-tab="lab">מעבדה ויזואלית</button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-tab="guide">מדריך שלב-אחר-שלב</button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-tab="practice">תרגול ואתגר</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- TAB 1: VISUAL LAB -->
+    <section id="tab-lab" class="tab-panel active" role="tabpanel">
+      <div class="lab-grid">
+        <!-- Left column: Visual Stage -->
+        <div class="stack">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">לוח החילוק הארוך</div>
+              <span id="lab-step-badge" class="badge badge-primary">שלב 1</span>
+            </div>
+
+            <div class="cycle-strip" aria-label="מחזור שלבי החילוק הארוך">
+              <div class="cycle-step" id="cycle-divide"><span class="sym">1. חלק</span><span class="math-ltr">:</span></div>
+              <div class="cycle-step" id="cycle-multiply"><span class="sym">2. כפול</span><span class="math-ltr">×</span></div>
+              <div class="cycle-step" id="cycle-subtract"><span class="sym">3. חסר</span><span class="math-ltr">−</span></div>
+              <div class="cycle-step" id="cycle-bringdown"><span class="sym">4. הורד</span><span class="math-ltr">↓</span></div>
+            </div>
+
+            <div class="bracket-stage">
+              <div class="bracket-equation-banner">
+                <div class="eq-large"><span id="lab-eq-display" class="math-ltr">574 : 4 = ?</span></div>
+                <span id="lab-remainder-pill" class="badge badge-neutral">ממתין לסיום החישוב</span>
+              </div>
+              <svg id="lab-bracket-svg" class="bracket-svg" viewBox="0 0 460 280" direction="ltr" aria-label="תרשים חילוק ארוך"></svg>
+            </div>
+
+            <div class="check-box" id="lab-check-box" style="margin-top: 0.75rem;">
+              <div>
+                <strong>בדיקה בעזרת כפל:</strong>
+                <span id="lab-check-eq" class="math-ltr">מנה × מחלק + שארית = מחולק</span>
+              </div>
+              <span id="lab-check-status" class="badge badge-neutral">בסיום החילוק</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">המחשת מבנה עשרוני וחלוקה לקבוצות שוות</div>
+              <span id="blocks-mode-badge" class="badge badge-neutral">בלוקים</span>
+            </div>
+            <div class="blocks-stage">
+              <svg id="lab-blocks-svg" class="blocks-svg" viewBox="0 0 560 260" direction="ltr" aria-label="המחשה ויזואלית של בלוקי מאות עשרות ויחידות"></svg>
+            </div>
+            <div id="lab-regroup-banner" class="regroup-banner" role="status"></div>
+            <div class="legend-row">
+              <span><span class="legend-dot" style="background:#175676;"></span>מאות (100)</span>
+              <span><span class="legend-dot" style="background:#b45309;"></span>עשרות (10)</span>
+              <span><span class="legend-dot" style="background:#236647;"></span>יחידות (1)</span>
+              <span><span class="legend-dot" style="background:#b84d24;"></span>שארית</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: Controls & Live Explanation -->
+        <div class="stack">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">בחירת תרגיל</div>
+              <span class="badge badge-primary">סנכרון מיידי</span>
+            </div>
+
+            <div class="control-grid">
+              <div class="field">
+                <label for="dividend-input">מחולק <span class="math-ltr" id="dividend-label">574</span></label>
+                <input type="number" id="dividend-input" min="10" max="9999" value="574">
+                <input type="range" id="dividend-range" min="12" max="999" value="574">
+              </div>
+              <div class="field">
+                <label for="divisor-input">מחלק <span class="math-ltr" id="divisor-label">4</span></label>
+                <input type="number" id="divisor-input" min="2" max="99" value="4">
+                <input type="range" id="divisor-range" min="2" max="36" value="4">
+              </div>
+            </div>
+
+            <div style="margin-top: 0.85rem;">
+              <div style="font-size:0.82rem; font-weight:700; color:var(--muted); margin-bottom:0.4rem;">תרגילים לדוגמה:</div>
+              <div class="preset-row" id="lab-presets">
+                <button class="chip-btn" data-d="468" data-v="3">ללא שארית <span class="math-ltr">468 : 3</span></button>
+                <button class="chip-btn active" data-d="574" data-v="4">עם שארית <span class="math-ltr">574 : 4</span></button>
+                <button class="chip-btn" data-d="824" data-v="4">אפס במנה <span class="math-ltr">824 : 4</span></button>
+                <button class="chip-btn" data-d="756" data-v="12">דו-ספרתי <span class="math-ltr">756 : 12</span></button>
+                <button class="chip-btn" data-d="895" data-v="24">דו-ספרתי + שארית <span class="math-ltr">895 : 24</span></button>
+                <button class="chip-btn" data-d="2538" data-v="6">אלפים <span class="math-ltr">2538 : 6</span></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">שליטה בשלבים</div>
+              <span id="lab-step-counter" class="badge badge-neutral"><span class="math-ltr">1 / 10</span></span>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" id="lab-next-btn">שלב הבא ◀</button>
+              <button class="btn" id="lab-prev-btn">▶ שלב קודם</button>
+              <button class="btn btn-soft" id="lab-play-btn">הפעל אוטומטית</button>
+              <button class="btn" id="lab-reset-btn">התחלה</button>
+              <button class="btn" id="lab-end-btn">קפוץ לסוף</button>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-fill" id="lab-progress-fill" style="width:10%"></div>
+            </div>
+
+            <div id="lab-explain-box" class="step-explain-box phase-divide">
+              <div class="step-explain-title">
+                <span id="lab-explain-title">מתחילים מהספרה הגדולה</span>
+                <span id="lab-explain-place" class="badge badge-primary">מאות</span>
+              </div>
+              <p id="lab-explain-text"></p>
+              <div id="lab-explain-math" class="step-math-pill math-ltr"></div>
+            </div>
+
+            <div class="step-timeline" id="lab-step-dots" aria-label="מעבר מהיר בין שלבים"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">לוח עזר — כפולות של <span id="mult-divisor-num" class="math-ltr">4</span></div>
+              <span class="badge badge-warning">אומדן חכם</span>
+            </div>
+            <p style="font-size:0.86rem; color:var(--text-secondary);">היעזרו בטבלת הכפולות כדי למצוא כמה פעמים המחלק נכנס בחלק המחולק בלי לעבור אותו:</p>
+            <div class="multiples-strip" id="lab-multiples-strip"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: STEP-BY-STEP GUIDE -->
+    <section id="tab-guide" class="tab-panel" role="tabpanel">
+      <div class="example-selector" id="guide-selector"></div>
+
+      <div class="lab-grid">
+        <div class="stack">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title" id="guide-title">דוגמה מודרכת</div>
+              <span id="guide-tag" class="badge badge-primary">כיתה ה׳</span>
+            </div>
+            <p id="guide-intro" style="font-size:0.94rem; color:var(--text-secondary); margin-bottom:0.8rem;"></p>
+
+            <div class="bracket-stage">
+              <div class="bracket-equation-banner">
+                <div class="eq-large"><span id="guide-eq-display" class="math-ltr"></span></div>
+                <span id="guide-phase-pill" class="badge badge-primary">חלק</span>
+              </div>
+              <svg id="guide-bracket-svg" class="bracket-svg" viewBox="0 0 460 280" direction="ltr" aria-label="חילוק ארוך מודרך"></svg>
+            </div>
+
+            <div class="check-box" id="guide-check-box" style="margin-top:0.75rem;">
+              <div>
+                <strong>בדיקה:</strong>
+                <span id="guide-check-eq" class="math-ltr"></span>
+              </div>
+              <span id="guide-check-status" class="badge badge-neutral">ממתין לסיום</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">המחשה תואמת לשלב הנוכחי</div>
+            </div>
+            <div class="blocks-stage">
+              <svg id="guide-blocks-svg" class="blocks-svg" viewBox="0 0 560 245" direction="ltr" aria-label="המחשת דוגמה מודרכת"></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">ניווט במדריך</div>
+              <span id="guide-step-counter" class="badge badge-neutral"></span>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" id="guide-next-btn">שלב הבא ◀</button>
+              <button class="btn" id="guide-prev-btn">▶ שלב קודם</button>
+              <button class="btn" id="guide-reset-btn">התחל מחדש</button>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-fill" id="guide-progress-fill" style="width:10%"></div>
+            </div>
+
+            <div id="guide-explain-box" class="step-explain-box phase-divide">
+              <div class="step-explain-title">
+                <span id="guide-explain-title"></span>
+                <span id="guide-explain-place" class="badge badge-primary"></span>
+              </div>
+              <p id="guide-explain-text"></p>
+              <div id="guide-explain-math" class="step-math-pill math-ltr"></div>
+            </div>
+
+            <div class="step-timeline" id="guide-step-dots"></div>
+          </div>
+
+          <div class="card">
+            <div class="takeaway-box" id="guide-takeaway">
+              <strong>מה חשוב לזכור מהדוגמה הזו?</strong>
+              <span id="guide-takeaway-text"></span>
+            </div>
+
+            <div style="margin-top:0.85rem;">
+              <div class="card-title" style="font-size:0.96rem; margin-bottom:0.45rem;">בדיקת הבנה קצרה</div>
+              <p id="guide-quiz-q" style="font-size:0.92rem; color:var(--text-secondary); margin-bottom:0.55rem;"></p>
+              <div class="btn-row" id="guide-quiz-options"></div>
+              <div id="guide-quiz-feedback" class="feedback-box"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">לוח כפולות עזר: <span id="guide-mult-num" class="math-ltr"></span></div>
+            </div>
+            <div class="multiples-strip" id="guide-multiples-strip"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PRACTICE & CHALLENGE -->
+    <section id="tab-practice" class="tab-panel" role="tabpanel">
+      <div class="lab-grid">
+        <div class="stack">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">רמת קושי</div>
+              <div class="preset-row" id="prac-diff-row">
+                <button class="chip-btn active" data-diff="basic">בסיסי</button>
+                <button class="chip-btn" data-diff="advanced">מתקדם</button>
+                <button class="chip-btn" data-diff="challenge">אתגר</button>
+              </div>
+            </div>
+
+            <div class="stats-bar">
+              <div class="stat-box">
+                <div class="stat-val" id="stat-score">0</div>
+                <div class="stat-label">ניקוד</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val" id="stat-streak">0</div>
+                <div class="stat-label">רצף נוכחי</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val" id="stat-solved">0</div>
+                <div class="stat-label">תרגילים נכונים</div>
+              </div>
+            </div>
+
+            <div id="prac-category-badge" class="badge badge-primary" style="margin-bottom:0.6rem;">חילוק בסיסי</div>
+            <div id="prac-story" class="problem-story"></div>
+
+            <!-- Answer Inputs -->
+            <div class="control-grid" id="prac-div-inputs">
+              <div class="field">
+                <label for="prac-q-input">מנה (כמה שלמים?)</label>
+                <input type="number" id="prac-q-input" class="answer-input" placeholder="למשל 24">
+              </div>
+              <div class="field">
+                <label for="prac-r-input">שארית (אם אין — כתבו 0)</label>
+                <input type="number" id="prac-r-input" class="answer-input" placeholder="למשל 0">
+              </div>
+            </div>
+
+            <!-- Word problem final answer extra section -->
+            <div id="prac-word-extra" style="display:none; margin-top:0.85rem; padding-top:0.85rem; border-top:1px dashed var(--border-strong);">
+              <div class="field">
+                <label for="prac-final-input" id="prac-final-label">תשובה סופית לבעיה</label>
+                <input type="number" id="prac-final-input" class="answer-input" placeholder="הקלידו את התשובה הסופית">
+              </div>
+              <div style="margin-top:0.65rem;">
+                <div style="font-size:0.85rem; font-weight:700; color:var(--text-secondary);">איך טיפלנו בשארית?</div>
+                <div class="choice-grid" id="prac-rule-choices">
+                  <button type="button" class="choice-btn" data-rule="round-up">עיגלנו למעלה (+1)</button>
+                  <button type="button" class="choice-btn" data-rule="drop">לקחנו רק שלמים</button>
+                  <button type="button" class="choice-btn" data-rule="remainder">השארית היא התשובה</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top:0.95rem;">
+              <button class="btn btn-primary" id="prac-check-btn">בדוק תשובה</button>
+              <button class="btn btn-warning-soft" id="prac-hint-btn">רמז</button>
+              <button class="btn" id="prac-sol-btn">פתרון מלא</button>
+              <button class="btn btn-soft" id="prac-new-btn">תרגיל חדש ↺</button>
+            </div>
+
+            <div id="prac-hint-box" class="hint-box"></div>
+            <div id="prac-feedback-box" class="feedback-box"></div>
+
+            <div id="prac-solution-panel" class="solution-panel">
+              <div class="card-title" style="font-size:0.98rem;">פתרון מלא שלב אחר שלב</div>
+              <div style="margin-top:0.45rem; font-size:0.92rem;">
+                <strong>בדיקה:</strong> <span id="prac-sol-check" class="math-ltr"></span>
+              </div>
+              <ol id="prac-sol-steps" class="solution-steps-list"></ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title" id="prac-visual-title">תרשים עזר ויזואלי</div>
+              <span id="prac-visual-badge" class="badge badge-neutral">מצב תרגול</span>
+            </div>
+            <div class="bracket-stage">
+              <svg id="prac-visual-svg" class="bracket-svg" viewBox="0 0 460 280" direction="ltr" aria-label="תרשים ויזואלי לתרגיל"></svg>
+            </div>
+            <div class="takeaway-box" id="prac-tip-box" style="margin-top:0.8rem;">
+              <strong>טיפ לחילוק ארוך:</strong>
+              תמיד בדקו בסוף שהשארית קטנה מהמחלק (<span class="math-ltr">שארית &lt; מחלק</span>) ושמתקיים <span class="math-ltr">מנה × מחלק + שארית = מחולק</span>.
+            </div>
+          </div>
+
+          <div class="card" id="prac-solved-blocks-card">
+            <div class="card-header">
+              <div class="card-title">המחשת חלוקה לקבוצות</div>
+            </div>
+            <div class="blocks-stage">
+              <svg id="prac-blocks-svg" class="blocks-svg" viewBox="0 0 560 220" direction="ltr" aria-label="המחשת התרגיל בקבוצות"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const PLACE_NAMES = {
+        0: 'יחידות',
+        1: 'עשרות',
+        2: 'מאות',
+        3: 'אלפים',
+        4: 'עשרות אלפים'
+      };
+
+      const PHASE_LABELS = {
+        start: 'פתיחה',
+        divide: 'חלק',
+        multiply: 'כפול',
+        subtract: 'חסר',
+        bringdown: 'הורד',
+        done: 'סיום ובדיקה'
+      };
+
+      function fmtNum(n) {
+        return Number(n).toLocaleString('en-US');
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function svgEl(tag, attrs) {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        if (attrs) {
+          for (const k in attrs) {
+            if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+              el.setAttribute(k, String(attrs[k]));
+            }
+          }
+        }
+        return el;
+      }
+
+      function makeSvgText(x, y, text, attrs) {
+        const t = svgEl('text', Object.assign({
+          x: x,
+          y: y,
+          direction: 'ltr',
+          'unicode-bidi': 'isolate',
+          'font-family': 'Rubik, Heebo, sans-serif'
+        }, attrs || {}));
+        t.textContent = text;
+        return t;
+      }
+
+      /* =======================================================
+         EXACT LONG DIVISION STEP ENGINE
+         ======================================================= */
+      function computeLongDivision(dividend, divisor) {
+        dividend = Math.max(0, Math.floor(dividend));
+        divisor = Math.max(2, Math.floor(divisor));
+        const dStr = String(dividend);
+        const len = dStr.length;
+        const steps = [];
+        const workRows = []; // Permanent bracket geometry records
+        const qEntries = []; // { col, digit }
+
+        const totalQ = Math.floor(dividend / divisor);
+        const totalR = dividend % divisor;
+
+        // Intro step
+        steps.push({
+          phase: 'start',
+          col: 0,
+          title: 'מציבים את התרגיל במבנה החילוק הארוך',
+          placeLabel: 'מבט על',
+          text: `מחלקים את ${dividend} ל-${divisor} קבוצות שוות. מתחילים תמיד מהספרה השמאלית ביותר (הספרה הגדולה).`,
+          math: `${dividend} : ${divisor}`,
+          activePartialCols: [],
+          activeQCol: null,
+          activeRowIdx: -1,
+          visibleRows: 0,
+          visibleQCount: 0,
+          bringDownArrow: null,
+          highlightMultiple: null,
+          regroupMsg: '',
+          blocksStage: { kind: 'initial', dividend, divisor },
+          done: false
+        });
+
+        let idx = 0;
+        let cur = 0;
+        let started = false;
+        let lastPartialStart = 0;
+        let activePartialCols = [];
+        let placedGroups = []; // track place-value distributions for base-10 blocks
+
+        while (idx < len) {
+          const digit = Number(dStr[idx]);
+          cur = cur * 10 + digit;
+
+          if (!started) {
+            if (cur < divisor && idx < len - 1) {
+              activePartialCols.push(idx);
+              idx++;
+              continue;
+            }
+            started = true;
+            activePartialCols = [];
+            for (let c = lastPartialStart; c <= idx; c++) activePartialCols.push(c);
+          }
+
+          const placePow = len - 1 - idx;
+          const placeName = PLACE_NAMES[placePow] || 'מקום';
+          const partialVal = cur;
+          const qDigit = Math.floor(partialVal / divisor);
+          const product = qDigit * divisor;
+          const rem = partialVal - product;
+
+          const colEnd = idx;
+          const pCols = activePartialCols.slice();
+          const rowIndex = workRows.length;
+
+          // Step 1: DIVIDE
+          const qCountBefore = qEntries.length;
+          qEntries.push({ col: colEnd, digit: qDigit });
+
+          const divideExplain = qDigit === 0
+            ? `${divisor} לא נכנס ב-${partialVal} אפילו פעם אחת! לכן חייבים לרשום 0 במקום של ה${placeName} במנה.`
+            : `שואלים: כמה פעמים ${divisor} נכנס ב-${partialVal}? לכל היותר ${qDigit} פעמים (כי ${qDigit}×${divisor}=${product} ו-${qDigit + 1}×${divisor}=${(qDigit + 1) * divisor} גדול מדי).`;
+
+          const blocksAfterDivide = placedGroups.concat([{ placePow, perGroup: qDigit, totalUsed: product, leftover: rem }]);
+
+          steps.push({
+            phase: 'divide',
+            col: colEnd,
+            placePow,
+            title: qDigit === 0 ? 'אפס במנה — רושמים 0!' : `חלק: כמה פעמים ${divisor} נכנס ב-${partialVal}?`,
+            placeLabel: placeName,
+            text: divideExplain,
+            math: `${partialVal} : ${divisor} = ${qDigit} (בערך)`,
+            activePartialCols: pCols,
+            activeQCol: colEnd,
+            activePartialVal: partialVal,
+            activeRowIdx: rowIndex - 1,
+            visibleRows: rowIndex,
+            visibleQCount: qEntries.length,
+            bringDownArrow: null,
+            highlightMultiple: qDigit > 0 ? qDigit : null,
+            regroupMsg: '',
+            blocksStage: { kind: 'distribute', dividend, divisor, placePow, partialVal, qDigit, product, rem, history: blocksAfterDivide },
+            done: false
+          });
+
+          // Create product/remainder row record
+          const isFinal = (idx === len - 1);
+          const nextDigit = !isFinal ? Number(dStr[idx + 1]) : null;
+          const nextPartial = !isFinal ? rem * 10 + nextDigit : null;
+
+          workRows.push({
+            colEnd: colEnd,
+            partialVal: partialVal,
+            product: product,
+            rem: rem,
+            nextDigit: nextDigit,
+            nextPartial: nextPartial,
+            isFirst: rowIndex === 0,
+            isFinal: isFinal
+          });
+
+          // Step 2: MULTIPLY
+          steps.push({
+            phase: 'multiply',
+            col: colEnd,
+            placePow,
+            title: `כפול: מחשבים את המנה הזמנית כפול המחלק`,
+            placeLabel: placeName,
+            text: `כופלים את הספרה שכתבנו במנה (${qDigit}) במחלק (${divisor}) וכותבים את התוצאה (${product}) מתחת ל-${partialVal}.`,
+            math: `${qDigit} × ${divisor} = ${product}`,
+            activePartialCols: pCols,
+            activeQCol: colEnd,
+            activeRowIdx: rowIndex,
+            rowStage: 'product',
+            visibleRows: rowIndex + 1,
+            visibleQCount: qEntries.length,
+            bringDownArrow: null,
+            highlightMultiple: qDigit > 0 ? qDigit : null,
+            regroupMsg: '',
+            blocksStage: { kind: 'distribute', dividend, divisor, placePow, partialVal, qDigit, product, rem, history: blocksAfterDivide },
+            done: false
+          });
+
+          // Step 3: SUBTRACT
+          const subText = rem === 0
+            ? `מחסרים: ${partialVal} פחות ${product} שווה 0 — אין שארית בשלב ה${placeName}!`
+            : isFinal
+              ? `מחסרים: ${partialVal} פחות ${product} שווה ${rem}. מאחר שאין עוד ספרות להוריד ו-${rem} < ${divisor}, זו השארית הסופית!`
+              : `מחסרים: ${partialVal} פחות ${product} שווה ${rem}. שומרים את ${rem} (${rem} < ${divisor}) ופורטים אותו לשלב הבא.`;
+
+          const regroupMsg = (!isFinal && rem > 0)
+            ? `פריטה: ${rem} ${placeName} הופכים ל-${rem * 10} ${PLACE_NAMES[placePow - 1] || 'יחידות'} (ועוד ${nextDigit} שירדו = ${nextPartial})`
+            : '';
+
+          steps.push({
+            phase: 'subtract',
+            col: colEnd,
+            placePow,
+            title: `חסר: כמה נשאר לאחר החלוקה?`,
+            placeLabel: placeName,
+            text: subText,
+            math: `${partialVal} − ${product} = ${rem}`,
+            activePartialCols: [],
+            activeQCol: null,
+            activeRowIdx: rowIndex,
+            rowStage: 'remainder',
+            visibleRows: rowIndex + 1,
+            visibleQCount: qEntries.length,
+            bringDownArrow: null,
+            highlightMultiple: null,
+            regroupMsg: regroupMsg,
+            blocksStage: { kind: 'subtract', dividend, divisor, placePow, partialVal, qDigit, product, rem, history: blocksAfterDivide },
+            done: false
+          });
+
+          placedGroups = blocksAfterDivide;
+
+          // Step 4: BRING DOWN (if more digits)
+          if (!isFinal) {
+            const nextPlace = PLACE_NAMES[placePow - 1] || 'יחידות';
+            steps.push({
+              phase: 'bringdown',
+              col: idx + 1,
+              placePow: placePow - 1,
+              title: `הורד: מורידים את ספרת ה${nextPlace} (${nextDigit})`,
+              placeLabel: nextPlace,
+              text: rem > 0
+                ? `מורידים את הספרה ${nextDigit} ליד השארית ${rem} (שנפרטה ל-${rem * 10} ${nextPlace}). כעת יש לנו ${nextPartial} לחלוקה!`
+                : `מורידים את הספרה ${nextDigit} וממשיכים לחלק ${nextPartial} ב-${divisor}.`,
+              math: `${rem > 0 ? rem + ' | ' + nextDigit + ' → ' : ''}${nextPartial} : ${divisor}`,
+              activePartialCols: [],
+              activeQCol: null,
+              activeRowIdx: rowIndex,
+              rowStage: 'brought',
+              visibleRows: rowIndex + 1,
+              visibleQCount: qEntries.length,
+              bringDownArrow: { fromCol: idx + 1, rowIndex: rowIndex },
+              highlightMultiple: null,
+              regroupMsg: regroupMsg,
+              blocksStage: { kind: 'regroup', dividend, divisor, placePow: placePow - 1, nextPartial, rem, nextDigit, history: placedGroups },
+              done: false
+            });
+          }
+
+          cur = rem;
+          idx++;
+          activePartialCols = [idx];
+          void qCountBefore;
+        }
+
+        // Done / Check step
+        const doneText = totalR === 0
+          ? `סיימנו! התוצאה היא ${totalQ} ללא שארית. הבדיקה מאשרת: ${totalQ} × ${divisor} = ${dividend}.`
+          : `סיימנו! התוצאה היא ${totalQ} עם שארית ${totalR} (ושימו לב: ${totalR} < ${divisor}). הבדיקה מאשרת: ${totalQ} × ${divisor} + ${totalR} = ${dividend}.`;
+
+        steps.push({
+          phase: 'done',
+          col: len - 1,
+          title: totalR === 0 ? 'כל הכבוד! החילוק הושלם ללא שארית' : `החילוק הושלם — מנה ${totalQ}, שארית ${totalR}`,
+          placeLabel: 'בדיקה בכפל',
+          text: doneText,
+          math: totalR === 0
+            ? `${totalQ} × ${divisor} = ${dividend} ✓`
+            : `${totalQ} × ${divisor} + ${totalR} = ${dividend} ✓`,
+          activePartialCols: [],
+          activeQCol: null,
+          activeRowIdx: workRows.length - 1,
+          rowStage: 'done',
+          visibleRows: workRows.length,
+          visibleQCount: qEntries.length,
+          bringDownArrow: null,
+          highlightMultiple: null,
+          regroupMsg: '',
+          blocksStage: { kind: 'done', dividend, divisor, totalQ, totalR, history: placedGroups },
+          done: true
+        });
+
+        return {
+          dividend,
+          divisor,
+          dStr,
+          len,
+          totalQ,
+          totalR,
+          workRows,
+          qEntries,
+          steps
+        };
+      }
+
+      /* =======================================================
+         RENDER LONG DIVISION BRACKET SVG (STRICT LTR)
+         ======================================================= */
+      function renderBracketSVG(svg, divData, stepIdx, options) {
+        options = options || {};
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+        const step = divData.steps[Math.min(stepIdx, divData.steps.length - 1)];
+        const dStr = divData.dStr;
+        const len = divData.len;
+        const cellW = 46;
+        const rowH = 34;
+        const divisorStr = String(divData.divisor);
+        const divAreaW = Math.max(78, divisorStr.length * 24 + 34);
+        const startX = divAreaW + 30;
+        const topHeaderY = 26;
+        const quotientY = 62;
+        const barY = 74;
+        const dividendY = 108;
+
+        const visibleRows = step.visibleRows;
+        const workRows = divData.workRows;
+
+        const totalRows = Math.max(1, workRows.length);
+        const viewW = Math.max(380, startX + len * cellW + 96);
+        const viewH = dividendY + totalRows * (rowH * 2 + 12) + 28;
+        svg.setAttribute('viewBox', `0 0 ${viewW} ${viewH}`);
+
+        // Subtle place value column headers + vertical guide lines
+        for (let c = 0; c < len; c++) {
+          const cx = startX + c * cellW;
+          const placePow = len - 1 - c;
+          const isHighlightCol = step.activePartialCols.includes(c) || step.activeQCol === c;
+
+          if (isHighlightCol) {
+            svg.appendChild(svgEl('rect', {
+              x: cx + 2,
+              y: 10,
+              width: cellW - 4,
+              height: viewH - 22,
+              rx: 8,
+              fill: step.phase === 'divide' ? 'rgba(23,86,118,0.08)' : 'rgba(180,83,9,0.07)'
+            }));
+          }
+
+          svg.appendChild(makeSvgText(cx + cellW / 2, topHeaderY, PLACE_NAMES[placePow] || '', {
+            'text-anchor': 'middle',
+            'font-size': 11,
+            'font-weight': 700,
+            fill: isHighlightCol ? '#175676' : '#8a929c',
+            direction: 'rtl'
+          }));
+        }
+
+        // Draw division bracket (vinculum + curved left side)
+        const bracketRightX = startX + len * cellW + 8;
+        const bracketLeftX = startX - 10;
+        svg.appendChild(svgEl('path', {
+          d: `M ${bracketLeftX - 4} ${dividendY + 10} Q ${bracketLeftX + 6} ${dividendY - 12} ${bracketLeftX - 2} ${barY} L ${bracketRightX} ${barY}`,
+          fill: 'none',
+          stroke: '#16191d',
+          'stroke-width': 3,
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round'
+        }));
+
+        // Divisor text
+        if (step.phase === 'divide' || step.phase === 'multiply') {
+          svg.appendChild(svgEl('rect', {
+            x: 16,
+            y: dividendY - 29,
+            width: bracketLeftX - 28,
+            height: 40,
+            rx: 9,
+            fill: step.phase === 'divide' ? '#eaf1f5' : '#fdf6e7',
+            stroke: step.phase === 'divide' ? '#175676' : '#b45309',
+            'stroke-width': 1.8
+          }));
+        }
+        svg.appendChild(makeSvgText((bracketLeftX - 10) / 2 + 2, dividendY, divisorStr, {
+          'text-anchor': 'middle',
+          'font-size': 27,
+          'font-weight': 800,
+          fill: '#175676'
+        }));
+
+        // Dividend digits
+        for (let c = 0; c < len; c++) {
+          const cx = startX + c * cellW + cellW / 2;
+          const isAct = step.activePartialCols.includes(c) && (step.phase === 'divide' || step.phase === 'start');
+          if (isAct && step.phase === 'divide') {
+            svg.appendChild(svgEl('rect', {
+              x: startX + c * cellW + 5,
+              y: dividendY - 27,
+              width: cellW - 10,
+              height: 36,
+              rx: 8,
+              fill: '#eaf1f5',
+              stroke: '#175676',
+              'stroke-width': 1.5
+            }));
+          }
+          svg.appendChild(makeSvgText(cx, dividendY, dStr[c], {
+            'text-anchor': 'middle',
+            'font-size': 27,
+            'font-weight': 800,
+            fill: '#16191d'
+          }));
+        }
+
+        // Quotient digits (revealed so far)
+        const qCount = options.revealAll ? divData.qEntries.length : step.visibleQCount;
+        for (let i = 0; i < qCount; i++) {
+          const qe = divData.qEntries[i];
+          const qx = startX + qe.col * cellW + cellW / 2;
+          const isActiveQ = (!options.revealAll && step.activeQCol === qe.col && step.phase === 'divide');
+          if (isActiveQ || step.done) {
+            svg.appendChild(svgEl('rect', {
+              x: startX + qe.col * cellW + 6,
+              y: quotientY - 26,
+              width: cellW - 12,
+              height: 34,
+              rx: 8,
+              fill: step.done ? '#e8f3ed' : '#eaf1f5',
+              stroke: step.done ? '#236647' : '#175676',
+              'stroke-width': 1.8
+            }));
+          }
+          svg.appendChild(makeSvgText(qx, quotientY, String(qe.digit), {
+            'text-anchor': 'middle',
+            'font-size': 26,
+            'font-weight': 800,
+            fill: step.done ? '#236647' : (isActiveQ ? '#175676' : '#16191d')
+          }));
+        }
+
+        // Work rows (Product + Remainder + Brought down digit)
+        const rowsToShow = options.revealAll ? workRows.length : visibleRows;
+        let currY = dividendY + rowH + 6;
+
+        for (let r = 0; r < rowsToShow; r++) {
+          const row = workRows[r];
+          const prodStr = String(row.product);
+          const isActiveRow = (!options.revealAll && r === step.activeRowIdx);
+          const showProd = options.revealAll || !isActiveRow || step.rowStage !== 'none';
+          const showRem = options.revealAll || r < step.activeRowIdx || (isActiveRow && (step.rowStage === 'remainder' || step.rowStage === 'brought' || step.rowStage === 'done'));
+          const showBrought = options.revealAll || r < step.activeRowIdx || (isActiveRow && (step.rowStage === 'brought' || step.rowStage === 'done'));
+
+          // Highlight minus + product row
+          if (showProd) {
+            const pStartCol = row.colEnd - prodStr.length + 1;
+            const minusX = startX + pStartCol * cellW - 10;
+
+            if (isActiveRow && step.phase === 'multiply') {
+              svg.appendChild(svgEl('rect', {
+                x: minusX - 10,
+                y: currY - 24,
+                width: (prodStr.length * cellW) + 22,
+                height: 32,
+                rx: 8,
+                fill: '#fdf6e7',
+                stroke: '#b45309',
+                'stroke-width': 1.6
+              }));
+            }
+
+            svg.appendChild(makeSvgText(minusX, currY, '−', {
+              'text-anchor': 'middle',
+              'font-size': 22,
+              'font-weight': 800,
+              fill: '#b84d24'
+            }));
+
+            for (let k = 0; k < prodStr.length; k++) {
+              const cx = startX + (pStartCol + k) * cellW + cellW / 2;
+              svg.appendChild(makeSvgText(cx, currY, prodStr[k], {
+                'text-anchor': 'middle',
+                'font-size': 23,
+                'font-weight': 700,
+                fill: (isActiveRow && step.phase === 'multiply') ? '#b45309' : '#434a54'
+              }));
+            }
+
+            // Subtraction bar
+            const barLeft = minusX - 12;
+            const barRight = startX + (row.colEnd + 1) * cellW - 2;
+            svg.appendChild(svgEl('line', {
+              x1: barLeft,
+              y1: currY + 9,
+              x2: barRight,
+              y2: currY + 9,
+              stroke: '#16191d',
+              'stroke-width': 2.2,
+              'stroke-linecap': 'round'
+            }));
+          }
+
+          currY += rowH + 6;
+
+          // Remainder row
+          if (showRem) {
+            const remStr = String(row.rem);
+            const rStartCol = row.colEnd - remStr.length + 1;
+            const isFinalRem = row.isFinal;
+
+            if (isFinalRem && (step.done || options.revealAll)) {
+              const pillColor = row.rem === 0 ? '#e8f3ed' : '#f9ede7';
+              const strokeColor = row.rem === 0 ? '#236647' : '#b84d24';
+              svg.appendChild(svgEl('rect', {
+                x: startX + rStartCol * cellW + 3,
+                y: currY - 24,
+                width: remStr.length * cellW - 6,
+                height: 32,
+                rx: 8,
+                fill: pillColor,
+                stroke: strokeColor,
+                'stroke-width': 1.8
+              }));
+            }
+
+            for (let k = 0; k < remStr.length; k++) {
+              const cx = startX + (rStartCol + k) * cellW + cellW / 2;
+              svg.appendChild(makeSvgText(cx, currY, remStr[k], {
+                'text-anchor': 'middle',
+                'font-size': 24,
+                'font-weight': 800,
+                fill: isFinalRem ? (row.rem === 0 ? '#236647' : '#b84d24') : '#16191d'
+              }));
+            }
+
+            if (isFinalRem && (step.done || options.revealAll)) {
+              const labelX = startX + (row.colEnd + 1) * cellW + 8;
+              svg.appendChild(makeSvgText(labelX, currY - 2, row.rem === 0 ? 'ללא שארית' : 'שארית', {
+                'text-anchor': 'start',
+                'font-size': 12,
+                'font-weight': 700,
+                fill: row.rem === 0 ? '#236647' : '#b84d24',
+                direction: 'rtl'
+              }));
+            }
+
+            // Brought down digit next to remainder
+            if (!row.isFinal && showBrought) {
+              const bx = startX + (row.colEnd + 1) * cellW + cellW / 2;
+              const isJustBrought = isActiveRow && step.phase === 'bringdown';
+
+              // Subtle dashed vertical drop line from dividend
+              svg.appendChild(svgEl('line', {
+                x1: bx,
+                y1: dividendY + 12,
+                x2: bx,
+                y2: currY - 25,
+                stroke: isJustBrought ? '#236647' : 'rgba(35,102,71,0.28)',
+                'stroke-width': isJustBrought ? 2.6 : 1.4,
+                'stroke-dasharray': isJustBrought ? '5 3' : '3 4'
+              }));
+
+              if (isJustBrought || (isActiveRow && step.phase === 'divide')) {
+                // Arrow head only on bringdown
+                if (isJustBrought) {
+                  svg.appendChild(svgEl('polygon', {
+                    points: `${bx},${currY - 24} ${bx - 5},${currY - 33} ${bx + 5},${currY - 33}`,
+                    fill: '#236647'
+                  }));
+                }
+                svg.appendChild(svgEl('rect', {
+                  x: startX + (row.colEnd + 1) * cellW + 5,
+                  y: currY - 24,
+                  width: cellW - 10,
+                  height: 32,
+                  rx: 8,
+                  fill: isJustBrought ? '#e8f3ed' : '#eaf1f5',
+                  stroke: isJustBrought ? '#236647' : '#175676',
+                  'stroke-width': 1.8
+                }));
+              }
+
+              svg.appendChild(makeSvgText(bx, currY, String(row.nextDigit), {
+                'text-anchor': 'middle',
+                'font-size': 24,
+                'font-weight': 800,
+                fill: isJustBrought ? '#236647' : '#175676'
+              }));
+            }
+          }
+
+          currY += rowH + 6;
+        }
+
+        // If practice hidden mode, show question mark in quotient bar
+        if (options.hideQuotient) {
+          const midX = startX + (len * cellW) / 2;
+          svg.appendChild(svgEl('rect', {
+            x: startX + 8,
+            y: quotientY - 26,
+            width: len * cellW - 16,
+            height: 34,
+            rx: 8,
+            fill: '#eaf1f5',
+            stroke: '#175676',
+            'stroke-width': 1.6,
+            'stroke-dasharray': '5 3'
+          }));
+          svg.appendChild(makeSvgText(midX, quotientY - 1, '?', {
+            'text-anchor': 'middle',
+            'font-size': 22,
+            'font-weight': 800,
+            fill: '#175676'
+          }));
+        }
+      }
+
+      /* =======================================================
+         RENDER BASE-10 PLACE VALUE BLOCKS & EQUAL GROUPS SVG
+         ======================================================= */
+      function renderBlocksSVG(svg, divData, stepIdx) {
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        const step = divData.steps[Math.min(stepIdx, divData.steps.length - 1)];
+        const D = divData.dividend;
+        const d = divData.divisor;
+        const Q = divData.totalQ;
+        const R = divData.totalR;
+
+        // If dividend <= 999 and divisor <= 9: render rich Base-10 blocks + equal group trays!
+        if (D <= 999 && d <= 9) {
+          const W = 560;
+          const H = step.blocksStage.kind === 'initial' ? 210 : 265;
+          svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+          const hCount = Math.floor(D / 100);
+          const tCount = Math.floor((D % 100) / 10);
+          const oCount = D % 10;
+
+          if (step.blocksStage.kind === 'initial') {
+            svg.appendChild(makeSvgText(W / 2, 22, `${D} = ${hCount} מאות + ${tCount} עשרות + ${oCount} יחידות`, {
+              'text-anchor': 'middle',
+              'font-size': 14,
+              'font-weight': 700,
+              fill: '#434a54',
+              direction: 'rtl'
+            }));
+
+            // Hundreds flats
+            let x = 26;
+            for (let i = 0; i < Math.min(hCount, 9); i++) {
+              const gx = x + (i % 3) * 48;
+              const gy = 40 + Math.floor(i / 3) * 48;
+              svg.appendChild(svgEl('rect', { x: gx, y: gy, width: 42, height: 42, rx: 4, fill: '#eaf1f5', stroke: '#175676', 'stroke-width': 1.5 }));
+              for (let g = 1; g < 4; g++) {
+                svg.appendChild(svgEl('line', { x1: gx + g * 10.5, y1: gy, x2: gx + g * 10.5, y2: gy + 42, stroke: 'rgba(23,86,118,0.25)', 'stroke-width': 0.8 }));
+                svg.appendChild(svgEl('line', { x1: gx, y1: gy + g * 10.5, x2: gx + 42, y2: gy + g * 10.5, stroke: 'rgba(23,86,118,0.25)', 'stroke-width': 0.8 }));
+              }
+            }
+            svg.appendChild(makeSvgText(96, 196, `${hCount} מאות`, { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#175676', direction: 'rtl' }));
+
+            // Tens rods
+            const tx = 215;
+            for (let i = 0; i < tCount; i++) {
+              svg.appendChild(svgEl('rect', { x: tx + i * 16, y: 52, width: 11, height: 118, rx: 3, fill: '#fdf6e7', stroke: '#b45309', 'stroke-width': 1.4 }));
+            }
+            svg.appendChild(makeSvgText(tx + 72, 196, `${tCount} עשרות`, { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#b45309', direction: 'rtl' }));
+
+            // Ones units
+            const ox = 395;
+            for (let i = 0; i < oCount; i++) {
+              const ux = ox + (i % 3) * 28;
+              const uy = 64 + Math.floor(i / 3) * 28;
+              svg.appendChild(svgEl('rect', { x: ux, y: uy, width: 20, height: 20, rx: 4, fill: '#e8f3ed', stroke: '#236647', 'stroke-width': 1.5 }));
+            }
+            svg.appendChild(makeSvgText(ox + 40, 196, `${oCount} יחידות`, { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#236647', direction: 'rtl' }));
+            return;
+          }
+
+          // Equal group trays for divisor d!
+          const history = step.blocksStage.history || [];
+          const perGroupMap = { 2: 0, 1: 0, 0: 0 };
+          for (const h of history) {
+            if (h.placePow in perGroupMap) perGroupMap[h.placePow] = h.perGroup;
+          }
+          const hPG = perGroupMap[2];
+          const tPG = perGroupMap[1];
+          const oPG = perGroupMap[0];
+
+          const showRem = (step.phase === 'done' || (step.blocksStage.rem > 0 && (step.phase === 'subtract' || step.phase === 'bringdown')));
+          const remVal = step.phase === 'done' ? R : (step.blocksStage.rem || 0);
+
+          const cols = d <= 4 ? d : (d <= 6 ? 3 : (d <= 8 ? 4 : 3));
+          const rows = Math.ceil(d / cols);
+          const trayAreaW = (remVal > 0 && showRem) ? 430 : 532;
+          const trayW = Math.floor((trayAreaW - (cols - 1) * 10) / cols);
+          const trayH = rows === 1 ? 165 : (rows === 2 ? 96 : 66);
+
+          svg.appendChild(makeSvgText(W / 2, 20, `מחלקים ל-${d} קבוצות שוות — מה יש בכל קבוצה?`, {
+            'text-anchor': 'middle',
+            'font-size': 13.5,
+            'font-weight': 700,
+            fill: '#434a54',
+            direction: 'rtl'
+          }));
+
+          for (let g = 0; g < d; g++) {
+            const col = g % cols;
+            const row = Math.floor(g / cols);
+            const gx = 14 + col * (trayW + 10);
+            const gy = 34 + row * (trayH + 10);
+
+            svg.appendChild(svgEl('rect', {
+              x: gx, y: gy, width: trayW, height: trayH, rx: 10,
+              fill: '#ffffff',
+              stroke: step.done ? '#236647' : 'rgba(23,86,118,0.28)',
+              'stroke-width': step.done ? 1.8 : 1.3
+            }));
+
+            svg.appendChild(makeSvgText(gx + trayW / 2, gy + 15, `קבוצה ${g + 1}`, {
+              'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: '#666e78', direction: 'rtl'
+            }));
+
+            // Draw compact mini-blocks inside tray
+            let cx = gx + 10;
+            const cy = gy + 24;
+            const maxIconSize = rows === 1 ? 26 : 18;
+
+            // Hundreds chips
+            if (hPG > 0) {
+              const showN = Math.min(hPG, 3);
+              for (let k = 0; k < showN; k++) {
+                svg.appendChild(svgEl('rect', { x: cx, y: cy, width: maxIconSize, height: maxIconSize, rx: 3, fill: '#175676' }));
+                svg.appendChild(makeSvgText(cx + maxIconSize / 2, cy + maxIconSize / 2 + 4, '100', { 'text-anchor': 'middle', 'font-size': rows === 1 ? 9 : 7, 'font-weight': 700, fill: '#fff' }));
+                cx += maxIconSize + 3;
+              }
+              if (hPG > 3) {
+                svg.appendChild(makeSvgText(cx + 8, cy + 14, `×${hPG}`, { 'text-anchor': 'start', 'font-size': 10, 'font-weight': 800, fill: '#175676' }));
+                cx += 22;
+              }
+            }
+
+            // Tens summary badge / rods
+            const row2Y = rows === 1 ? cy + maxIconSize + 10 : cy;
+            let tx = rows === 1 ? gx + 10 : cx + 3;
+            if (tPG > 0) {
+              const rodLimit = rows === 1 ? Math.min(tPG, 5) : 1;
+              if (rows === 1) {
+                for (let k = 0; k < rodLimit; k++) {
+                  svg.appendChild(svgEl('rect', { x: tx, y: row2Y, width: 9, height: 34, rx: 2, fill: '#b45309' }));
+                  tx += 12;
+                }
+                if (tPG > 5) {
+                  svg.appendChild(makeSvgText(tx + 4, row2Y + 21, `+${tPG - 5}`, { 'text-anchor': 'start', 'font-size': 10, 'font-weight': 800, fill: '#b45309' }));
+                }
+              } else {
+                svg.appendChild(svgEl('rect', { x: tx, y: row2Y, width: 28, height: 18, rx: 4, fill: '#fdf6e7', stroke: '#b45309', 'stroke-width': 1.2 }));
+                svg.appendChild(makeSvgText(tx + 14, row2Y + 13, `${tPG * 10}`, { 'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': 800, fill: '#b45309' }));
+                tx += 32;
+              }
+            }
+
+            // Ones units
+            const row3Y = rows === 1 ? row2Y + 46 : cy + 24;
+            let ox = gx + 10;
+            if (oPG > 0) {
+              if (rows === 1) {
+                for (let k = 0; k < Math.min(oPG, 6); k++) {
+                  svg.appendChild(svgEl('rect', { x: ox, y: row3Y, width: 13, height: 13, rx: 3, fill: '#236647' }));
+                  ox += 16;
+                }
+                if (oPG > 6) {
+                  svg.appendChild(makeSvgText(ox + 2, row3Y + 11, `+${oPG - 6}`, { 'text-anchor': 'start', 'font-size': 10, 'font-weight': 800, fill: '#236647' }));
+                }
+              } else {
+                svg.appendChild(svgEl('rect', { x: ox, y: row3Y, width: 24, height: 16, rx: 4, fill: '#e8f3ed', stroke: '#236647', 'stroke-width': 1.1 }));
+                svg.appendChild(makeSvgText(ox + 12, row3Y + 12, `${oPG}`, { 'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': 800, fill: '#236647' }));
+              }
+            }
+
+            // Per-group total badge
+            const partialSum = hPG * 100 + tPG * 10 + oPG;
+            svg.appendChild(makeSvgText(gx + trayW / 2, gy + trayH - 7, `${partialSum}`, {
+              'text-anchor': 'middle',
+              'font-size': rows === 3 ? 10 : 12,
+              'font-weight': 800,
+              fill: step.done ? '#236647' : '#175676'
+            }));
+          }
+
+          // Leftover / Remainder bin
+          if (showRem && remVal > 0) {
+            const rx = trayAreaW + 24;
+            svg.appendChild(svgEl('rect', {
+              x: rx, y: 34, width: 108, height: 168, rx: 12,
+              fill: '#f9ede7', stroke: '#b84d24', 'stroke-width': 1.8, 'stroke-dasharray': '5 3'
+            }));
+            svg.appendChild(makeSvgText(rx + 54, 56, step.done ? 'שארית סופית' : 'נותר לפריטה', {
+              'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#b84d24', direction: 'rtl'
+            }));
+            svg.appendChild(makeSvgText(rx + 54, 110, String(remVal), {
+              'text-anchor': 'middle', 'font-size': 32, 'font-weight': 800, fill: '#b84d24'
+            }));
+            svg.appendChild(makeSvgText(rx + 54, 140, `${remVal} < ${d}`, {
+              'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#9a3f1c'
+            }));
+            const miniRem = Math.min(remVal, 8);
+            for (let i = 0; i < miniRem; i++) {
+              svg.appendChild(svgEl('circle', {
+                cx: rx + 24 + (i % 4) * 20,
+                cy: 162 + Math.floor(i / 4) * 18,
+                r: 6, fill: '#b84d24'
+              }));
+            }
+          }
+
+          // Bottom summary bar (always mathematically exact, pure LTR!)
+          const groupTotalSoFar = hPG * 100 + tPG * 10 + oPG;
+          const remPlacePow = step.phase === 'bringdown' ? (step.blocksStage.placePow + 1) : (step.blocksStage.placePow || 0);
+          const scaledRem = (!step.done && remPlacePow > 0)
+            ? remVal * Math.pow(10, remPlacePow)
+            : remVal;
+          const summaryText = step.done
+            ? `${d} × ${groupTotalSoFar}${R > 0 ? ' + ' + R : ''} = ${D} ✓`
+            : (showRem && remVal > 0
+                ? `${d} × ${groupTotalSoFar} + ${scaledRem} = ${d * groupTotalSoFar + scaledRem}`
+                : `${d} × ${groupTotalSoFar} = ${d * groupTotalSoFar}`);
+          svg.appendChild(makeSvgText(W / 2, H - 14, summaryText, {
+            'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 800, fill: step.done ? '#236647' : '#175676'
+          }));
+          return;
+        }
+
+        // 2-digit divisor or thousands: Clean Proportional Bar Model!
+        const W = 560;
+        const H = 195;
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+        svg.appendChild(makeSvgText(W / 2, 24, `מודל פסים: ${fmtNum(D)} מחולק ל-${d} חלקים שווים`, {
+          'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#434a54', direction: 'rtl'
+        }));
+
+        // Whole bar
+        const barX = 28;
+        const barW = W - 56;
+        svg.appendChild(svgEl('rect', { x: barX, y: 42, width: barW, height: 34, rx: 8, fill: '#eaf1f5', stroke: '#175676', 'stroke-width': 1.6 }));
+        svg.appendChild(makeSvgText(barX + barW / 2, 65, `השלם: ${fmtNum(D)}`, {
+          'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: '#175676', direction: 'rtl'
+        }));
+
+        // Quotient bar split preview
+        const remFrac = R > 0 ? Math.max(0.08, Math.min(0.18, R / D)) : 0;
+        const qAreaW = barW * (1 - remFrac) - (R > 0 ? 6 : 0);
+        const segs = Math.min(d, 6);
+        const segW = (qAreaW - (segs - 1) * 4) / segs;
+
+        const qShown = step.done ? fmtNum(Q) : '?';
+        for (let i = 0; i < segs; i++) {
+          const sx = barX + i * (segW + 4);
+          const isEllipsis = (d > 6 && i === 3);
+          svg.appendChild(svgEl('rect', {
+            x: sx, y: 96, width: segW, height: 48, rx: 8,
+            fill: isEllipsis ? '#efece4' : (step.done ? '#e8f3ed' : '#ffffff'),
+            stroke: isEllipsis ? '#8a929c' : (step.done ? '#236647' : '#175676'),
+            'stroke-width': 1.5
+          }));
+          svg.appendChild(makeSvgText(sx + segW / 2, 126, isEllipsis ? `... (${d})` : qShown, {
+            'text-anchor': 'middle', 'font-size': isEllipsis ? 12 : 14, 'font-weight': 800, fill: isEllipsis ? '#666e78' : (step.done ? '#236647' : '#175676')
+          }));
+        }
+
+        if (R > 0) {
+          const rx = barX + qAreaW + 6;
+          const rw = barW - qAreaW - 6;
+          svg.appendChild(svgEl('rect', {
+            x: rx, y: 96, width: rw, height: 48, rx: 8,
+            fill: '#f9ede7', stroke: '#b84d24', 'stroke-width': 1.7
+          }));
+          svg.appendChild(makeSvgText(rx + rw / 2, 118, step.done ? `שארית` : `ר`, {
+            'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#b84d24', direction: 'rtl'
+          }));
+          svg.appendChild(makeSvgText(rx + rw / 2, 134, step.done ? fmtNum(R) : '?', {
+            'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#b84d24'
+          }));
+        }
+
+        const bottomMsg = step.done
+          ? `${d} קבוצות × ${fmtNum(Q)} + שארית ${fmtNum(R)} = ${fmtNum(D)}`
+          : `כרגע בשלב: ${PHASE_LABELS[step.phase] || ''} (${step.placeLabel})`;
+        svg.appendChild(makeSvgText(W / 2, 174, bottomMsg, {
+          'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 700, fill: step.done ? '#236647' : '#434a54', direction: 'rtl'
+        }));
+      }
+
+      /* =======================================================
+         RENDER MULTIPLES HELPER STRIP
+         ======================================================= */
+      function renderMultiplesStrip(container, divisor, activeMult) {
+        container.innerHTML = '';
+        for (let k = 1; k <= 9; k++) {
+          const div = document.createElement('div');
+          div.className = 'mult-cell' + (activeMult === k ? ' active' : '');
+          div.innerHTML = `<span class="math-ltr">${divisor} × ${k} = ${divisor * k}</span>`;
+          container.appendChild(div);
+        }
+      }
+
+      /* =======================================================
+         TAB SWITCHING
+         ======================================================= */
+      const modeTabs = document.querySelectorAll('.mode-tab');
+      const tabPanels = {
+        lab: document.getElementById('tab-lab'),
+        guide: document.getElementById('tab-guide'),
+        practice: document.getElementById('tab-practice')
+      };
+
+      modeTabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          modeTabs.forEach(b => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-selected', String(b === btn));
+          });
+          Object.keys(tabPanels).forEach(k => {
+            tabPanels[k].classList.toggle('active', k === target);
+          });
+          stopAutoPlay();
+        });
+      });
+
+      /* =======================================================
+         TAB 1: VISUAL LAB STATE & EVENTS
+         ======================================================= */
+      let labData = computeLongDivision(574, 4);
+      let labStep = 0;
+      let autoPlayTimer = null;
+
+      const dividendInput = document.getElementById('dividend-input');
+      const dividendRange = document.getElementById('dividend-range');
+      const dividendLabel = document.getElementById('dividend-label');
+      const divisorInput = document.getElementById('divisor-input');
+      const divisorRange = document.getElementById('divisor-range');
+      const divisorLabel = document.getElementById('divisor-label');
+
+      function stopAutoPlay() {
+        if (autoPlayTimer) {
+          clearInterval(autoPlayTimer);
+          autoPlayTimer = null;
+          document.getElementById('lab-play-btn').textContent = 'הפעל אוטומטית';
+        }
+      }
+
+      function setLabProblem(D, d, keepStep) {
+        D = Math.max(10, Math.min(9999, Math.round(D || 10)));
+        d = Math.max(2, Math.min(99, Math.round(d || 2)));
+        dividendInput.value = D;
+        dividendRange.value = Math.min(999, Math.max(12, D));
+        dividendLabel.textContent = fmtNum(D);
+        divisorInput.value = d;
+        divisorRange.value = Math.min(36, Math.max(2, d));
+        divisorLabel.textContent = d;
+
+        labData = computeLongDivision(D, d);
+        labStep = keepStep ? Math.min(labStep, labData.steps.length - 1) : 0;
+
+        document.querySelectorAll('#lab-presets .chip-btn').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.dataset.d) === D && Number(btn.dataset.v) === d);
+        });
+
+        renderLab();
+      }
+
+      function renderLab() {
+        const s = labData.steps[labStep];
+        const total = labData.steps.length;
+
+        document.getElementById('lab-step-badge').textContent = `שלב ${labStep + 1}: ${PHASE_LABELS[s.phase]}`;
+        document.getElementById('lab-step-counter').innerHTML = `<span class="math-ltr">${labStep + 1} / ${total}</span>`;
+        document.getElementById('lab-progress-fill').style.width = `${((labStep + 1) / total) * 100}%`;
+
+        // Equation banner
+        const eqSpan = document.getElementById('lab-eq-display');
+        const remPill = document.getElementById('lab-remainder-pill');
+        if (s.done) {
+          eqSpan.textContent = `${fmtNum(labData.dividend)} : ${labData.divisor} = ${fmtNum(labData.totalQ)}`;
+          remPill.textContent = labData.totalR === 0 ? 'ללא שארית ✓' : `שארית ${labData.totalR}`;
+          remPill.className = 'badge ' + (labData.totalR === 0 ? 'badge-success' : 'badge-warning');
+        } else {
+          eqSpan.textContent = `${fmtNum(labData.dividend)} : ${labData.divisor} = ?`;
+          remPill.textContent = `בעבודה (${PHASE_LABELS[s.phase]})`;
+          remPill.className = 'badge badge-neutral';
+        }
+
+        // Cycle strip highlight
+        ['divide', 'multiply', 'subtract', 'bringdown'].forEach(ph => {
+          const el = document.getElementById('cycle-' + ph);
+          el.className = 'cycle-step' + (s.phase === ph ? ` active-${ph}` : '');
+        });
+
+        // SVG Bracket & Blocks
+        renderBracketSVG(document.getElementById('lab-bracket-svg'), labData, labStep);
+        renderBlocksSVG(document.getElementById('lab-blocks-svg'), labData, labStep);
+        document.getElementById('blocks-mode-badge').textContent = (labData.dividend <= 999 && labData.divisor <= 9) ? 'בלוקי מבנה עשרוני' : 'מודל פסים';
+
+        const regroupEl = document.getElementById('lab-regroup-banner');
+        if (s.regroupMsg) {
+          regroupEl.textContent = s.regroupMsg;
+          regroupEl.classList.add('show');
+        } else {
+          regroupEl.classList.remove('show');
+        }
+
+        // Check Box
+        const checkBox = document.getElementById('lab-check-box');
+        const checkEq = document.getElementById('lab-check-eq');
+        const checkStatus = document.getElementById('lab-check-status');
+        if (s.done) {
+          checkBox.classList.add('verified');
+          checkEq.textContent = labData.totalR === 0
+            ? `${fmtNum(labData.totalQ)} × ${labData.divisor} = ${fmtNum(labData.dividend)}`
+            : `${fmtNum(labData.totalQ)} × ${labData.divisor} + ${labData.totalR} = ${fmtNum(labData.dividend)}`;
+          checkStatus.textContent = 'בדיקה תקינה ✓';
+          checkStatus.className = 'badge badge-success';
+        } else {
+          checkBox.classList.remove('verified');
+          checkEq.textContent = `מנה × ${labData.divisor} + שארית = ${fmtNum(labData.dividend)}`;
+          checkStatus.textContent = 'בסיום החילוק';
+          checkStatus.className = 'badge badge-neutral';
+        }
+
+        // Explanation card
+        const exBox = document.getElementById('lab-explain-box');
+        exBox.className = `step-explain-box phase-${s.phase === 'start' ? 'divide' : s.phase}`;
+        document.getElementById('lab-explain-title').textContent = s.title;
+        document.getElementById('lab-explain-place').textContent = s.placeLabel;
+        document.getElementById('lab-explain-text').textContent = s.text;
+        document.getElementById('lab-explain-math').textContent = s.math;
+
+        // Multiples helper
+        document.getElementById('mult-divisor-num').textContent = labData.divisor;
+        renderMultiplesStrip(document.getElementById('lab-multiples-strip'), labData.divisor, s.highlightMultiple);
+
+        // Buttons enabled state
+        document.getElementById('lab-prev-btn').disabled = labStep === 0;
+        document.getElementById('lab-next-btn').disabled = labStep >= total - 1;
+        document.getElementById('lab-end-btn').disabled = labStep >= total - 1;
+
+        // Step dots
+        const dotsWrap = document.getElementById('lab-step-dots');
+        dotsWrap.innerHTML = '';
+        labData.steps.forEach((st, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'step-dot' + (i === labStep ? ' active' : (i < labStep ? ' done' : ''));
+          btn.textContent = i + 1;
+          btn.title = st.title;
+          btn.addEventListener('click', () => {
+            stopAutoPlay();
+            labStep = i;
+            renderLab();
+          });
+          dotsWrap.appendChild(btn);
+        });
+      }
+
+      dividendInput.addEventListener('input', () => setLabProblem(Number(dividendInput.value), Number(divisorInput.value)));
+      dividendRange.addEventListener('input', () => setLabProblem(Number(dividendRange.value), Number(divisorInput.value)));
+      divisorInput.addEventListener('input', () => setLabProblem(Number(dividendInput.value), Number(divisorInput.value)));
+      divisorRange.addEventListener('input', () => setLabProblem(Number(dividendInput.value), Number(divisorRange.value)));
+
+      document.querySelectorAll('#lab-presets .chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopAutoPlay();
+          setLabProblem(Number(btn.dataset.d), Number(btn.dataset.v));
+        });
+      });
+
+      document.getElementById('lab-next-btn').addEventListener('click', () => {
+        stopAutoPlay();
+        if (labStep < labData.steps.length - 1) { labStep++; renderLab(); }
+      });
+      document.getElementById('lab-prev-btn').addEventListener('click', () => {
+        stopAutoPlay();
+        if (labStep > 0) { labStep--; renderLab(); }
+      });
+      document.getElementById('lab-reset-btn').addEventListener('click', () => {
+        stopAutoPlay();
+        labStep = 0; renderLab();
+      });
+      document.getElementById('lab-end-btn').addEventListener('click', () => {
+        stopAutoPlay();
+        labStep = labData.steps.length - 1; renderLab();
+      });
+      document.getElementById('lab-play-btn').addEventListener('click', () => {
+        if (autoPlayTimer) {
+          stopAutoPlay();
+          return;
+        }
+        if (labStep >= labData.steps.length - 1) labStep = 0;
+        document.getElementById('lab-play-btn').textContent = 'השהה ⏸';
+        renderLab();
+        autoPlayTimer = setInterval(() => {
+          if (labStep < labData.steps.length - 1) {
+            labStep++;
+            renderLab();
+          } else {
+            stopAutoPlay();
+          }
+        }, 1450);
+      });
+
+      /* =======================================================
+         TAB 2: GUIDED WALKTHROUGH EXAMPLES
+         ======================================================= */
+      const GUIDED_EXAMPLES = [
+        {
+          id: 'clean',
+          title: 'חילוק ללא שארית',
+          tag: 'כיתה ה׳ · יסוד',
+          dividend: 468,
+          divisor: 3,
+          intro: 'בואו נחלק 468 לשלוש קבוצות שוות. שימו לב כיצד מאה אחת שנותרת הופכת ל-10 עשרות ומצטרפת לעשרות שכבר יש לנו!',
+          takeaway: 'כשנשארת מאה אחת (או עשרת אחת) שלא מתחלקת באופן שלם, לא מתעלמים ממנה — פורטים אותה ל-10 מהיחידה הבאה ומורידים לידה את הספרה הבאה.',
+          quiz: {
+            q: 'בשלב המאות של 468 : 3, אחרי שנתנו מאה אחת לכל קבוצה, כמה עשרות יהיו לנו לחלוקה בשלב הבא?',
+            options: ['6 עשרות', '16 עשרות', '10 עשרות'],
+            answer: 1,
+            explain: 'מאה אחת שנותרה נפרטת ל-10 עשרות, יחד עם 6 העשרות שירדו = 16 עשרות!'
+          }
+        },
+        {
+          id: 'remainder',
+          title: 'חילוק עם שארית',
+          tag: 'כיתה ה׳ · שארית',
+          dividend: 574,
+          divisor: 4,
+          intro: 'לא כל חילוק מסתיים באפס. כאן נחלק 574 ל-4 ונראה בדיוק מהי השארית ואיך בודקים בכפל שהתשובה נכונה.',
+          takeaway: 'חוק הזהב של השארית: השארית תמיד קטנה מהמחלק! אם יצאה לכם שארית שגדולה או שווה למחלק — סימן שאפשר היה לתת לפחות עוד 1 לכל קבוצה.',
+          quiz: {
+            q: 'אם מחלקים מספר ב-4, איזו שארית לא יכולה להתקבל בשום אופן?',
+            options: ['שארית 3', 'שארית 0', 'שארית 4'],
+            answer: 2,
+            explain: 'אי אפשר שתהיה שארית 4 בחלוקה ל-4, כי אז אפשר לחלק את ה-4 לעוד 1 בכל קבוצה ולהגיע לשארית 0!'
+          }
+        },
+        {
+          id: 'zero',
+          title: 'מלכודת האפס במנה',
+          tag: 'כיתה ה׳–ו׳ · קריטי!',
+          dividend: 824,
+          divisor: 4,
+          intro: 'הרבה תלמידים כותבים בטעות 26 במקום 206! עקבו שלב אחר שלב וראו למה חובה לכתוב 0 במקום העשרות.',
+          takeaway: 'לכל ספרה שמורידים מהמחולק חייבת להיות ספרה מתאימה במנה! אם המחלק גדול מהמספר שקיבלנו אחרי ההורדה — רושמים 0 במנה ומורידים את הספרה הבאה.',
+          quiz: {
+            q: 'מדוע התוצאה של 824 : 4 היא 206 ולא 26?',
+            options: ['כי 26 × 4 = 104 ולא 824', 'כי אסור לחלק 24 ב-4', 'כי הספרה 2 היא זוגית'],
+            answer: 0,
+            explain: 'בבדיקה רואים מיד: 26 × 4 = 104, רחוק מאוד מ-824! ואילו 206 × 4 = 824.'
+          }
+        },
+        {
+          id: 'twodigit',
+          title: 'מחלק דו-ספרתי',
+          tag: 'כיתה ו׳ · מתקדם',
+          dividend: 792,
+          divisor: 24,
+          intro: 'כשמחלקים במספר דו-ספרתי כמו 24, נעזרים בלוח כפולות עזר או אומדן (24 קרוב ל-25!). נתחיל מ-79 כי 24 לא נכנס ב-7.',
+          takeaway: 'במחלק דו-ספרתי אל תנחשו בעל-פה! הכינו בצד את הכפולות הראשונות (×2, ×3, ×4, ×5) וכך החילוק הופך למהיר ומדויק כמו חילוק בספרה אחת.',
+          quiz: {
+            q: 'כמה פעמים 24 נכנס ב-79?',
+            options: ['4 פעמים (96)', '3 פעמים (72)', '2 פעמים (48)'],
+            answer: 1,
+            explain: '24 × 3 = 72 (נכנס!) בעוד 24 × 4 = 96 (גדול מדי מ-79). לכן הספרה הראשונה במנה היא 3.'
+          }
+        }
+      ];
+
+      let guideExIdx = 0;
+      let guideData = computeLongDivision(GUIDED_EXAMPLES[0].dividend, GUIDED_EXAMPLES[0].divisor);
+      let guideStep = 0;
+
+      function buildGuideSelector() {
+        const wrap = document.getElementById('guide-selector');
+        wrap.innerHTML = '';
+        GUIDED_EXAMPLES.forEach((ex, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'example-btn' + (i === guideExIdx ? ' active' : '');
+          btn.innerHTML = `<strong>${escapeHtml(ex.title)}</strong><span class="math-ltr">${ex.dividend} : ${ex.divisor}</span>`;
+          btn.addEventListener('click', () => {
+            guideExIdx = i;
+            guideData = computeLongDivision(ex.dividend, ex.divisor);
+            guideStep = 0;
+            buildGuideSelector();
+            renderGuide();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderGuide() {
+        const ex = GUIDED_EXAMPLES[guideExIdx];
+        const s = guideData.steps[guideStep];
+        const total = guideData.steps.length;
+
+        document.getElementById('guide-title').textContent = ex.title;
+        document.getElementById('guide-tag').textContent = ex.tag;
+        document.getElementById('guide-intro').textContent = ex.intro;
+        document.getElementById('guide-step-counter').innerHTML = `<span class="math-ltr">${guideStep + 1} / ${total}</span>`;
+        document.getElementById('guide-progress-fill').style.width = `${((guideStep + 1) / total) * 100}%`;
+
+        document.getElementById('guide-eq-display').textContent = s.done
+          ? `${ex.dividend} : ${ex.divisor} = ${guideData.totalQ}${guideData.totalR ? ` (שארית ${guideData.totalR})` : ''}`
+          : `${ex.dividend} : ${ex.divisor} = ?`;
+        document.getElementById('guide-phase-pill').textContent = PHASE_LABELS[s.phase];
+
+        renderBracketSVG(document.getElementById('guide-bracket-svg'), guideData, guideStep);
+        renderBlocksSVG(document.getElementById('guide-blocks-svg'), guideData, guideStep);
+
+        const gCheckBox = document.getElementById('guide-check-box');
+        const gCheckEq = document.getElementById('guide-check-eq');
+        const gCheckStatus = document.getElementById('guide-check-status');
+        if (s.done) {
+          gCheckBox.classList.add('verified');
+          gCheckEq.textContent = guideData.totalR === 0
+            ? `${guideData.totalQ} × ${ex.divisor} = ${ex.dividend}`
+            : `${guideData.totalQ} × ${ex.divisor} + ${guideData.totalR} = ${ex.dividend}`;
+          gCheckStatus.textContent = 'אומת ✓';
+          gCheckStatus.className = 'badge badge-success';
+        } else {
+          gCheckBox.classList.remove('verified');
+          gCheckEq.textContent = `מנה × ${ex.divisor} + שארית = ${ex.dividend}`;
+          gCheckStatus.textContent = 'ממתין לסיום';
+          gCheckStatus.className = 'badge badge-neutral';
+        }
+
+        const exBox = document.getElementById('guide-explain-box');
+        exBox.className = `step-explain-box phase-${s.phase === 'start' ? 'divide' : s.phase}`;
+        document.getElementById('guide-explain-title').textContent = s.title;
+        document.getElementById('guide-explain-place').textContent = s.placeLabel;
+        document.getElementById('guide-explain-text').textContent = s.text;
+        document.getElementById('guide-explain-math').textContent = s.math;
+
+        document.getElementById('guide-mult-num').textContent = ex.divisor;
+        renderMultiplesStrip(document.getElementById('guide-multiples-strip'), ex.divisor, s.highlightMultiple);
+
+        document.getElementById('guide-takeaway-text').textContent = ex.takeaway;
+
+        // Quiz
+        document.getElementById('guide-quiz-q').textContent = ex.quiz.q;
+        const quizOpts = document.getElementById('guide-quiz-options');
+        const quizFb = document.getElementById('guide-quiz-feedback');
+        if (quizOpts.dataset.exId !== ex.id) {
+          quizOpts.dataset.exId = ex.id;
+          quizOpts.innerHTML = '';
+          quizFb.className = 'feedback-box';
+          ex.quiz.options.forEach((opt, oi) => {
+            const b = document.createElement('button');
+            b.className = 'btn';
+            b.textContent = opt;
+            b.addEventListener('click', () => {
+              const ok = oi === ex.quiz.answer;
+              quizFb.className = 'feedback-box show ' + (ok ? 'correct' : 'incorrect');
+              quizFb.textContent = (ok ? 'נכון מאוד! ' : 'לא בדיוק — ') + ex.quiz.explain;
+            });
+            quizOpts.appendChild(b);
+          });
+        }
+
+        document.getElementById('guide-prev-btn').disabled = guideStep === 0;
+        document.getElementById('guide-next-btn').disabled = guideStep >= total - 1;
+
+        const dotsWrap = document.getElementById('guide-step-dots');
+        dotsWrap.innerHTML = '';
+        guideData.steps.forEach((st, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'step-dot' + (i === guideStep ? ' active' : (i < guideStep ? ' done' : ''));
+          btn.textContent = i + 1;
+          btn.addEventListener('click', () => { guideStep = i; renderGuide(); });
+          dotsWrap.appendChild(btn);
+        });
+      }
+
+      document.getElementById('guide-next-btn').addEventListener('click', () => {
+        if (guideStep < guideData.steps.length - 1) { guideStep++; renderGuide(); }
+      });
+      document.getElementById('guide-prev-btn').addEventListener('click', () => {
+        if (guideStep > 0) { guideStep--; renderGuide(); }
+      });
+      document.getElementById('guide-reset-btn').addEventListener('click', () => {
+        guideStep = 0; renderGuide();
+      });
+
+      /* =======================================================
+         TAB 3: PRACTICE & CHALLENGE GENERATOR
+         ======================================================= */
+      let pracDiff = 'basic';
+      let pracScore = 0;
+      let pracStreak = 0;
+      let pracSolved = 0;
+      let pracCurrent = null;
+      let pracSelectedRule = null;
+      let pracHintLevel = 0;
+      let pracAnsweredCorrectly = false;
+
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function makeWordProblem() {
+        const templates = [
+          {
+            rule: 'round-up',
+            label: 'בעיה מילולית: עיגול למעלה',
+            finalLabel: 'כמה אוטובוסים צריך להזמין בסך הכול?',
+            gen: () => {
+              const d = [28, 32, 36, 40, 45][randInt(0, 4)];
+              const q = randInt(3, 9);
+              const r = randInt(2, d - 3);
+              const D = q * d + r;
+              return {
+                dividend: D, divisor: d, expectedFinal: q + 1,
+                story: `לטיול שנתי יוצאים ${D} תלמידים ומורים. בכל אוטובוס יש ${d} מקומות ישיבה. כמה אוטובוסים לפחות צריך להזמין כדי שלכולם יהיה מקום לשבת?`,
+                why: `יוצא ${q} אוטובוסים מלאים ועוד ${r} נוסעים שנותרו בחוץ — לכן חייבים להזמין עוד אוטובוס אחד: ${q + 1} אוטובוסים!`
+              };
+            }
+          },
+          {
+            rule: 'round-up',
+            label: 'בעיה מילולית: ארגזים ומדפים',
+            finalLabel: 'כמה ארגזים צריך כדי לארוז את כל הספרים?',
+            gen: () => {
+              const d = randInt(6, 12);
+              const q = randInt(12, 35);
+              const r = randInt(1, d - 1);
+              const D = q * d + r;
+              return {
+                dividend: D, divisor: d, expectedFinal: q + 1,
+                story: `בספריית בית הספר יש ${D} ספרים חדשים שרוצים לסדר בארגזים. בכל ארגז נכנסים לכל היותר ${d} ספרים. כמה ארגזים צריך כדי שכל הספרים ייארזו?`,
+                why: `צריך ${q} ארגזים מלאים ועוד ארגז אחד ל-${r} הספרים שנותרו — סה״כ ${q + 1} ארגזים.`
+              };
+            }
+          },
+          {
+            rule: 'drop',
+            label: 'בעיה מילולית: חבילות שלמות',
+            finalLabel: 'כמה חבילות שלמות אפשר להרכיב?',
+            gen: () => {
+              const d = randInt(5, 12);
+              const q = randInt(14, 42);
+              const r = randInt(1, d - 1);
+              const D = q * d + r;
+              return {
+                dividend: D, divisor: d, expectedFinal: q,
+                story: `למאפייה יש ${D} עוגיות, ואורזים אותן בחבילות של ${d} עוגיות בדיוק בכל חבילה. כמה חבילות שלמות אפשר למכור?`,
+                why: `אפשר לארוז בדיוק ${q} חבילות שלמות. ${r} העוגיות שנותרו לא מספיקות לחבילה שלמה נוספת.`
+              };
+            }
+          },
+          {
+            rule: 'drop',
+            label: 'בעיה מילולית: קבוצות בטורניר',
+            finalLabel: 'כמה קבוצות מלאות אפשר להרכיב?',
+            gen: () => {
+              const d = [5, 6, 7, 8, 9, 11][randInt(0, 5)];
+              const q = randInt(8, 22);
+              const r = randInt(1, d - 1);
+              const D = q * d + r;
+              return {
+                dividend: D, divisor: d, expectedFinal: q,
+                story: `לטורניר ספורט נרשמו ${D} ילדים. כל קבוצה חייבת לכלול בדיוק ${d} שחקנים. כמה קבוצות מלאות ישתתפו בטורניר?`,
+                why: `רק ${q} קבוצות מלאות יכולות לשחק. ${r} הילדים שנותרו לא יוצרים קבוצה מלאה נוספת.`
+              };
+            }
+          },
+          {
+            rule: 'remainder',
+            label: 'בעיה מילולית: מה נשאר בצד?',
+            finalLabel: 'כמה מדבקות יישארו לא מחולקות?',
+            gen: () => {
+              const d = randInt(4, 9);
+              const q = randInt(15, 60);
+              const r = randInt(1, d - 1);
+              const D = q * d + r;
+              return {
+                dividend: D, divisor: d, expectedFinal: r,
+                story: `רוצים לחלק ${D} מדבקות באופן שווה בין ${d} כיתות. כמה מדבקות יישארו במחסן ללא חלוקה?`,
+                why: `כל כיתה מקבלת ${q} מדבקות שוות, ובדיוק השארית — ${r} מדבקות — נשארת במחסן!`
+              };
+            }
+          }
+        ];
+
+        const t = templates[randInt(0, templates.length - 1)];
+        const g = t.gen();
+        return {
+          isWord: true,
+          rule: t.rule,
+          categoryLabel: t.label,
+          finalLabel: t.finalLabel,
+          expectedFinal: g.expectedFinal,
+          why: g.why,
+          story: g.story,
+          dividend: g.dividend,
+          divisor: g.divisor,
+          data: computeLongDivision(g.dividend, g.divisor)
+        };
+      }
+
+      function generateProblem() {
+        pracHintLevel = 0;
+        pracSelectedRule = null;
+        pracAnsweredCorrectly = false;
+
+        document.getElementById('prac-q-input').value = '';
+        document.getElementById('prac-r-input').value = '';
+        document.getElementById('prac-final-input').value = '';
+        document.getElementById('prac-hint-box').className = 'hint-box';
+        document.getElementById('prac-feedback-box').className = 'feedback-box';
+        document.getElementById('prac-solution-panel').className = 'solution-panel';
+        document.querySelectorAll('#prac-rule-choices .choice-btn').forEach(b => b.classList.remove('selected'));
+
+        if (pracDiff === 'basic') {
+          const d = randInt(2, 7);
+          const q = randInt(14, 145);
+          const hasRem = Math.random() < 0.45;
+          const r = hasRem ? randInt(1, d - 1) : 0;
+          const D = q * d + r;
+          pracCurrent = {
+            isWord: false,
+            categoryLabel: 'בסיסי · חילוק במחלק חד-ספרתי',
+            story: `חשבו את התוצאה המדויקת (מנה ושארית) של התרגיל: ${D} : ${d}`,
+            dividend: D,
+            divisor: d,
+            data: computeLongDivision(D, d)
+          };
+        } else if (pracDiff === 'advanced') {
+          const kind = Math.random();
+          let D, d, label;
+          if (kind < 0.4) {
+            // Zero in quotient trap!
+            d = randInt(3, 8);
+            const h = randInt(1, 5);
+            const o = randInt(1, 9);
+            const q = h * 100 + o;
+            const r = Math.random() < 0.5 ? randInt(1, d - 1) : 0;
+            D = q * d + r;
+            label = 'מתקדם · שימו לב לאפס במנה!';
+          } else {
+            // 2-digit divisor
+            d = randInt(11, 24);
+            const q = randInt(12, 48);
+            const r = Math.random() < 0.55 ? randInt(1, d - 1) : 0;
+            D = q * d + r;
+            label = 'מתקדם · מחלק דו-ספרתי';
+          }
+          pracCurrent = {
+            isWord: false,
+            categoryLabel: label,
+            story: `פתרו באמצעות חילוק ארוך וציינו מנה ושארית: ${D} : ${d}`,
+            dividend: D,
+            divisor: d,
+            data: computeLongDivision(D, d)
+          };
+        } else {
+          // Challenge: 80% realistic remainder word problem, 20% hard 2-digit + check
+          if (Math.random() < 0.8) {
+            pracCurrent = makeWordProblem();
+          } else {
+            const d = randInt(16, 38);
+            const q = randInt(25, 95);
+            const r = randInt(1, d - 1);
+            const D = q * d + r;
+            pracCurrent = {
+              isWord: false,
+              categoryLabel: 'אתגר · חילוק גדול ובדיקה בכפל',
+              story: `תרגיל אתגר: מצאו את המנה והשארית של ${fmtNum(D)} : ${d}. (כדאי להכין בצד כפולות של ${d}!)`,
+              dividend: D,
+              divisor: d,
+              data: computeLongDivision(D, d)
+            };
+          }
+        }
+
+        document.getElementById('prac-category-badge').textContent = pracCurrent.categoryLabel;
+        document.getElementById('prac-story').innerHTML = pracCurrent.isWord
+          ? escapeHtml(pracCurrent.story)
+          : escapeHtml(pracCurrent.story).replace(/([\d,]+\s*:\s*\d+)/g, '<span class="math-ltr" style="font-size:1.2rem; color:var(--primary); font-weight:800;">$1</span>');
+
+        const wordExtra = document.getElementById('prac-word-extra');
+        if (pracCurrent.isWord) {
+          wordExtra.style.display = 'block';
+          document.getElementById('prac-final-label').textContent = pracCurrent.finalLabel;
+        } else {
+          wordExtra.style.display = 'none';
+        }
+
+        renderBracketSVG(document.getElementById('prac-visual-svg'), pracCurrent.data, 0, { hideQuotient: true });
+        renderBlocksSVG(document.getElementById('prac-blocks-svg'), pracCurrent.data, 0);
+        document.getElementById('prac-visual-badge').textContent = 'לפני פתרון';
+
+        // Prepare hidden full solution text
+        const dObj = pracCurrent.data;
+        document.getElementById('prac-sol-check').textContent = dObj.totalR === 0
+          ? `${fmtNum(dObj.totalQ)} × ${dObj.divisor} = ${fmtNum(dObj.dividend)}`
+          : `${fmtNum(dObj.totalQ)} × ${dObj.divisor} + ${dObj.totalR} = ${fmtNum(dObj.dividend)}`;
+        const ol = document.getElementById('prac-sol-steps');
+        ol.innerHTML = '';
+        dObj.steps.slice(1).forEach(st => {
+          const li = document.createElement('li');
+          li.innerHTML = `<strong>${escapeHtml(PHASE_LABELS[st.phase])}:</strong> ${escapeHtml(st.text)} <span class="math-ltr" style="color:var(--primary); font-weight:700;">${escapeHtml(st.math)}</span>`;
+          ol.appendChild(li);
+        });
+        if (pracCurrent.isWord) {
+          const li = document.createElement('li');
+          li.innerHTML = `<strong>פרשנות השארית:</strong> ${escapeHtml(pracCurrent.why)}`;
+          ol.appendChild(li);
+        }
+      }
+
+      document.querySelectorAll('#prac-diff-row .chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#prac-diff-row .chip-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          pracDiff = btn.dataset.diff;
+          generateProblem();
+        });
+      });
+
+      document.querySelectorAll('#prac-rule-choices .choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#prac-rule-choices .choice-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          pracSelectedRule = btn.dataset.rule;
+        });
+      });
+
+      document.getElementById('prac-hint-btn').addEventListener('click', () => {
+        const hb = document.getElementById('prac-hint-box');
+        const dObj = pracCurrent.data;
+        pracHintLevel++;
+        if (pracHintLevel === 1) {
+          const firstStep = dObj.steps[1];
+          hb.innerHTML = `<strong>רמז 1:</strong> ${escapeHtml(firstStep.title)} — נסו: <span class="math-ltr">${escapeHtml(firstStep.math)}</span>`;
+        } else {
+          hb.innerHTML = `<strong>רמז 2:</strong> בדקו את הכפולות של <span class="math-ltr">${dObj.divisor}</span>: למשל <span class="math-ltr">${dObj.divisor} × 5 = ${dObj.divisor * 5}</span>, <span class="math-ltr">${dObj.divisor} × 10 = ${dObj.divisor * 10}</span>. ` +
+            (pracCurrent.isWord ? 'בבעיה מילולית שאלו את עצמכם: האם השארית דורשת עוד קבוצה שלמה, או שנשארת בחוץ?' : '');
+        }
+        hb.classList.add('show');
+      });
+
+      document.getElementById('prac-sol-btn').addEventListener('click', () => {
+        const panel = document.getElementById('prac-solution-panel');
+        panel.classList.toggle('show');
+        if (panel.classList.contains('show')) {
+          renderBracketSVG(document.getElementById('prac-visual-svg'), pracCurrent.data, pracCurrent.data.steps.length - 1, { revealAll: true });
+          renderBlocksSVG(document.getElementById('prac-blocks-svg'), pracCurrent.data, pracCurrent.data.steps.length - 1);
+          document.getElementById('prac-visual-badge').textContent = 'פתרון מוצג';
+        }
+      });
+
+      document.getElementById('prac-check-btn').addEventListener('click', () => {
+        const fb = document.getElementById('prac-feedback-box');
+        const qVal = document.getElementById('prac-q-input').value.trim();
+        const rVal = document.getElementById('prac-r-input').value.trim();
+        const dObj = pracCurrent.data;
+
+        if (qVal === '' || rVal === '') {
+          fb.className = 'feedback-box show incorrect';
+          fb.textContent = 'הקלידו גם את המנה וגם את השארית (אם אין שארית, כתבו 0).';
+          return;
+        }
+
+        const userQ = Number(qVal);
+        const userR = Number(rVal);
+        const divCorrect = (userQ === dObj.totalQ && userR === dObj.totalR);
+
+        if (!pracCurrent.isWord) {
+          if (divCorrect) {
+            if (!pracAnsweredCorrectly) {
+              pracAnsweredCorrectly = true;
+              pracScore += (pracDiff === 'basic' ? 10 : (pracDiff === 'advanced' ? 15 : 20));
+              pracStreak++;
+              pracSolved++;
+              updateStats();
+            }
+            fb.className = 'feedback-box show correct';
+            fb.innerHTML = `מצוין! התשובה נכונה: מנה <span class="math-ltr">${dObj.totalQ}</span> ושארית <span class="math-ltr">${dObj.totalR}</span>. בדיקה: <span class="math-ltr">${dObj.totalQ} × ${dObj.divisor}${dObj.totalR ? ' + ' + dObj.totalR : ''} = ${dObj.dividend} ✓</span>`;
+            renderBracketSVG(document.getElementById('prac-visual-svg'), dObj, dObj.steps.length - 1, { revealAll: true });
+            renderBlocksSVG(document.getElementById('prac-blocks-svg'), dObj, dObj.steps.length - 1);
+            document.getElementById('prac-visual-badge').textContent = 'נכון ✓';
+          } else {
+            pracStreak = 0;
+            updateStats();
+            const userCheck = userQ * dObj.divisor + userR;
+            let extra = '';
+            if (userR >= dObj.divisor) {
+              extra = ` שימו לב: השארית שכתבתם (${userR}) גדולה או שווה למחלק (${dObj.divisor})!`;
+            } else {
+              extra = ` לפי הבדיקה שלכם: ${userQ} × ${dObj.divisor} + ${userR} = ${userCheck}, וזה שונה מ-${dObj.dividend}.`;
+            }
+            fb.className = 'feedback-box show incorrect';
+            fb.innerHTML = `לא מדויק — נסו שוב או לחצו על "רמז".` + `<span style="display:block; margin-top:0.25rem; font-weight:600;">${escapeHtml(extra)}</span>`;
+          }
+        } else {
+          const finalStr = document.getElementById('prac-final-input').value.trim();
+          if (finalStr === '') {
+            fb.className = 'feedback-box show incorrect';
+            fb.textContent = 'אל תשכחו למלא גם את התשובה הסופית לבעיה המילולית!';
+            return;
+          }
+          const userFinal = Number(finalStr);
+          const finalOk = userFinal === pracCurrent.expectedFinal;
+          const ruleOk = !pracSelectedRule || pracSelectedRule === pracCurrent.rule;
+
+          if (divCorrect && finalOk && ruleOk) {
+            if (!pracAnsweredCorrectly) {
+              pracAnsweredCorrectly = true;
+              pracScore += 25;
+              pracStreak++;
+              pracSolved++;
+              updateStats();
+            }
+            fb.className = 'feedback-box show correct';
+            fb.innerHTML = `כל הכבוד! גם החילוק (<span class="math-ltr">${dObj.totalQ}</span>, שארית <span class="math-ltr">${dObj.totalR}</span>) וגם ההחלטה על השארית (<span class="math-ltr">${pracCurrent.expectedFinal}</span>) מדויקים! ${escapeHtml(pracCurrent.why)}`;
+            renderBracketSVG(document.getElementById('prac-visual-svg'), dObj, dObj.steps.length - 1, { revealAll: true });
+            renderBlocksSVG(document.getElementById('prac-blocks-svg'), dObj, dObj.steps.length - 1);
+            document.getElementById('prac-visual-badge').textContent = 'נכון ✓';
+          } else {
+            pracStreak = 0;
+            updateStats();
+            let msg = '';
+            if (!divCorrect) msg += `בדקו שוב את תוצאת החילוק (הבדיקה שלכם נותנת ${userQ * dObj.divisor + userR} במקום ${dObj.dividend}). `;
+            else if (!finalOk) msg += `החילוק שלכם נכון (${dObj.totalQ} שארית ${dObj.totalR})! עכשיו חשבו היטב על הסיפור: מה עושים עם השארית כאן? `;
+            if (!ruleOk) msg += `שימו לב לסוג הטיפול בשארית שבחרתם.`;
+            fb.className = 'feedback-box show incorrect';
+            fb.textContent = msg;
+          }
+        }
+      });
+
+      document.getElementById('prac-new-btn').addEventListener('click', generateProblem);
+
+      function updateStats() {
+        document.getElementById('stat-score').textContent = pracScore;
+        document.getElementById('stat-streak').textContent = pracStreak;
+        document.getElementById('stat-solved').textContent = pracSolved;
+      }
+
+      /* =======================================================
+         INITIALIZE
+         ======================================================= */
+      renderLab();
+      buildGuideSelector();
+      renderGuide();
+      generateProblem();
+    })();
+  </script>
+</body>
+</html>

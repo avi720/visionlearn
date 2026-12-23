@@ -2,6 +2,43 @@ import type { ComponentType } from 'react';
 
 export type PageTheme = 'math' | 'exam' | 'english';
 
+export type PreviewKind =
+  | 'vertical-mult'
+  | 'long-division'
+  | 'number-tree'
+  | 'fractions'
+  | 'fraction-ops'
+  | 'decimals'
+  | 'percentages-ratio'
+  | 'data-stats'
+  | 'probability-tree'
+  | 'normal-curve'
+  | 'regression-scatter'
+  | 'angles-polygons'
+  | 'heights-area'
+  | 'circle-geometry'
+  | 'trig-unit'
+  | 'triangle-similarity'
+  | 'solids-3d'
+  | 'spatial-cubes-3d'
+  | 'vectors-3d'
+  | 'planes-3d'
+  | 'number-line'
+  | 'equations-balance'
+  | 'linear-graph'
+  | 'linear-systems'
+  | 'parabola-graph'
+  | 'linear-prog'
+  | 'conics-locus'
+  | 'complex-gauss'
+  | 'calculus-tangent'
+  | 'calculus-asymptote'
+  | 'calculus-area'
+  | 'calculus-exp-ln'
+  | 'calculus-trig'
+  | 'optimization-box'
+  | 'sequences-domino';
+
 export interface HtmlAppEntry {
   id: string;
   kind: 'html';
@@ -11,6 +48,7 @@ export interface HtmlAppEntry {
   url: string;
   subjectLabel: string;
   theme: PageTheme;
+  previewKind?: PreviewKind;
 }
 
 export interface ReactAppEntry {
@@ -21,6 +59,7 @@ export interface ReactAppEntry {
   component: ComponentType;
   subjectLabel: string;
   theme: PageTheme;
+  previewKind?: PreviewKind;
 }
 
 export type AppEntry = HtmlAppEntry | ReactAppEntry;

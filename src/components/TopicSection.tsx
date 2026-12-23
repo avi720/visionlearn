@@ -49,7 +49,7 @@ export function TopicSection({ topic, pageId }: TopicSectionProps) {
               className="lab-card"
               id={`launch-app-${app.id}`}
             >
-              <AppPreviewPlate appId={app.id} theme={app.theme} compact />
+              <AppPreviewPlate appId={app.id} theme={app.theme} previewKind={app.previewKind} compact />
               <div className="lab-card-body">
                 <div className="lab-card-title">{app.title}</div>
                 <p className="lab-card-desc">{app.desc}</p>

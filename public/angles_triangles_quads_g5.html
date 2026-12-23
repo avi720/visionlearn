@@ -1,0 +1,2998 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>זוויות, משולשים ומשפחת המרובעים — כיתה ה׳ | VisionLearn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="/vl-embed.js"></script>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --card: #ffffff;
+      --tint: #efece4;
+      --text: #16191d;
+      --text-secondary: #434a54;
+      --muted: #666e78;
+      --border: rgba(22, 25, 29, 0.1);
+      --border-strong: rgba(22, 25, 29, 0.18);
+      --primary: #175676;
+      --primary-hover: #12445e;
+      --primary-soft: #eaf1f5;
+      --accent-exam: #b84d24;
+      --success: #236647;
+      --success-soft: #e8f3ed;
+      --danger: #b84d24;
+      --danger-soft: #f9ede7;
+      --warning: #b45309;
+      --warning-soft: #fdf6e7;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(22, 25, 29, 0.04), 0 4px 14px rgba(22, 25, 29, 0.035);
+    }
+
+    html.large-text { font-size: 18px; }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Rubik', 'Heebo', sans-serif;
+      margin: 0;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Rubik', sans-serif;
+    }
+
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px 36px;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 243, 236, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      margin: 0 -16px 16px;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .standalone-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Embedded mode inside VisionLearn iframe */
+    html.vl-embedded .standalone-brand {
+      display: none !important;
+    }
+    html.vl-embedded .app-header {
+      position: static;
+      background: transparent;
+      border-bottom: none;
+      backdrop-filter: none;
+      padding: 6px 0 12px;
+      margin: 0;
+    }
+    html.vl-embedded .header-inner {
+      justify-content: center;
+    }
+    html.vl-embedded .app-shell {
+      padding-top: 4px;
+      padding-bottom: 20px;
+    }
+
+    /* 3 Top Mode Tabs */
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 14px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      min-height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .mode-tab:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .mode-tab.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .mode-panel { display: none; }
+    .mode-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sub-lab switcher pills */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sub-tab {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      min-height: 42px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 1px 2px rgba(22,25,29,0.03);
+    }
+
+    .sub-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .sub-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; }
+
+    /* Responsive 2-column grid */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .mode-tabs {
+        justify-content: center;
+      }
+      .mode-tab {
+        flex: 1;
+        text-align: center;
+        padding: 8px 10px;
+        font-size: 0.84rem;
+      }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .card + .card { margin-top: 12px; }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stage-card {
+      padding: 12px;
+    }
+
+    .stage-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .svg-stage {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #fcfaf5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .svg-stage text {
+      pointer-events: none;
+      font-family: 'Heebo', 'Rubik', sans-serif;
+    }
+
+    .drag-handle {
+      cursor: grab;
+      touch-action: none;
+    }
+    .drag-handle:active {
+      cursor: grabbing;
+    }
+
+    /* Readouts & Badges */
+    .readout-box {
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .big-value {
+      font-family: 'Rubik', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); border-color: rgba(23,86,118,0.18); }
+    .badge-success { background: var(--success-soft); color: var(--success); border-color: rgba(35,102,71,0.18); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); border-color: rgba(180,83,9,0.2); }
+    .badge-danger  { background: var(--danger-soft);  color: var(--danger);  border-color: rgba(184,77,36,0.2); }
+    .badge-neutral { background: var(--tint); color: var(--text-secondary); border-color: var(--border); }
+
+    /* Buttons & Presets */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 8px 13px;
+      min-height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover { background: var(--tint); border-color: var(--primary); color: var(--primary); }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      border-color: rgba(23,86,118,0.22);
+      color: var(--primary);
+    }
+    .btn-soft.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-accent {
+      background: var(--accent-exam);
+      border-color: var(--accent-exam);
+      color: #fff;
+    }
+    .btn-accent:hover { background: #9a3e1b; color: #fff; }
+
+    .btn-sm {
+      font-size: 0.8rem;
+      padding: 6px 10px;
+      min-height: 40px;
+      border-radius: 9px;
+    }
+
+    .preset-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 11px;
+      min-height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .preset-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .preset-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Sliders */
+    .control-group {
+      margin-top: 12px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 28px;
+      direction: ltr;
+    }
+
+    /* Info / Callout Boxes */
+    .callout {
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--text);
+    }
+    .callout.warn { background: var(--warning-soft); border-color: rgba(180,83,9,0.22); }
+    .callout.success { background: var(--success-soft); border-color: rgba(35,102,71,0.22); }
+    .callout.danger { background: var(--danger-soft); border-color: rgba(184,77,36,0.22); }
+
+    /* Toggle pills for quad properties */
+    .prop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 10px;
+    }
+    @media (max-width: 480px) {
+      .prop-grid { grid-template-columns: 1fr; }
+    }
+
+    .prop-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text-secondary);
+      border-radius: 10px;
+      padding: 8px 10px;
+      min-height: 44px;
+      text-align: right;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+    .prop-btn:hover { border-color: var(--primary); }
+    .prop-btn.overlay-on {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .prop-status {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .prop-status.yes { background: var(--success-soft); color: var(--success); }
+    .prop-status.no  { background: var(--tint); color: var(--muted); }
+
+    /* Angle bars */
+    .sum-bar {
+      display: flex;
+      height: 22px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      margin: 10px 0 6px;
+      direction: ltr;
+    }
+    .sum-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: 'Rubik', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      transition: width 0.08s linear;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .tri-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .stat-tile {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .stat-tile .lbl {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .stat-tile .val {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .stat-tile .sub {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    /* Walkthrough */
+    .guide-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .step-dots {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .step-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .step-dot.active {
+      background: var(--primary);
+      transform: scale(1.25);
+    }
+    .step-dot.done {
+      background: var(--success);
+    }
+    .step-card-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .step-num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .step-eq {
+      background: var(--card);
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      text-align: center;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Practice Mode */
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .score-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .score-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .score-pill strong {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.08rem;
+      color: var(--primary);
+    }
+    .score-pill.streak strong { color: var(--accent-exam); }
+    .score-pill.acc strong { color: var(--success); }
+
+    .diff-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 12px;
+    }
+    @media (max-width: 520px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    .opt-btn {
+      border: 2px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 13px;
+      min-height: 48px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: center;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .opt-btn:disabled { cursor: default; }
+
+    .num-input-wrap {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .num-input {
+      width: 130px;
+      min-height: 46px;
+      border: 2px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+      direction: ltr;
+      background: var(--card);
+      color: var(--text);
+    }
+    .num-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .feedback-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .feedback-box.show { display: block; animation: fadeIn 0.2s ease; }
+    .feedback-box.ok { background: var(--success-soft); border: 1px solid rgba(35,102,71,0.3); color: #16442f; }
+    .feedback-box.err { background: var(--danger-soft); border: 1px solid rgba(184,77,36,0.3); color: #7a2d12; }
+
+    .hint-box {
+      background: var(--warning-soft);
+      border: 1px solid rgba(180,83,9,0.28);
+      border-radius: 11px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.87rem;
+      color: #6d3406;
+      display: none;
+    }
+    .hint-box.show { display: block; }
+
+    /* Hierarchy section below quad 2-col */
+    .hierarchy-card {
+      margin-top: 16px;
+    }
+    .hier-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .node-clickable {
+      cursor: pointer;
+    }
+    .node-clickable:hover rect {
+      filter: brightness(0.96);
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 12px 0;
+    }
+    .kv-list {
+      display: grid;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.87rem;
+    }
+    .kv-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      background: var(--bg);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .small-muted { font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="standalone-brand">
+          <div class="brand-badge" aria-hidden="true">∠△</div>
+          <div>
+            <h1 class="brand-title">זוויות, משולשים ומשפחת המרובעים</h1>
+            <div class="brand-sub">מעבדת גיאומטריה אינטראקטיבית • כיתה ה׳</div>
+          </div>
+        </div>
+        <nav class="mode-tabs" role="tablist" aria-label="מצבי למידה">
+          <button class="mode-tab active" data-mode="lab" role="tab" aria-selected="true">מעבדה ויזואלית</button>
+          <button class="mode-tab" data-mode="guide" role="tab" aria-selected="false">מדריך שלב-אחר-שלב</button>
+          <button class="mode-tab" data-mode="practice" role="tab" aria-selected="false">תרגול ואתגר</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===================== MODE 1: VISUAL LAB ===================== -->
+    <section id="mode-lab" class="mode-panel active" aria-label="מעבדה ויזואלית">
+      <div class="sub-tabs" role="tablist" aria-label="נושאי המעבדה">
+        <button class="sub-tab active" data-sub="angles">📐 זוויות ומד-זווית</button>
+        <button class="sub-tab" data-sub="triangles">🔺 משולשים וסכום <span class="math-ltr">180°</span></button>
+        <button class="sub-tab" data-sub="quads">🔷 משפחת המרובעים וקשרי הכלה</button>
+      </div>
+
+      <!-- SUB-LAB 1: ANGLES & PROTRACTOR -->
+      <div id="sub-angles" class="sub-panel active">
+        <div class="lab-grid">
+          <div class="card stage-card">
+            <svg id="angleSvg" class="svg-stage" viewBox="0 0 600 410" role="img" aria-label="מד-זווית אינטראקטיבי ומדידת זוויות">
+              <defs>
+                <pattern id="paperGrid" width="25" height="25" patternUnits="userSpaceOnUse">
+                  <path d="M 25 0 L 0 0 0 25" fill="none" stroke="rgba(22,25,29,0.05)" stroke-width="1"/>
+                </pattern>
+                <filter id="protShadow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#16191d" flood-opacity="0.12"/>
+                </filter>
+              </defs>
+              <rect width="600" height="410" fill="url(#paperGrid)"/>
+              <!-- Angle sector layer -->
+              <g id="angleDrawingLayer"></g>
+              <!-- Draggable rotatable protractor layer -->
+              <g id="protractorGroup" filter="url(#protShadow)"></g>
+              <!-- Handles layer on top -->
+              <g id="angleHandlesLayer"></g>
+            </svg>
+            <div class="stage-hint">
+              <span>גרור את הנקודה הכתומה לשינוי הזווית • גרור את גוף מד-הזווית כדי להזיזו</span>
+              <span class="badge badge-neutral">ידית <span class="math-ltr">↻</span> לסיבוב מד-הזווית</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="card-title">
+                <span>מדידה וסיווג הזווית</span>
+                <span id="angleTypeBadge" class="badge badge-primary">זווית חדה</span>
+              </div>
+              <div class="readout-box">
+                <div>
+                  <div class="small-muted">גודל הזווית הנמדדת</div>
+                  <div id="angleReadout" class="big-value math-ltr">60°</div>
+                </div>
+                <div id="angleSuppReadout" style="text-align:left;">
+                  <div class="small-muted">משלימה ל-<span class="math-ltr">180°</span></div>
+                  <div id="angleSuppVal" class="font-display math-ltr" style="font-size:1.25rem;font-weight:800;color:var(--accent-exam);">120°</div>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>כיוון זווית הקרן</span>
+                  <span id="angleSliderLbl" class="math-ltr">60°</span>
+                </div>
+                <input id="angleSlider" type="range" min="0" max="180" step="1" value="60" aria-label="גודל הזווית במעלות">
+              </div>
+
+              <div class="btn-row">
+                <button id="toggleProtBtn" class="btn btn-soft active">הסתר / הצג מד-זווית</button>
+                <button id="snapProtBtn" class="btn">🎯 יישר מד-זווית לקודקוד</button>
+                <button id="toggleSuppBtn" class="btn btn-soft">זווית צמודה (<span class="math-ltr">180°</span>)</button>
+                <button id="toggleSnap5Btn" class="btn btn-soft active">קפיצות של <span class="math-ltr">5°</span></button>
+              </div>
+
+              <div class="control-label" style="margin-top:12px;"><span>זוויות מומלצות לבדיקה:</span></div>
+              <div class="btn-row" id="anglePresets" style="margin-top:4px;"></div>
+
+              <div id="angleExplainBox" class="callout"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span>סולם פנימי מול חיצוני במד-זווית</span></div>
+              <div class="kv-list">
+                <div class="kv-item"><span>קו הבסיס פונה <strong>ימינה</strong> (<span class="math-ltr">0°</span> פנימי)</span><span class="badge badge-primary">קוראים סולם פנימי</span></div>
+                <div class="kv-item"><span>קו הבסיס פונה <strong>שמאלה</strong> (<span class="math-ltr">0°</span> חיצוני)</span><span class="badge badge-warning">קוראים סולם חיצוני</span></div>
+              </div>
+              <div class="btn-row">
+                <button id="flipBaseRayBtn" class="btn btn-sm">⇄ הפוך כיוון קרן הבסיס (ימין / שמאל)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-LAB 2: TRIANGLES -->
+      <div id="sub-triangles" class="sub-panel">
+        <div class="lab-grid">
+          <div class="card stage-card">
+            <svg id="triSvg" class="svg-stage" viewBox="0 0 600 430" role="img" aria-label="משולש אינטראקטיבי והוכחת סכום זוויות 180 מעלות">
+              <rect width="600" height="430" fill="url(#paperGrid)"/>
+              <line x1="25" y1="368" x2="575" y2="368" stroke="rgba(22,25,29,0.16)" stroke-width="1.5" stroke-dasharray="5 5"/>
+              <text x="300" y="408" text-anchor="middle" font-size="12" fill="#666e78" font-weight="600">פס זווית שטוחה לחיבור שלוש הזוויות — 180°</text>
+              <g id="triDrawingLayer"></g>
+              <g id="triFoldLayer"></g>
+              <g id="triHandlesLayer"></g>
+            </svg>
+            <div class="stage-hint">
+              <span>גרור כל אחד מקודקודי המשולש (<span class="math-ltr">A, B, C</span>) לבדיקה חיה</span>
+              <span class="small-muted">הזוויות תמיד מסתכמות ב-<span class="math-ltr">180°</span></span>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="card-title">
+                <span>סיווג המשולש</span>
+                <span id="triComboBadge" class="badge badge-primary">חד-זווית ושווה-צלעות</span>
+              </div>
+              <div class="btn-row" style="margin-top:4px;margin-bottom:8px;">
+                <span class="badge badge-primary" id="triByAngleBadge">לפי זוויות: חד-זווית</span>
+                <span class="badge badge-success" id="triBySideBadge">לפי צלעות: שווה-צלעות</span>
+              </div>
+
+              <div class="tri-stats">
+                <div class="stat-tile">
+                  <div class="lbl">קודקוד <span class="math-ltr">A</span></div>
+                  <div id="triAngA" class="val math-ltr" style="color:var(--primary);">60°</div>
+                  <div id="triSideOppA" class="sub math-ltr">BC = 8.0</div>
+                </div>
+                <div class="stat-tile">
+                  <div class="lbl">קודקוד <span class="math-ltr">B</span></div>
+                  <div id="triAngB" class="val math-ltr" style="color:var(--warning);">60°</div>
+                  <div id="triSideOppB" class="sub math-ltr">AC = 8.0</div>
+                </div>
+                <div class="stat-tile">
+                  <div class="lbl">קודקוד <span class="math-ltr">C</span></div>
+                  <div id="triAngC" class="val math-ltr" style="color:var(--accent-exam);">60°</div>
+                  <div id="triSideOppC" class="sub math-ltr">AB = 8.0</div>
+                </div>
+              </div>
+
+              <div class="sum-bar" aria-label="סרגל סכום הזוויות">
+                <div id="segA" class="sum-seg" style="background:#175676;width:33.3%;">60°</div>
+                <div id="segB" class="sum-seg" style="background:#b45309;width:33.3%;">60°</div>
+                <div id="segC" class="sum-seg" style="background:#b84d24;width:33.4%;">60°</div>
+              </div>
+              <div style="text-align:center;font-weight:800;font-size:0.98rem;">
+                <span id="triSumFormula" class="math-ltr" style="color:var(--primary);">60° + 60° + 60° = 180°</span>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>הוכחה ויזואלית: חיבור הזוויות לקו ישר</span>
+                  <span id="triFoldLbl" class="math-ltr">0%</span>
+                </div>
+                <input id="triFoldSlider" type="range" min="0" max="100" step="1" value="0" aria-label="אנימציית חיבור שלוש זוויות ל-180 מעלות">
+                <div class="btn-row" style="margin-top:6px;">
+                  <button id="triFoldPlayBtn" class="btn btn-primary btn-sm">▶ קבץ זוויות לקו ישר</button>
+                  <button id="triFoldResetBtn" class="btn btn-sm">אפס</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span>משולשים מוכרים:</span></div>
+              <div class="btn-row" id="triPresets" style="margin-top:4px;"></div>
+              <div id="triExplainBox" class="callout success"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-LAB 3: QUADRILATERALS & HIERARCHY -->
+      <div id="sub-quads" class="sub-panel">
+        <div class="sub-tabs" id="quadSelector" style="margin-bottom:12px;"></div>
+        <div class="lab-grid">
+          <div class="card stage-card">
+            <svg id="quadSvg" class="svg-stage" viewBox="0 0 580 370" role="img" aria-label="תצוגת מרובע ותכונותיו הגיאומטריות">
+              <rect width="580" height="370" fill="url(#paperGrid)"/>
+              <g id="quadDrawingLayer"></g>
+            </svg>
+            <div class="stage-hint">
+              <span id="quadStageCaption">לחצו על מתגי התכונות משמאל להדלקה וכיבוי של הסימונים</span>
+              <span class="badge badge-neutral">סכום זוויות: <span class="math-ltr">360°</span></span>
+            </div>
+            <div class="control-group" id="quadMorphWrap" style="padding:0 4px;">
+              <div class="control-label">
+                <span id="quadMorphLabel">שנה פרופורציות (התכונות המגדירות נשמרות!)</span>
+                <span id="quadMorphVal" class="math-ltr">0</span>
+              </div>
+              <input id="quadMorphSlider" type="range" min="-50" max="50" step="1" value="0" aria-label="שינוי פרופורציית המרובע">
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="card-title">
+                <span id="quadNameTitle" style="font-size:1.18rem;">ריבוע</span>
+                <span id="quadDefBadge" class="badge badge-success">משפחה מיוחדת</span>
+              </div>
+              <p id="quadDesc" style="margin:4px 0 8px;font-size:0.9rem;color:var(--text-secondary);"></p>
+              <div id="quadInclusionBanner" class="callout success"></div>
+
+              <div class="card-title" style="margin-top:12px;margin-bottom:4px;">
+                <span>מתגי סימונים ותכונות (לחץ להדגשה):</span>
+                <button id="quadShowAllBtn" class="btn btn-sm" style="min-height:36px;padding:4px 9px;">הצג הכל</button>
+              </div>
+              <div class="prop-grid" id="quadPropGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inclusion Relationship Diagram -->
+        <div class="card hierarchy-card">
+          <div class="card-title">
+            <span>דיאגרמת קשרי הכלה — משפחת המרובעים</span>
+            <span class="small-muted">לחץ על כל צורה כדי לראות את קשרי ה״כל X הוא גם Y״</span>
+          </div>
+          <svg id="hierarchySvg" class="svg-stage" viewBox="0 0 820 285" role="img" aria-label="תרשים קשרי הכלה של משפחת המרובעים" style="background:#fcfaf5;"></svg>
+          <div class="hier-legend">
+            <span><span class="legend-dot" style="background:#175676;"></span>המרובע הנבחר</span>
+            <span><span class="legend-dot" style="background:#236647;"></span>משפחות כלליות שהוא שייך אליהן (כל X הוא גם…)</span>
+            <span><span class="legend-dot" style="background:#b45309;"></span>מקרים פרטיים שלו</span>
+            <span class="small-muted" style="margin-right:auto;">הערה לתוכנית הלימודים הישראלית: טרפז מוגדר כמרובע עם <strong>לפחות</strong> זוג אחד של צלעות מקבילות.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MODE 2: STEP-BY-STEP GUIDE ===================== -->
+    <section id="mode-guide" class="mode-panel" aria-label="מדריך שלב-אחר-שלב">
+      <div class="guide-pills" id="guideLessonPills"></div>
+      <div class="lab-grid">
+        <div class="card stage-card">
+          <svg id="guideSvg" class="svg-stage" viewBox="0 0 600 390" role="img" aria-label="תרשים מודרך שלב אחר שלב">
+            <rect width="600" height="390" fill="url(#paperGrid)"/>
+            <g id="guideLayer"></g>
+          </svg>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span id="guideTitle">דוגמה</span>
+            <div class="step-dots" id="guideStepDots"></div>
+          </div>
+          <div id="guideStepBody" class="step-card-box"></div>
+          <div class="btn-row" style="justify-content:space-between;margin-top:14px;">
+            <button id="guidePrevBtn" class="btn">→ שלב קודם</button>
+            <span id="guideStepCounter" class="small-muted" style="font-weight:700;"></span>
+            <button id="guideNextBtn" class="btn btn-primary">שלב הבא ←</button>
+          </div>
+          <div class="callout warn" id="guideTipBox" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MODE 3: PRACTICE & CHALLENGE ===================== -->
+    <section id="mode-practice" class="mode-panel" aria-label="תרגול ואתגר">
+      <div class="stats-bar">
+        <div class="score-group">
+          <div class="score-pill">ניקוד: <strong id="pScore" class="math-ltr">0</strong></div>
+          <div class="score-pill streak">רצף הצלחות: <strong id="pStreak" class="math-ltr">0</strong></div>
+          <div class="score-pill acc">דיוק: <strong id="pAcc" class="math-ltr">—</strong></div>
+        </div>
+        <div class="diff-group">
+          <span class="small-muted" style="font-weight:700;">רמה:</span>
+          <button class="preset-chip active" data-diff="basic">בסיסי</button>
+          <button class="preset-chip" data-diff="advanced">מתקדם</button>
+          <button class="preset-chip" data-diff="challenge">אתגר</button>
+          <button id="pResetBtn" class="btn btn-sm" title="אפס ניקוד">אפס</button>
+        </div>
+      </div>
+
+      <div class="sub-tabs" id="pTopicPills" style="margin-bottom:12px;">
+        <button class="sub-tab active" data-ptopic="all">הכל</button>
+        <button class="sub-tab" data-ptopic="angles">זוויות ומד-זווית</button>
+        <button class="sub-tab" data-ptopic="triangles">משולשים</button>
+        <button class="sub-tab" data-ptopic="quads">מרובעים וקשרי הכלה</button>
+      </div>
+
+      <div class="lab-grid">
+        <div class="card stage-card">
+          <svg id="practiceSvg" class="svg-stage" viewBox="0 0 580 370" role="img" aria-label="תרשים השאלה">
+            <rect width="580" height="370" fill="url(#paperGrid)"/>
+            <g id="practiceLayer"></g>
+          </svg>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span id="pBadge" class="badge badge-primary">בסיסי</span>
+            <span id="pTopicBadge" class="badge badge-neutral">זוויות</span>
+          </div>
+          <h2 id="pPrompt" style="font-size:1.12rem;line-height:1.45;margin:8px 0 4px;"></h2>
+          <p id="pSubPrompt" class="small-muted" style="margin:0;"></p>
+
+          <div id="pOptionsWrap" class="options-grid"></div>
+          <div id="pInputWrap" class="num-input-wrap" style="display:none;">
+            <input id="pNumInput" class="num-input" type="number" inputmode="numeric" placeholder="?" aria-label="הזן תשובה מספרית">
+            <span id="pUnitLabel" style="font-weight:800;font-size:1.1rem;color:var(--text-secondary);"></span>
+            <button id="pSubmitBtn" class="btn btn-primary">בדוק תשובה</button>
+          </div>
+
+          <div class="btn-row" style="margin-top:12px;">
+            <button id="pHintBtn" class="btn btn-soft">💡 רמז</button>
+            <button id="pNextBtn" class="btn btn-accent">שאלה הבאה ←</button>
+          </div>
+
+          <div id="pHintBox" class="hint-box"></div>
+          <div id="pFeedbackBox" class="feedback-box"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= HELPERS ================= */
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      function el(tag, attrs = {}, parent = null) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          if (v !== null && v !== undefined) node.setAttribute(k, String(v));
+        }
+        if (parent) parent.appendChild(node);
+        return node;
+      }
+      function svgText(parent, x, y, text, attrs = {}) {
+        const node = el('text', Object.assign({ x, y, 'text-anchor': 'middle', 'dominant-baseline': 'middle' }, attrs), parent);
+        node.textContent = text;
+        return node;
+      }
+      function clear(node) {
+        while (node.firstChild) node.removeChild(node.firstChild);
+      }
+      function degToRad(d) { return d * Math.PI / 180; }
+      function radToDeg(r) { return r * 180 / Math.PI; }
+      function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+      function dist(p, q) { return Math.hypot(p.x - q.x, p.y - q.y); }
+      function randInt(lo, hi) { return Math.floor(Math.random() * (hi - lo + 1)) + lo; }
+      function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+      function getSvgPoint(svg, evt) {
+        const rect = svg.getBoundingClientRect();
+        const vb = svg.viewBox.baseVal;
+        return {
+          x: (evt.clientX - rect.left) * (vb.width / rect.width),
+          y: (evt.clientY - rect.top) * (vb.height / rect.height)
+        };
+      }
+      function arcPath(cx, cy, r, startDeg, endDeg, ccw = true) {
+        const s = degToRad(startDeg);
+        const e = degToRad(endDeg);
+        const x1 = cx + r * Math.cos(s);
+        const y1 = cy - r * Math.sin(s);
+        const x2 = cx + r * Math.cos(e);
+        const y2 = cy - r * Math.sin(e);
+        let sweep = endDeg - startDeg;
+        while (sweep < 0) sweep += 360;
+        const large = sweep > 180 ? 1 : 0;
+        return `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} ${ccw ? 0 : 1} ${x2} ${y2} Z`;
+      }
+      function arcStroke(cx, cy, r, startDeg, endDeg) {
+        const s = degToRad(startDeg);
+        const e = degToRad(endDeg);
+        const x1 = cx + r * Math.cos(s);
+        const y1 = cy - r * Math.sin(s);
+        const x2 = cx + r * Math.cos(e);
+        const y2 = cy - r * Math.sin(e);
+        let sweep = endDeg - startDeg;
+        while (sweep < 0) sweep += 360;
+        const large = sweep > 180 ? 1 : 0;
+        return `M ${x1} ${y1} A ${r} ${r} 0 ${large} 0 ${x2} ${y2}`;
+      }
+
+      /* Helper to draw reusable semicircular protractor SVG inside any <g> */
+      function renderProtractorSVG(group, R = 158, showRotateHandle = true) {
+        clear(group);
+        // Semi-circle translucent body + slight bottom margin strip
+        el('path', {
+          d: `M ${-R} 0 A ${R} ${R} 0 0 1 ${R} 0 L ${R} 22 L ${-R} 22 Z`,
+          fill: 'rgba(255,255,255,0.82)',
+          stroke: '#175676',
+          'stroke-width': 2
+        }, group);
+        // Inner cutout window for clarity
+        el('path', {
+          d: `M ${-R * 0.56} 0 A ${R * 0.56} ${R * 0.56} 0 0 1 ${R * 0.56} 0 Z`,
+          fill: 'rgba(234,241,245,0.35)',
+          stroke: 'rgba(23,86,118,0.35)',
+          'stroke-width': 1.2
+        }, group);
+        // Baseline 0-180
+        el('line', { x1: -R + 6, y1: 0, x2: R - 6, y2: 0, stroke: '#175676', 'stroke-width': 1.6 }, group);
+        // Center crosshair
+        el('line', { x1: 0, y1: -10, x2: 0, y2: 12, stroke: '#b84d24', 'stroke-width': 1.8 }, group);
+        el('circle', { cx: 0, cy: 0, r: 4.2, fill: '#ffffff', stroke: '#b84d24', 'stroke-width': 2 }, group);
+        el('circle', { cx: 0, cy: 0, r: 1.5, fill: '#b84d24' }, group);
+
+        // Degree ticks and dual scales (right 0° = inner scale, left 0° = outer scale)
+        for (let deg = 0; deg <= 180; deg += 1) {
+          const rad = degToRad(deg);
+          const cos = Math.cos(rad);
+          const sin = Math.sin(rad);
+          const isTen = deg % 10 === 0;
+          const isFive = deg % 5 === 0 && !isTen;
+          const outerR = R;
+          const len = isTen ? 13 : isFive ? 8.5 : 5;
+          el('line', {
+            x1: (outerR - len) * cos,
+            y1: -(outerR - len) * sin,
+            x2: outerR * cos,
+            y2: -outerR * sin,
+            stroke: isTen ? '#16191d' : isFive ? '#434a54' : 'rgba(22,25,29,0.45)',
+            'stroke-width': isTen ? 1.4 : isFive ? 1 : 0.7
+          }, group);
+
+          if (isTen) {
+            // Outer scale (0 on left -> 180 on right)
+            const rOutLbl = R - 24;
+            const outVal = 180 - deg;
+            const txOut = rOutLbl * cos;
+            const tyOut = -rOutLbl * sin;
+            svgText(group, txOut, tyOut, String(outVal), {
+              'font-size': deg === 90 ? 11 : 9.5,
+              'font-weight': 800,
+              fill: '#b45309',
+              direction: 'ltr',
+              transform: `rotate(${90 - deg} ${txOut} ${tyOut})`
+            });
+
+            // Inner scale (0 on right -> 180 on left)
+            const rInLbl = R - 38;
+            if (deg !== 90) {
+              const txIn = rInLbl * cos;
+              const tyIn = -rInLbl * sin;
+              svgText(group, txIn, tyIn, String(deg), {
+                'font-size': 8.7,
+                'font-weight': 700,
+                fill: '#175676',
+                direction: 'ltr',
+                transform: `rotate(${90 - deg} ${txIn} ${tyIn})`
+              });
+            }
+          }
+        }
+        // Subtle 90° vertical line
+        el('line', { x1: 0, y1: -R + 30, x2: 0, y2: -10, stroke: 'rgba(23,86,118,0.28)', 'stroke-width': 1, 'stroke-dasharray': '3 3' }, group);
+        svgText(group, 0, 12.5, 'מרכז מד-הזווית', { 'font-size': 8.5, fill: '#666e78', 'font-weight': 700 });
+
+        if (showRotateHandle) {
+          el('circle', {
+            cx: R + 16, cy: 0, r: 13,
+            fill: '#ffffff', stroke: '#b84d24', 'stroke-width': 2,
+            class: 'drag-handle', 'data-role': 'prot-rotate'
+          }, group);
+          svgText(group, R + 16, 0.5, '↻', { 'font-size': 15, 'font-weight': 800, fill: '#b84d24' });
+        }
+      }
+
+      /* ================= TOP MODE & SUB-TAB NAVIGATION ================= */
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.mode;
+          document.querySelectorAll('.mode-tab').forEach(b => {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          document.querySelectorAll('.mode-panel').forEach(p => {
+            p.classList.toggle('active', p.id === 'mode-' + target);
+          });
+          if (target === 'guide') renderGuide();
+          if (target === 'practice' && !practiceState.current) nextPracticeQuestion();
+        });
+      });
+
+      document.querySelectorAll('#mode-lab > .sub-tabs .sub-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sub = btn.dataset.sub;
+          document.querySelectorAll('#mode-lab > .sub-tabs .sub-tab').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.sub-panel').forEach(p => p.classList.toggle('active', p.id === 'sub-' + sub));
+        });
+      });
+
+      /* =====================================================================
+         SUB-LAB 1: ANGLES & DRAGGABLE PROTRACTOR
+         ===================================================================== */
+      const angleState = {
+        cx: 300, cy: 295,
+        angle: 60,           // measured angle from baseRay (0..180)
+        baseDir: 'right',    // 'right' (0°) or 'left' (180°)
+        showProt: true,
+        showSupp: false,
+        snap5: true,
+        protX: 300, protY: 295, protRot: 0
+      };
+
+      const angleSvg = document.getElementById('angleSvg');
+      const angleDraw = document.getElementById('angleDrawingLayer');
+      const protGroup = document.getElementById('protractorGroup');
+      const angleHandles = document.getElementById('angleHandlesLayer');
+      const angleSlider = document.getElementById('angleSlider');
+
+      function classifyAngle(deg) {
+        if (deg === 0) return { name: 'זווית אפס', cls: 'badge-neutral', desc: 'שתי הקרניים מתלכדות ויוצרות פתח של <span class="math-ltr">0°</span> — אין פתיחה ביניהן.' };
+        if (deg < 90) return { name: 'זווית חדה', cls: 'badge-primary', desc: 'זווית שגודלה בין <span class="math-ltr">0°</span> ל-<span class="math-ltr">90°</span>. דוגמה מהמציאות: פינה של פרוסת פיצה או קצה מחודד של עיפרון.' };
+        if (deg === 90) return { name: 'זווית ישרה', cls: 'badge-success', desc: 'זווית שגודלה בדיוק <span class="math-ltr">90°</span>! מסומנת בריבוע קטן בפינה. דוגמאות: פינה של דף, פינת חדר או צורת האות <span class="math-ltr">L</span>.' };
+        if (deg < 180) return { name: 'זווית קהה', cls: 'badge-warning', desc: 'זווית שגודלה גדול מ-<span class="math-ltr">90°</span> וקטן מ-<span class="math-ltr">180°</span>. דוגמה: גג פתוח של ספר או ידיים של שעון בשעה <span class="math-ltr">4:00</span> (<span class="math-ltr">120°</span>).' };
+        return { name: 'זווית שטוחה', cls: 'badge-danger', desc: 'זווית שגודלה בדיוק <span class="math-ltr">180°</span> — שתי הקרניים יוצרות יחד קו ישר אחד! כמו שני חצאים של זווית ישרה (<span class="math-ltr">90° + 90° = 180°</span>).' };
+      }
+
+      // Build angle preset chips
+      const anglePresetList = [0, 30, 45, 60, 90, 120, 135, 150, 180];
+      const anglePresetsWrap = document.getElementById('anglePresets');
+      anglePresetList.forEach(deg => {
+        const b = document.createElement('button');
+        b.className = 'preset-chip';
+        b.innerHTML = `<span class="math-ltr">${deg}°</span>`;
+        b.addEventListener('click', () => {
+          angleState.angle = deg;
+          renderAngleLab();
+        });
+        anglePresetsWrap.appendChild(b);
+      });
+
+      renderProtractorSVG(protGroup, 156, true);
+      protGroup.style.cursor = 'grab';
+
+      function renderAngleLab() {
+        const { cx, cy, angle, baseDir, showProt, showSupp, protX, protY, protRot } = angleState;
+        const R = 195;
+        const baseRad = baseDir === 'right' ? 0 : Math.PI;
+        const measMathDeg = baseDir === 'right' ? angle : (180 - angle);
+        const measRad = degToRad(measMathDeg);
+
+        const bx = cx + R * Math.cos(baseRad);
+        const by = cy - R * Math.sin(baseRad);
+        const mx = cx + R * Math.cos(measRad);
+        const my = cy - R * Math.sin(measRad);
+
+        clear(angleDraw);
+        clear(angleHandles);
+
+        // Optional supplementary angle ray & sector
+        if (showSupp) {
+          const oppRad = baseDir === 'right' ? Math.PI : 0;
+          const ox = cx + R * Math.cos(oppRad);
+          const oy = cy - R * Math.sin(oppRad);
+          const suppStart = baseDir === 'right' ? angle : 0;
+          const suppEnd = baseDir === 'right' ? 180 : (180 - angle);
+          if (180 - angle > 0) {
+            el('path', {
+              d: arcPath(cx, cy, 74, suppStart, suppEnd),
+              fill: 'rgba(184,77,36,0.16)', stroke: '#b84d24', 'stroke-width': 1.8, 'stroke-dasharray': '4 3'
+            }, angleDraw);
+            const midS = degToRad((suppStart + suppEnd) / 2);
+            svgText(angleDraw, cx + 92 * Math.cos(midS), cy - 92 * Math.sin(midS), `${180 - angle}°`, {
+              'font-size': 13, 'font-weight': 800, fill: '#b84d24', direction: 'ltr'
+            });
+          }
+          el('line', { x1: cx, y1: cy, x2: ox, y2: oy, stroke: '#b84d24', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }, angleDraw);
+        }
+
+        // Main angle sector or right-angle square
+        const startD = baseDir === 'right' ? 0 : (180 - angle);
+        const endD = baseDir === 'right' ? angle : 180;
+        if (angle === 90) {
+          const sq = 28;
+          const sx = baseDir === 'right' ? sq : -sq;
+          el('path', {
+            d: `M ${cx + sx} ${cy} L ${cx + sx} ${cy - sq} L ${cx} ${cy - sq} L ${cx} ${cy} Z`,
+            fill: 'rgba(35,102,71,0.22)', stroke: '#236647', 'stroke-width': 2.4
+          }, angleDraw);
+        } else if (angle > 0) {
+          const fillCol = angle < 90 ? 'rgba(23,86,118,0.18)' : angle < 180 ? 'rgba(180,83,9,0.18)' : 'rgba(184,77,36,0.18)';
+          const strokeCol = angle < 90 ? '#175676' : angle < 180 ? '#b45309' : '#b84d24';
+          el('path', { d: arcPath(cx, cy, 58, startD, endD), fill: fillCol, stroke: 'none' }, angleDraw);
+          el('path', { d: arcStroke(cx, cy, 58, startD, endD), fill: 'none', stroke: strokeCol, 'stroke-width': 2.6 }, angleDraw);
+        }
+
+        // Rays
+        el('line', { x1: cx, y1: cy, x2: bx, y2: by, stroke: '#16191d', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, angleDraw);
+        el('line', { x1: cx, y1: cy, x2: mx, y2: my, stroke: '#175676', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, angleDraw);
+
+        // Arrow tips
+        const drawTip = (x, y, angRad, color) => {
+          const d = 10;
+          const x1 = x - d * Math.cos(angRad - 0.4), y1 = y + d * Math.sin(angRad - 0.4);
+          const x2 = x - d * Math.cos(angRad + 0.4), y2 = y + d * Math.sin(angRad + 0.4);
+          el('polygon', { points: `${x},${y} ${x1},${y1} ${x2},${y2}`, fill: color }, angleDraw);
+        };
+        drawTip(bx, by, baseRad, '#16191d');
+        drawTip(mx, my, measRad, '#175676');
+
+        // Angle value label outside sector
+        if (angle > 0) {
+          const midRad = degToRad((startD + endD) / 2);
+          const lr = angle === 90 ? 48 : 80;
+          svgText(angleDraw, cx + lr * Math.cos(midRad), cy - lr * Math.sin(midRad), `${angle}°`, {
+            'font-size': 15, 'font-weight': 800, fill: '#16191d', direction: 'ltr'
+          });
+        }
+
+        // Protractor visibility & transform
+        protGroup.style.display = showProt ? 'inline' : 'none';
+        protGroup.setAttribute('transform', `translate(${protX}, ${protY}) rotate(${protRot})`);
+
+        // Vertex dot & draggable ray handle on TOP of protractor
+        el('circle', { cx, cy, r: 5.5, fill: '#16191d', stroke: '#fff', 'stroke-width': 2 }, angleHandles);
+        svgText(angleHandles, cx, cy + 28, 'O', { 'font-size': 13, 'font-weight': 800, fill: '#16191d', direction: 'ltr' });
+
+        el('circle', {
+          cx: mx, cy: my, r: 15, fill: 'rgba(184,77,36,0.18)', class: 'drag-handle', 'data-role': 'angle-ray'
+        }, angleHandles);
+        el('circle', {
+          cx: mx, cy: my, r: 8.5, fill: '#b84d24', stroke: '#fff', 'stroke-width': 2.2,
+          class: 'drag-handle', 'data-role': 'angle-ray'
+        }, angleHandles);
+
+        // UI inspector updates
+        const info = classifyAngle(angle);
+        document.getElementById('angleReadout').textContent = `${angle}°`;
+        document.getElementById('angleSliderLbl').textContent = `${angle}°`;
+        document.getElementById('angleSuppVal').textContent = `${180 - angle}°`;
+        angleSlider.value = String(angle);
+
+        const badge = document.getElementById('angleTypeBadge');
+        badge.textContent = info.name;
+        badge.className = 'badge ' + info.cls;
+
+        const scaleNote = baseDir === 'right'
+          ? 'קרן הבסיס פונה ימינה אל ה-<span class="math-ltr">0°</span> הפנימי — לכן קוראים את הספרות הכחולות (הסולם הפנימי).'
+          : 'קרן הבסיס פונה שמאלה אל ה-<span class="math-ltr">0°</span> החיצוני — לכן קוראים את הספרות הכתומות (הסולם החיצוני).';
+        document.getElementById('angleExplainBox').innerHTML = `<strong>${info.name}:</strong> ${info.desc}<br><span style="color:var(--text-secondary);font-size:0.84rem;">${scaleNote}</span>`;
+        document.getElementById('angleSuppReadout').style.opacity = showSupp ? '1' : '0.6';
+
+        Array.from(anglePresetsWrap.children).forEach((btn, i) => {
+          btn.classList.toggle('active', anglePresetList[i] === angle);
+        });
+      }
+
+      // Pointer drag handlers for angle ray, protractor move, and protractor rotate
+      let angleDrag = null;
+      angleSvg.addEventListener('pointerdown', e => {
+        const role = e.target.getAttribute && e.target.getAttribute('data-role');
+        const pt = getSvgPoint(angleSvg, e);
+        if (role === 'angle-ray') {
+          angleDrag = { type: 'ray' };
+        } else if (role === 'prot-rotate') {
+          angleDrag = { type: 'prot-rotate' };
+        } else if (protGroup.contains(e.target) && angleState.showProt) {
+          angleDrag = { type: 'prot-move', dx: pt.x - angleState.protX, dy: pt.y - angleState.protY };
+        } else {
+          // Clicking near ray circle also starts dragging ray
+          const R = 195;
+          const mRad = degToRad(angleState.baseDir === 'right' ? angleState.angle : 180 - angleState.angle);
+          if (Math.hypot(pt.x - (angleState.cx + R * Math.cos(mRad)), pt.y - (angleState.cy - R * Math.sin(mRad))) < 28) {
+            angleDrag = { type: 'ray' };
+          }
+        }
+        if (angleDrag) {
+          e.preventDefault();
+          angleSvg.setPointerCapture(e.pointerId);
+        }
+      });
+      angleSvg.addEventListener('pointermove', e => {
+        if (!angleDrag) return;
+        const pt = getSvgPoint(angleSvg, e);
+        if (angleDrag.type === 'ray') {
+          let raw = radToDeg(Math.atan2(angleState.cy - pt.y, pt.x - angleState.cx));
+          // Keep in upper half [0..180]
+          if (raw < 0) raw = pt.x >= angleState.cx ? 0 : 180;
+          let measured = angleState.baseDir === 'right' ? raw : 180 - raw;
+          measured = angleState.snap5 ? Math.round(measured / 5) * 5 : Math.round(measured);
+          angleState.angle = clamp(measured, 0, 180);
+          renderAngleLab();
+        } else if (angleDrag.type === 'prot-move') {
+          angleState.protX = clamp(pt.x - angleDrag.dx, 70, 530);
+          angleState.protY = clamp(pt.y - angleDrag.dy, 70, 385);
+          // Light magnet snap when close to vertex
+          if (Math.hypot(angleState.protX - angleState.cx, angleState.protY - angleState.cy) < 14) {
+            angleState.protX = angleState.cx;
+            angleState.protY = angleState.cy;
+          }
+          renderAngleLab();
+        } else if (angleDrag.type === 'prot-rotate') {
+          const rot = radToDeg(Math.atan2(pt.y - angleState.protY, pt.x - angleState.protX));
+          angleState.protRot = Math.abs(rot) < 4 ? 0 : Math.round(rot);
+          renderAngleLab();
+        }
+      });
+      const endAngleDrag = () => { angleDrag = null; };
+      angleSvg.addEventListener('pointerup', endAngleDrag);
+      angleSvg.addEventListener('pointercancel', endAngleDrag);
+
+      angleSlider.addEventListener('input', () => {
+        angleState.angle = Number(angleSlider.value);
+        renderAngleLab();
+      });
+      document.getElementById('toggleProtBtn').addEventListener('click', e => {
+        angleState.showProt = !angleState.showProt;
+        e.currentTarget.classList.toggle('active', angleState.showProt);
+        renderAngleLab();
+      });
+      document.getElementById('snapProtBtn').addEventListener('click', () => {
+        angleState.showProt = true;
+        angleState.protX = angleState.cx;
+        angleState.protY = angleState.cy;
+        angleState.protRot = 0;
+        document.getElementById('toggleProtBtn').classList.add('active');
+        renderAngleLab();
+      });
+      document.getElementById('toggleSuppBtn').addEventListener('click', e => {
+        angleState.showSupp = !angleState.showSupp;
+        e.currentTarget.classList.toggle('active', angleState.showSupp);
+        renderAngleLab();
+      });
+      document.getElementById('toggleSnap5Btn').addEventListener('click', e => {
+        angleState.snap5 = !angleState.snap5;
+        e.currentTarget.classList.toggle('active', angleState.snap5);
+      });
+      document.getElementById('flipBaseRayBtn').addEventListener('click', () => {
+        angleState.baseDir = angleState.baseDir === 'right' ? 'left' : 'right';
+        renderAngleLab();
+      });
+
+      renderAngleLab();
+
+      /* =====================================================================
+         SUB-LAB 2: TRIANGLES & 180° PROOF
+         ===================================================================== */
+      const triState = {
+        A: { x: 300, y: 78 },
+        B: { x: 165, y: 312 },
+        C: { x: 435, y: 312 },
+        fold: 0, // 0..100
+        animId: null
+      };
+
+      const triPresetsData = [
+        { label: 'שווה-צלעות', A: [300, 78], B: [165, 312], C: [435, 312] },
+        { label: 'ישר-זווית ש״ש', A: [185, 102], B: [185, 312], C: [395, 312] },
+        { label: 'ישר-זווית', A: [170, 132], B: [170, 312], C: [410, 312] },
+        { label: 'שווה-שוקיים חד', A: [300, 62], B: [208, 312], C: [392, 312] },
+        { label: 'קהה-זווית', A: [120, 198], B: [230, 312], C: [465, 312] },
+        { label: 'שונה-צלעות', A: [235, 92], B: [145, 312], C: [458, 312] }
+      ];
+
+      const triPresetsWrap = document.getElementById('triPresets');
+      triPresetsData.forEach(p => {
+        const b = document.createElement('button');
+        b.className = 'preset-chip';
+        b.textContent = p.label;
+        b.addEventListener('click', () => {
+          triState.A = { x: p.A[0], y: p.A[1] };
+          triState.B = { x: p.B[0], y: p.B[1] };
+          triState.C = { x: p.C[0], y: p.C[1] };
+          renderTriangleLab();
+        });
+        triPresetsWrap.appendChild(b);
+      });
+
+      const triSvg = document.getElementById('triSvg');
+      const triDraw = document.getElementById('triDrawingLayer');
+      const triFoldLayer = document.getElementById('triFoldLayer');
+      const triHandles = document.getElementById('triHandlesLayer');
+      const triFoldSlider = document.getElementById('triFoldSlider');
+
+      function angleAt(V, P1, P2) {
+        const v1x = P1.x - V.x, v1y = P1.y - V.y;
+        const v2x = P2.x - V.x, v2y = P2.y - V.y;
+        const dot = v1x * v2x + v1y * v2y;
+        const den = Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y);
+        if (!den) return 0;
+        return radToDeg(Math.acos(clamp(dot / den, -1, 1)));
+      }
+      function roundAnglesTo180(arr) {
+        const floors = arr.map(v => Math.floor(v));
+        const rem = Math.max(0, 180 - floors.reduce((s, x) => s + x, 0));
+        const order = arr.map((v, i) => ({ i, f: v - floors[i] })).sort((a, b) => b.f - a.f);
+        const out = [...floors];
+        for (let k = 0; k < rem && k < 3; k++) out[order[k].i] += 1;
+        return out;
+      }
+      function wedgePath(cx, cy, r, a1Rad, a2Rad) {
+        // Always take the shorter interior angle (< 180°) in SVG coordinates (y down)
+        let d = a2Rad - a1Rad;
+        while (d <= -Math.PI) d += Math.PI * 2;
+        while (d > Math.PI) d -= Math.PI * 2;
+        const sweep = d >= 0 ? 1 : 0;
+        const x1 = cx + r * Math.cos(a1Rad);
+        const y1 = cy + r * Math.sin(a1Rad);
+        const x2 = cx + r * Math.cos(a2Rad);
+        const y2 = cy + r * Math.sin(a2Rad);
+        return `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 0 ${sweep} ${x2} ${y2} Z`;
+      }
+      function drawTickMarks(parent, p1, p2, count, color) {
+        const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+        const dx = p2.x - p1.x, dy = p2.y - p1.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len, uy = dy / len;
+        const nx = -uy, ny = ux;
+        const gap = 5, half = 7;
+        for (let i = 0; i < count; i++) {
+          const offset = (i - (count - 1) / 2) * gap;
+          const bx = mx + ux * offset, by = my + uy * offset;
+          el('line', {
+            x1: bx - nx * half, y1: by - ny * half,
+            x2: bx + nx * half, y2: by + ny * half,
+            stroke: color, 'stroke-width': 2.2, 'stroke-linecap': 'round'
+          }, parent);
+        }
+      }
+
+      function renderTriangleLab() {
+        const { A, B, C, fold } = triState;
+        clear(triDraw);
+        clear(triFoldLayer);
+        clear(triHandles);
+
+        const sBC = dist(B, C);
+        const sAC = dist(A, C);
+        const sAB = dist(A, B);
+        const rawA = angleAt(A, B, C);
+        const rawB = angleAt(B, A, C);
+        const rawC = angleAt(C, A, B);
+        const [rA, rB, rC] = roundAnglesTo180([rawA, rawB, rawC]);
+
+        // Triangle fill
+        el('polygon', {
+          points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`,
+          fill: 'rgba(23,86,118,0.06)',
+          stroke: '#16191d', 'stroke-width': 2.8, 'stroke-linejoin': 'round'
+        }, triDraw);
+
+        // Side equality ticks (tolerance in degrees/pixels for clean student UX)
+        const eqAB_AC = Math.abs(sAB - sAC) < 6 || rB === rC;
+        const eqAB_BC = Math.abs(sAB - sBC) < 6 || rC === rA;
+        const eqAC_BC = Math.abs(sAC - sBC) < 6 || rA === rB;
+        if (eqAB_AC && eqAB_BC) {
+          drawTickMarks(triDraw, A, B, 1, '#236647');
+          drawTickMarks(triDraw, A, C, 1, '#236647');
+          drawTickMarks(triDraw, B, C, 1, '#236647');
+        } else if (eqAB_AC) {
+          drawTickMarks(triDraw, A, B, 2, '#236647');
+          drawTickMarks(triDraw, A, C, 2, '#236647');
+        } else if (eqAB_BC) {
+          drawTickMarks(triDraw, A, B, 2, '#236647');
+          drawTickMarks(triDraw, B, C, 2, '#236647');
+        } else if (eqAC_BC) {
+          drawTickMarks(triDraw, A, C, 2, '#236647');
+          drawTickMarks(triDraw, B, C, 2, '#236647');
+        }
+
+        // Draw interior angle wedges (and right-angle square if 90°)
+        const verts = [
+          { V: A, P1: B, P2: C, ang: rA, raw: rawA, color: '#175676', fill: 'rgba(23,86,118,0.28)', name: 'A' },
+          { V: B, P1: A, P2: C, ang: rB, raw: rawB, color: '#b45309', fill: 'rgba(180,83,9,0.28)', name: 'B' },
+          { V: C, P1: A, P2: B, ang: rC, raw: rawC, color: '#b84d24', fill: 'rgba(184,77,36,0.28)', name: 'C' }
+        ];
+        const wR = 36;
+        verts.forEach(v => {
+          const a1 = Math.atan2(v.P1.y - v.V.y, v.P1.x - v.V.x);
+          const a2 = Math.atan2(v.P2.y - v.V.y, v.P2.x - v.V.x);
+          if (v.ang === 90) {
+            const sq = 18;
+            const u1x = Math.cos(a1), u1y = Math.sin(a1);
+            const u2x = Math.cos(a2), u2y = Math.sin(a2);
+            el('path', {
+              d: `M ${v.V.x + u1x * sq} ${v.V.y + u1y * sq} L ${v.V.x + (u1x + u2x) * sq} ${v.V.y + (u1y + u2y) * sq} L ${v.V.x + u2x * sq} ${v.V.y + u2y * sq} L ${v.V.x} ${v.V.y} Z`,
+              fill: v.fill, stroke: v.color, 'stroke-width': 2
+            }, triDraw);
+          } else {
+            el('path', { d: wedgePath(v.V.x, v.V.y, wR, a1, a2), fill: v.fill, stroke: v.color, 'stroke-width': 1.8 }, triDraw);
+          }
+          // Label along bisector
+          const u1x = Math.cos(a1), u1y = Math.sin(a1), u2x = Math.cos(a2), u2y = Math.sin(a2);
+          const bx = u1x + u2x, by = u1y + u2y;
+          const bl = Math.hypot(bx, by) || 1;
+          const lr = v.ang < 32 ? 54 : 46;
+          svgText(triDraw, v.V.x + (bx / bl) * lr, v.V.y + (by / bl) * lr, `${v.ang}°`, {
+            'font-size': 12.5, 'font-weight': 800, fill: v.color, direction: 'ltr'
+          });
+        });
+
+        // Side length labels (scale ~33.75px = 1 cm)
+        const scale = 33.75;
+        const labelSide = (p1, p2) => {
+          const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+          const cx = (A.x + B.x + C.x) / 3, cy = (A.y + B.y + C.y) / 3;
+          let nx = -(p2.y - p1.y), ny = p2.x - p1.x;
+          const nl = Math.hypot(nx, ny) || 1;
+          nx /= nl; ny /= nl;
+          if ((mx + nx * 10 - cx) ** 2 + (my + ny * 10 - cy) ** 2 < (mx - cx) ** 2 + (my - cy) ** 2) {
+            nx = -nx; ny = -ny;
+          }
+          svgText(triDraw, mx + nx * 19, my + ny * 19, (dist(p1, p2) / scale).toFixed(1), {
+            'font-size': 11, 'font-weight': 700, fill: '#666e78', direction: 'ltr'
+          });
+        };
+        labelSide(B, C); labelSide(A, C); labelSide(A, B);
+
+        // Animated folded copies landing side-by-side on y = 368 centered at x = 300
+        if (fold > 0) {
+          const t = fold / 100;
+          const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          const targetR = 48;
+          // Angles occupy [180° -> 180-rB -> rC -> 0°] counterclockwise along upper semicircle at (300,368)
+          const targets = [
+            { src: A, ang: rawA, targetStart: 180 - rB - rA, color: '#175676', fill: 'rgba(23,86,118,0.42)' },
+            { src: B, ang: rawB, targetStart: 180 - rB, color: '#b45309', fill: 'rgba(180,83,9,0.42)' },
+            { src: C, ang: rawC, targetStart: 0, color: '#b84d24', fill: 'rgba(184,77,36,0.42)' }
+          ];
+          const srcPairs = [[B, C], [A, C], [A, B]];
+          targets.forEach((tg, i) => {
+            const p1 = srcPairs[i][0], p2 = srcPairs[i][1];
+            const sa1 = Math.atan2(p1.y - tg.src.y, p1.x - tg.src.x);
+            const sa2 = Math.atan2(p2.y - tg.src.y, p2.x - tg.src.x);
+            let sd = sa2 - sa1;
+            while (sd <= -Math.PI) sd += Math.PI * 2;
+            while (sd > Math.PI) sd -= Math.PI * 2;
+            // Start angle in SVG coords (clockwise positive) matching wedge
+            const sStart = sd >= 0 ? sa1 : sa2;
+            const spanRad = Math.abs(sd);
+            // Target start in SVG coords (y down: 180° = PI, 0° = 0, upper half = negative angles!)
+            const tStart = -degToRad(tg.targetStart + tg.ang);
+            let delta = tStart - sStart;
+            while (delta <= -Math.PI) delta += Math.PI * 2;
+            while (delta > Math.PI) delta -= Math.PI * 2;
+
+            const curX = tg.src.x + (300 - tg.src.x) * ease;
+            const curY = tg.src.y + (368 - tg.src.y) * ease;
+            const curR = wR + (targetR - wR) * ease;
+            const curStart = sStart + delta * ease;
+            const curEnd = curStart + spanRad;
+            const x1 = curX + curR * Math.cos(curStart), y1 = curY + curR * Math.sin(curStart);
+            const x2 = curX + curR * Math.cos(curEnd), y2 = curY + curR * Math.sin(curEnd);
+            el('path', {
+              d: `M ${curX} ${curY} L ${x1} ${y1} A ${curR} ${curR} 0 0 1 ${x2} ${y2} Z`,
+              fill: tg.fill, stroke: tg.color, 'stroke-width': 2
+            }, triFoldLayer);
+          });
+          if (fold >= 96) {
+            el('line', { x1: 235, y1: 368, x2: 365, y2: 368, stroke: '#236647', 'stroke-width': 3.5 }, triFoldLayer);
+            svgText(triFoldLayer, 300, 306, '180° — זווית שטוחה!', {
+              'font-size': 13.5, 'font-weight': 800, fill: '#236647'
+            });
+          }
+        }
+
+        // Draggable vertices
+        verts.forEach(v => {
+          el('circle', { cx: v.V.x, cy: v.V.y, r: 16, fill: 'rgba(23,86,118,0.12)', class: 'drag-handle', 'data-vert': v.name }, triHandles);
+          el('circle', { cx: v.V.x, cy: v.V.y, r: 9.5, fill: v.color, stroke: '#fff', 'stroke-width': 2.3, class: 'drag-handle', 'data-vert': v.name }, triHandles);
+          svgText(triHandles, v.V.x, v.V.y + 0.5, v.name, { 'font-size': 10.5, 'font-weight': 800, fill: '#fff', direction: 'ltr' });
+        });
+
+        // Classification strictly aligned with displayed rounded angles
+        const maxA = Math.max(rA, rB, rC);
+        const byAngle = maxA === 90 ? 'ישר-זווית' : maxA > 90 ? 'קהה-זווית' : 'חד-זווית';
+        const angleCls = maxA === 90 ? 'badge-success' : maxA > 90 ? 'badge-warning' : 'badge-primary';
+        const eqCount = (rA === rB ? 1 : 0) + (rB === rC ? 1 : 0) + (rA === rC ? 1 : 0);
+        const bySide = eqCount === 3 ? 'שווה-צלעות' : eqCount >= 1 ? 'שווה-שוקיים' : 'שונה-צלעות';
+
+        document.getElementById('triComboBadge').textContent = `${byAngle} ו${bySide}`;
+        document.getElementById('triByAngleBadge').textContent = `לפי זוויות: ${byAngle}`;
+        document.getElementById('triByAngleBadge').className = 'badge ' + angleCls;
+        document.getElementById('triBySideBadge').textContent = `לפי צלעות: ${bySide}`;
+
+        document.getElementById('triAngA').textContent = `${rA}°`;
+        document.getElementById('triAngB').textContent = `${rB}°`;
+        document.getElementById('triAngC').textContent = `${rC}°`;
+        document.getElementById('triSideOppA').textContent = `BC = ${(sBC / scale).toFixed(1)}`;
+        document.getElementById('triSideOppB').textContent = `AC = ${(sAC / scale).toFixed(1)}`;
+        document.getElementById('triSideOppC').textContent = `AB = ${(sAB / scale).toFixed(1)}`;
+
+        const segA = document.getElementById('segA'), segB = document.getElementById('segB'), segC = document.getElementById('segC');
+        segA.style.width = `${(rA / 180) * 100}%`; segA.textContent = rA >= 18 ? `${rA}°` : '';
+        segB.style.width = `${(rB / 180) * 100}%`; segB.textContent = rB >= 18 ? `${rB}°` : '';
+        segC.style.width = `${(rC / 180) * 100}%`; segC.textContent = rC >= 18 ? `${rC}°` : '';
+        document.getElementById('triSumFormula').textContent = `${rA}° + ${rB}° + ${rC}° = 180°`;
+        document.getElementById('triFoldLbl').textContent = `${fold}%`;
+        triFoldSlider.value = String(fold);
+
+        let explain = '';
+        if (bySide === 'שווה-צלעות') explain = 'כל שלוש הצלעות שוות וכל שלוש הזוויות שוות ל-<span class="math-ltr">60°</span>. לכן הוא תמיד גם חד-זווית וגם שווה-שוקיים!';
+        else if (bySide === 'שווה-שוקיים') explain = 'יש למשולש שתי צלעות שוות (שוקיים) וגם שתי הזוויות שמולן שוות (זוויות הבסיס).';
+        else explain = 'כל שלוש הצלעות באורכים שונים ולכן גם כל שלוש הזוויות שונות זו מזו.';
+        if (byAngle === 'ישר-זווית') explain += '<br><strong>זווית ישרה:</strong> שתי הזוויות האחרות תמיד חדות ומסתכמות יחד ל-<span class="math-ltr">90°</span>.';
+        if (byAngle === 'קהה-זווית') explain += '<br><strong>זווית קהה:</strong> יכולה להיות לכל היותר זווית קהה אחת במשולש, כי שתי זוויות קהות עוברות כבר את <span class="math-ltr">180°</span>!';
+        document.getElementById('triExplainBox').innerHTML = explain;
+      }
+
+      // Drag vertices cleanly avoiding degenerate collinear triangles
+      let triDrag = null;
+      triSvg.addEventListener('pointerdown', e => {
+        const v = e.target.getAttribute && e.target.getAttribute('data-vert');
+        if (v) {
+          triDrag = v;
+          e.preventDefault();
+          triSvg.setPointerCapture(e.pointerId);
+        }
+      });
+      triSvg.addEventListener('pointermove', e => {
+        if (!triDrag) return;
+        const pt = getSvgPoint(triSvg, e);
+        const nx = clamp(pt.x, 42, 558);
+        const ny = clamp(pt.y, 40, 326);
+        const test = { A: triState.A, B: triState.B, C: triState.C };
+        test[triDrag] = { x: nx, y: ny };
+        // Ensure triangle area is above threshold so it doesn't flatten
+        const area2 = Math.abs((test.B.x - test.A.x) * (test.C.y - test.A.y) - (test.C.x - test.A.x) * (test.B.y - test.A.y));
+        if (area2 > 4200) {
+          triState[triDrag] = { x: nx, y: ny };
+          renderTriangleLab();
+        }
+      });
+      const endTriDrag = () => { triDrag = null; };
+      triSvg.addEventListener('pointerup', endTriDrag);
+      triSvg.addEventListener('pointercancel', endTriDrag);
+
+      triFoldSlider.addEventListener('input', () => {
+        if (triState.animId) { cancelAnimationFrame(triState.animId); triState.animId = null; }
+        triState.fold = Number(triFoldSlider.value);
+        renderTriangleLab();
+      });
+      document.getElementById('triFoldPlayBtn').addEventListener('click', () => {
+        if (triState.animId) cancelAnimationFrame(triState.animId);
+        const start = performance.now();
+        const startVal = triState.fold >= 100 ? 0 : triState.fold;
+        const dur = 1100 * (1 - startVal / 100) + 120;
+        const step = now => {
+          const p = clamp((now - start) / dur, 0, 1);
+          triState.fold = Math.round(startVal + (100 - startVal) * p);
+          renderTriangleLab();
+          if (p < 1) triState.animId = requestAnimationFrame(step);
+          else triState.animId = null;
+        };
+        triState.animId = requestAnimationFrame(step);
+      });
+      document.getElementById('triFoldResetBtn').addEventListener('click', () => {
+        if (triState.animId) { cancelAnimationFrame(triState.animId); triState.animId = null; }
+        triState.fold = 0;
+        renderTriangleLab();
+      });
+
+      renderTriangleLab();
+
+      /* =====================================================================
+         SUB-LAB 3: QUADRILATERALS & INCLUSION HIERARCHY
+         ===================================================================== */
+      const QUAD_PROPS = [
+        { key: 'parallel1', label: 'לפחות זוג צלעות מקבילות' },
+        { key: 'parallel2', label: 'שני זוגות צלעות מקבילות' },
+        { key: 'eqOppSides', label: 'צלעות נגדיות שוות' },
+        { key: 'eqAllSides', label: 'כל 4 הצלעות שוות' },
+        { key: 'rightAngles', label: 'כל 4 הזוויות ישרות (90°)' },
+        { key: 'diagonals', label: 'הצגת אלכסונים' },
+        { key: 'diagEqual', label: 'אלכסונים שווים' },
+        { key: 'diagBisect', label: 'אלכסונים חוצים זה את זה' },
+        { key: 'diagPerp', label: 'אלכסונים מאונכים (90°)' }
+      ];
+
+      const QUADS = {
+        trapezoid: {
+          name: 'טרפז',
+          badge: 'זוג מקביל אחד לפחות',
+          desc: 'מרובע שבו יש לפחות זוג אחד של צלעות מקבילות (בסיסים). הצלעות הלא-מקבילות נקראות שוקיים.',
+          alwaysIncludedIn: ['מרובע'],
+          specialCases: ['מקבילית', 'מלבן', 'מעוין', 'ריבוע'],
+          morphLabel: 'הזזת הבסיס העליון (טרפז ישר-זווית / שווה-שוקיים / כללי)',
+          props: { parallel1: true, parallel2: false, eqOppSides: false, eqAllSides: false, rightAngles: false, diagonals: true, diagEqual: false, diagBisect: false, diagPerp: false },
+          verts(m) {
+            // m in [-50..50]
+            const shift = m * 1.1;
+            return [{ x: 185 + shift, y: 105 }, { x: 375 + shift * 0.4, y: 105 }, { x: 465, y: 275 }, { x: 115, y: 275 }];
+          }
+        },
+        parallelogram: {
+          name: 'מקבילית',
+          badge: '2 זוגות מקבילים',
+          desc: 'מרובע שבו כל זוג צלעות נגדיות מקבילות ושוות זו לזו. הזוויות הנגדיות שוות והאלכסונים חוצים זה את זה.',
+          alwaysIncludedIn: ['טרפז', 'מרובע'],
+          specialCases: ['מלבן', 'מעוין', 'ריבוע'],
+          morphLabel: 'נטיית המקבילית (זווית)',
+          props: { parallel1: true, parallel2: true, eqOppSides: true, eqAllSides: false, rightAngles: false, diagonals: true, diagEqual: false, diagBisect: true, diagPerp: false },
+          verts(m) {
+            const skew = 48 + m * 0.85;
+            return [{ x: 165 + skew, y: 108 }, { x: 415 + skew, y: 108 }, { x: 415 - skew, y: 268 }, { x: 165 - skew, y: 268 }];
+          }
+        },
+        rectangle: {
+          name: 'מלבן',
+          badge: '4 זוויות ישרות',
+          desc: 'מקבילית שכל 4 זוויותיה ישרות (<span class="math-ltr">90°</span>). הצלעות הנגדיות שוות ומקבילות, והאלכסונים שווים וחוצים זה את זה.',
+          alwaysIncludedIn: ['מקבילית', 'טרפז', 'מרובע'],
+          specialCases: ['ריבוע'],
+          morphLabel: 'יחס רוחב-גובה',
+          props: { parallel1: true, parallel2: true, eqOppSides: true, eqAllSides: false, rightAngles: true, diagonals: true, diagEqual: true, diagBisect: true, diagPerp: false },
+          verts(m) {
+            const hw = 145 + m * 0.95;
+            const hh = 82 - m * 0.35;
+            return [{ x: 290 - hw, y: 185 - hh }, { x: 290 + hw, y: 185 - hh }, { x: 290 + hw, y: 185 + hh }, { x: 290 - hw, y: 185 + hh }];
+          }
+        },
+        rhombus: {
+          name: 'מעוין',
+          badge: '4 צלעות שוות',
+          desc: 'מרובע שכל 4 צלעותיו שוות! הוא גם מקבילית וגם דלתון, ולכן האלכסונים שלו חוצים זה את זה ומאונכים זה לזה.',
+          alwaysIncludedIn: ['מקבילית', 'דלתון', 'טרפז', 'מרובע'],
+          specialCases: ['ריבוע'],
+          morphLabel: 'פתיחת הזוויות של המעוין',
+          props: { parallel1: true, parallel2: true, eqOppSides: true, eqAllSides: true, rightAngles: false, diagonals: true, diagEqual: false, diagBisect: true, diagPerp: true },
+          verts(m) {
+            const side = 162;
+            const rx = 115 + m * 0.55;
+            const ry = Math.sqrt(Math.max(1000, side * side - rx * rx));
+            return [{ x: 290, y: 185 - ry }, { x: 290 + rx, y: 185 }, { x: 290, y: 185 + ry }, { x: 290 - rx, y: 185 }];
+          }
+        },
+        square: {
+          name: 'ריבוע',
+          badge: 'המשוכלל שבמשפחה!',
+          desc: 'מרובע שבו כל 4 הצלעות שוות וכל 4 הזוויות ישרות (<span class="math-ltr">90°</span>). הריבוע יורש את כל התכונות של כל המשפחות שמעליו!',
+          alwaysIncludedIn: ['מלבן', 'מעוין', 'מקבילית', 'דלתון', 'טרפז', 'מרובע'],
+          specialCases: [],
+          morphLabel: 'גודל הריבוע (תמיד נשאר ריבוע!)',
+          props: { parallel1: true, parallel2: true, eqOppSides: true, eqAllSides: true, rightAngles: true, diagonals: true, diagEqual: true, diagBisect: true, diagPerp: true },
+          verts(m) {
+            const h = 95 + m * 0.55;
+            return [{ x: 290 - h, y: 185 - h }, { x: 290 + h, y: 185 - h }, { x: 290 + h, y: 185 + h }, { x: 290 - h, y: 185 + h }];
+          }
+        },
+        kite: {
+          name: 'דלתון',
+          badge: '2 זוגות סמוכות שוות',
+          desc: 'מרובע בעל שני זוגות של צלעות <strong>סמוכות</strong> שוות זו לזו. האלכסונים שלו תמיד מאונכים זה לזה, והאלכסון הראשי חוצה את המשני.',
+          alwaysIncludedIn: ['מרובע'],
+          specialCases: ['מעוין', 'ריבוע'],
+          morphLabel: 'גובה הקודקוד העליון',
+          props: { parallel1: false, parallel2: false, eqOppSides: false, eqAllSides: false, rightAngles: false, diagonals: true, diagEqual: false, diagBisect: false, diagPerp: true },
+          verts(m) {
+            const top = 76 - m * 0.5;
+            return [{ x: 290, y: top }, { x: 405, y: 170 }, { x: 290, y: 318 }, { x: 175, y: 170 }];
+          }
+        }
+      };
+
+      const quadState = {
+        selected: 'square',
+        morph: 0,
+        overlays: {
+          parallel1: true, parallel2: true, eqOppSides: false, eqAllSides: true,
+          rightAngles: true, diagonals: true, diagEqual: true, diagBisect: true, diagPerp: true
+        }
+      };
+
+      const quadOrder = ['trapezoid', 'parallelogram', 'rectangle', 'rhombus', 'square', 'kite'];
+      const quadSelWrap = document.getElementById('quadSelector');
+      quadOrder.forEach(key => {
+        const b = document.createElement('button');
+        b.className = 'sub-tab' + (key === quadState.selected ? ' active' : '');
+        b.dataset.quad = key;
+        b.textContent = QUADS[key].name;
+        b.addEventListener('click', () => selectQuad(key));
+        quadSelWrap.appendChild(b);
+      });
+
+      function selectQuad(key) {
+        quadState.selected = key;
+        quadState.morph = 0;
+        document.getElementById('quadMorphSlider').value = '0';
+        // Auto-turn on overlays that apply so students see them cleanly immediately
+        const q = QUADS[key];
+        for (const p of QUAD_PROPS) {
+          quadState.overlays[p.key] = p.key === 'diagonals' ? true : q.props[p.key];
+        }
+        renderQuadLab();
+      }
+
+      function drawParallelArrow(parent, p1, p2, count, color) {
+        const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+        const dx = p2.x - p1.x, dy = p2.y - p1.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len, uy = dy / len;
+        const nx = -uy, ny = ux;
+        for (let i = 0; i < count; i++) {
+          const ox = mx + ux * ((i - (count - 1) / 2) * 8);
+          const oy = my + uy * ((i - (count - 1) / 2) * 8);
+          const pts = `${ox + ux * 6},${oy + uy * 6} ${ox - ux * 5 + nx * 5.5},${oy - uy * 5 + ny * 5.5} ${ox - ux * 5 - nx * 5.5},${oy - uy * 5 - ny * 5.5}`;
+          el('polyline', { points: `${ox - ux * 5 + nx * 6},${oy - uy * 5 + ny * 6} ${ox + ux * 5},${oy + uy * 5} ${ox - ux * 5 - nx * 6},${oy - uy * 5 - ny * 6}`, fill: 'none', stroke: color, 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, parent);
+        }
+      }
+      function intersectLines(a, b, c, d) {
+        const den = (a.x - b.x) * (c.y - d.y) - (a.y - b.y) * (c.x - d.x);
+        if (Math.abs(den) < 1e-6) return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        const t = ((a.x - c.x) * (c.y - d.y) - (a.y - c.y) * (c.x - d.x)) / den;
+        return { x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) };
+      }
+
+      function renderQuadLab() {
+        const key = quadState.selected;
+        const q = QUADS[key];
+        const pts = q.verts(quadState.morph);
+        const ov = quadState.overlays;
+        const svgL = document.getElementById('quadDrawingLayer');
+        clear(svgL);
+
+        // Update top pills
+        Array.from(quadSelWrap.children).forEach(b => b.classList.toggle('active', b.dataset.quad === key));
+
+        // Base polygon
+        el('polygon', {
+          points: pts.map(p => `${p.x},${p.y}`).join(' '),
+          fill: 'rgba(23,86,118,0.1)', stroke: '#16191d', 'stroke-width': 3, 'stroke-linejoin': 'round'
+        }, svgL);
+
+        // Right angles
+        if (ov.rightAngles && q.props.rightAngles) {
+          for (let i = 0; i < 4; i++) {
+            const p = pts[i], prev = pts[(i + 3) % 4], next = pts[(i + 1) % 4];
+            const d1 = dist(p, prev), d2 = dist(p, next);
+            const u1x = (prev.x - p.x) / d1, u1y = (prev.y - p.y) / d1;
+            const u2x = (next.x - p.x) / d2, u2y = (next.y - p.y) / d2;
+            const sq = 17;
+            el('path', {
+              d: `M ${p.x + u1x * sq} ${p.y + u1y * sq} L ${p.x + (u1x + u2x) * sq} ${p.y + (u1y + u2y) * sq} L ${p.x + u2x * sq} ${p.y + u2y * sq} L ${p.x} ${p.y} Z`,
+              fill: 'rgba(35,102,71,0.22)', stroke: '#236647', 'stroke-width': 2
+            }, svgL);
+          }
+        }
+
+        // Parallel side arrows
+        if ((ov.parallel1 || ov.parallel2) && q.props.parallel1) {
+          drawParallelArrow(svgL, pts[0], pts[1], 1, '#175676');
+          drawParallelArrow(svgL, pts[3], pts[2], 1, '#175676');
+        }
+        if (ov.parallel2 && q.props.parallel2) {
+          drawParallelArrow(svgL, pts[0], pts[3], 2, '#b45309');
+          drawParallelArrow(svgL, pts[1], pts[2], 2, '#b45309');
+        }
+
+        // Side equality ticks
+        if (ov.eqAllSides && q.props.eqAllSides) {
+          for (let i = 0; i < 4; i++) drawTickMarks(svgL, pts[i], pts[(i + 1) % 4], 1, '#236647');
+        } else if (key === 'kite' && (ov.eqOppSides || ov.eqAllSides)) {
+          // Explain adjacent equal pairs even on kite if toggled
+          drawTickMarks(svgL, pts[0], pts[1], 1, '#236647');
+          drawTickMarks(svgL, pts[0], pts[3], 1, '#236647');
+          drawTickMarks(svgL, pts[2], pts[1], 2, '#b84d24');
+          drawTickMarks(svgL, pts[2], pts[3], 2, '#b84d24');
+        } else if (ov.eqOppSides && q.props.eqOppSides) {
+          drawTickMarks(svgL, pts[0], pts[1], 1, '#236647');
+          drawTickMarks(svgL, pts[2], pts[3], 1, '#236647');
+          drawTickMarks(svgL, pts[1], pts[2], 2, '#b84d24');
+          drawTickMarks(svgL, pts[3], pts[0], 2, '#b84d24');
+        } else if (key === 'kite' && !ov.eqOppSides && !ov.eqAllSides) {
+          // Subtle default adjacent pair indicator
+          drawTickMarks(svgL, pts[0], pts[1], 1, 'rgba(35,102,71,0.55)');
+          drawTickMarks(svgL, pts[0], pts[3], 1, 'rgba(35,102,71,0.55)');
+          drawTickMarks(svgL, pts[2], pts[1], 2, 'rgba(184,77,36,0.55)');
+          drawTickMarks(svgL, pts[2], pts[3], 2, 'rgba(184,77,36,0.55)');
+        }
+
+        // Diagonals
+        if (ov.diagonals || ov.diagEqual || ov.diagBisect || ov.diagPerp) {
+          const dColor = ov.diagEqual && q.props.diagEqual ? '#175676' : '#666e78';
+          el('line', { x1: pts[0].x, y1: pts[0].y, x2: pts[2].x, y2: pts[2].y, stroke: dColor, 'stroke-width': 2.2, 'stroke-dasharray': '7 5' }, svgL);
+          el('line', { x1: pts[1].x, y1: pts[1].y, x2: pts[3].x, y2: pts[3].y, stroke: dColor, 'stroke-width': 2.2, 'stroke-dasharray': '7 5' }, svgL);
+          const mid = intersectLines(pts[0], pts[2], pts[1], pts[3]);
+          if (ov.diagPerp && q.props.diagPerp) {
+            const u1x = (pts[2].x - mid.x) / (dist(mid, pts[2]) || 1);
+            const u1y = (pts[2].y - mid.y) / (dist(mid, pts[2]) || 1);
+            const u2x = (pts[1].x - mid.x) / (dist(mid, pts[1]) || 1);
+            const u2y = (pts[1].y - mid.y) / (dist(mid, pts[1]) || 1);
+            const s = 12;
+            el('path', {
+              d: `M ${mid.x + u1x * s} ${mid.y + u1y * s} L ${mid.x + (u1x + u2x) * s} ${mid.y + (u1y + u2y) * s} L ${mid.x + u2x * s} ${mid.y + u2y * s}`,
+              fill: 'none', stroke: '#b84d24', 'stroke-width': 2.2
+            }, svgL);
+          }
+          if (ov.diagBisect && q.props.diagBisect) {
+            el('circle', { cx: mid.x, cy: mid.y, r: 4.5, fill: '#b84d24', stroke: '#fff', 'stroke-width': 1.5 }, svgL);
+            const c = q.props.diagEqual ? 1 : 2;
+            drawTickMarks(svgL, pts[0], mid, 1, '#175676');
+            drawTickMarks(svgL, mid, pts[2], 1, '#175676');
+            drawTickMarks(svgL, pts[1], mid, c, '#175676');
+            drawTickMarks(svgL, mid, pts[3], c, '#175676');
+          }
+          if (ov.diagEqual && q.props.diagEqual) {
+            svgText(svgL, 290, 344, 'AC = BD (אלכסונים שווים!)', { 'font-size': 12.5, 'font-weight': 800, fill: '#175676' });
+          }
+        }
+
+        // Vertices labels A, B, C, D
+        const vNames = ['A', 'B', 'C', 'D'];
+        const cx = pts.reduce((s, p) => s + p.x, 0) / 4;
+        const cy = pts.reduce((s, p) => s + p.y, 0) / 4;
+        pts.forEach((p, i) => {
+          el('circle', { cx: p.x, cy: p.y, r: 4.8, fill: '#16191d' }, svgL);
+          const dx = p.x - cx, dy = p.y - cy, l = Math.hypot(dx, dy) || 1;
+          svgText(svgL, p.x + (dx / l) * 18, p.y + (dy / l) * 18, vNames[i], { 'font-size': 13, 'font-weight': 800, fill: '#16191d', direction: 'ltr' });
+        });
+
+        // Inspector card updates
+        document.getElementById('quadNameTitle').textContent = q.name;
+        document.getElementById('quadDefBadge').textContent = q.badge;
+        document.getElementById('quadDesc').innerHTML = q.desc;
+        document.getElementById('quadMorphLabel').textContent = q.morphLabel;
+        document.getElementById('quadMorphVal').textContent = String(quadState.morph);
+
+        const incList = q.alwaysIncludedIn.join(', ');
+        const specText = q.specialCases.length ? `<br><strong>מקרים פרטיים שלו:</strong> ${q.specialCases.join(', ')}.` : '<br><strong>שיא ההיררכיה:</strong> לריבוע אין תת-מקרה פרטי נוסף.';
+        document.getElementById('quadInclusionBanner').innerHTML = `<strong>כל ${q.name} הוא גם:</strong> ${incList}.${specText}`;
+
+        // Property toggle grid
+        const pg = document.getElementById('quadPropGrid');
+        pg.innerHTML = '';
+        QUAD_PROPS.forEach(p => {
+          const holds = q.props[p.key];
+          const isOn = ov[p.key];
+          const btn = document.createElement('button');
+          btn.className = 'prop-btn' + (isOn ? ' overlay-on' : '');
+          btn.innerHTML = `<span>${p.label}</span><span class="prop-status ${holds ? 'yes' : 'no'}">${p.key === 'diagonals' ? (isOn ? 'גלוי' : 'מוסתר') : (holds ? '✓ תמיד' : '✗ לא תמיד')}</span>`;
+          btn.addEventListener('click', () => {
+            quadState.overlays[p.key] = !quadState.overlays[p.key];
+            renderQuadLab();
+          });
+          pg.appendChild(btn);
+        });
+
+        renderHierarchyDiagram(key);
+      }
+
+      function renderHierarchyDiagram(activeKey) {
+        const svg = document.getElementById('hierarchySvg');
+        clear(svg);
+        const nodes = {
+          quad:          { x: 410, y: 34,  w: 130, h: 38, label: 'מרובע (4 צלעות)', key: null },
+          trapezoid:     { x: 245, y: 98,  w: 130, h: 38, label: 'טרפז', key: 'trapezoid' },
+          kite:          { x: 585, y: 98,  w: 130, h: 38, label: 'דלתון', key: 'kite' },
+          parallelogram: { x: 295, y: 162, w: 136, h: 38, label: 'מקבילית', key: 'parallelogram' },
+          rectangle:     { x: 180, y: 222, w: 130, h: 38, label: 'מלבן', key: 'rectangle' },
+          rhombus:       { x: 495, y: 222, w: 130, h: 38, label: 'מעוין', key: 'rhombus' },
+          square:        { x: 340, y: 262, w: 134, h: 38, label: 'ריבוע', key: 'square' }
+        };
+        // Wait: viewBox height is 285 -> let's adjust slightly so square fits comfortably inside!
+        svg.setAttribute('viewBox', '0 0 820 308');
+        const edges = [
+          ['quad', 'trapezoid'], ['quad', 'kite'],
+          ['trapezoid', 'parallelogram'],
+          ['parallelogram', 'rectangle'], ['parallelogram', 'rhombus'],
+          ['kite', 'rhombus'],
+          ['rectangle', 'square'], ['rhombus', 'square']
+        ];
+        const ancestors = {
+          trapezoid: ['quad'],
+          kite: ['quad'],
+          parallelogram: ['trapezoid', 'quad'],
+          rectangle: ['parallelogram', 'trapezoid', 'quad'],
+          rhombus: ['parallelogram', 'kite', 'trapezoid', 'quad'],
+          square: ['rectangle', 'rhombus', 'parallelogram', 'kite', 'trapezoid', 'quad']
+        };
+        const descendants = {
+          trapezoid: ['parallelogram', 'rectangle', 'rhombus', 'square'],
+          kite: ['rhombus', 'square'],
+          parallelogram: ['rectangle', 'rhombus', 'square'],
+          rectangle: ['square'],
+          rhombus: ['square'],
+          square: []
+        };
+        const anc = ancestors[activeKey] || [];
+        const desc = descendants[activeKey] || [];
+
+        // Draw edges first
+        edges.forEach(([a, b]) => {
+          const n1 = nodes[a], n2 = nodes[b];
+          const isAncEdge = (a === activeKey || anc.includes(a)) && (b === activeKey || anc.includes(b));
+          const isDescEdge = (a === activeKey || desc.includes(a)) && desc.includes(b);
+          const col = isAncEdge ? '#236647' : isDescEdge ? '#b45309' : 'rgba(22,25,29,0.22)';
+          const sw = (isAncEdge || isDescEdge) ? 2.8 : 1.6;
+          el('line', { x1: n1.x, y1: n1.y + n1.h / 2, x2: n2.x, y2: n2.y - n2.h / 2, stroke: col, 'stroke-width': sw }, svg);
+        });
+
+        // Draw nodes
+        Object.entries(nodes).forEach(([id, n]) => {
+          let bg = '#ffffff', stroke = 'rgba(22,25,29,0.22)', textCol = '#16191d', sw = 1.6;
+          if (id === activeKey) {
+            bg = '#175676'; stroke = '#12445e'; textCol = '#ffffff'; sw = 2.5;
+          } else if (anc.includes(id)) {
+            bg = '#e8f3ed'; stroke = '#236647'; textCol = '#16442f'; sw = 2.2;
+          } else if (desc.includes(id)) {
+            bg = '#fdf6e7'; stroke = '#b45309'; textCol = '#713207'; sw = 2.2;
+          }
+          const g = el('g', { class: n.key ? 'node-clickable' : '' }, svg);
+          el('rect', { x: n.x - n.w / 2, y: n.y - n.h / 2, width: n.w, height: n.h, rx: 11, fill: bg, stroke, 'stroke-width': sw }, g);
+          svgText(g, n.x, n.y + 0.5, n.label, { 'font-size': 13.5, 'font-weight': 800, fill: textCol });
+          if (n.key) {
+            g.addEventListener('click', () => selectQuad(n.key));
+          }
+        });
+      }
+
+      document.getElementById('quadMorphSlider').addEventListener('input', e => {
+        quadState.morph = Number(e.target.value);
+        renderQuadLab();
+      });
+      document.getElementById('quadShowAllBtn').addEventListener('click', () => {
+        const allOn = QUAD_PROPS.every(p => quadState.overlays[p.key]);
+        QUAD_PROPS.forEach(p => { quadState.overlays[p.key] = !allOn; });
+        renderQuadLab();
+      });
+
+      renderQuadLab();
+
+      /* =====================================================================
+         MODE 2: STEP-BY-STEP GUIDE (4 Curriculum Walkthroughs)
+         ===================================================================== */
+      const GUIDES = [
+        {
+          id: 'prot',
+          pill: '1. מדידת זווית נכונה',
+          title: 'איך מודדים זווית עם מד-זווית בלי להתבלבל?',
+          tip: 'הטעות הנפוצה ביותר: קוראים 130° במקום 50°! תמיד בדקו קודם בעיניים: האם הזווית נראית חדה (קטנה מ-90°) או קהה (גדולה מ-90°)?',
+          steps: [
+            {
+              heading: 'שלב 1: מניחים את מרכז מד-הזווית על הקודקוד',
+              body: 'שימו את הצלב שבמרכז מד-הזווית בדיוק על קודקוד <span class="math-ltr">O</span> של הזווית. כאן אנחנו מודדים זווית שנפתחת ימינה.',
+              eq: 'מרכז מד-הזווית = קודקוד O',
+              draw(g) { drawGuideProtractorScene(g, 50, 1); }
+            },
+            {
+              heading: 'שלב 2: מיישרים את קרן הבסיס עם קו ה-0°',
+              body: 'בודקים איזו קרן מונחת על הקו האופקי של מד-הזווית. הקרן פונה ימינה, ולכן היא מצביעה על ה-<span class="math-ltr">0°</span> של <strong>הסולם הפנימי (הכחול)</strong>.',
+              eq: 'התחלה: 0° (סולם פנימי)',
+              draw(g) { drawGuideProtractorScene(g, 50, 2); }
+            },
+            {
+              heading: 'שלב 3: עוקבים אחרי הקשת עד לקרן השנייה',
+              body: 'מתחילים לספור מ-<span class="math-ltr">0°</span> בסולם הפנימי: <span class="math-ltr">10°, 20°, 30°, 40°, 50°</span>! שמים לב שמהצד השני (הסולם החיצוני) כתוב <span class="math-ltr">130°</span> — זה לא נכון כי הזווית חדה.',
+              eq: 'גודל הזווית = 50° (חדה < 90°)',
+              draw(g) { drawGuideProtractorScene(g, 50, 3); }
+            },
+            {
+              heading: 'שלב 4: בודקים היגיון וסיווג',
+              body: 'האם <span class="math-ltr">50°</span> מתאים למראה הזווית? כן! היא קטנה יותר מזווית ישרה (<span class="math-ltr">90°</span>), ולכן היא <strong>זווית חדה</strong>.',
+              eq: '0° < 50° < 90°  ✓  זווית חדה',
+              draw(g) { drawGuideProtractorScene(g, 50, 4); }
+            }
+          ]
+        },
+        {
+          id: 'trisum',
+          pill: '2. זווית חסרה במשולש',
+          title: 'מציאת זווית חסרה במשולש לפי סכום 180°',
+          tip: 'זכרו: בכל משולש בעולם — חד-זווית, ישר-זווית או קהה-זווית — סכום שלוש הזוויות הוא בדיוק <span class="math-ltr">180°</span>.',
+          steps: [
+            {
+              heading: 'שלב 1: מזהים את הזוויות הנתונות',
+              body: 'במשולש שלפנינו נתונות שתי זוויות: <span class="math-ltr">∠A = 65°</span> ו-<span class="math-ltr">∠B = 45°</span>. נרצה למצוא את הזווית החסרה <span class="math-ltr">∠C</span>.',
+              eq: '∠A = 65° , ∠B = 45° , ∠C = ?',
+              draw(g) { drawGuideTriSum(g, 1); }
+            },
+            {
+              heading: 'שלב 2: מחברים את שתי הזוויות הידועות',
+              body: 'נחבר תחילה את <span class="math-ltr">65°</span> ואת <span class="math-ltr">45°</span> כדי לדעת כמה מעלות כבר ״תפוסות״.',
+              eq: '65° + 45° = 110°',
+              draw(g) { drawGuideTriSum(g, 2); }
+            },
+            {
+              heading: 'שלב 3: מחסרים מ-180°',
+              body: 'מכיוון שכל שלוש הזוויות יחד הן <span class="math-ltr">180°</span>, נחסר <span class="math-ltr">110°</span> מ-<span class="math-ltr">180°</span>.',
+              eq: '180° − 110° = 70°',
+              draw(g) { drawGuideTriSum(g, 3); }
+            },
+            {
+              heading: 'שלב 4: בדיקה וסיווג המשולש',
+              body: 'נבדוק: <span class="math-ltr">65° + 45° + 70° = 180° ✓</span>. כל הזוויות קטנות מ-<span class="math-ltr">90°</span> וכולן שונות — לכן זהו משולש <strong>חד-זווית ושונה-צלעות</strong>.',
+              eq: '65° + 45° + 70° = 180°  ✓',
+              draw(g) { drawGuideTriSum(g, 4); }
+            }
+          ]
+        },
+        {
+          id: 'iso',
+          pill: '3. משולש שווה-שוקיים',
+          title: 'מציאת זוויות הבסיס במשולש שווה-שוקיים',
+          tip: 'זכרו את הסימן! אם שתי צלעות מסומנות בקו קטן זהה — הזוויות שמולן (זוויות הבסיס) שוות זו לזו.',
+          steps: [
+            {
+              heading: 'שלב 1: מזהים את השוקיים ואת זווית הראש',
+              body: 'נתון משולש שווה-שוקיים שבו <span class="math-ltr">AB = AC</span> וזווית הראש היא <span class="math-ltr">∠A = 40°</span>.',
+              eq: 'AB = AC  →  ∠B = ∠C',
+              draw(g) { drawGuideIso(g, 1); }
+            },
+            {
+              heading: 'שלב 2: מחסרים את זווית הראש מ-180°',
+              body: 'מחסרים <span class="math-ltr">40°</span> מ-<span class="math-ltr">180°</span> כדי למצוא מה סכום <strong>שתי</strong> זוויות הבסיס יחד.',
+              eq: '180° − 40° = 140°',
+              draw(g) { drawGuideIso(g, 2); }
+            },
+            {
+              heading: 'שלב 3: מחלקים ב-2 באופן שווה',
+              body: 'מכיוון ששתי זוויות הבסיס שוות, מחלקים את <span class="math-ltr">140°</span> לשני חלקים שווים.',
+              eq: '140° ÷ 2 = 70°',
+              draw(g) { drawGuideIso(g, 3); }
+            },
+            {
+              heading: 'שלב 4: בודקים ומשייכים',
+              body: 'בדיקה: <span class="math-ltr">40° + 70° + 70° = 180° ✓</span>. המשולש הוא <strong>חד-זווית ושווה-שוקיים</strong>.',
+              eq: '∠B = 70° , ∠C = 70°  ✓',
+              draw(g) { drawGuideIso(g, 4); }
+            }
+          ]
+        },
+        {
+          id: 'hier',
+          pill: '4. למה ריבוע הוא מלבן ומעוין?',
+          title: 'מבינים קשרי הכלה במשפחת המרובעים',
+          tip: 'כדי שצורה תהיה שייכת למשפחה, מספיק שהיא מקיימת את כל תנאי המינימום של המשפחה — גם אם יש לה תכונות בונוס!',
+          steps: [
+            {
+              heading: 'שלב 1: מסתכלים על הריבוע עם כל תכונותיו',
+              body: 'לריבוע יש: 4 צלעות שוות, 4 זוויות ישרות (<span class="math-ltr">90°</span>), וגם צלעות נגדיות מקבילות.',
+              eq: '4 צלעות שוות + 4 זוויות ישרות',
+              draw(g) { drawGuideSquareInc(g, 1); }
+            },
+            {
+              heading: 'שלב 2: בודקים — האם הריבוע הוא גם מלבן?',
+              body: 'מה דרוש כדי להיות מלבן? <strong>4 זוויות ישרות!</strong> לריבוע יש 4 זוויות ישרות ✓ — ולכן כל ריבוע הוא גם <strong>מלבן</strong> (מלבן מיוחד שצלעותיו שוות).',
+              eq: 'ריבוע ⊂ מלבן  ✓ (לא הפוך!)',
+              draw(g) { drawGuideSquareInc(g, 2); }
+            },
+            {
+              heading: 'שלב 3: בודקים — האם הריבוע הוא גם מעוין?',
+              body: 'מה דרוש כדי להיות מעוין? <strong>4 צלעות שוות!</strong> לריבוע יש 4 צלעות שוות ✓ — ולכן כל ריבוע הוא גם <strong>מעוין</strong>.',
+              eq: 'ריבוע ⊂ מעוין  ✓',
+              draw(g) { drawGuideSquareInc(g, 3); }
+            },
+            {
+              heading: 'שלב 4: מה עם מקבילית, דלתון וטרפז?',
+              body: 'כי יש בו 2 זוגות צלעות מקבילות — הוא <strong>מקבילית</strong> ו<strong>טרפז</strong>! וכי יש בו 2 זוגות סמוכות שוות — הוא גם <strong>דלתון</strong>!',
+              eq: 'ריבוע ⊂ מלבן, מעוין ⊂ מקבילית ⊂ טרפז',
+              draw(g) { drawGuideSquareInc(g, 4); }
+            }
+          ]
+        }
+      ];
+
+      function drawGuideProtractorScene(g, deg, step) {
+        const cx = 290, cy = 278, R = 185;
+        const rad = degToRad(deg);
+        const mx = cx + R * Math.cos(rad), my = cy - R * Math.sin(rad);
+        if (step >= 3) {
+          el('path', { d: arcPath(cx, cy, 70, 0, deg), fill: 'rgba(23,86,118,0.22)', stroke: '#175676', 'stroke-width': 2 }, g);
+        }
+        el('line', { x1: cx, y1: cy, x2: cx + R, y2: cy, stroke: '#16191d', 'stroke-width': 3.5 }, g);
+        el('line', { x1: cx, y1: cy, x2: mx, y2: my, stroke: '#175676', 'stroke-width': 3.5 }, g);
+        const pg = el('g', { transform: `translate(${cx},${cy})` }, g);
+        renderProtractorSVG(pg, 152, false);
+        if (step === 2) {
+          el('circle', { cx: cx + 128, cy, r: 16, fill: 'none', stroke: '#236647', 'stroke-width': 3 }, g);
+          svgText(g, cx + 128, cy + 34, 'מתחילים כאן: 0° פנימי', { 'font-size': 11.5, 'font-weight': 800, fill: '#236647' });
+        }
+        if (step >= 3) {
+          const tx = cx + 152 * Math.cos(rad), ty = cy - 152 * Math.sin(rad);
+          el('circle', { cx: tx, cy: ty, r: 14, fill: 'none', stroke: '#236647', 'stroke-width': 3 }, g);
+          svgText(g, tx + 42, ty - 20, `${deg}° ✓`, { 'font-size': 14, 'font-weight': 800, fill: '#236647', direction: 'ltr' });
+        }
+        el('circle', { cx, cy, r: 5.5, fill: '#b84d24' }, g);
+        svgText(g, cx, cy + 28, 'O', { 'font-size': 13, 'font-weight': 800, fill: '#16191d' });
+      }
+      function drawGuideTriSum(g, step) {
+        const A = { x: 255, y: 72 }, B = { x: 135, y: 278 }, C = { x: 465, y: 278 };
+        el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: 'rgba(23,86,118,0.08)', stroke: '#16191d', 'stroke-width': 2.8 }, g);
+        // Angles
+        el('path', { d: wedgePath(A.x, A.y, 40, Math.atan2(B.y - A.y, B.x - A.x), Math.atan2(C.y - A.y, C.x - A.x)), fill: 'rgba(23,86,118,0.28)', stroke: '#175676', 'stroke-width': 1.8 }, g);
+        svgText(g, A.x + 8, A.y + 56, '65°', { 'font-size': 14, 'font-weight': 800, fill: '#175676', direction: 'ltr' });
+        el('path', { d: wedgePath(B.x, B.y, 42, Math.atan2(A.y - B.y, A.x - B.x), Math.atan2(C.y - B.y, C.x - B.x)), fill: 'rgba(180,83,9,0.28)', stroke: '#b45309', 'stroke-width': 1.8 }, g);
+        svgText(g, B.x + 58, B.y - 18, '45°', { 'font-size': 14, 'font-weight': 800, fill: '#b45309', direction: 'ltr' });
+        const cCol = step >= 3 ? '#236647' : '#b84d24';
+        el('path', { d: wedgePath(C.x, C.y, 44, Math.atan2(A.y - C.y, A.x - C.x), Math.atan2(B.y - C.y, B.x - C.x)), fill: step >= 3 ? 'rgba(35,102,71,0.28)' : 'rgba(184,77,36,0.22)', stroke: cCol, 'stroke-width': 2 }, g);
+        svgText(g, C.x - 62, C.y - 18, step >= 3 ? '70° ✓' : '?', { 'font-size': 15, 'font-weight': 800, fill: cCol, direction: 'ltr' });
+        svgText(g, A.x, A.y - 18, 'A', { 'font-size': 14, 'font-weight': 800, fill: '#16191d' });
+        svgText(g, B.x - 16, B.y + 12, 'B', { 'font-size': 14, 'font-weight': 800, fill: '#16191d' });
+        svgText(g, C.x + 16, C.y + 12, 'C', { 'font-size': 14, 'font-weight': 800, fill: '#16191d' });
+        // Sum bar at bottom
+        const yB = 326, x0 = 90, w = 420;
+        el('rect', { x: x0, y: yB, width: w, height: 28, rx: 7, fill: '#efece4', stroke: 'rgba(22,25,29,0.2)' }, g);
+        const wA = w * (65 / 180), wB = w * (45 / 180), wC = w * (70 / 180);
+        el('rect', { x: x0, y: yB, width: wA, height: 28, rx: 6, fill: '#175676' }, g);
+        svgText(g, x0 + wA / 2, yB + 14.5, '65°', { 'font-size': 13, 'font-weight': 800, fill: '#fff', direction: 'ltr' });
+        el('rect', { x: x0 + wA, y: yB, width: wB, height: 28, fill: '#b45309' }, g);
+        svgText(g, x0 + wA + wB / 2, yB + 14.5, '45°', { 'font-size': 13, 'font-weight': 800, fill: '#fff', direction: 'ltr' });
+        if (step >= 3) {
+          el('rect', { x: x0 + wA + wB, y: yB, width: wC, height: 28, rx: 6, fill: '#236647' }, g);
+          svgText(g, x0 + wA + wB + wC / 2, yB + 14.5, '70°', { 'font-size': 13, 'font-weight': 800, fill: '#fff', direction: 'ltr' });
+        } else {
+          svgText(g, x0 + wA + wB + wC / 2, yB + 14.5, '?', { 'font-size': 14, 'font-weight': 800, fill: '#b84d24' });
+        }
+        svgText(g, 300, 372, step === 2 ? '65° + 45° = 110°' : 'סה״כ כל הסרגל = 180°', { 'font-size': 13, 'font-weight': 700, fill: '#434a54', direction: 'ltr' });
+      }
+      function drawGuideIso(g, step) {
+        const A = { x: 300, y: 66 }, B = { x: 205, y: 298 }, C = { x: 395, y: 298 };
+        el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: 'rgba(35,102,71,0.08)', stroke: '#16191d', 'stroke-width': 2.8 }, g);
+        drawTickMarks(g, A, B, 2, '#236647');
+        drawTickMarks(g, A, C, 2, '#236647');
+        el('path', { d: wedgePath(A.x, A.y, 44, Math.atan2(B.y - A.y, B.x - A.x), Math.atan2(C.y - A.y, C.x - A.x)), fill: 'rgba(23,86,118,0.28)', stroke: '#175676', 'stroke-width': 2 }, g);
+        svgText(g, 300, 128, '40°', { 'font-size': 15, 'font-weight': 800, fill: '#175676', direction: 'ltr' });
+        const bcCol = step >= 3 ? '#236647' : '#b45309';
+        el('path', { d: wedgePath(B.x, B.y, 38, Math.atan2(A.y - B.y, A.x - B.x), 0), fill: step >= 3 ? 'rgba(35,102,71,0.25)' : 'rgba(180,83,9,0.22)', stroke: bcCol, 'stroke-width': 2 }, g);
+        el('path', { d: wedgePath(C.x, C.y, 38, Math.PI, Math.atan2(A.y - C.y, A.x - C.x)), fill: step >= 3 ? 'rgba(35,102,71,0.25)' : 'rgba(180,83,9,0.22)', stroke: bcCol, 'stroke-width': 2 }, g);
+        const lbl = step >= 3 ? '70°' : 'x';
+        svgText(g, B.x + 36, B.y - 24, lbl, { 'font-size': 15, 'font-weight': 800, fill: bcCol, direction: 'ltr' });
+        svgText(g, C.x - 36, C.y - 24, lbl, { 'font-size': 15, 'font-weight': 800, fill: bcCol, direction: 'ltr' });
+        if (step >= 2) {
+          svgText(g, 300, 344, step === 2 ? 'נשאר לשתי הזוויות יחד: 180° − 40° = 140°' : 'כל זווית בסיס: 140° ÷ 2 = 70° ✓', {
+            'font-size': 14.5, 'font-weight': 800, fill: '#236647'
+          });
+        }
+      }
+      function drawGuideSquareInc(g, step) {
+        const x = 195, y = 70, s = 180;
+        el('rect', { x, y, width: s, height: s, fill: 'rgba(23,86,118,0.12)', stroke: '#16191d', 'stroke-width': 3 }, g);
+        if (step === 1 || step === 2 || step === 4) {
+          // Right angle squares
+          [[x, y, 1, 1], [x + s, y, -1, 1], [x + s, y + s, -1, -1], [x, y + s, 1, -1]].forEach(([px, py, dx, dy]) => {
+            el('path', { d: `M ${px + dx * 18} ${py} L ${px + dx * 18} ${py + dy * 18} L ${px} ${py + dy * 18}`, fill: 'rgba(35,102,71,0.2)', stroke: '#236647', 'stroke-width': 2.2 }, g);
+          });
+        }
+        if (step === 1 || step === 3 || step === 4) {
+          drawTickMarks(g, { x, y }, { x: x + s, y }, 1, '#b84d24');
+          drawTickMarks(g, { x: x + s, y }, { x: x + s, y: y + s }, 1, '#b84d24');
+          drawTickMarks(g, { x: x + s, y: y + s }, { x, y: y + s }, 1, '#b84d24');
+          drawTickMarks(g, { x, y: y + s }, { x, y }, 1, '#b84d24');
+        }
+        if (step === 4) {
+          drawParallelArrow(g, { x, y }, { x: x + s, y }, 1, '#175676');
+          drawParallelArrow(g, { x, y: y + s }, { x: x + s, y: y + s }, 1, '#175676');
+          drawParallelArrow(g, { x, y }, { x, y: y + s }, 2, '#b45309');
+          drawParallelArrow(g, { x: x + s, y }, { x: x + s, y: y + s }, 2, '#b45309');
+        }
+        const badgeText = step === 1 ? 'ריבוע: 4 צלעות שוות + 4 זוויות ישרות'
+          : step === 2 ? '✓ יש 4 זוויות ישרות → לכן הוא מלבן!'
+          : step === 3 ? '✓ יש 4 צלעות שוות → לכן הוא מעוין!'
+          : '✓ שייך לכל המשפחה: מלבן, מעוין, מקבילית, דלתון וטרפז!';
+        el('rect', { x: 60, y: 292, width: 480, height: 48, rx: 12, fill: '#e8f3ed', stroke: '#236647', 'stroke-width': 1.8 }, g);
+        svgText(g, 300, 316, badgeText, { 'font-size': 15, 'font-weight': 800, fill: '#16442f' });
+      }
+
+      const guideState = { idx: 0, step: 0 };
+      const guidePills = document.getElementById('guideLessonPills');
+      GUIDES.forEach((gd, i) => {
+        const b = document.createElement('button');
+        b.className = 'sub-tab' + (i === 0 ? ' active' : '');
+        b.textContent = gd.pill;
+        b.addEventListener('click', () => {
+          guideState.idx = i;
+          guideState.step = 0;
+          renderGuide();
+        });
+        guidePills.appendChild(b);
+      });
+
+      function renderGuide() {
+        const gd = GUIDES[guideState.idx];
+        const st = gd.steps[guideState.step];
+        Array.from(guidePills.children).forEach((b, i) => b.classList.toggle('active', i === guideState.idx));
+        document.getElementById('guideTitle').textContent = gd.title;
+        document.getElementById('guideTipBox').innerHTML = `<strong>טיפ לזכור:</strong> ${gd.tip}`;
+        document.getElementById('guideStepCounter').textContent = `שלב ${guideState.step + 1} מתוך ${gd.steps.length}`;
+        document.getElementById('guideStepBody').innerHTML = `
+          <div class="step-num-badge">שלב ${guideState.step + 1}</div>
+          <h3 style="font-size:1.05rem;margin-bottom:6px;">${st.heading}</h3>
+          <p style="margin:0;font-size:0.93rem;color:var(--text-secondary);">${st.body}</p>
+          <div class="step-eq"><span class="math-ltr">${st.eq}</span></div>
+        `;
+        const dots = document.getElementById('guideStepDots');
+        dots.innerHTML = '';
+        gd.steps.forEach((_, i) => {
+          const d = document.createElement('button');
+          d.className = 'step-dot' + (i === guideState.step ? ' active' : i < guideState.step ? ' done' : '');
+          d.setAttribute('aria-label', `שלב ${i + 1}`);
+          d.addEventListener('click', () => { guideState.step = i; renderGuide(); });
+          dots.appendChild(d);
+        });
+        document.getElementById('guidePrevBtn').disabled = guideState.step === 0;
+        document.getElementById('guideNextBtn').disabled = guideState.step === gd.steps.length - 1;
+        const layer = document.getElementById('guideLayer');
+        clear(layer);
+        st.draw(layer);
+      }
+
+      document.getElementById('guidePrevBtn').addEventListener('click', () => {
+        if (guideState.step > 0) { guideState.step--; renderGuide(); }
+      });
+      document.getElementById('guideNextBtn').addEventListener('click', () => {
+        const len = GUIDES[guideState.idx].steps.length;
+        if (guideState.step < len - 1) { guideState.step++; renderGuide(); }
+      });
+
+      /* =====================================================================
+         MODE 3: INFINITE DYNAMIC PRACTICE & CHALLENGE
+         ===================================================================== */
+      const practiceState = {
+        diff: 'basic',
+        topic: 'all',
+        score: 0,
+        streak: 0,
+        total: 0,
+        correct: 0,
+        answered: false,
+        current: null
+      };
+
+      const diffNames = { basic: 'בסיסי', advanced: 'מתקדם', challenge: 'אתגר' };
+      const topicNames = { angles: 'זוויות', triangles: 'משולשים', quads: 'מרובעים' };
+
+      function drawSimpleAngleSvg(g, deg, dir = 'right', withProt = false, showLabel = false) {
+        const cx = 290, cy = 280, R = 185;
+        const bRad = dir === 'right' ? 0 : Math.PI;
+        const mDeg = dir === 'right' ? deg : 180 - deg;
+        const mRad = degToRad(mDeg);
+        const startD = dir === 'right' ? 0 : 180 - deg;
+        const endD = dir === 'right' ? deg : 180;
+        if (deg === 90) {
+          const sx = dir === 'right' ? 24 : -24;
+          el('path', { d: `M ${cx + sx} ${cy} L ${cx + sx} ${cy - 24} L ${cx} ${cy - 24} L ${cx} ${cy} Z`, fill: 'rgba(35,102,71,0.22)', stroke: '#236647', 'stroke-width': 2.2 }, g);
+        } else {
+          el('path', { d: arcPath(cx, cy, 55, startD, endD), fill: 'rgba(23,86,118,0.2)', stroke: '#175676', 'stroke-width': 2.2 }, g);
+        }
+        el('line', { x1: cx, y1: cy, x2: cx + R * Math.cos(bRad), y2: cy - R * Math.sin(bRad), stroke: '#16191d', 'stroke-width': 3.2 }, g);
+        el('line', { x1: cx, y1: cy, x2: cx + R * Math.cos(mRad), y2: cy - R * Math.sin(mRad), stroke: '#b84d24', 'stroke-width': 3.2 }, g);
+        if (withProt) {
+          const pg = el('g', { transform: `translate(${cx},${cy})` }, g);
+          renderProtractorSVG(pg, 152, false);
+        }
+        el('circle', { cx, cy, r: 5, fill: '#16191d' }, g);
+        if (showLabel) {
+          const mid = degToRad((startD + endD) / 2);
+          svgText(g, cx + 80 * Math.cos(mid), cy - 80 * Math.sin(mid), `${deg}°`, { 'font-size': 15, 'font-weight': 800, fill: '#175676', direction: 'ltr' });
+        }
+      }
+
+      function drawTriProblemSvg(g, angA, angB, angC, marks = {}) {
+        // Compute a nice schematic triangle roughly respecting angle ratios (or exact using law of sines!)
+        const radB = degToRad(clamp(angB, 22, 130));
+        const radC = degToRad(clamp(angC, 22, 130));
+        const sinA = Math.sin(Math.PI - radB - radC) || 0.5;
+        let baseLen = 300;
+        let cLen = baseLen * Math.sin(radC) / sinA;
+        let bLen = baseLen * Math.sin(radB) / sinA;
+        let Ax = cLen * Math.cos(radB), Ay = -cLen * Math.sin(radB);
+        const minX = Math.min(0, baseLen, Ax), maxX = Math.max(0, baseLen, Ax);
+        const minY = Math.min(0, Ay), maxY = 0;
+        const sc = Math.min(410 / Math.max(10, maxX - minX), 225 / Math.max(10, maxY - minY));
+        const tx = p => ({ x: 290 + (p.x - (minX + maxX) / 2) * sc, y: 195 + (p.y - (minY + maxY) / 2) * sc });
+        const B = tx({ x: 0, y: 0 }), C = tx({ x: baseLen, y: 0 }), A = tx({ x: Ax, y: Ay });
+
+        el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: 'rgba(23,86,118,0.08)', stroke: '#16191d', 'stroke-width': 2.8, 'stroke-linejoin': 'round' }, g);
+
+        if (marks.isoAB_AC) {
+          drawTickMarks(g, A, B, 2, '#236647');
+          drawTickMarks(g, A, C, 2, '#236647');
+        }
+        if (marks.eqAll) {
+          drawTickMarks(g, A, B, 1, '#236647');
+          drawTickMarks(g, A, C, 1, '#236647');
+          drawTickMarks(g, B, C, 1, '#236647');
+        }
+        if (marks.extRight) {
+          el('line', { x1: C.x, y1: C.y, x2: C.x + 88, y2: C.y, stroke: '#16191d', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' }, g);
+          el('path', { d: arcPath(C.x, C.y, 34, 0, Math.min(165, 180 - angC)), fill: 'rgba(184,77,36,0.2)', stroke: '#b84d24', 'stroke-width': 2 }, g);
+          svgText(g, C.x + 42, C.y - 28, `${180 - angC}°`, { 'font-size': 13.5, 'font-weight': 800, fill: '#b84d24', direction: 'ltr' });
+        }
+
+        const drawV = (V, P1, P2, txt, col, isRight) => {
+          const a1 = Math.atan2(P1.y - V.y, P1.x - V.x), a2 = Math.atan2(P2.y - V.y, P2.x - V.x);
+          if (isRight) {
+            const sq = 16;
+            el('path', { d: `M ${V.x + Math.cos(a1) * sq} ${V.y + Math.sin(a1) * sq} L ${V.x + (Math.cos(a1) + Math.cos(a2)) * sq} ${V.y + (Math.sin(a1) + Math.sin(a2)) * sq} L ${V.x + Math.cos(a2) * sq} ${V.y + Math.sin(a2) * sq}`, fill: 'rgba(35,102,71,0.22)', stroke: '#236647', 'stroke-width': 2 }, g);
+          } else {
+            el('path', { d: wedgePath(V.x, V.y, 32, a1, a2), fill: col === '#b84d24' ? 'rgba(184,77,36,0.18)' : 'rgba(23,86,118,0.18)', stroke: col, 'stroke-width': 1.8 }, g);
+          }
+          const bx = Math.cos(a1) + Math.cos(a2), by = Math.sin(a1) + Math.sin(a2), bl = Math.hypot(bx, by) || 1;
+          svgText(g, V.x + (bx / bl) * 48, V.y + (by / bl) * 48, txt, { 'font-size': 13.5, 'font-weight': 800, fill: col, direction: 'ltr' });
+        };
+
+        drawV(A, B, C, marks.lblA ?? `${angA}°`, marks.lblA === '?' ? '#b84d24' : '#175676', angA === 90 && marks.lblA !== '?');
+        drawV(B, A, C, marks.lblB ?? `${angB}°`, marks.lblB === '?' ? '#b84d24' : '#175676', angB === 90 && marks.lblB !== '?');
+        drawV(C, A, B, marks.lblC ?? `${angC}°`, marks.lblC === '?' ? '#b84d24' : '#175676', angC === 90 && marks.lblC !== '?');
+      }
+
+      function generateQuestion() {
+        const diff = practiceState.diff;
+        const topic = practiceState.topic === 'all' ? pick(['angles', 'triangles', 'quads']) : practiceState.topic;
+
+        /* ---------- ANGLES ---------- */
+        if (topic === 'angles') {
+          if (diff === 'basic') {
+            if (Math.random() < 0.5) {
+              const deg = pick([25, 35, 50, 70, 90, 110, 130, 145, 180]);
+              const ans = deg < 90 ? 'זווית חדה' : deg === 90 ? 'זווית ישרה' : deg < 180 ? 'זווית קהה' : 'זווית שטוחה';
+              return {
+                topic, type: 'mc',
+                prompt: 'איזה סוג זווית מוצגת בתרשים?',
+                sub: 'התבוננו בגודל הפתיחה בין שתי הקרניים.',
+                options: ['זווית חדה', 'זווית ישרה', 'זווית קהה', 'זווית שטוחה'],
+                answer: ans,
+                hint: 'השוו לזווית ישרה (פינת דף = 90°). קטנה ממנה = חדה, גדולה ממנה = קהה, קו ישר = שטוחה.',
+                explain: `גודל הזווית הוא <span class="math-ltr">${deg}°</span>, ולכן היא <strong>${ans}</strong>.`,
+                draw: g => drawSimpleAngleSvg(g, deg, 'right', false, false)
+              };
+            }
+            const deg = pick([20, 30, 40, 50, 60, 70, 80, 110, 120, 130, 140, 150]);
+            return {
+              topic, type: 'num', unit: '°',
+              prompt: 'מה גודל הזווית לפי מד-הזווית?',
+              sub: 'שימו לב מאיזה צד מתחילה קרן הבסיס (0°).',
+              answer: deg,
+              hint: 'קרן הבסיס פונה ימינה אל 0° בסולם הפנימי (הכחול) — קראו שם!',
+              explain: `קרן הבסיס מצביעה ימינה על <span class="math-ltr">0°</span> בסולם הפנימי, והקרן השנייה עוברת ב-<span class="math-ltr">${deg}°</span>.`,
+              draw: g => drawSimpleAngleSvg(g, deg, 'right', true, false)
+            };
+          }
+          if (diff === 'advanced') {
+            const deg = pick([25, 35, 45, 55, 65, 75, 105, 115, 125, 135, 155]);
+            const dir = pick(['left', 'right']);
+            const scaleName = dir === 'left' ? 'החיצוני (הכתום)' : 'הפנימי (הכחול)';
+            return {
+              topic, type: 'num', unit: '°',
+              prompt: 'קראו במדויק את גודל הזווית במד-הזווית:',
+              sub: 'זהירות! בחרו את הסולם הנכון (פנימי או חיצוני).',
+              answer: deg,
+              hint: `קרן הבסיס פונה ${dir === 'left' ? 'שמאלה' : 'ימינה'} — חפשו את ה-0° בצד זה (הסולם ${scaleName}).`,
+              explain: `בסולם ${scaleName} מתחילים מ-<span class="math-ltr">0°</span> ומגיעים לקרן השנייה בדיוק ב-<span class="math-ltr">${deg}°</span>.`,
+              draw: g => drawSimpleAngleSvg(g, deg, dir, true, false)
+            };
+          }
+          // challenge: supplementary angles on straight line
+          const a = randInt(28, 148);
+          const ans = 180 - a;
+          return {
+            topic, type: 'num', unit: '°',
+            prompt: 'שתי זוויות צמודות יוצרות יחד קו ישר (זווית שטוחה). מה גודל הזווית המסומנת ב-x?',
+            sub: 'השתמשו בקשר שבין זוויות צמודות.',
+            answer: ans,
+            hint: 'סכום שתי זוויות צמודות על קו ישר הוא תמיד 180°.',
+            explain: `<span class="math-ltr">180° − ${a}° = ${ans}°</span>.`,
+            draw: g => {
+              const cx = 290, cy = 248, R = 175, rad = degToRad(a);
+              el('line', { x1: cx - R, y1: cy, x2: cx + R, y2: cy, stroke: '#16191d', 'stroke-width': 3.2 }, g);
+              el('path', { d: arcPath(cx, cy, 58, 0, a), fill: 'rgba(23,86,118,0.2)', stroke: '#175676', 'stroke-width': 2 }, g);
+              el('path', { d: arcPath(cx, cy, 68, a, 180), fill: 'rgba(184,77,36,0.18)', stroke: '#b84d24', 'stroke-width': 2 }, g);
+              el('line', { x1: cx, y1: cy, x2: cx + R * Math.cos(rad), y2: cy - R * Math.sin(rad), stroke: '#175676', 'stroke-width': 3.2 }, g);
+              const m1 = degToRad(a / 2), m2 = degToRad((a + 180) / 2);
+              svgText(g, cx + 86 * Math.cos(m1), cy - 86 * Math.sin(m1), `${a}°`, { 'font-size': 15, 'font-weight': 800, fill: '#175676', direction: 'ltr' });
+              svgText(g, cx + 92 * Math.cos(m2), cy - 92 * Math.sin(m2), 'x = ?', { 'font-size': 15, 'font-weight': 800, fill: '#b84d24', direction: 'ltr' });
+              el('circle', { cx, cy, r: 5, fill: '#16191d' }, g);
+            }
+          };
+        }
+
+        /* ---------- TRIANGLES ---------- */
+        if (topic === 'triangles') {
+          if (diff === 'basic') {
+            const a = randInt(35, 85);
+            const b = randInt(35, Math.min(85, 145 - a));
+            const c = 180 - a - b;
+            return {
+              topic, type: 'num', unit: '°',
+              prompt: 'מצאו את גודל הזווית החסרה במשולש:',
+              sub: 'סכום שלוש הזוויות במשולש הוא 180°.',
+              answer: c,
+              hint: `חברו תחילה <span class="math-ltr">${a}° + ${b}°</span> ואז חסרו מ-<span class="math-ltr">180°</span>.`,
+              explain: `<span class="math-ltr">${a}° + ${b}° = ${a + b}°</span>, ולכן הזווית החסרה היא <span class="math-ltr">180° − ${a + b}° = ${c}°</span>.`,
+              draw: g => drawTriProblemSvg(g, a, b, c, { lblC: '?' })
+            };
+          }
+          if (diff === 'advanced') {
+            if (Math.random() < 0.5) {
+              const apex = pick([30, 40, 50, 70, 80, 100, 110, 120]);
+              const base = (180 - apex) / 2;
+              return {
+                topic, type: 'num', unit: '°',
+                prompt: 'במשולש שווה-שוקיים שלפניכם נתונה זווית הראש. מה גודל כל אחת מזוויות הבסיס?',
+                sub: 'שימו לב לסימוני השוויון על שתי השוקיים.',
+                answer: base,
+                hint: `חסרו את <span class="math-ltr">${apex}°</span> מ-<span class="math-ltr">180°</span> וחלקו ב-2.`,
+                explain: `סכום שתי זוויות הבסיס הוא <span class="math-ltr">180° − ${apex}° = ${180 - apex}°</span>, לכן כל אחת היא <span class="math-ltr">${180 - apex}° ÷ 2 = ${base}°</span>.`,
+                draw: g => drawTriProblemSvg(g, apex, base, base, { isoAB_AC: true, lblB: '?', lblC: '?' })
+              };
+            }
+            const sets = [
+              { a: 90, b: 45, c: 45, ans: 'ישר-זווית ושווה-שוקיים', marks: { isoAB_AC: false } },
+              { a: 60, b: 60, c: 60, ans: 'חד-זווית ושווה-צלעות', marks: { eqAll: true } },
+              { a: 110, b: 35, c: 35, ans: 'קהה-זווית ושווה-שוקיים', marks: { isoAB_AC: true } },
+              { a: 75, b: 60, c: 45, ans: 'חד-זווית ושונה-צלעות', marks: {} }
+            ];
+            const s = pick(sets);
+            return {
+              topic, type: 'mc',
+              prompt: 'סווגו את המשולש גם לפי זוויות וגם לפי צלעות:',
+              sub: 'התבוננו בגודל כל הזוויות ובסימונים.',
+              options: shuffle(sets.map(x => x.ans)),
+              answer: s.ans,
+              hint: 'בודקים האם יש זווית של 90° או גדולה מ-90°, והאם יש זוויות שוות (→ צלעות שוות).',
+              explain: `הזוויות הן <span class="math-ltr">${s.a}°, ${s.b}°, ${s.c}°</span>, ולכן הסיווג המדויק הוא: <strong>${s.ans}</strong>.`,
+              draw: g => drawTriProblemSvg(g, s.a, s.b, s.c, s.marks)
+            };
+          }
+          // challenge: exterior supplementary angle -> find third angle
+          const c = randInt(35, 78);
+          const ext = 180 - c;
+          const a = randInt(35, Math.min(85, 145 - c));
+          const b = 180 - a - c;
+          return {
+            topic, type: 'num', unit: '°',
+            prompt: 'מצאו את גודל הזווית המסומנת ב-? במשולש (שימו לב לזווית החיצונית הצמודה):',
+            sub: 'פתרו בשני שלבים: קודם הזווית הפנימית בקודקוד C, ואז הזווית ב-B.',
+            answer: b,
+            hint: `קודם מצאו את הזווית הפנימית הצמודה ל-<span class="math-ltr">${ext}°</span>: <span class="math-ltr">180° − ${ext}°</span>.`,
+            explain: `שלב 1: הזווית הפנימית ב-<span class="math-ltr">C</span> היא <span class="math-ltr">180° − ${ext}° = ${c}°</span>.<br>שלב 2: <span class="math-ltr">180° − (${a}° + ${c}°) = ${b}°</span>.`,
+            draw: g => drawTriProblemSvg(g, a, b, c, { extRight: true, lblB: '?', lblC: ' ' })
+          };
+        }
+
+        /* ---------- QUADRILATERALS ---------- */
+        const qKeys = ['trapezoid', 'parallelogram', 'rectangle', 'rhombus', 'square', 'kite'];
+        if (diff === 'basic') {
+          const k = pick(qKeys);
+          const q = QUADS[k];
+          const choices = shuffle([k, ...shuffle(qKeys.filter(x => x !== k)).slice(0, 3)]).map(x => QUADS[x].name);
+          return {
+            topic: 'quads', type: 'mc',
+            prompt: 'איזה מרובע מוצג בתרשים לפי הסימונים?',
+            sub: 'שימו לב לחיצי ההקבלה, סימני השוויון והזוויות הישרות.',
+            options: choices,
+            answer: q.name,
+            hint: q.badge,
+            explain: `זהו <strong>${q.name}</strong> — ${q.desc}`,
+            draw: g => {
+              const pts = q.verts(0);
+              el('polygon', { points: pts.map(p => `${p.x},${p.y}`).join(' '), fill: 'rgba(23,86,118,0.1)', stroke: '#16191d', 'stroke-width': 3 }, g);
+              if (q.props.parallel1) { drawParallelArrow(g, pts[0], pts[1], 1, '#175676'); drawParallelArrow(g, pts[3], pts[2], 1, '#175676'); }
+              if (q.props.parallel2) { drawParallelArrow(g, pts[0], pts[3], 2, '#b45309'); drawParallelArrow(g, pts[1], pts[2], 2, '#b45309'); }
+              if (q.props.eqAllSides) { for (let i = 0; i < 4; i++) drawTickMarks(g, pts[i], pts[(i + 1) % 4], 1, '#236647'); }
+              else if (k === 'kite') {
+                drawTickMarks(g, pts[0], pts[1], 1, '#236647'); drawTickMarks(g, pts[0], pts[3], 1, '#236647');
+                drawTickMarks(g, pts[2], pts[1], 2, '#b84d24'); drawTickMarks(g, pts[2], pts[3], 2, '#b84d24');
+              } else if (q.props.eqOppSides) {
+                drawTickMarks(g, pts[0], pts[1], 1, '#236647'); drawTickMarks(g, pts[2], pts[3], 1, '#236647');
+                drawTickMarks(g, pts[1], pts[2], 2, '#b84d24'); drawTickMarks(g, pts[3], pts[0], 2, '#b84d24');
+              }
+              if (q.props.rightAngles) {
+                for (let i = 0; i < 4; i++) {
+                  const p = pts[i], pr = pts[(i + 3) % 4], nx = pts[(i + 1) % 4];
+                  const d1 = dist(p, pr), d2 = dist(p, nx), sq = 16;
+                  const u1x = (pr.x - p.x) / d1, u1y = (pr.y - p.y) / d1, u2x = (nx.x - p.x) / d2, u2y = (nx.y - p.y) / d2;
+                  el('path', { d: `M ${p.x + u1x * sq} ${p.y + u1y * sq} L ${p.x + (u1x + u2x) * sq} ${p.y + (u1y + u2y) * sq} L ${p.x + u2x * sq} ${p.y + u2y * sq}`, fill: 'rgba(35,102,71,0.2)', stroke: '#236647', 'stroke-width': 2 }, g);
+                }
+              }
+            }
+          };
+        }
+        if (diff === 'advanced') {
+          const tfBank = [
+            { q: 'כל ריבוע הוא גם מלבן.', ans: 'נכון', exp: 'לריבוע יש 4 זוויות ישרות, שזה התנאי להיות מלבן.' },
+            { q: 'כל מלבן הוא גם ריבוע.', ans: 'לא נכון', exp: 'למלבן יכולות להיות צלעות סמוכות באורכים שונים (למשל 4×7).' },
+            { q: 'כל מעוין הוא גם מקבילית.', ans: 'נכון', exp: 'כל 4 צלעותיו של המעוין שוות, ולכן הנגדיות תמיד מקבילות ושוות.' },
+            { q: 'כל מקבילית היא גם מעוין.', ans: 'לא נכון', exp: 'במקבילית הצלעות הנגדיות שוות, אך לא בהכרח כל 4 הצלעות שוות.' },
+            { q: 'כל ריבוע הוא גם מעוין.', ans: 'נכון', exp: 'לריבוע יש 4 צלעות שוות, לכן הוא מקיים את הגדרת המעוין.' },
+            { q: 'כל מקבילית היא גם טרפז (לפי לפחות זוג מקביל אחד).', ans: 'נכון', exp: 'במקבילית יש 2 זוגות מקבילים, כלומר לפחות זוג אחד.' },
+            { q: 'כל דלתון הוא גם מעוין.', ans: 'לא נכון', exp: 'בדלתון יש 2 זוגות צלעות סמוכות שוות, אבל שני הזוגות לא חייבים להיות שווים זה לזה.' },
+            { q: 'האלכסונים במלבן שווים זה לזה.', ans: 'נכון', exp: 'תכונה מרכזית של מלבן (וריבוע): אלכסוניו שווים וחוצים זה את זה.' },
+            { q: 'האלכסונים בכל מקבילית מאונכים זה לזה.', ans: 'לא נכון', exp: 'האלכסונים מאונכים במעוין, ריבוע ודלתון — לא בכל מקבילית רגילה.' }
+          ];
+          const item = pick(tfBank);
+          return {
+            topic: 'quads', type: 'mc',
+            prompt: `נכון או לא נכון? "${item.q}"`,
+            sub: 'היעזרו בדיאגרמת קשרי ההכלה שבראשכם.',
+            options: ['נכון', 'לא נכון'],
+            answer: item.ans,
+            hint: 'נסו לחשוב האם אפשר לצייר דוגמה שסותרת את הטענה (דוגמה נגדית).',
+            explain: `התשובה היא <strong>${item.ans}</strong>: ${item.exp}`,
+            draw: g => {
+              el('rect', { x: 95, y: 110, width: 390, height: 150, rx: 18, fill: '#eaf1f5', stroke: '#175676', 'stroke-width': 2 }, g);
+              svgText(g, 290, 152, 'טענה לבדיקה', { 'font-size': 13, 'font-weight': 800, fill: '#175676' });
+              svgText(g, 290, 198, item.q.slice(0, 42), { 'font-size': 16.5, 'font-weight': 800, fill: '#16191d' });
+              if (item.q.length > 42) svgText(g, 290, 224, item.q.slice(42), { 'font-size': 16.5, 'font-weight': 800, fill: '#16191d' });
+            }
+          };
+        }
+        // challenge: missing angle in quad (sum 360°) OR deduction
+        if (Math.random() < 0.5) {
+          const a = randInt(70, 115), b = randInt(75, 115), c = randInt(60, 105);
+          const d = 360 - (a + b + c);
+          return {
+            topic: 'quads', type: 'num', unit: '°',
+            prompt: 'במרובע שלפניכם נתונות שלוש זוויות. מה גודל הזווית הרביעית (x)?',
+            sub: 'רמז: כל מרובע אפשר לחלק ל-2 משולשים!',
+            answer: d,
+            hint: 'סכום הזוויות בכל מרובע הוא 360° (פעמיים 180°).',
+            explain: `<span class="math-ltr">${a}° + ${b}° + ${c}° = ${a + b + c}°</span>.<br>ולכן <span class="math-ltr">360° − ${a + b + c}° = ${d}°</span>.`,
+            draw: g => {
+              const pts = [{ x: 165, y: 105 }, { x: 405, y: 92 }, { x: 455, y: 268 }, { x: 130, y: 278 }];
+              el('polygon', { points: pts.map(p => `${p.x},${p.y}`).join(' '), fill: 'rgba(23,86,118,0.1)', stroke: '#16191d', 'stroke-width': 3 }, g);
+              el('line', { x1: pts[0].x, y1: pts[0].y, x2: pts[2].x, y2: pts[2].y, stroke: 'rgba(23,86,118,0.3)', 'stroke-width': 1.6, 'stroke-dasharray': '5 5' }, g);
+              const lbls = [`${a}°`, `${b}°`, `${c}°`, 'x = ?'];
+              const cols = ['#175676', '#175676', '#175676', '#b84d24'];
+              const offs = [[34, 30], [-36, 30], [-42, -22], [38, -24]];
+              pts.forEach((p, i) => svgText(g, p.x + offs[i][0], p.y + offs[i][1], lbls[i], { 'font-size': 15, 'font-weight': 800, fill: cols[i], direction: 'ltr' }));
+            }
+          };
+        }
+        const riddles = [
+          { clue: 'כל 4 הצלעות שלי שוות, אך אין לי אף זווית ישרה. מה שמי המדויק?', ans: 'מעוין', opts: ['מעוין', 'ריבוע', 'מלבן', 'טרפז'], exp: 'ארבע צלעות שוות ללא זוויות ישרות מגדירות מעוין (לא ריבוע).' },
+          { clue: 'האלכסונים שלי שווים וחוצים זה את זה, אך אינם מאונכים. מה שמי המדויק?', ans: 'מלבן', opts: ['מלבן', 'ריבוע', 'מעוין', 'דלתון'], exp: 'אלכסונים שווים וחוצים זה את זה מתאימים למלבן; אם גם היו מאונכים זה היה ריבוע.' },
+          { clue: 'יש לי בדיוק זוג אחד של צלעות מקבילות, והזוג השני לא מקביל. מה שמי?', ans: 'טרפז', opts: ['טרפז', 'מקבילית', 'מלבן', 'דלתון'], exp: 'זוג אחד בלבד של צלעות מקבילות מתאר טרפז שאינו מקבילית.' }
+        ];
+        const r = pick(riddles);
+        return {
+          topic: 'quads', type: 'mc',
+          prompt: `חידת מרובעים: ${r.clue}`,
+          sub: 'בחרו את השם המדויק ביותר.',
+          options: shuffle(r.opts),
+          answer: r.ans,
+          hint: 'בדקו אילו תכונות חסרות כדי לשלול צורות אחרות.',
+          explain: `התשובה היא <strong>${r.ans}</strong>: ${r.exp}`,
+          draw: g => {
+            el('rect', { x: 110, y: 100, width: 360, height: 170, rx: 22, fill: '#fdf6e7', stroke: '#b45309', 'stroke-width': 2.2 }, g);
+            svgText(g, 290, 148, '❓ מיהו המרובע?', { 'font-size': 22, 'font-weight': 800, fill: '#b45309' });
+            svgText(g, 290, 200, 'קראו היטב את כל התנאים שמימין', { 'font-size': 14.5, 'font-weight': 700, fill: '#434a54' });
+          }
+        };
+      }
+
+      function updateScoreUI() {
+        document.getElementById('pScore').textContent = String(practiceState.score);
+        document.getElementById('pStreak').textContent = String(practiceState.streak);
+        document.getElementById('pAcc').textContent = practiceState.total ? `${Math.round((practiceState.correct / practiceState.total) * 100)}%` : '—';
+      }
+
+      function nextPracticeQuestion() {
+        const q = generateQuestion();
+        practiceState.current = q;
+        practiceState.answered = false;
+        document.getElementById('pBadge').textContent = diffNames[practiceState.diff];
+        document.getElementById('pBadge').className = 'badge ' + (practiceState.diff === 'basic' ? 'badge-success' : practiceState.diff === 'advanced' ? 'badge-warning' : 'badge-danger');
+        document.getElementById('pTopicBadge').textContent = topicNames[q.topic];
+        document.getElementById('pPrompt').textContent = q.prompt;
+        document.getElementById('pSubPrompt').textContent = q.sub || '';
+        const hBox = document.getElementById('pHintBox');
+        hBox.classList.remove('show');
+        hBox.innerHTML = '';
+        const fBox = document.getElementById('pFeedbackBox');
+        fBox.className = 'feedback-box';
+        fBox.innerHTML = '';
+
+        const pLayer = document.getElementById('practiceLayer');
+        clear(pLayer);
+        q.draw(pLayer);
+
+        const optsWrap = document.getElementById('pOptionsWrap');
+        const inpWrap = document.getElementById('pInputWrap');
+        optsWrap.innerHTML = '';
+        if (q.type === 'mc') {
+          optsWrap.style.display = 'grid';
+          inpWrap.style.display = 'none';
+          q.options.forEach(opt => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn';
+            b.textContent = opt;
+            b.addEventListener('click', () => checkAnswer(opt, b));
+            optsWrap.appendChild(b);
+          });
+        } else {
+          optsWrap.style.display = 'none';
+          inpWrap.style.display = 'flex';
+          const inp = document.getElementById('pNumInput');
+          inp.value = '';
+          inp.disabled = false;
+          document.getElementById('pUnitLabel').textContent = q.unit || '';
+          document.getElementById('pSubmitBtn').disabled = false;
+          setTimeout(() => inp.focus({ preventScroll: true }), 40);
+        }
+      }
+
+      function checkAnswer(val, clickedBtn = null) {
+        if (practiceState.answered || !practiceState.current) return;
+        const q = practiceState.current;
+        const ok = q.type === 'num' ? Math.abs(Number(val) - Number(q.answer)) < 0.01 : val === q.answer;
+        practiceState.answered = true;
+        practiceState.total++;
+        if (ok) {
+          practiceState.correct++;
+          practiceState.streak++;
+          practiceState.score += practiceState.diff === 'basic' ? 10 : practiceState.diff === 'advanced' ? 15 : 25;
+        } else {
+          practiceState.streak = 0;
+        }
+        updateScoreUI();
+
+        if (q.type === 'mc') {
+          Array.from(document.getElementById('pOptionsWrap').children).forEach(b => {
+            b.disabled = true;
+            if (b.textContent === q.answer) b.classList.add('correct');
+            else if (b === clickedBtn && !ok) b.classList.add('wrong');
+          });
+        } else {
+          document.getElementById('pNumInput').disabled = true;
+          document.getElementById('pSubmitBtn').disabled = true;
+        }
+
+        const fBox = document.getElementById('pFeedbackBox');
+        fBox.className = 'feedback-box show ' + (ok ? 'ok' : 'err');
+        fBox.innerHTML = `<strong>${ok ? 'כל הכבוד! תשובה נכונה ✓' : `לא מדויק — התשובה הנכונה היא <span class="math-ltr">${q.answer}${q.unit || ''}</span>.`}</strong><div style="margin-top:6px;"><strong>פתרון מלא:</strong> ${q.explain}</div>`;
+      }
+
+      document.getElementById('pSubmitBtn').addEventListener('click', () => {
+        const v = document.getElementById('pNumInput').value.trim();
+        if (v === '') return;
+        checkAnswer(v);
+      });
+      document.getElementById('pNumInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          if (practiceState.answered) nextPracticeQuestion();
+          else {
+            const v = e.target.value.trim();
+            if (v !== '') checkAnswer(v);
+          }
+        }
+      });
+      document.getElementById('pHintBtn').addEventListener('click', () => {
+        if (!practiceState.current) return;
+        const hb = document.getElementById('pHintBox');
+        hb.innerHTML = `<strong>רמז:</strong> ${practiceState.current.hint}`;
+        hb.classList.add('show');
+      });
+      document.getElementById('pNextBtn').addEventListener('click', nextPracticeQuestion);
+      document.getElementById('pResetBtn').addEventListener('click', () => {
+        practiceState.score = 0; practiceState.streak = 0; practiceState.total = 0; practiceState.correct = 0;
+        updateScoreUI();
+      });
+      document.querySelectorAll('[data-diff]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          practiceState.diff = btn.dataset.diff;
+          document.querySelectorAll('[data-diff]').forEach(b => b.classList.toggle('active', b === btn));
+          nextPracticeQuestion();
+        });
+      });
+      document.querySelectorAll('#pTopicPills .sub-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          practiceState.topic = btn.dataset.ptopic;
+          document.querySelectorAll('#pTopicPills .sub-tab').forEach(b => b.classList.toggle('active', b === btn));
+          nextPracticeQuestion();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

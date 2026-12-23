@@ -1,0 +1,2589 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>גבהים, היקפים ושטחי מצולעים — כיתה ה׳ | VisionLearn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="/vl-embed.js"></script>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --card: #ffffff;
+      --tint: #efece4;
+      --text: #16191d;
+      --text-secondary: #434a54;
+      --muted: #666e78;
+      --border: rgba(22, 25, 29, 0.1);
+      --border-strong: rgba(22, 25, 29, 0.18);
+      --primary: #175676;
+      --primary-hover: #12445e;
+      --primary-soft: #eaf1f5;
+      --accent-exam: #b84d24;
+      --success: #236647;
+      --success-soft: #e8f3ed;
+      --danger: #b84d24;
+      --danger-soft: #f9ede7;
+      --warning: #b45309;
+      --warning-soft: #fdf6e7;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(22, 25, 29, 0.04), 0 4px 14px rgba(22, 25, 29, 0.035);
+    }
+
+    html.large-text { font-size: 18px; }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Rubik', 'Heebo', sans-serif;
+      margin: 0;
+    }
+
+    button, input, select { font-family: inherit; }
+
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Rubik', sans-serif;
+    }
+
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px 36px;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 243, 236, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      margin: 0 -16px 16px;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .standalone-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 1.2rem; font-weight: 800; line-height: 1.2; color: var(--text); }
+    .brand-sub { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+
+    /* Embedded mode */
+    html.vl-embedded .standalone-brand { display: none !important; }
+    html.vl-embedded .app-header {
+      position: static;
+      background: transparent;
+      border-bottom: none;
+      backdrop-filter: none;
+      padding: 6px 0 12px;
+      margin: 0;
+    }
+    html.vl-embedded .header-inner { justify-content: center; }
+    html.vl-embedded .app-shell { padding-top: 4px; padding-bottom: 20px; }
+
+    /* Top 3 Mode Tabs */
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 14px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      min-height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .mode-tab:hover { color: var(--text); background: rgba(255,255,255,0.6); }
+    .mode-tab.active { background: var(--card); color: var(--primary); box-shadow: var(--shadow); }
+
+    .mode-panel { display: none; }
+    .mode-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Sub-tabs */
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .sub-tab {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      min-height: 42px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sub-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .sub-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; }
+
+    /* Grid */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .lab-grid { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; align-items: stretch; }
+      .mode-tabs { justify-content: center; }
+      .mode-tab { flex: 1; text-align: center; padding: 8px 10px; font-size: 0.84rem; }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .card + .card { margin-top: 12px; }
+    .stage-card { padding: 12px; }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .svg-stage {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #fcfaf5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .svg-stage text { pointer-events: none; font-family: 'Heebo', 'Rubik', sans-serif; }
+    .drag-handle { cursor: grab; touch-action: none; }
+    .drag-handle:active { cursor: grabbing; }
+    .grid-tile { cursor: pointer; transition: fill 0.12s ease; }
+
+    .stage-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); border-color: rgba(23,86,118,0.2); }
+    .badge-success { background: var(--success-soft); color: var(--success); border-color: rgba(35,102,71,0.2); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); border-color: rgba(180,83,9,0.22); }
+    .badge-danger  { background: var(--danger-soft);  color: var(--danger);  border-color: rgba(184,77,36,0.24); }
+    .badge-neutral { background: var(--tint); color: var(--text-secondary); border-color: var(--border); }
+
+    /* Buttons */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 8px 13px;
+      min-height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:hover { background: var(--tint); border-color: var(--primary); color: var(--primary); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+    .btn-soft { background: var(--primary-soft); border-color: rgba(23,86,118,0.22); color: var(--primary); }
+    .btn-soft.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-accent { background: var(--accent-exam); border-color: var(--accent-exam); color: #fff; }
+    .btn-accent:hover { background: #9a3e1b; color: #fff; }
+    .btn-sm { font-size: 0.8rem; padding: 6px 10px; min-height: 40px; border-radius: 9px; }
+
+    .preset-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 11px;
+      min-height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .preset-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .preset-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Altitude color buttons */
+    .alt-btn-a.active { background: #175676; border-color: #175676; color: #fff; }
+    .alt-btn-b.active { background: #b84d24; border-color: #b84d24; color: #fff; }
+    .alt-btn-c.active { background: #236647; border-color: #236647; color: #fff; }
+
+    /* Sliders & inputs */
+    .control-group { margin-top: 11px; }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 28px;
+      direction: ltr;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--text);
+    }
+    .callout.warn { background: var(--warning-soft); border-color: rgba(180,83,9,0.22); }
+    .callout.success { background: var(--success-soft); border-color: rgba(35,102,71,0.22); }
+    .callout.danger { background: var(--danger-soft); border-color: rgba(184,77,36,0.28); }
+
+    /* Formula display */
+    .formula-box {
+      background: var(--tint);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .formula-main {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .formula-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Dual readout cards */
+    .dual-readout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .readout-tile {
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .readout-tile.perim { background: var(--danger-soft); border-color: rgba(184,77,36,0.22); }
+    .readout-tile.area  { background: var(--primary-soft); border-color: rgba(23,86,118,0.22); }
+    .readout-tile .lbl { font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); }
+    .readout-tile .big { font-family: 'Rubik', sans-serif; font-size: 1.65rem; font-weight: 800; margin-top: 2px; }
+    .readout-tile.perim .big { color: var(--accent-exam); }
+    .readout-tile.area .big  { color: var(--primary); }
+
+    /* Altitude metric table */
+    .alt-list { display: grid; gap: 7px; margin-top: 8px; }
+    .alt-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+
+    /* Converter UI */
+    .conv-controls {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+      align-items: end;
+    }
+    @media (max-width: 520px) {
+      .conv-controls { grid-template-columns: 1fr; }
+    }
+    .field-lbl {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+    .field-input, .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 11px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .field-input { direction: ltr; text-align: center; font-family: 'Rubik', sans-serif; }
+    .field-input:focus, .field-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    /* Walkthrough */
+    .guide-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .step-dots { display: flex; gap: 7px; align-items: center; }
+    .step-dot {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--border-strong); border: none; padding: 0; cursor: pointer;
+    }
+    .step-dot.active { background: var(--primary); transform: scale(1.25); }
+    .step-dot.done { background: var(--success); }
+    .step-card-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .step-num-badge {
+      display: inline-flex; align-items: center;
+      background: var(--primary); color: #fff;
+      font-size: 0.78rem; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .step-eq {
+      background: var(--card);
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      text-align: center;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Practice */
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .score-group { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .score-pill { display: flex; align-items: center; gap: 6px; font-size: 0.88rem; font-weight: 700; color: var(--text-secondary); }
+    .score-pill strong { font-family: 'Rubik', sans-serif; font-size: 1.08rem; color: var(--primary); }
+    .score-pill.streak strong { color: var(--accent-exam); }
+    .score-pill.acc strong { color: var(--success); }
+    .diff-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 12px;
+    }
+    @media (max-width: 520px) { .options-grid { grid-template-columns: 1fr; } }
+
+    .opt-btn {
+      border: 2px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 13px;
+      min-height: 48px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-btn.correct { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+    .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+    .opt-btn:disabled { cursor: default; }
+
+    .num-input-wrap { display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+    .num-input {
+      width: 145px; min-height: 46px;
+      border: 2px solid var(--border-strong); border-radius: 12px;
+      padding: 8px 12px; font-family: 'Rubik', sans-serif;
+      font-size: 1.2rem; font-weight: 700; text-align: center; direction: ltr;
+      background: var(--card); color: var(--text);
+    }
+    .num-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+    .feedback-box {
+      border-radius: 12px; padding: 12px 14px; margin-top: 12px; font-size: 0.9rem; display: none;
+    }
+    .feedback-box.show { display: block; animation: fadeIn 0.2s ease; }
+    .feedback-box.ok { background: var(--success-soft); border: 1px solid rgba(35,102,71,0.3); color: #16442f; }
+    .feedback-box.err { background: var(--danger-soft); border: 1px solid rgba(184,77,36,0.3); color: #7a2d12; }
+
+    .hint-box {
+      background: var(--warning-soft); border: 1px solid rgba(180,83,9,0.28);
+      border-radius: 11px; padding: 10px 13px; margin-top: 10px;
+      font-size: 0.87rem; color: #6d3406; display: none;
+    }
+    .hint-box.show { display: block; }
+    .small-muted { font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="standalone-brand">
+          <div class="brand-badge" aria-hidden="true">S/P</div>
+          <div>
+            <h1 class="brand-title">גבהים, היקפים ושטחי מצולעים</h1>
+            <div class="brand-sub">מעבדה ויזואלית לגבהים, גזירה והרכבה, היקף ושטח • כיתה ה׳</div>
+          </div>
+        </div>
+        <nav class="mode-tabs" role="tablist" aria-label="מצבי למידה">
+          <button class="mode-tab active" data-mode="lab" role="tab" aria-selected="true">מעבדה ויזואלית</button>
+          <button class="mode-tab" data-mode="guide" role="tab" aria-selected="false">מדריך שלב-אחר-שלב</button>
+          <button class="mode-tab" data-mode="practice" role="tab" aria-selected="false">תרגול ואתגר</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===================== MODE 1: VISUAL LAB ===================== -->
+    <section id="mode-lab" class="mode-panel active">
+      <div class="sub-tabs" role="tablist" aria-label="נושאי המעבדה">
+        <button class="sub-tab active" data-sub="heights">📏 גבהים וגובה חיצוני</button>
+        <button class="sub-tab" data-sub="cut">✂️ גזור והרכב (פיתוח נוסחאות)</button>
+        <button class="sub-tab" data-sub="perim">🧱 היקף מול שטח</button>
+        <button class="sub-tab" data-sub="units">🔁 המרת יחידות מידה</button>
+      </div>
+
+      <!-- SUB-LAB 1: HEIGHTS / ALTITUDES -->
+      <div id="sub-heights" class="sub-panel active">
+        <div class="lab-grid">
+          <div class="card stage-card">
+            <svg id="altSvg" class="svg-stage" viewBox="0 0 600 420" role="img" aria-label="שרטוט גבהים אינטראקטיבי במשולש ובמקבילית">
+              <defs>
+                <pattern id="cmGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+                  <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(22,25,29,0.065)" stroke-width="1"/>
+                </pattern>
+                <pattern id="cmGridFine" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(22,25,29,0.065)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="600" height="420" fill="url(#cmGrid)"/>
+              <g id="altLayer"></g>
+              <g id="altHandles"></g>
+            </svg>
+            <div class="stage-hint">
+              <span id="altStageHint">גרור כל קודקוד (<span class="math-ltr">A, B, C</span>) וראה מתי מופיע <strong>גובה חיצוני!</strong></span>
+              <span class="badge badge-neutral">כל משבצת = <span class="math-ltr">1 ס״מ</span></span>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="card-title">
+                <span>בחר צורה לבדיקת גבהים</span>
+                <span id="altTypeBadge" class="badge badge-primary">משולש חד-זווית</span>
+              </div>
+              <div class="btn-row" style="margin-top:4px;">
+                <button class="btn btn-soft active" id="altShapeTriBtn">משולש (3 גבהים)</button>
+                <button class="btn btn-soft" id="altShapeParBtn">מקבילית (2 גבהים)</button>
+              </div>
+
+              <!-- Triangle Controls -->
+              <div id="altTriControls">
+                <div class="control-label" style="margin-top:12px;"><span>בחר אילו גבהים להציג:</span></div>
+                <div class="btn-row" style="margin-top:4px;">
+                  <button class="btn btn-sm alt-btn-a active" id="togAltA">גובה מ-<span class="math-ltr">A</span></button>
+                  <button class="btn btn-sm alt-btn-b" id="togAltB">גובה מ-<span class="math-ltr">B</span></button>
+                  <button class="btn btn-sm alt-btn-c" id="togAltC">גובה מ-<span class="math-ltr">C</span></button>
+                  <button class="btn btn-sm btn-soft" id="togAltAll">כל ה-3 יחד</button>
+                </div>
+                <div class="control-label" style="margin-top:12px;"><span>מצבי משולש מומלצים:</span></div>
+                <div class="btn-row" style="margin-top:4px;">
+                  <button class="preset-chip" id="preTriAcute">חד-זווית</button>
+                  <button class="preset-chip" id="preTriRight">ישר-זווית</button>
+                  <button class="preset-chip" id="preTriObtuse">קהה-זווית (גובה חיצוני!)</button>
+                </div>
+              </div>
+
+              <!-- Parallelogram Controls -->
+              <div id="altParControls" style="display:none;">
+                <div class="control-label" style="margin-top:12px;"><span>בחר גובה במקבילית:</span></div>
+                <div class="btn-row" style="margin-top:4px;">
+                  <button class="btn btn-sm btn-soft active" id="togParH1">גובה לבסיס <span class="math-ltr">a</span></button>
+                  <button class="btn btn-sm btn-soft" id="togParH2">גובה לצלע <span class="math-ltr">b</span></button>
+                </div>
+                <div class="control-group">
+                  <div class="control-label">
+                    <span>נטיית המקבילית (הגדילו לגובה חיצוני!)</span>
+                    <span id="parSkewVal" class="math-ltr">2</span>
+                  </div>
+                  <input id="parSkewSlider" type="range" min="0" max="8" step="0.5" value="2" aria-label="נטיית המקבילית">
+                </div>
+                <div class="control-group">
+                  <div class="control-label">
+                    <span>בסיס תחתון (<span class="math-ltr">a</span>)</span>
+                    <span id="parBaseVal" class="math-ltr">6 ס״מ</span>
+                  </div>
+                  <input id="parBaseSlider" type="range" min="3" max="8" step="1" value="6" aria-label="בסיס המקבילית">
+                </div>
+                <div class="control-group">
+                  <div class="control-label">
+                    <span>גובה (<span class="math-ltr">h</span>)</span>
+                    <span id="parHVal" class="math-ltr">4 ס״מ</span>
+                  </div>
+                  <input id="parHSlider" type="range" min="2" max="6" step="1" value="4" aria-label="גובה המקבילית">
+                </div>
+              </div>
+
+              <div id="altExternalCallout" class="callout" style="margin-top:12px;"></div>
+              <div id="altMetricsList" class="alt-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-LAB 2: CUT & REARRANGE AREA DERIVATIONS -->
+      <div id="sub-cut" class="sub-panel">
+        <div class="sub-tabs" id="cutShapePills" style="margin-bottom:12px;">
+          <button class="sub-tab active" data-cut="parallelogram">מקבילית → מלבן</button>
+          <button class="sub-tab" data-cut="triangle">משולש → חצי מקבילית</button>
+          <button class="sub-tab" data-cut="trapezoid">טרפז → מקבילית</button>
+          <button class="sub-tab" data-cut="composite">צורה מורכבת (L)</button>
+        </div>
+
+        <div class="lab-grid">
+          <div class="card stage-card">
+            <svg id="cutSvg" class="svg-stage" viewBox="0 0 600 390" role="img" aria-label="הדגמת גזירה והרכבה לפיתוח נוסחאות שטח">
+              <rect width="600" height="390" fill="url(#cmGrid)"/>
+              <g id="cutLayer"></g>
+            </svg>
+            <div class="stage-hint">
+              <span id="cutStageHint">גרור את סרגל ההתקדמות או לחץ על הפעל אנימציה</span>
+              <span class="badge badge-neutral">משבצת = <span class="math-ltr">1 סמ״ר</span></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span id="cutTitle">פיתוח שטח מקבילית</span>
+              <span id="cutStepBadge" class="badge badge-primary">a × h</span>
+            </div>
+            <p id="cutDesc" style="margin:4px 0 8px;font-size:0.9rem;color:var(--text-secondary);"></p>
+
+            <!-- Animation slider (hidden for composite) -->
+            <div id="cutAnimControls">
+              <div class="control-group">
+                <div class="control-label">
+                  <span id="cutAnimLbl">התקדמות הגזירה וההרכבה</span>
+                  <span id="cutProgressVal" class="math-ltr">0%</span>
+                </div>
+                <input id="cutProgressSlider" type="range" min="0" max="100" step="1" value="0" aria-label="התקדמות הגזירה וההרכבה">
+              </div>
+              <div class="btn-row">
+                <button id="cutPlayBtn" class="btn btn-primary">▶ הפעל אנימציה</button>
+                <button id="cutResetBtn" class="btn">אפס</button>
+              </div>
+            </div>
+
+            <!-- Composite strategy toggle -->
+            <div id="cutCompControls" style="display:none;">
+              <div class="control-label" style="margin-top:6px;"><span>בחר שיטת חישוב לצורת L:</span></div>
+              <div class="btn-row" style="margin-top:4px;">
+                <button class="btn btn-soft active" id="compSplitH">חיתוך אופקי (<span class="math-ltr">S₁ + S₂</span>)</button>
+                <button class="btn btn-soft" id="compSplitV">חיתוך אנכי (<span class="math-ltr">S₁ + S₂</span>)</button>
+                <button class="btn btn-soft" id="compComplete">השלמה למלבן (<span class="math-ltr">S − s</span>)</button>
+              </div>
+            </div>
+
+            <!-- Dynamic Dimension Sliders -->
+            <div id="cutDimControls" style="margin-top:12px;"></div>
+
+            <div class="formula-box">
+              <div id="cutFormulaMain" class="formula-main math-ltr">S = 6 × 4 = 24 סמ״ר</div>
+              <div id="cutFormulaSub" class="formula-sub"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-LAB 3: PERIMETER VS AREA -->
+      <div id="sub-perim" class="sub-panel">
+        <div class="lab-grid">
+          <div class="card stage-card">
+            <svg id="perimSvg" class="svg-stage" viewBox="0 0 560 400" role="img" aria-label="רשת משבצות אינטראקטיבית להשוואת היקף מול שטח">
+              <g id="perimLayer"></g>
+            </svg>
+            <div class="stage-hint">
+              <span>לחצו על כל משבצת כדי להוסיף או להסיר אריח!</span>
+              <span class="small-muted">שטח = אריחים בפנים • היקף = אורך הגדר מסביב</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="card-title">
+                <span>היקף (גדר) מול שטח (דשא/אריחים)</span>
+                <span id="perimTileCountBadge" class="badge badge-neutral">12 משבצות</span>
+              </div>
+
+              <div class="dual-readout">
+                <div class="readout-tile perim">
+                  <div class="lbl">היקף (אורך המסגרת)</div>
+                  <div id="perimVal" class="big math-ltr">16 ס״מ</div>
+                </div>
+                <div class="readout-tile area">
+                  <div class="lbl">שטח (מספר המשבצות)</div>
+                  <div id="areaVal" class="big math-ltr">12 סמ״ר</div>
+                </div>
+              </div>
+
+              <div class="control-label" style="margin-top:12px;"><span>מה להדגיש על הרשת?</span></div>
+              <div class="btn-row" style="margin-top:4px;">
+                <button class="btn btn-sm btn-soft active" data-pview="both">שניהם יחד</button>
+                <button class="btn btn-sm btn-soft" data-pview="perim">רק היקף (גדר)</button>
+                <button class="btn btn-sm btn-soft" data-pview="area">רק שטח (אריחים)</button>
+              </div>
+
+              <div class="control-label" style="margin-top:12px;"><span>השוואות מפתיעות (נסו!):</span></div>
+              <div class="btn-row" style="margin-top:4px;">
+                <button class="preset-chip" id="pPre6x2">מלבן <span class="math-ltr">6×2</span> (P=16, S=12)</button>
+                <button class="preset-chip" id="pPre4x4">ריבוע <span class="math-ltr">4×4</span> (P=16, S=16)</button>
+                <button class="preset-chip" id="pPre8x2">מלבן <span class="math-ltr">8×2</span> (P=20, S=16)</button>
+                <button class="preset-chip" id="pPreL">צורת L</button>
+                <button class="preset-chip" id="pPreU">צורת U</button>
+                <button class="btn btn-sm" id="pPreClear">נקה הכל</button>
+              </div>
+
+              <div id="perimMiniChallenge" class="callout warn" style="margin-top:12px;">
+                <strong>אתגר בנייה מהיר:</strong> <span id="pGoalText">בנו צורה בעלת שטח <span class="math-ltr">10 סמ״ר</span> והיקף <span class="math-ltr">14 ס״מ</span>!</span>
+                <div class="btn-row" style="margin-top:6px;">
+                  <button class="btn btn-sm" id="pNewGoalBtn">אתגר חדש</button>
+                  <span id="pGoalStatus" class="badge badge-neutral">בבנייה…</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-LAB 4: UNIT CONVERSION HELPER -->
+      <div id="sub-units" class="sub-panel">
+        <div class="lab-grid">
+          <div class="card stage-card">
+            <svg id="unitSvg" class="svg-stage" viewBox="0 0 600 390" role="img" aria-label="מדרגות המרת יחידות אורך ושטח והוכחת פקטור בריבוע">
+              <rect width="600" height="390" fill="url(#cmGrid)"/>
+              <g id="unitLayer"></g>
+            </svg>
+            <div class="stage-hint">
+              <span id="unitSvgHint">מדרגות המרה: יורדים ליחידה קטנה → כופלים • עולים ליחידה גדולה → מחלקים</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>ממיר יחידות אורך ושטח</span>
+              <span id="unitKindBadge" class="badge badge-primary">יחידות אורך</span>
+            </div>
+            <div class="btn-row" style="margin-top:4px;">
+              <button class="btn btn-soft active" id="unitLenBtn">אורך (<span class="math-ltr">מ״מ, ס״מ, מ׳, ק״מ</span>)</button>
+              <button class="btn btn-soft" id="unitAreaBtn">שטח (<span class="math-ltr">ממ״ר, סמ״ר, מ״ר, קמ״ר</span>)</button>
+            </div>
+
+            <div class="conv-controls">
+              <div>
+                <label class="field-lbl" for="unitInputVal">הכמות להמרה</label>
+                <input id="unitInputVal" class="field-input" type="number" step="any" min="0" value="3">
+              </div>
+              <div>
+                <label class="field-lbl" for="unitFromSel">מיחידה</label>
+                <select id="unitFromSel" class="field-select"></select>
+              </div>
+              <div>
+                <label class="field-lbl" for="unitToSel">ליחידה</label>
+                <select id="unitToSel" class="field-select"></select>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-sm" id="unitSwapBtn">⇄ החלף יחידות</button>
+              <button class="btn btn-sm btn-soft" id="unitSample1">דוגמה: 2.5 מ׳ ל-ס״מ</button>
+              <button class="btn btn-sm btn-soft" id="unitSample2">דוגמה: 1 מ״ר ל-סמ״ר</button>
+            </div>
+
+            <div class="formula-box">
+              <div id="unitResultMain" class="formula-main math-ltr">3 מ׳ = 300 ס״מ</div>
+              <div id="unitResultSteps" class="formula-sub"></div>
+            </div>
+
+            <div id="unitWhyBox" class="callout success"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MODE 2: STEP-BY-STEP GUIDE ===================== -->
+    <section id="mode-guide" class="mode-panel">
+      <div class="guide-pills" id="guideLessonPills"></div>
+      <div class="lab-grid">
+        <div class="card stage-card">
+          <svg id="guideSvg" class="svg-stage" viewBox="0 0 600 390" role="img" aria-label="תרשים מודרך שלב אחר שלב">
+            <rect width="600" height="390" fill="url(#cmGrid)"/>
+            <g id="guideLayer"></g>
+          </svg>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span id="guideTitle">דוגמה</span>
+            <div class="step-dots" id="guideStepDots"></div>
+          </div>
+          <div id="guideStepBody" class="step-card-box"></div>
+          <div class="btn-row" style="justify-content:space-between;margin-top:14px;">
+            <button id="guidePrevBtn" class="btn">→ שלב קודם</button>
+            <span id="guideStepCounter" class="small-muted" style="font-weight:700;"></span>
+            <button id="guideNextBtn" class="btn btn-primary">שלב הבא ←</button>
+          </div>
+          <div class="callout warn" id="guideTipBox" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MODE 3: PRACTICE & CHALLENGE ===================== -->
+    <section id="mode-practice" class="mode-panel">
+      <div class="stats-bar">
+        <div class="score-group">
+          <div class="score-pill">ניקוד: <strong id="pScore" class="math-ltr">0</strong></div>
+          <div class="score-pill streak">רצף הצלחות: <strong id="pStreak" class="math-ltr">0</strong></div>
+          <div class="score-pill acc">דיוק: <strong id="pAcc" class="math-ltr">—</strong></div>
+        </div>
+        <div class="diff-group">
+          <span class="small-muted" style="font-weight:700;">רמה:</span>
+          <button class="preset-chip active" data-diff="basic">בסיסי</button>
+          <button class="preset-chip" data-diff="advanced">מתקדם</button>
+          <button class="preset-chip" data-diff="challenge">אתגר</button>
+          <button id="pResetBtn" class="btn btn-sm">אפס</button>
+        </div>
+      </div>
+
+      <div class="sub-tabs" id="pTopicPills" style="margin-bottom:12px;">
+        <button class="sub-tab active" data-ptopic="all">הכל</button>
+        <button class="sub-tab" data-ptopic="heights">גבהים</button>
+        <button class="sub-tab" data-ptopic="areas">שטחי מצולעים</button>
+        <button class="sub-tab" data-ptopic="perim">היקף ושטח</button>
+        <button class="sub-tab" data-ptopic="units">יחידות מידה</button>
+      </div>
+
+      <div class="lab-grid">
+        <div class="card stage-card">
+          <svg id="practiceSvg" class="svg-stage" viewBox="0 0 580 370" role="img" aria-label="תרשים השאלה">
+            <rect width="580" height="370" fill="url(#cmGrid)"/>
+            <g id="practiceLayer"></g>
+          </svg>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span id="pBadge" class="badge badge-success">בסיסי</span>
+            <span id="pTopicBadge" class="badge badge-neutral">שטחים</span>
+          </div>
+          <h2 id="pPrompt" style="font-size:1.1rem;line-height:1.45;margin:8px 0 4px;"></h2>
+          <p id="pSubPrompt" class="small-muted" style="margin:0;"></p>
+
+          <div id="pOptionsWrap" class="options-grid"></div>
+          <div id="pInputWrap" class="num-input-wrap" style="display:none;">
+            <input id="pNumInput" class="num-input" type="number" step="any" inputmode="decimal" placeholder="?" aria-label="הזן תשובה מספרית">
+            <span id="pUnitLabel" style="font-weight:800;font-size:1.05rem;color:var(--text-secondary);"></span>
+            <button id="pSubmitBtn" class="btn btn-primary">בדוק תשובה</button>
+          </div>
+
+          <div class="btn-row" style="margin-top:12px;">
+            <button id="pHintBtn" class="btn btn-soft">💡 רמז</button>
+            <button id="pNextBtn" class="btn btn-accent">שאלה הבאה ←</button>
+          </div>
+
+          <div id="pHintBox" class="hint-box"></div>
+          <div id="pFeedbackBox" class="feedback-box"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= HELPERS ================= */
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      function el(tag, attrs = {}, parent = null) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          if (v !== null && v !== undefined) node.setAttribute(k, String(v));
+        }
+        if (parent) parent.appendChild(node);
+        return node;
+      }
+      function svgText(parent, x, y, text, attrs = {}) {
+        const node = el('text', Object.assign({ x, y, 'text-anchor': 'middle', 'dominant-baseline': 'middle' }, attrs), parent);
+        node.textContent = text;
+        return node;
+      }
+      function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+      function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+      function dist(p, q) { return Math.hypot(p.x - q.x, p.y - q.y); }
+      function randInt(lo, hi) { return Math.floor(Math.random() * (hi - lo + 1)) + lo; }
+      function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+      function fmtNum(n, maxDec = 4) {
+        if (!Number.isFinite(n)) return '0';
+        const rounded = Math.round(n * Math.pow(10, maxDec)) / Math.pow(10, maxDec);
+        if (Math.abs(rounded) >= 1e9 || (Math.abs(rounded) > 0 && Math.abs(rounded) < 1e-4)) {
+          return rounded.toExponential(2).replace(/\.00e/, 'e');
+        }
+        const s = rounded.toString();
+        return s.includes('.') ? s : Number(rounded).toLocaleString('en-US');
+      }
+      function fmtExact(n) {
+        const r = Math.round(n * 1000000) / 1000000;
+        if (Math.abs(r) >= 1 && Number.isInteger(r)) return r.toLocaleString('en-US');
+        return r.toFixed(6).replace(/\.?0+$/, '');
+      }
+      function getSvgPoint(svg, evt) {
+        const rect = svg.getBoundingClientRect();
+        const vb = svg.viewBox.baseVal;
+        return {
+          x: (evt.clientX - rect.left) * (vb.width / rect.width),
+          y: (evt.clientY - rect.top) * (vb.height / rect.height)
+        };
+      }
+      function projectOntoLine(P, A, B) {
+        const dx = B.x - A.x, dy = B.y - A.y;
+        const len2 = dx * dx + dy * dy || 1;
+        const t = ((P.x - A.x) * dx + (P.y - A.y) * dy) / len2;
+        return {
+          foot: { x: A.x + t * dx, y: A.y + t * dy },
+          t,
+          len: Math.hypot(dx, dy)
+        };
+      }
+      function drawRightAngle(parent, foot, alongPt, upPt, size, color) {
+        const d1 = dist(foot, alongPt), d2 = dist(foot, upPt);
+        if (d1 < 1 || d2 < 1) return;
+        const u1x = (alongPt.x - foot.x) / d1, u1y = (alongPt.y - foot.y) / d1;
+        const u2x = (upPt.x - foot.x) / d2, u2y = (upPt.y - foot.y) / d2;
+        const s = Math.min(size, d1 * 0.65, d2 * 0.65);
+        el('path', {
+          d: `M ${foot.x + u1x * s} ${foot.y + u1y * s} L ${foot.x + (u1x + u2x) * s} ${foot.y + (u1y + u2y) * s} L ${foot.x + u2x * s} ${foot.y + u2y * s}`,
+          fill: color + '22', stroke: color, 'stroke-width': 2
+        }, parent);
+      }
+
+      /* ================= TOP NAVIGATION ================= */
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.mode;
+          document.querySelectorAll('.mode-tab').forEach(b => {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          document.querySelectorAll('.mode-panel').forEach(p => p.classList.toggle('active', p.id === 'mode-' + target));
+          if (target === 'guide') renderGuide();
+          if (target === 'practice' && !practiceState.current) nextPracticeQuestion();
+        });
+      });
+
+      document.querySelectorAll('#mode-lab > .sub-tabs .sub-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sub = btn.dataset.sub;
+          document.querySelectorAll('#mode-lab > .sub-tabs .sub-tab').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.sub-panel').forEach(p => p.classList.toggle('active', p.id === 'sub-' + sub));
+        });
+      });
+
+      /* =====================================================================
+         SUB-LAB 1: TRIANGLE (3 ALTITUDES + EXTERNAL!) & PARALLELOGRAM HEIGHTS
+         ===================================================================== */
+      const PX_CM = 30; // 1 grid square = 30px = 1 cm
+      const altState = {
+        shape: 'triangle', // 'triangle' | 'parallelogram'
+        A: { x: 140, y: 120 },
+        B: { x: 230, y: 330 },
+        C: { x: 470, y: 330 },
+        showAlt: { A: true, B: false, C: false },
+        par: { base: 6, height: 4, skew: 2, showH1: true, showH2: false }
+      };
+
+      const altSvg = document.getElementById('altSvg');
+      const altLayer = document.getElementById('altLayer');
+      const altHandles = document.getElementById('altHandles');
+
+      function triAngleDeg(V, P1, P2) {
+        const v1x = P1.x - V.x, v1y = P1.y - V.y;
+        const v2x = P2.x - V.x, v2y = P2.y - V.y;
+        const den = Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y) || 1;
+        return Math.acos(clamp((v1x * v2x + v1y * v2y) / den, -1, 1)) * 180 / Math.PI;
+      }
+
+      function renderAltLab() {
+        clear(altLayer);
+        clear(altHandles);
+        const typeBadge = document.getElementById('altTypeBadge');
+        const extBox = document.getElementById('altExternalCallout');
+        const listEl = document.getElementById('altMetricsList');
+
+        if (altState.shape === 'triangle') {
+          const { A, B, C, showAlt } = altState;
+          el('polygon', {
+            points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`,
+            fill: 'rgba(23,86,118,0.08)', stroke: '#16191d', 'stroke-width': 2.8, 'stroke-linejoin': 'round'
+          }, altLayer);
+
+          const angs = [triAngleDeg(A, B, C), triAngleDeg(B, A, C), triAngleDeg(C, A, B)];
+          const maxAng = Math.max(...angs);
+          const isObtuse = maxAng > 91.5;
+          const isRight = !isObtuse && maxAng >= 88.5;
+          if (isObtuse) {
+            typeBadge.textContent = 'משולש קהה-זווית!';
+            typeBadge.className = 'badge badge-danger';
+          } else if (isRight) {
+            typeBadge.textContent = 'משולש ישר-זווית';
+            typeBadge.className = 'badge badge-success';
+          } else {
+            typeBadge.textContent = 'משולש חד-זווית';
+            typeBadge.className = 'badge badge-primary';
+          }
+
+          const defs = [
+            { key: 'A', from: A, p1: B, p2: C, baseName: 'BC', hName: 'hₐ', color: '#175676' },
+            { key: 'B', from: B, p1: A, p2: C, baseName: 'AC', hName: 'h_b', color: '#b84d24' },
+            { key: 'C', from: C, p1: A, p2: B, baseName: 'AB', hName: 'h_c', color: '#236647' }
+          ];
+
+          let anyExternal = false;
+          let rowsHtml = '';
+          const areaCm2 = Math.abs((B.x - A.x) * (C.y - A.y) - (C.x - A.x) * (B.y - A.y)) / 2 / (PX_CM * PX_CM);
+
+          defs.forEach(d => {
+            if (!showAlt[d.key]) return;
+            const proj = projectOntoLine(d.from, d.p1, d.p2);
+            const H = proj.foot;
+            const isExt = proj.t < -0.015 || proj.t > 1.015;
+            const isOnVert = Math.abs(proj.t) <= 0.015 || Math.abs(proj.t - 1) <= 0.015;
+            const hLen = dist(d.from, H) / PX_CM;
+            const bLen = proj.len / PX_CM;
+            if (isExt) anyExternal = true;
+
+            // Extension dashed line if external altitude!
+            if (isExt) {
+              const anchor = proj.t < 0 ? d.p1 : d.p2;
+              el('line', {
+                x1: anchor.x, y1: anchor.y, x2: H.x, y2: H.y,
+                stroke: '#b84d24', 'stroke-width': 2.3, 'stroke-dasharray': '6 4'
+              }, altLayer);
+              // Emphasize original base segment so kids don't add the extension!
+              el('line', {
+                x1: d.p1.x, y1: d.p1.y, x2: d.p2.x, y2: d.p2.y,
+                stroke: d.color, 'stroke-width': 4
+              }, altLayer);
+            } else {
+              el('line', {
+                x1: d.p1.x, y1: d.p1.y, x2: d.p2.x, y2: d.p2.y,
+                stroke: d.color, 'stroke-width': 3.5, opacity: 0.75
+              }, altLayer);
+            }
+
+            // Altitude segment itself
+            el('line', {
+              x1: d.from.x, y1: d.from.y, x2: H.x, y2: H.y,
+              stroke: isExt ? '#b84d24' : d.color, 'stroke-width': isExt ? 3 : 2.6,
+              'stroke-dasharray': isExt ? '7 4' : 'none'
+            }, altLayer);
+
+            // Right angle symbol
+            const alongRef = proj.t < 0.5 ? d.p2 : d.p1;
+            drawRightAngle(altLayer, H, alongRef, d.from, 14, isExt ? '#b84d24' : d.color);
+
+            // Foot dot
+            el('circle', { cx: H.x, cy: H.y, r: 4.5, fill: isExt ? '#b84d24' : d.color, stroke: '#fff', 'stroke-width': 1.5 }, altLayer);
+
+            // Height label at midpoint
+            const mx = (d.from.x + H.x) / 2, my = (d.from.y + H.y) / 2;
+            const nx = -(H.y - d.from.y) / (dist(d.from, H) || 1), ny = (H.x - d.from.x) / (dist(d.from, H) || 1);
+            svgText(altLayer, mx + nx * 17, my + ny * 17, `h=${hLen.toFixed(1)}`, {
+              'font-size': 11.5, 'font-weight': 800, fill: isExt ? '#b84d24' : d.color, direction: 'ltr'
+            });
+
+            if (isExt) {
+              // Callout badge right near external foot
+              const pillX = clamp(H.x, 78, 522);
+              const pillY = clamp(H.y + 24, 24, 396);
+              el('rect', { x: pillX - 50, y: pillY - 12, width: 100, height: 24, rx: 12, fill: '#b84d24' }, altLayer);
+              svgText(altLayer, pillX, pillY + 0.5, 'גובה חיצוני!', { 'font-size': 11.5, 'font-weight': 800, fill: '#fff' });
+            }
+
+            const statusBadge = isExt
+              ? '<span class="badge badge-danger">גובה חיצוני!</span>'
+              : isOnVert
+                ? '<span class="badge badge-success">על הצלע (ניצב)</span>'
+                : '<span class="badge badge-primary">גובה פנימי</span>';
+
+            rowsHtml += `
+              <div class="alt-row" style="border-right-color:${isExt ? '#b84d24' : d.color};">
+                <div><strong>מ-${d.key} אל <span class="math-ltr">${d.baseName}</span></strong> ${statusBadge}</div>
+                <div class="math-ltr" style="font-weight:700;font-size:0.82rem;">a=${bLen.toFixed(1)}, h=${hLen.toFixed(1)} → S=${areaCm2.toFixed(1)}</div>
+              </div>`;
+          });
+
+          // Show orthocenter hint when all 3 are active and fit reasonably
+          if (showAlt.A && showAlt.B && showAlt.C) {
+            const pA = projectOntoLine(A, B, C).foot;
+            const pB = projectOntoLine(B, A, C).foot;
+            const den = (A.x - pA.x) * (B.y - pB.y) - (A.y - pA.y) * (B.x - pB.x);
+            if (Math.abs(den) > 1e-2) {
+              const t = ((A.x - B.x) * (B.y - pB.y) - (A.y - B.y) * (B.x - pB.x)) / den;
+              const ox = A.x + t * (pA.x - A.x), oy = A.y + t * (pA.y - A.y);
+              if (ox > 15 && ox < 585 && oy > 15 && oy < 405) {
+                el('circle', { cx: ox, cy: oy, r: 5, fill: '#16191d', stroke: '#fff', 'stroke-width': 1.8 }, altLayer);
+                svgText(altLayer, ox, oy - 16, 'מפגש הגבהים', { 'font-size': 10.5, 'font-weight': 800, fill: '#16191d' });
+              }
+            }
+          }
+
+          // Draggable vertices A, B, C
+          [['A', A, '#175676'], ['B', B, '#b84d24'], ['C', C, '#236647']].forEach(([n, p, col]) => {
+            el('circle', { cx: p.x, cy: p.y, r: 16, fill: col + '22', class: 'drag-handle', 'data-vert': n }, altHandles);
+            el('circle', { cx: p.x, cy: p.y, r: 9.5, fill: col, stroke: '#fff', 'stroke-width': 2.3, class: 'drag-handle', 'data-vert': n }, altHandles);
+            svgText(altHandles, p.x, p.y + 0.5, n, { 'font-size': 10.5, 'font-weight': 800, fill: '#fff', direction: 'ltr' });
+          });
+
+          if (anyExternal) {
+            extBox.className = 'callout danger';
+            extBox.innerHTML = '<strong>שימו לב לגובה החיצוני!</strong> במשולש קהה-זווית, הגובה היורד מקודקוד חד פוגע ב<strong>המשך הצלע</strong> (הקו המקווקו) מחוץ למשולש. בחישוב השטח מכפילים תמיד ב<strong>אורך הצלע המקורית בלבד</strong> — לא כולל הקו המקווקו!';
+          } else if (isRight) {
+            extBox.className = 'callout success';
+            extBox.innerHTML = '<strong>משולש ישר-זווית:</strong> שתי הצלעות שיוצרות את הזווית הישרה (הניצבים) משמשות בעצמן כגבהים זו לזו!';
+          } else if (isObtuse) {
+            extBox.className = 'callout warn';
+            extBox.innerHTML = '<strong>זהו משולש קהה-זווית!</strong> הדליקו את הגובה מהקודקודים החדים (או את <strong>כל ה-3 יחד</strong>) כדי לראות את הגבהים החיצוניים!';
+          } else {
+            extBox.className = 'callout';
+            extBox.innerHTML = '<strong>משולש חד-זווית:</strong> כל שלושת הגבהים נמצאים <strong>בתוך</strong> המשולש! נסו לגרור את קודקוד <span class="math-ltr">A</span> ימינה או שמאלה מעבר לבסיס כדי לקבל גובה חיצוני.';
+          }
+          listEl.innerHTML = rowsHtml || '<div class="small-muted">לחצו על אחד מכפתורי הגבהים למעלה להצגתו.</div>';
+
+        } else {
+          // PARALLELOGRAM HEIGHTS
+          const { base, height, skew, showH1, showH2 } = altState.par;
+          const x0 = 120, y0 = 300;
+          const D = { x: x0, y: y0 };
+          const C = { x: x0 + base * PX_CM, y: y0 };
+          const A = { x: x0 + skew * PX_CM, y: y0 - height * PX_CM };
+          const B = { x: C.x + skew * PX_CM, y: y0 - height * PX_CM };
+          // Keep centered if skewed far
+          const minX = Math.min(D.x, A.x), maxX = Math.max(C.x, B.x);
+          const shiftX = 300 - (minX + maxX) / 2;
+          [A, B, C, D].forEach(p => { p.x += shiftX; });
+
+          el('polygon', {
+            points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}`,
+            fill: 'rgba(23,86,118,0.09)', stroke: '#16191d', 'stroke-width': 2.8, 'stroke-linejoin': 'round'
+          }, altLayer);
+
+          const isH1Ext = skew > base;
+          let rowsHtml = '';
+          const area = base * height;
+          const sideB = Math.hypot(skew, height);
+          const h2 = area / sideB;
+
+          if (showH1) {
+            const H = { x: A.x, y: D.y };
+            if (isH1Ext) {
+              el('line', { x1: C.x, y1: C.y, x2: H.x, y2: H.y, stroke: '#b84d24', 'stroke-width': 2.4, 'stroke-dasharray': '6 4' }, altLayer);
+              el('line', { x1: D.x, y1: D.y, x2: C.x, y2: C.y, stroke: '#175676', 'stroke-width': 4 }, altLayer);
+            }
+            el('line', { x1: A.x, y1: A.y, x2: H.x, y2: H.y, stroke: isH1Ext ? '#b84d24' : '#175676', 'stroke-width': 2.8, 'stroke-dasharray': '6 4' }, altLayer);
+            drawRightAngle(altLayer, H, D, A, 14, isH1Ext ? '#b84d24' : '#175676');
+            svgText(altLayer, H.x + (isH1Ext ? 24 : 22), (A.y + H.y) / 2, `h₁=${height}`, { 'font-size': 12.5, 'font-weight': 800, fill: isH1Ext ? '#b84d24' : '#175676', direction: 'ltr' });
+            svgText(altLayer, (D.x + C.x) / 2, D.y + 20, `a = ${base} ס״מ`, { 'font-size': 12.5, 'font-weight': 800, fill: '#175676' });
+            if (isH1Ext) {
+              el('rect', { x: clamp(H.x - 50, 15, 485), y: H.y + 12, width: 100, height: 24, rx: 12, fill: '#b84d24' }, altLayer);
+              svgText(altLayer, clamp(H.x, 65, 535), H.y + 24.5, 'גובה חיצוני!', { 'font-size': 11.5, 'font-weight': 800, fill: '#fff' });
+            }
+            rowsHtml += `<div class="alt-row"><div><strong>גובה לבסיס <span class="math-ltr">a</span></strong> ${isH1Ext ? '<span class="badge badge-danger">חיצוני!</span>' : '<span class="badge badge-primary">פנימי</span>'}</div><div class="math-ltr" style="font-weight:700;">${base} × ${height} = ${area}</div></div>`;
+          }
+
+          if (showH2) {
+            const p2 = projectOntoLine(D, B, C);
+            const H2 = p2.foot;
+            const ext2 = p2.t < -0.01 || p2.t > 1.01;
+            if (ext2) {
+              const anchor = p2.t < 0 ? B : C;
+              el('line', { x1: anchor.x, y1: anchor.y, x2: H2.x, y2: H2.y, stroke: '#b45309', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' }, altLayer);
+            }
+            el('line', { x1: D.x, y1: D.y, x2: H2.x, y2: H2.y, stroke: '#236647', 'stroke-width': 2.8, 'stroke-dasharray': '6 4' }, altLayer);
+            drawRightAngle(altLayer, H2, p2.t < 0.5 ? C : B, D, 13, '#236647');
+            svgText(altLayer, (D.x + H2.x) / 2 - 12, (D.y + H2.y) / 2 - 12, `h₂=${h2.toFixed(1)}`, { 'font-size': 11.5, 'font-weight': 800, fill: '#236647', direction: 'ltr' });
+            svgText(altLayer, (B.x + C.x) / 2 + 24, (B.y + C.y) / 2, `b=${sideB.toFixed(1)}`, { 'font-size': 11.5, 'font-weight': 800, fill: '#434a54', direction: 'ltr' });
+            rowsHtml += `<div class="alt-row" style="border-right-color:#236647;"><div><strong>גובה לצלע <span class="math-ltr">b</span></strong></div><div class="math-ltr" style="font-weight:700;">${sideB.toFixed(1)} × ${h2.toFixed(1)} ≈ ${area}</div></div>`;
+          }
+
+          typeBadge.textContent = isH1Ext ? 'מקבילית עם גובה חיצוני!' : 'מקבילית';
+          typeBadge.className = isH1Ext ? 'badge badge-danger' : 'badge badge-primary';
+          extBox.className = isH1Ext ? 'callout danger' : 'callout success';
+          extBox.innerHTML = isH1Ext
+            ? '<strong>גובה חיצוני במקבילית!</strong> בגלל הנטייה החזקה, הגובה מהקודקוד העליון נופל על המשך הבסיס התחתון. שטח המקבילית עדיין נשאר <span class="math-ltr">a × h = ' + area + '</span>!'
+            : 'במקבילית יש שני זוגות של צלעות מקבילות, ולכן שני גבהים שונים — ותמיד <span class="math-ltr">a × h₁ = b × h₂ = S</span>!';
+          listEl.innerHTML = rowsHtml;
+
+          document.getElementById('parSkewVal').textContent = String(skew);
+          document.getElementById('parBaseVal').textContent = `${base} ס״מ`;
+          document.getElementById('parHVal').textContent = `${height} ס״מ`;
+        }
+
+        // Sync buttons
+        document.getElementById('togAltA').classList.toggle('active', altState.showAlt.A);
+        document.getElementById('togAltB').classList.toggle('active', altState.showAlt.B);
+        document.getElementById('togAltC').classList.toggle('active', altState.showAlt.C);
+        document.getElementById('togParH1').classList.toggle('active', altState.par.showH1);
+        document.getElementById('togParH2').classList.toggle('active', altState.par.showH2);
+      }
+
+      let altDrag = null;
+      altSvg.addEventListener('pointerdown', e => {
+        if (altState.shape !== 'triangle') return;
+        const v = e.target.getAttribute && e.target.getAttribute('data-vert');
+        if (v) { altDrag = v; e.preventDefault(); altSvg.setPointerCapture(e.pointerId); }
+      });
+      altSvg.addEventListener('pointermove', e => {
+        if (!altDrag) return;
+        const pt = getSvgPoint(altSvg, e);
+        const nx = clamp(Math.round(pt.x / 10) * 10, 65, 535);
+        const ny = clamp(Math.round(pt.y / 10) * 10, 48, 352);
+        const t = { A: altState.A, B: altState.B, C: altState.C };
+        t[altDrag] = { x: nx, y: ny };
+        const area2 = Math.abs((t.B.x - t.A.x) * (t.C.y - t.A.y) - (t.C.x - t.A.x) * (t.B.y - t.A.y));
+        if (area2 > 5000) { altState[altDrag] = { x: nx, y: ny }; renderAltLab(); }
+      });
+      altSvg.addEventListener('pointerup', () => { altDrag = null; });
+      altSvg.addEventListener('pointercancel', () => { altDrag = null; });
+
+      document.getElementById('altShapeTriBtn').addEventListener('click', e => {
+        altState.shape = 'triangle';
+        e.currentTarget.classList.add('active');
+        document.getElementById('altShapeParBtn').classList.remove('active');
+        document.getElementById('altTriControls').style.display = 'block';
+        document.getElementById('altParControls').style.display = 'none';
+        document.getElementById('altStageHint').innerHTML = 'גרור כל קודקוד (<span class="math-ltr">A, B, C</span>) וראה מתי מופיע <strong>גובה חיצוני!</strong>';
+        renderAltLab();
+      });
+      document.getElementById('altShapeParBtn').addEventListener('click', e => {
+        altState.shape = 'parallelogram';
+        e.currentTarget.classList.add('active');
+        document.getElementById('altShapeTriBtn').classList.remove('active');
+        document.getElementById('altTriControls').style.display = 'none';
+        document.getElementById('altParControls').style.display = 'block';
+        document.getElementById('altStageHint').textContent = 'שנו את הנטייה, הבסיס והגובה של המקבילית מימין';
+        renderAltLab();
+      });
+      document.getElementById('togAltA').addEventListener('click', () => { altState.showAlt.A = !altState.showAlt.A; renderAltLab(); });
+      document.getElementById('togAltB').addEventListener('click', () => { altState.showAlt.B = !altState.showAlt.B; renderAltLab(); });
+      document.getElementById('togAltC').addEventListener('click', () => { altState.showAlt.C = !altState.showAlt.C; renderAltLab(); });
+      document.getElementById('togAltAll').addEventListener('click', () => {
+        const all = altState.showAlt.A && altState.showAlt.B && altState.showAlt.C;
+        altState.showAlt = { A: !all, B: !all, C: !all };
+        renderAltLab();
+      });
+      document.getElementById('preTriAcute').addEventListener('click', () => {
+        altState.A = { x: 290, y: 90 }; altState.B = { x: 150, y: 330 }; altState.C = { x: 450, y: 330 };
+        renderAltLab();
+      });
+      document.getElementById('preTriRight').addEventListener('click', () => {
+        altState.A = { x: 180, y: 120 }; altState.B = { x: 180, y: 330 }; altState.C = { x: 450, y: 330 };
+        renderAltLab();
+      });
+      document.getElementById('preTriObtuse').addEventListener('click', () => {
+        altState.A = { x: 110, y: 120 }; altState.B = { x: 240, y: 330 }; altState.C = { x: 480, y: 330 };
+        altState.showAlt.A = true;
+        renderAltLab();
+      });
+      document.getElementById('togParH1').addEventListener('click', () => { altState.par.showH1 = !altState.par.showH1; renderAltLab(); });
+      document.getElementById('togParH2').addEventListener('click', () => { altState.par.showH2 = !altState.par.showH2; renderAltLab(); });
+      document.getElementById('parSkewSlider').addEventListener('input', e => { altState.par.skew = Number(e.target.value); renderAltLab(); });
+      document.getElementById('parBaseSlider').addEventListener('input', e => { altState.par.base = Number(e.target.value); renderAltLab(); });
+      document.getElementById('parHSlider').addEventListener('input', e => { altState.par.height = Number(e.target.value); renderAltLab(); });
+
+      renderAltLab();
+
+      /* =====================================================================
+         SUB-LAB 2: CUT & REARRANGE VISUAL AREA DERIVATION
+         ===================================================================== */
+      const cutState = {
+        mode: 'parallelogram', // parallelogram | triangle | trapezoid | composite
+        progress: 0,
+        animId: null,
+        par: { a: 7, h: 4, s: 2 },
+        tri: { a: 7, h: 4, apex: 3 },
+        trap: { a: 8, b: 4, h: 4 },
+        comp: { W: 9, H: 6, cutW: 4, cutH: 3, strat: 'splitH' }
+      };
+
+      const cutLayer = document.getElementById('cutLayer');
+      const cutSlider = document.getElementById('cutProgressSlider');
+
+      document.querySelectorAll('#cutShapePills .sub-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (cutState.animId) { cancelAnimationFrame(cutState.animId); cutState.animId = null; }
+          cutState.mode = btn.dataset.cut;
+          cutState.progress = 0;
+          cutSlider.value = '0';
+          document.querySelectorAll('#cutShapePills .sub-tab').forEach(b => b.classList.toggle('active', b === btn));
+          buildCutControls();
+          renderCutLab();
+        });
+      });
+
+      function addSlider(parent, labelHtml, min, max, step, val, unit, onChange) {
+        const g = document.createElement('div');
+        g.className = 'control-group';
+        const lbl = document.createElement('div');
+        lbl.className = 'control-label';
+        const sVal = document.createElement('span');
+        sVal.className = 'math-ltr';
+        sVal.textContent = `${val} ${unit}`;
+        lbl.innerHTML = `<span>${labelHtml}</span>`;
+        lbl.appendChild(sVal);
+        const inp = document.createElement('input');
+        inp.type = 'range'; inp.min = min; inp.max = max; inp.step = step; inp.value = val;
+        inp.addEventListener('input', () => {
+          const v = Number(inp.value);
+          sVal.textContent = `${v} ${unit}`;
+          onChange(v);
+        });
+        g.appendChild(lbl);
+        g.appendChild(inp);
+        parent.appendChild(g);
+      }
+
+      function buildCutControls() {
+        const wrap = document.getElementById('cutDimControls');
+        wrap.innerHTML = '';
+        const isComp = cutState.mode === 'composite';
+        document.getElementById('cutAnimControls').style.display = isComp ? 'none' : 'block';
+        document.getElementById('cutCompControls').style.display = isComp ? 'block' : 'none';
+
+        if (cutState.mode === 'parallelogram') {
+          addSlider(wrap, 'אורך הבסיס (<span class="math-ltr">a</span>)', 4, 9, 1, cutState.par.a, 'ס״מ', v => { cutState.par.a = v; renderCutLab(); });
+          addSlider(wrap, 'גובה (<span class="math-ltr">h</span>)', 2, 6, 1, cutState.par.h, 'ס״מ', v => { cutState.par.h = v; renderCutLab(); });
+          addSlider(wrap, 'נטיית הצד', 1, 3, 1, cutState.par.s, 'ס״מ', v => { cutState.par.s = v; renderCutLab(); });
+        } else if (cutState.mode === 'triangle') {
+          addSlider(wrap, 'בסיס (<span class="math-ltr">a</span>)', 4, 9, 1, cutState.tri.a, 'ס״מ', v => { cutState.tri.a = v; renderCutLab(); });
+          addSlider(wrap, 'גובה (<span class="math-ltr">h</span>)', 2, 6, 1, cutState.tri.h, 'ס״מ', v => { cutState.tri.h = v; renderCutLab(); });
+          addSlider(wrap, 'מיקום הקודקוד (גרור ליצירת קהה-זווית!)', -1, 10, 1, cutState.tri.apex, '', v => { cutState.tri.apex = v; renderCutLab(); });
+        } else if (cutState.mode === 'trapezoid') {
+          addSlider(wrap, 'בסיס תחתון (<span class="math-ltr">a</span>)', 5, 9, 1, cutState.trap.a, 'ס״מ', v => { cutState.trap.a = v; renderCutLab(); });
+          addSlider(wrap, 'בסיס עליון (<span class="math-ltr">b</span>)', 2, 6, 1, cutState.trap.b, 'ס״מ', v => { cutState.trap.b = v; renderCutLab(); });
+          addSlider(wrap, 'גובה (<span class="math-ltr">h</span>)', 2, 6, 1, cutState.trap.h, 'ס״מ', v => { cutState.trap.h = v; renderCutLab(); });
+        } else {
+          addSlider(wrap, 'רוחב כולל', 6, 11, 1, cutState.comp.W, 'ס״מ', v => { cutState.comp.W = v; cutState.comp.cutW = Math.min(cutState.comp.cutW, v - 2); renderCutLab(); });
+          addSlider(wrap, 'גובה כולל', 5, 8, 1, cutState.comp.H, 'ס״מ', v => { cutState.comp.H = v; cutState.comp.cutH = Math.min(cutState.comp.cutH, v - 2); renderCutLab(); });
+          addSlider(wrap, 'רוחב הפינה החסרה', 2, 5, 1, cutState.comp.cutW, 'ס״מ', v => { cutState.comp.cutW = Math.min(v, cutState.comp.W - 2); renderCutLab(); });
+          addSlider(wrap, 'גובה הפינה החסרה', 2, 4, 1, cutState.comp.cutH, 'ס״מ', v => { cutState.comp.cutH = Math.min(v, cutState.comp.H - 2); renderCutLab(); });
+        }
+      }
+
+      function renderCutLab() {
+        clear(cutLayer);
+        const t = cutState.progress / 100;
+        const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        document.getElementById('cutProgressVal').textContent = `${cutState.progress}%`;
+        cutSlider.value = String(cutState.progress);
+
+        const titleEl = document.getElementById('cutTitle');
+        const badgeEl = document.getElementById('cutStepBadge');
+        const descEl = document.getElementById('cutDesc');
+        const fMain = document.getElementById('cutFormulaMain');
+        const fSub = document.getElementById('cutFormulaSub');
+
+        const U = 30; // 1 cm = 30px (aligned with #cmGrid!)
+        if (cutState.mode === 'parallelogram') {
+          const { a, h, s } = cutState.par;
+          const x0 = Math.round((300 - (a + s) * U / 2) / U) * U;
+          const y0 = 270;
+          const topY = y0 - h * U;
+          // Left cut triangle: (x0,y0), (x0+sU, y0), (x0+sU, topY)
+          // Remaining trapezoid body: (x0+sU, y0), (x0+aU, y0), (x0+(a+s)U, topY), (x0+sU, topY)
+          // Ghost original position outline
+          if (ease > 0.02) {
+            el('polygon', {
+              points: `${x0},${y0} ${x0 + a * U},${y0} ${x0 + (a + s) * U},${topY} ${x0 + s * U},${topY}`,
+              fill: 'none', stroke: 'rgba(22,25,29,0.2)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4'
+            }, cutLayer);
+          }
+          // Static main body (teal)
+          el('polygon', {
+            points: `${x0 + s * U},${y0} ${x0 + a * U},${y0} ${x0 + (a + s) * U},${topY} ${x0 + s * U},${topY}`,
+            fill: 'rgba(23,86,118,0.26)', stroke: '#175676', 'stroke-width': 2.5
+          }, cutLayer);
+          // Sliding triangle piece (terracotta) moves right by a * U!
+          const tx = ease * a * U;
+          const ty = -Math.sin(ease * Math.PI) * 26;
+          const triG = el('g', { transform: `translate(${tx}, ${ty})` }, cutLayer);
+          el('polygon', {
+            points: `${x0},${y0} ${x0 + s * U},${y0} ${x0 + s * U},${topY}`,
+            fill: 'rgba(184,77,36,0.38)', stroke: '#b84d24', 'stroke-width': 2.5
+          }, triG);
+          // Height cut dashed line
+          el('line', { x1: x0 + s * U, y1: topY, x2: x0 + s * U, y2: y0, stroke: '#b84d24', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }, cutLayer);
+          drawRightAngle(cutLayer, { x: x0 + s * U, y: y0 }, { x: x0 + a * U, y: y0 }, { x: x0 + s * U, y: topY }, 12, '#b84d24');
+          svgText(cutLayer, x0 + s * U + 18, (y0 + topY) / 2, `h=${h}`, { 'font-size': 13, 'font-weight': 800, fill: '#b84d24', direction: 'ltr' });
+
+          if (ease > 0.92) {
+            svgText(cutLayer, x0 + (s + a / 2) * U, y0 + 28, `מלבן מדויק! רוחב = ${a} ס״מ, גובה = ${h} ס״מ`, { 'font-size': 14, 'font-weight': 800, fill: '#236647' });
+          } else {
+            svgText(cutLayer, x0 + (a / 2) * U, y0 + 28, `בסיס a = ${a} ס״מ`, { 'font-size': 13.5, 'font-weight': 800, fill: '#175676' });
+          }
+
+          titleEl.textContent = 'מקבילית ← מלבן (גזירה והזזה)';
+          badgeEl.textContent = 'S = a × h';
+          descEl.innerHTML = 'גוזרים את המשולש ישר-הזווית משמאל לאורך הגובה <span class="math-ltr">h</span> ומזיזים אותו ימינה — נוצר <strong>מלבן מושלם</strong> עם אותו בסיס ואותו גובה!';
+          fMain.textContent = `S = ${a} × ${h} = ${a * h} סמ״ר`;
+          fSub.textContent = ease > 0.9 ? 'השטח לא השתנה כי רק הזזנו חלק!' : 'גררו את הסרגל ל-100% כדי לראות את המלבן הנוצר.';
+
+        } else if (cutState.mode === 'triangle') {
+          const { a, h, apex } = cutState.tri;
+          const baseMin = Math.min(0, apex), baseMax = Math.max(a, apex);
+          const x0 = Math.round((300 - ((baseMin + baseMax) * U) / 2) / U) * U;
+          const y0 = 285;
+          const B = { x: x0, y: y0 }, C = { x: x0 + a * U, y: y0 }, A = { x: x0 + apex * U, y: y0 - h * U };
+          // Original triangle (teal)
+          el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: 'rgba(23,86,118,0.28)', stroke: '#175676', 'stroke-width': 2.6 }, cutLayer);
+          // Height line (external if apex outside [0..a]!)
+          const isExt = apex < 0 || apex > a;
+          if (isExt) {
+            el('line', { x1: apex < 0 ? B.x : C.x, y1: y0, x2: A.x, y2: y0, stroke: '#b84d24', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' }, cutLayer);
+          }
+          el('line', { x1: A.x, y1: A.y, x2: A.x, y2: y0, stroke: '#b84d24', 'stroke-width': 2.4, 'stroke-dasharray': '5 4' }, cutLayer);
+          drawRightAngle(cutLayer, { x: A.x, y: y0 }, apex < a / 2 ? C : B, A, 12, '#b84d24');
+          svgText(cutLayer, A.x - 20, (A.y + y0) / 2, `h=${h}`, { 'font-size': 12.5, 'font-weight': 800, fill: '#b84d24', direction: 'ltr' });
+
+          // Duplicate rotating 180° around midpoint of AC!
+          const mid = { x: (A.x + C.x) / 2, y: (A.y + C.y) / 2 };
+          if (ease > 0.01) {
+            const ang = ease * 180;
+            const gDup = el('g', { transform: `rotate(${ang} ${mid.x} ${mid.y})`, opacity: 0.4 + 0.55 * ease }, cutLayer);
+            el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: 'rgba(184,77,36,0.34)', stroke: '#b84d24', 'stroke-width': 2.4, 'stroke-dasharray': ease < 0.95 ? '5 3' : 'none' }, gDup);
+            el('circle', { cx: mid.x, cy: mid.y, r: 4.5, fill: '#16191d', stroke: '#fff', 'stroke-width': 1.5 }, cutLayer);
+          }
+          svgText(cutLayer, (B.x + C.x) / 2, y0 + 25, `a = ${a} ס״מ`, { 'font-size': 13.5, 'font-weight': 800, fill: '#175676' });
+          if (ease > 0.92) {
+            svgText(cutLayer, 300, 56, `2 משולשים זהים = מקבילית בשטח ${a * h} סמ״ר!`, { 'font-size': 14.5, 'font-weight': 800, fill: '#236647' });
+          }
+
+          const area = (a * h) / 2;
+          titleEl.textContent = 'משולש = חצי ממקבילית';
+          badgeEl.textContent = 'S = (a × h) ÷ 2';
+          descEl.innerHTML = 'משכפלים את המשולש ומסובבים את העותק ב-<span class="math-ltr">180°</span> מסביב לאמצע הצלע — מקבלים <strong>מקבילית</strong>! לכן שטח משולש אחד הוא בדיוק חצי ממנה.';
+          fMain.textContent = `S = (${a} × ${h}) ÷ 2 = ${fmtNum(area)} סמ״ר`;
+          fSub.textContent = isExt ? 'עובד מצוין גם למשולש קהה-זווית עם גובה חיצוני!' : 'כפל הבסיס בגובה נותן שני משולשים — ולכן מחלקים ב-2.';
+
+        } else if (cutState.mode === 'trapezoid') {
+          const { a, b, h } = cutState.trap;
+          const totalSpan = a + b;
+          const x0 = Math.max(45, 300 - (totalSpan * U) / 2);
+          const y0 = 282, topY = y0 - h * U;
+          // Right-leaning clean trapezoid so two copies fit neatly side by side
+          const B1 = { x: x0, y: y0 }, B2 = { x: x0 + a * U, y: y0 };
+          const T1 = { x: x0 + U, y: topY }, T2 = { x: x0 + (1 + b) * U, y: topY };
+          el('polygon', { points: `${B1.x},${B1.y} ${B2.x},${B2.y} ${T2.x},${T2.y} ${T1.x},${T1.y}`, fill: 'rgba(23,86,118,0.28)', stroke: '#175676', 'stroke-width': 2.6 }, cutLayer);
+          el('line', { x1: T1.x, y1: topY, x2: T1.x, y2: y0, stroke: '#b84d24', 'stroke-width': 2.4, 'stroke-dasharray': '5 4' }, cutLayer);
+          drawRightAngle(cutLayer, { x: T1.x, y: y0 }, B2, T1, 11, '#b84d24');
+          svgText(cutLayer, (B1.x + B2.x) / 2, y0 + 22, `a=${a}`, { 'font-size': 13, 'font-weight': 800, fill: '#175676', direction: 'ltr' });
+          svgText(cutLayer, (T1.x + T2.x) / 2, topY - 16, `b=${b}`, { 'font-size': 13, 'font-weight': 800, fill: '#175676', direction: 'ltr' });
+          svgText(cutLayer, T1.x + 19, (topY + y0) / 2, `h=${h}`, { 'font-size': 12.5, 'font-weight': 800, fill: '#b84d24', direction: 'ltr' });
+
+          // Rotate copy 180° around midpoint of right leg (B2, T2)
+          const mid = { x: (B2.x + T2.x) / 2, y: (B2.y + T2.y) / 2 };
+          if (ease > 0.01) {
+            const gDup = el('g', { transform: `rotate(${ease * 180} ${mid.x} ${mid.y})`, opacity: 0.4 + 0.55 * ease }, cutLayer);
+            el('polygon', { points: `${B1.x},${B1.y} ${B2.x},${B2.y} ${T2.x},${T2.y} ${T1.x},${T1.y}`, fill: 'rgba(35,102,71,0.3)', stroke: '#236647', 'stroke-width': 2.4 }, gDup);
+            el('circle', { cx: mid.x, cy: mid.y, r: 4.5, fill: '#16191d', stroke: '#fff', 'stroke-width': 1.5 }, cutLayer);
+          }
+          if (ease > 0.92) {
+            svgText(cutLayer, 300, 62, `מקבילית חדשה! בסיס = ${a} + ${b} = ${a + b} ס״מ`, { 'font-size': 14.5, 'font-weight': 800, fill: '#236647' });
+          }
+
+          const area = ((a + b) * h) / 2;
+          titleEl.textContent = 'טרפז ← חצי מקבילית';
+          badgeEl.textContent = 'S = ((a + b) × h) ÷ 2';
+          descEl.innerHTML = 'מסובבים עותק של הטרפז ב-<span class="math-ltr">180°</span> ומצמידים לשוק — הבסיסים <span class="math-ltr">a</span> ו-<span class="math-ltr">b</span> מתחברים לבסיס מקבילית באורך <span class="math-ltr">a + b</span>!';
+          fMain.textContent = `S = ((${a} + ${b}) × ${h}) ÷ 2 = ${fmtNum(area)} סמ״ר`;
+          fSub.textContent = `שטח המקבילית הכפולה: (${a} + ${b}) × ${h} = ${(a + b) * h} סמ״ר.`;
+
+        } else {
+          // COMPOSITE L-SHAPE
+          const { W, H, cutW, cutH, strat } = cutState.comp;
+          const x0 = Math.round((300 - (W * U) / 2) / U) * U;
+          const y0 = Math.round((200 - (H * U) / 2) / U) * U;
+          const lW = W - cutW, bH = H - cutH;
+          const totalArea = W * H - cutW * cutH;
+
+          // Draw strategy highlights
+          if (strat === 'splitH') {
+            el('rect', { x: x0, y: y0, width: lW * U, height: cutH * U, fill: 'rgba(23,86,118,0.28)', stroke: '#175676', 'stroke-width': 2.5 }, cutLayer);
+            el('rect', { x: x0, y: y0 + cutH * U, width: W * U, height: bH * U, fill: 'rgba(35,102,71,0.28)', stroke: '#236647', 'stroke-width': 2.5 }, cutLayer);
+            el('line', { x1: x0, y1: y0 + cutH * U, x2: x0 + lW * U, y2: y0 + cutH * U, stroke: '#b84d24', 'stroke-width': 3, 'stroke-dasharray': '7 4' }, cutLayer);
+            svgText(cutLayer, x0 + (lW * U) / 2, y0 + (cutH * U) / 2, `S₁=${lW}×${cutH}=${lW * cutH}`, { 'font-size': 12.5, 'font-weight': 800, fill: '#12445e', direction: 'ltr' });
+            svgText(cutLayer, x0 + (W * U) / 2, y0 + cutH * U + (bH * U) / 2, `S₂=${W}×${bH}=${W * bH}`, { 'font-size': 12.5, 'font-weight': 800, fill: '#16442f', direction: 'ltr' });
+            fMain.textContent = `S = ${lW * cutH} + ${W * bH} = ${totalArea} סמ״ר`;
+            fSub.textContent = 'חתכנו אופקית ל-2 מלבנים וחיברנו את שטחיהם.';
+          } else if (strat === 'splitV') {
+            el('rect', { x: x0, y: y0, width: lW * U, height: H * U, fill: 'rgba(23,86,118,0.28)', stroke: '#175676', 'stroke-width': 2.5 }, cutLayer);
+            el('rect', { x: x0 + lW * U, y: y0 + cutH * U, width: cutW * U, height: bH * U, fill: 'rgba(180,83,9,0.28)', stroke: '#b45309', 'stroke-width': 2.5 }, cutLayer);
+            el('line', { x1: x0 + lW * U, y1: y0 + cutH * U, x2: x0 + lW * U, y2: y0 + H * U, stroke: '#b84d24', 'stroke-width': 3, 'stroke-dasharray': '7 4' }, cutLayer);
+            svgText(cutLayer, x0 + (lW * U) / 2, y0 + (H * U) / 2, `S₁=${lW}×${H}=${lW * H}`, { 'font-size': 12.5, 'font-weight': 800, fill: '#12445e', direction: 'ltr' });
+            svgText(cutLayer, x0 + lW * U + (cutW * U) / 2, y0 + cutH * U + (bH * U) / 2, `S₂=${cutW * bH}`, { 'font-size': 12, 'font-weight': 800, fill: '#6d3406', direction: 'ltr' });
+            fMain.textContent = `S = ${lW * H} + ${cutW * bH} = ${totalArea} סמ״ר`;
+            fSub.textContent = 'חתכנו אנכית ל-2 מלבנים — והגענו לאותו שטח!';
+          } else {
+            el('rect', { x: x0, y: y0, width: W * U, height: H * U, fill: 'rgba(23,86,118,0.16)', stroke: '#175676', 'stroke-width': 2.4 }, cutLayer);
+            el('rect', { x: x0 + lW * U, y: y0, width: cutW * U, height: cutH * U, fill: 'rgba(184,77,36,0.22)', stroke: '#b84d24', 'stroke-width': 2.6, 'stroke-dasharray': '6 4' }, cutLayer);
+            svgText(cutLayer, x0 + lW * U + (cutW * U) / 2, y0 + (cutH * U) / 2, `חסר: ${cutW}×${cutH}=${cutW * cutH}`, { 'font-size': 11.5, 'font-weight': 800, fill: '#b84d24' });
+            svgText(cutLayer, x0 + (lW * U) / 2, y0 + (H * U) / 2, `גדול: ${W}×${H}=${W * H}`, { 'font-size': 12.5, 'font-weight': 800, fill: '#12445e' });
+            fMain.textContent = `S = ${W * H} − ${cutW * cutH} = ${totalArea} סמ״ר`;
+            fSub.textContent = 'השלמנו למלבן שלם וחיסרנו את הפינה החסרה!';
+          }
+          // Outer dimension labels
+          svgText(cutLayer, x0 + (W * U) / 2, y0 + H * U + 22, `${W} ס״מ`, { 'font-size': 12.5, 'font-weight': 800, fill: '#16191d' });
+          svgText(cutLayer, x0 - 28, y0 + (H * U) / 2, `${H} ס״מ`, { 'font-size': 12.5, 'font-weight': 800, fill: '#16191d' });
+          svgText(cutLayer, x0 + (lW * U) / 2, y0 - 16, `${lW} ס״מ`, { 'font-size': 12, 'font-weight': 700, fill: '#434a54' });
+          svgText(cutLayer, x0 + W * U + 24, y0 + cutH * U + (bH * U) / 2, `${bH}`, { 'font-size': 12, 'font-weight': 700, fill: '#434a54', direction: 'ltr' });
+          // Perimeter note
+          const perim = 2 * (W + H);
+          svgText(cutLayer, 300, 360, `היקף צורת ה-L: ${perim} ס״מ (זהה להיקף המלבן המלא!)`, { 'font-size': 13, 'font-weight': 700, fill: '#b84d24' });
+
+          titleEl.textContent = 'צורה מורכבת (צורת L)';
+          badgeEl.textContent = 'פירוק או השלמה';
+          descEl.innerHTML = 'אפשר למצוא את אותו השטח בדיוק בעזרת <strong>פירוק</strong> למלבנים או <strong>השלמה</strong> למלבן גדול וחיסור הפינה החסרה!';
+        }
+
+        document.getElementById('compSplitH').classList.toggle('active', cutState.comp.strat === 'splitH');
+        document.getElementById('compSplitV').classList.toggle('active', cutState.comp.strat === 'splitV');
+        document.getElementById('compComplete').classList.toggle('active', cutState.comp.strat === 'complete');
+      }
+
+      cutSlider.addEventListener('input', () => {
+        if (cutState.animId) { cancelAnimationFrame(cutState.animId); cutState.animId = null; }
+        cutState.progress = Number(cutSlider.value);
+        renderCutLab();
+      });
+      document.getElementById('cutPlayBtn').addEventListener('click', () => {
+        if (cutState.animId) cancelAnimationFrame(cutState.animId);
+        const start = performance.now();
+        const sVal = cutState.progress >= 100 ? 0 : cutState.progress;
+        const dur = 1250 * (1 - sVal / 100) + 120;
+        const step = now => {
+          const p = clamp((now - start) / dur, 0, 1);
+          cutState.progress = Math.round(sVal + (100 - sVal) * p);
+          renderCutLab();
+          if (p < 1) cutState.animId = requestAnimationFrame(step);
+          else cutState.animId = null;
+        };
+        cutState.animId = requestAnimationFrame(step);
+      });
+      document.getElementById('cutResetBtn').addEventListener('click', () => {
+        if (cutState.animId) { cancelAnimationFrame(cutState.animId); cutState.animId = null; }
+        cutState.progress = 0;
+        renderCutLab();
+      });
+      document.getElementById('compSplitH').addEventListener('click', () => { cutState.comp.strat = 'splitH'; renderCutLab(); });
+      document.getElementById('compSplitV').addEventListener('click', () => { cutState.comp.strat = 'splitV'; renderCutLab(); });
+      document.getElementById('compComplete').addEventListener('click', () => { cutState.comp.strat = 'complete'; renderCutLab(); });
+
+      buildCutControls();
+      renderCutLab();
+
+      /* =====================================================================
+         SUB-LAB 3: PERIMETER VS AREA CLICKABLE GRID
+         ===================================================================== */
+      const COLS = 10, ROWS = 7, CELL = 46, OX = 50, OY = 38;
+      const perimState = {
+        grid: new Set(),
+        view: 'both', // 'both' | 'perim' | 'area'
+        goal: { area: 10, perim: 14 }
+      };
+
+      function loadRect(c0, r0, w, h) {
+        perimState.grid.clear();
+        for (let r = r0; r < r0 + h; r++) {
+          for (let c = c0; c < c0 + w; c++) perimState.grid.add(`${c},${r}`);
+        }
+      }
+      loadRect(2, 2, 6, 2);
+
+      function renderPerimLab() {
+        const layer = document.getElementById('perimLayer');
+        clear(layer);
+        const { grid, view, goal } = perimState;
+        const showArea = view === 'both' || view === 'area';
+        const showPerim = view === 'both' || view === 'perim';
+
+        // Subtle background tiles
+        let tileNum = 0;
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const key = `${c},${r}`;
+            const on = grid.has(key);
+            const x = OX + c * CELL, y = OY + r * CELL;
+            const fill = on
+              ? (showArea ? 'rgba(23,86,118,0.28)' : 'rgba(239,236,228,0.9)')
+              : '#fcfaf5';
+            const rect = el('rect', {
+              x, y, width: CELL, height: CELL,
+              fill, stroke: 'rgba(22,25,29,0.12)', 'stroke-width': 1, class: 'grid-tile'
+            }, layer);
+            rect.addEventListener('click', () => {
+              if (grid.has(key)) grid.delete(key); else grid.add(key);
+              renderPerimLab();
+            });
+            if (on && showArea) {
+              tileNum++;
+              svgText(layer, x + CELL / 2, y + CELL / 2 + 1, String(tileNum), { 'font-size': 12.5, 'font-weight': 800, fill: '#12445e', direction: 'ltr' });
+            }
+          }
+        }
+
+        // Compute exterior perimeter edges (only edges bordering empty space!)
+        let perim = 0;
+        grid.forEach(k => {
+          const [c, r] = k.split(',').map(Number);
+          const x = OX + c * CELL, y = OY + r * CELL;
+          const edges = [
+            [!grid.has(`${c},${r - 1}`), x, y, x + CELL, y],
+            [!grid.has(`${c},${r + 1}`), x, y + CELL, x + CELL, y + CELL],
+            [!grid.has(`${c - 1},${r}`), x, y, x, y + CELL],
+            [!grid.has(`${c + 1},${r}`), x + CELL, y, x + CELL, y + CELL]
+          ];
+          edges.forEach(([ext, x1, y1, x2, y2]) => {
+            if (ext) {
+              perim++;
+              if (showPerim) {
+                el('line', { x1, y1, x2, y2, stroke: '#b84d24', 'stroke-width': 4.5, 'stroke-linecap': 'round' }, layer);
+              }
+            }
+          });
+        });
+
+        const area = grid.size;
+        document.getElementById('perimVal').textContent = `${perim} ס״מ`;
+        document.getElementById('areaVal').textContent = `${area} סמ״ר`;
+        document.getElementById('perimTileCountBadge').textContent = `${area} משבצות`;
+
+        // Legend bar at bottom of SVG
+        svgText(layer, 280, 380, showPerim && showArea ? 'קו כתום = היקף (גדר) • משבצות כחולות = שטח (אריחים)' : showPerim ? 'היקף בלבד: סופרים רק צלעות חיצוניות!' : 'שטח בלבד: סופרים כל משבצת בפנים!', {
+          'font-size': 12.5, 'font-weight': 700, fill: '#434a54'
+        });
+
+        // Goal status check
+        const gs = document.getElementById('pGoalStatus');
+        if (area === goal.area && perim === goal.perim) {
+          gs.textContent = '✓ בול! הצלחתם!';
+          gs.className = 'badge badge-success';
+        } else {
+          gs.textContent = `עכשיו: S=${area}, P=${perim}`;
+          gs.className = 'badge badge-neutral';
+        }
+      }
+
+      document.querySelectorAll('[data-pview]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          perimState.view = btn.dataset.pview;
+          document.querySelectorAll('[data-pview]').forEach(b => b.classList.toggle('active', b === btn));
+          renderPerimLab();
+        });
+      });
+      document.getElementById('pPre6x2').addEventListener('click', () => { loadRect(2, 2, 6, 2); renderPerimLab(); });
+      document.getElementById('pPre4x4').addEventListener('click', () => { loadRect(3, 1, 4, 4); renderPerimLab(); });
+      document.getElementById('pPre8x2').addEventListener('click', () => { loadRect(1, 2, 8, 2); renderPerimLab(); });
+      document.getElementById('pPreL').addEventListener('click', () => {
+        perimState.grid.clear();
+        [[2,1],[2,2],[2,3],[2,4],[3,4],[4,4],[5,4]].forEach(([c,r]) => perimState.grid.add(`${c},${r}`));
+        renderPerimLab();
+      });
+      document.getElementById('pPreU').addEventListener('click', () => {
+        perimState.grid.clear();
+        [[2,2],[2,3],[2,4],[3,4],[4,4],[5,4],[6,4],[6,3],[6,2]].forEach(([c,r]) => perimState.grid.add(`${c},${r}`));
+        renderPerimLab();
+      });
+      document.getElementById('pPreClear').addEventListener('click', () => { perimState.grid.clear(); renderPerimLab(); });
+      const goals = [
+        { area: 12, perim: 14 }, { area: 12, perim: 16 }, { area: 9, perim: 12 },
+        { area: 8, perim: 12 }, { area: 8, perim: 14 }, { area: 16, perim: 16 }, { area: 16, perim: 20 }
+      ];
+      let gIdx = 0;
+      document.getElementById('pNewGoalBtn').addEventListener('click', () => {
+        gIdx = (gIdx + 1) % goals.length;
+        perimState.goal = goals[gIdx];
+        document.getElementById('pGoalText').innerHTML = `בנו צורה בעלת שטח <span class="math-ltr">${perimState.goal.area} סמ״ר</span> והיקף <span class="math-ltr">${perimState.goal.perim} ס״מ</span>!`;
+        renderPerimLab();
+      });
+      renderPerimLab();
+
+      /* =====================================================================
+         SUB-LAB 4: UNIT CONVERSION HELPER (LENGTH & AREA)
+         ===================================================================== */
+      const UNIT_DATA = {
+        length: {
+          title: 'יחידות אורך',
+          // Ascending from smallest to largest (factor to next smaller unit)
+          units: [
+            { id: 'mm', name: 'מ״מ', factorToNext: 10 },
+            { id: 'cm', name: 'ס״מ', factorToNext: 100 },
+            { id: 'm',  name: 'מ׳',  factorToNext: 1000 },
+            { id: 'km', name: 'ק״מ', factorToNext: 1 }
+          ],
+          // Scale in base unit (mm)
+          base: { mm: 1, cm: 10, m: 1000, km: 1000000 }
+        },
+        area: {
+          title: 'יחידות שטח',
+          units: [
+            { id: 'mm2', name: 'ממ״ר', factorToNext: 100 },
+            { id: 'cm2', name: 'סמ״ר', factorToNext: 10000 },
+            { id: 'm2',  name: 'מ״ר',  factorToNext: 1000000 },
+            { id: 'km2', name: 'קמ״ר', factorToNext: 1 }
+          ],
+          base: { mm2: 1, cm2: 100, m2: 1000000, km2: 1000000000000 }
+        }
+      };
+
+      const unitState = { kind: 'length', val: 3, from: 'm', to: 'cm' };
+      const uFrom = document.getElementById('unitFromSel');
+      const uTo = document.getElementById('unitToSel');
+      const uInp = document.getElementById('unitInputVal');
+
+      function populateUnitSelects() {
+        const list = UNIT_DATA[unitState.kind].units;
+        uFrom.innerHTML = ''; uTo.innerHTML = '';
+        list.forEach(u => {
+          uFrom.add(new Option(u.name, u.id));
+          uTo.add(new Option(u.name, u.id));
+        });
+        uFrom.value = unitState.from;
+        uTo.value = unitState.to;
+      }
+
+      function renderUnitLab() {
+        const data = UNIT_DATA[unitState.kind];
+        const units = data.units;
+        const fromIdx = units.findIndex(u => u.id === unitState.from);
+        const toIdx = units.findIndex(u => u.id === unitState.to);
+        const val = Math.max(0, Number(unitState.val) || 0);
+        const fromU = units[fromIdx], toU = units[toIdx];
+        const ratio = data.base[fromU.id] / data.base[toU.id];
+        const result = val * ratio;
+
+        document.getElementById('unitKindBadge').textContent = data.title;
+        document.getElementById('unitResultMain').textContent = `${fmtExact(val)} ${fromU.name} = ${fmtExact(result)} ${toU.name}`;
+        let stepTxt = '';
+        if (fromIdx === toIdx) stepTxt = 'אותה יחידה — אין צורך בהמרה.';
+        else if (fromIdx > toIdx) {
+          stepTxt = `יורדים ליחידה קטנה יותר → כופלים ב-<span class="math-ltr">${ratio.toLocaleString('en-US')}</span>.`;
+        } else {
+          const divBy = data.base[toU.id] / data.base[fromU.id];
+          stepTxt = `עולים ליחידה גדולה יותר → מחלקים ב-<span class="math-ltr">${divBy.toLocaleString('en-US')}</span>.`;
+        }
+        document.getElementById('unitResultSteps').innerHTML = stepTxt;
+
+        document.getElementById('unitWhyBox').innerHTML = unitState.kind === 'area'
+          ? '<strong>למה המספרים קופצים פי 100 ופי 10,000?</strong> כי בשטח מכפילים <strong>אורך × רוחב</strong>! למשל: <span class="math-ltr">1 מ׳ = 100 ס״מ</span>, ולכן <span class="math-ltr">1 מ״ר = 100 × 100 = 10,000 סמ״ר</span>!'
+          : '<strong>סולם יחידות אורך:</strong> <span class="math-ltr">1 ק״מ = 1,000 מ׳</span> • <span class="math-ltr">1 מ׳ = 100 ס״מ</span> • <span class="math-ltr">1 ס״מ = 10 מ״מ</span>. יורדים מדרגה → כופלים; עולים מדרגה → מחלקים!';
+
+        // Render Staircase + Proof SVG
+        const layer = document.getElementById('unitLayer');
+        clear(layer);
+        // Staircase 4 steps from left (largest km) to right (smallest mm)
+        const order = [...units].reverse(); // [km, m, cm, mm]
+        const startX = 56, stepW = 114, stepH = 38;
+        order.forEach((u, i) => {
+          const bx = startX + i * 124;
+          const by = 82 + i * stepH;
+          const isFrom = u.id === unitState.from, isTo = u.id === unitState.to;
+          const bg = isFrom ? '#175676' : isTo ? '#236647' : '#ffffff';
+          const tc = (isFrom || isTo) ? '#ffffff' : '#16191d';
+          const st = isFrom ? '#12445e' : isTo ? '#16442f' : 'rgba(22,25,29,0.22)';
+          el('rect', { x: bx, y: by, width: stepW, height: 42, rx: 10, fill: bg, stroke: st, 'stroke-width': 2.2 }, layer);
+          svgText(layer, bx + stepW / 2, by + 21.5, u.name, { 'font-size': 15.5, 'font-weight': 800, fill: tc });
+          if (isFrom) svgText(layer, bx + stepW / 2, by - 12, 'מ-', { 'font-size': 11, 'font-weight': 800, fill: '#175676' });
+          if (isTo) svgText(layer, bx + stepW / 2, by - 12, 'אל-', { 'font-size': 11, 'font-weight': 800, fill: '#236647' });
+
+          if (i < order.length - 1) {
+            const nxt = order[i + 1];
+            const mult = nxt.factorToNext;
+            // Downward multiply arrow (top-right -> next step top)
+            const mx1 = bx + stepW + 2, my1 = by + 10;
+            const mx2 = bx + 124 + stepW / 2, my2 = by + 35;
+            el('path', { d: `M ${mx1} ${my1} Q ${mx2} ${by + 2} ${mx2} ${my2}`, fill: 'none', stroke: '#b84d24', 'stroke-width': 2.2 }, layer);
+            el('polygon', { points: `${mx2},${my2 + 2} ${mx2 - 4.5},${my2 - 6} ${mx2 + 4.5},${my2 - 6}`, fill: '#b84d24' }, layer);
+            svgText(layer, bx + stepW + 46, by - 4, `×${mult.toLocaleString('en-US')}`, { 'font-size': 11, 'font-weight': 800, fill: '#b84d24', direction: 'ltr' });
+
+            // Upward divide arrow (next step left-bottom -> current step bottom)
+            const dx1 = bx + 122, dy1 = by + 68;
+            const dx2 = bx + stepW / 2, dy2 = by + 45;
+            el('path', { d: `M ${dx1} ${dy1} Q ${dx2} ${by + 74} ${dx2} ${dy2}`, fill: 'none', stroke: '#175676', 'stroke-width': 2.2 }, layer);
+            el('polygon', { points: `${dx2},${dy2 - 2} ${dx2 - 4.5},${dy2 + 6} ${dx2 + 4.5},${dy2 + 6}`, fill: '#175676' }, layer);
+            svgText(layer, bx + stepW / 2 + 12, by + 84, `÷${mult.toLocaleString('en-US')}`, { 'font-size': 11, 'font-weight': 800, fill: '#175676', direction: 'ltr' });
+          }
+        });
+
+        // Bottom visual proof card for Area (10×10 = 100) vs Length (10×1 = 10)
+        if (unitState.kind === 'area') {
+          el('rect', { x: 40, y: 266, width: 520, height: 108, rx: 14, fill: '#eaf1f5', stroke: 'rgba(23,86,118,0.25)' }, layer);
+          // 10×10 mini square grid representing 1 cm² = 100 mm²
+          const gx = 68, gy = 278, gs = 82, cell = gs / 10;
+          el('rect', { x: gx, y: gy, width: gs, height: gs, fill: '#ffffff', stroke: '#175676', 'stroke-width': 2 }, layer);
+          for (let k = 1; k < 10; k++) {
+            el('line', { x1: gx + k * cell, y1: gy, x2: gx + k * cell, y2: gy + gs, stroke: 'rgba(23,86,118,0.28)', 'stroke-width': 0.8 }, layer);
+            el('line', { x1: gx, y1: gy + k * cell, x2: gx + gs, y2: gy + k * cell, stroke: 'rgba(23,86,118,0.28)', 'stroke-width': 0.8 }, layer);
+          }
+          el('rect', { x: gx, y: gy, width: cell, height: cell, fill: '#b84d24' }, layer);
+          svgText(layer, 345, 294, 'הוכחה ויזואלית: למה שטח מוכפל בריבוע?', { 'font-size': 14.5, 'font-weight': 800, fill: '#175676' });
+          svgText(layer, 345, 322, 'ריבוע של 1 ס״מ × 1 ס״מ = 10 מ״מ × 10 מ״מ = 100 ממ״ר!', { 'font-size': 13, 'font-weight': 700, fill: '#16191d' });
+          svgText(layer, 345, 348, 'באותה דרך: 1 מ״ר = 100 ס״מ × 100 ס״מ = 10,000 סמ״ר', { 'font-size': 12.5, 'font-weight': 700, fill: '#b84d24' });
+        } else {
+          el('rect', { x: 40, y: 274, width: 520, height: 92, rx: 14, fill: '#e8f3ed', stroke: 'rgba(35,102,71,0.25)' }, layer);
+          // 1 cm ruler divided into 10 mm
+          const rx = 80, ry = 326, rw = 160;
+          el('line', { x1: rx, y1: ry, x2: rx + rw, y2: ry, stroke: '#236647', 'stroke-width': 4 }, layer);
+          for (let k = 0; k <= 10; k++) {
+            const tx = rx + k * (rw / 10);
+            el('line', { x1: tx, y1: ry - (k % 5 === 0 ? 12 : 7), x2: tx, y2: ry + 4, stroke: '#16191d', 'stroke-width': 1.5 }, layer);
+          }
+          svgText(layer, rx + rw / 2, ry - 26, '1 ס״מ = 10 מ״מ', { 'font-size': 13.5, 'font-weight': 800, fill: '#236647' });
+          svgText(layer, 405, 310, 'אורך מודדים בקו ישר — מימד אחד', { 'font-size': 13.5, 'font-weight': 800, fill: '#16442f' });
+          svgText(layer, 405, 336, '1 ק״מ = 1,000 מ׳  •  1 מ׳ = 100 ס״מ', { 'font-size': 12.5, 'font-weight': 700, fill: '#434a54', direction: 'ltr' });
+        }
+      }
+
+      document.getElementById('unitLenBtn').addEventListener('click', e => {
+        unitState.kind = 'length'; unitState.from = 'm'; unitState.to = 'cm'; unitState.val = 3;
+        uInp.value = '3';
+        e.currentTarget.classList.add('active');
+        document.getElementById('unitAreaBtn').classList.remove('active');
+        populateUnitSelects(); renderUnitLab();
+      });
+      document.getElementById('unitAreaBtn').addEventListener('click', e => {
+        unitState.kind = 'area'; unitState.from = 'm2'; unitState.to = 'cm2'; unitState.val = 1;
+        uInp.value = '1';
+        e.currentTarget.classList.add('active');
+        document.getElementById('unitLenBtn').classList.remove('active');
+        populateUnitSelects(); renderUnitLab();
+      });
+      uInp.addEventListener('input', () => { unitState.val = uInp.value; renderUnitLab(); });
+      uFrom.addEventListener('change', () => { unitState.from = uFrom.value; renderUnitLab(); });
+      uTo.addEventListener('change', () => { unitState.to = uTo.value; renderUnitLab(); });
+      document.getElementById('unitSwapBtn').addEventListener('click', () => {
+        const tmp = unitState.from; unitState.from = unitState.to; unitState.to = tmp;
+        uFrom.value = unitState.from; uTo.value = unitState.to; renderUnitLab();
+      });
+      document.getElementById('unitSample1').addEventListener('click', () => {
+        unitState.kind = 'length'; unitState.from = 'm'; unitState.to = 'cm'; unitState.val = 2.5;
+        uInp.value = '2.5';
+        document.getElementById('unitLenBtn').classList.add('active');
+        document.getElementById('unitAreaBtn').classList.remove('active');
+        populateUnitSelects(); renderUnitLab();
+      });
+      document.getElementById('unitSample2').addEventListener('click', () => {
+        unitState.kind = 'area'; unitState.from = 'm2'; unitState.to = 'cm2'; unitState.val = 1;
+        uInp.value = '1';
+        document.getElementById('unitAreaBtn').classList.add('active');
+        document.getElementById('unitLenBtn').classList.remove('active');
+        populateUnitSelects(); renderUnitLab();
+      });
+      populateUnitSelects(); renderUnitLab();
+
+      /* =====================================================================
+         MODE 2: STEP-BY-STEP GUIDE
+         ===================================================================== */
+      const GUIDES = [
+        {
+          id: 'extAlt',
+          pill: '1. גובה חיצוני במשולש קהה',
+          title: 'מציאת גובה חיצוני ושטח משולש קהה-זווית',
+          tip: 'לעולם לא מחברים את אורך הקו המקווקו (הארכת הבסיס) אל הבסיס המקורי! הקו המקווקו הוא רק עזר למדידת הגובה.',
+          steps: [
+            {
+              heading: 'שלב 1: בוחרים בסיס (למשל BC = 6 ס״מ)',
+              body: 'במשולש הקהה שלפנינו, הזווית בקודקוד <span class="math-ltr">B</span> גדולה מ-<span class="math-ltr">90°</span>. נסמן את הצלע התחתונה <span class="math-ltr">BC</span> כבסיס.',
+              eq: 'a = BC = 6 ס״מ',
+              draw: g => drawGuideExtAlt(g, 1)
+            },
+            {
+              heading: 'שלב 2: מאריכים את קו הבסיס בקו מקווקו',
+              body: 'אם נוריד קו ישר למטה מקודקוד <span class="math-ltr">A</span>, הוא לא ייגע ב-<span class="math-ltr">BC</span>! לכן מאריכים את <span class="math-ltr">BC</span> שמאלה בקו מקווקו.',
+              eq: 'מאריכים את BC ← קו מקווקו',
+              draw: g => drawGuideExtAlt(g, 2)
+            },
+            {
+              heading: 'שלב 3: מורידים אנך (90°) — זה הגובה החיצוני!',
+              body: 'מורידים מ-<span class="math-ltr">A</span> קו מאונך להמשך הבסיס עד לנקודה <span class="math-ltr">H</span>. האורך שלו הוא <span class="math-ltr">h = 5 ס״מ</span>.',
+              eq: 'h = AH = 5 ס״מ  (גובה חיצוני!)',
+              draw: g => drawGuideExtAlt(g, 3)
+            },
+            {
+              heading: 'שלב 4: מחשבים את שטח המשולש',
+              body: 'מציבים בנוסחה את <strong>הבסיס המקורי בלבד (<span class="math-ltr">6</span>)</strong> ואת הגובה החיצוני (<span class="math-ltr">5</span>), ומחלקים ב-2.',
+              eq: 'S = (6 × 5) ÷ 2 = 15 סמ״ר',
+              draw: g => drawGuideExtAlt(g, 4)
+            }
+          ]
+        },
+        {
+          id: 'triDerive',
+          pill: '2. נוסחת שטח משולש',
+          title: 'למה מחלקים ב-2 בנוסחת שטח המשולש?',
+          tip: 'בסיס × גובה תמיד נותן שטח של מלבן או מקבילית. המשולש תופס בדיוק חצי ממנה!',
+          steps: [
+            {
+              heading: 'שלב 1: מתחילים ממשולש אחד',
+              body: 'יש לנו משולש עם בסיס <span class="math-ltr">a = 8 ס״מ</span> וגובה <span class="math-ltr">h = 5 ס״מ</span>.',
+              eq: 'a = 8 , h = 5',
+              draw: g => drawGuideTriForm(g, 1)
+            },
+            {
+              heading: 'שלב 2: משכפלים ומסובבים את העותק ב-180°',
+              body: 'יוצרים משולש זהה לחלוטין ומצמידים אותו אל הצלע הצידית — נוצרת מקבילית!',
+              eq: '2 משולשים זהים = מקבילית אחת',
+              draw: g => drawGuideTriForm(g, 2)
+            },
+            {
+              heading: 'שלב 3: מחשבים את שטח המקבילית',
+              body: 'שטח המקבילית הוא בסיס כפול גובה: <span class="math-ltr">8 × 5 = 40 סמ״ר</span>.',
+              eq: 'S_מקבילית = 8 × 5 = 40 סמ״ר',
+              draw: g => drawGuideTriForm(g, 3)
+            },
+            {
+              heading: 'שלב 4: מחלקים ב-2 למשולש אחד',
+              body: 'מכיוון שיש במקבילית שני משולשים זהים, שטח משולש אחד הוא החצי!',
+              eq: 'S_משולש = 40 ÷ 2 = 20 סמ״ר',
+              draw: g => drawGuideTriForm(g, 4)
+            }
+          ]
+        },
+        {
+          id: 'compL',
+          pill: '3. צורה מורכבת (L)',
+          title: 'חישוב שטח והיקף של צורת L בשתי דרכים',
+          tip: 'אל תשכחו לבדוק את הצלעות החסרות לפני חישוב היקף! צלע אופקית חסרה = אורך כולל פחות החלק הידוע.',
+          steps: [
+            {
+              heading: 'שלב 1: מזהים את המידות החסרות',
+              body: 'לצורת ה-L רוחב תחתון <span class="math-ltr">8</span>, גובה שמאלי <span class="math-ltr">6</span>, עליון <span class="math-ltr">4</span> וימני <span class="math-ltr">3</span>. לכן החלקים החסרים הם <span class="math-ltr">8 − 4 = 4</span> ו-<span class="math-ltr">6 − 3 = 3</span>.',
+              eq: 'אופקי חסר = 4 , אנכי חסר = 3',
+              draw: g => drawGuideComp(g, 1)
+            },
+            {
+              heading: 'שלב 2: דרך א׳ — פירוק לשני מלבנים',
+              body: 'חותכים אופקית: מלבן עליון <span class="math-ltr">4 × 3 = 12</span> + מלבן תחתון <span class="math-ltr">8 × 3 = 24</span>.',
+              eq: 'S = 12 + 24 = 36 סמ״ר',
+              draw: g => drawGuideComp(g, 2)
+            },
+            {
+              heading: 'שלב 3: דרך ב׳ — השלמה למלבן גדול',
+              body: 'מלבן מלא <span class="math-ltr">8 × 6 = 48</span> פחות הפינה החסרה <span class="math-ltr">4 × 3 = 12</span>. אותה תשובה!',
+              eq: 'S = 48 − 12 = 36 סמ״ר ✓',
+              draw: g => drawGuideComp(g, 3)
+            },
+            {
+              heading: 'שלב 4: חישוב ההיקף מסביב לצורה',
+              body: 'מחברים את כל 6 הצלעות החיצוניות בלבד (לא את הקו הפנימי!).',
+              eq: 'P = 8 + 3 + 4 + 3 + 4 + 6 = 28 ס״מ',
+              draw: g => drawGuideComp(g, 4)
+            }
+          ]
+        },
+        {
+          id: 'areaUnits',
+          pill: '4. המרת יחידות שטח',
+          title: 'למה 1 מ״ר שווה 10,000 סמ״ר ולא 100?',
+          tip: 'טריק פשוט: מספר האפסים בהמרת שטח הוא תמיד <strong>כפול</strong> ממספר האפסים בהמרת אורך! (במ׳ לס״מ: 2 אפסים ← בשטח: 4 אפסים = 10,000).',
+          steps: [
+            {
+              heading: 'שלב 1: מתחילים מריבוע באורך 1 מטר',
+              body: 'דמיינו אריח ריבועי גדול שכל צלע שלו היא <span class="math-ltr">1 מ׳</span>. השטח שלו הוא <span class="math-ltr">1 × 1 = 1 מ״ר</span>.',
+              eq: 'S = 1 מ׳ × 1 מ׳ = 1 מ״ר',
+              draw: g => drawGuideUnitProof(g, 1)
+            },
+            {
+              heading: 'שלב 2: ממירים כל צלע לסנטימטרים',
+              body: 'כל צלע באורך <span class="math-ltr">1 מ׳</span> שווה ל-<span class="math-ltr">100 ס״מ</span> — גם הרוחב וגם האורך!',
+              eq: 'אורך = 100 ס״מ , רוחב = 100 ס״מ',
+              draw: g => drawGuideUnitProof(g, 2)
+            },
+            {
+              heading: 'שלב 3: מכפילים אורך × רוחב',
+              body: 'בכל שורה נכנסים <span class="math-ltr">100</span> אריחי סמ״ר, ויש <span class="math-ltr">100</span> שורות כאלה!',
+              eq: '100 × 100 = 10,000 סמ״ר',
+              draw: g => drawGuideUnitProof(g, 3)
+            },
+            {
+              heading: 'שלב 4: שימוש בדוגמה',
+              body: 'לכן שטיח בשטח <span class="math-ltr">3 מ״ר</span> שווה ל-<span class="math-ltr">3 × 10,000 = 30,000 סמ״ר</span>!',
+              eq: '3 מ״ר = 30,000 סמ״ר  ✓',
+              draw: g => drawGuideUnitProof(g, 4)
+            }
+          ]
+        }
+      ];
+
+      function drawGuideExtAlt(g, step) {
+        const A = { x: 130, y: 110 }, B = { x: 250, y: 290 }, C = { x: 470, y: 290 }, H = { x: 130, y: 290 };
+        el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: 'rgba(23,86,118,0.12)', stroke: '#16191d', 'stroke-width': 2.8 }, g);
+        el('line', { x1: B.x, y1: B.y, x2: C.x, y2: C.y, stroke: '#175676', 'stroke-width': 4 }, g);
+        svgText(g, (B.x + C.x) / 2, 314, 'בסיס a = 6 ס״מ', { 'font-size': 14, 'font-weight': 800, fill: '#175676' });
+        if (step >= 2) {
+          el('line', { x1: H.x, y1: H.y, x2: B.x, y2: B.y, stroke: '#b84d24', 'stroke-width': 2.6, 'stroke-dasharray': '6 4' }, g);
+          svgText(g, 190, 314, '(הארכה — לא לחבר!)', { 'font-size': 11, 'font-weight': 700, fill: '#b84d24' });
+        }
+        if (step >= 3) {
+          el('line', { x1: A.x, y1: A.y, x2: H.x, y2: H.y, stroke: '#b84d24', 'stroke-width': 3.2, 'stroke-dasharray': '7 4' }, g);
+          drawRightAngle(g, H, B, A, 16, '#b84d24');
+          svgText(g, 92, 200, 'h = 5 ס״מ', { 'font-size': 13.5, 'font-weight': 800, fill: '#b84d24' });
+        }
+        if (step === 4) {
+          el('rect', { x: 180, y: 42, width: 260, height: 42, rx: 10, fill: '#e8f3ed', stroke: '#236647', 'stroke-width': 2 }, g);
+          svgText(g, 310, 63, 'S = (6 × 5) ÷ 2 = 15 סמ״ר ✓', { 'font-size': 15, 'font-weight': 800, fill: '#16442f', direction: 'ltr' });
+        }
+        svgText(g, A.x, A.y - 18, 'A', { 'font-size': 14, 'font-weight': 800, fill: '#16191d' });
+        svgText(g, B.x + 8, B.y + 18, 'B', { 'font-size': 14, 'font-weight': 800, fill: '#16191d' });
+        svgText(g, C.x + 12, C.y + 18, 'C', { 'font-size': 14, 'font-weight': 800, fill: '#16191d' });
+      }
+      function drawGuideTriForm(g, step) {
+        const B = { x: 145, y: 278 }, C = { x: 385, y: 278 }, A = { x: 225, y: 120 };
+        el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: 'rgba(23,86,118,0.28)', stroke: '#175676', 'stroke-width': 2.6 }, g);
+        el('line', { x1: A.x, y1: A.y, x2: A.x, y2: 278, stroke: '#b84d24', 'stroke-width': 2.4, 'stroke-dasharray': '5 4' }, g);
+        drawRightAngle(g, { x: A.x, y: 278 }, C, A, 12, '#b84d24');
+        svgText(g, A.x - 24, 200, 'h=5', { 'font-size': 13.5, 'font-weight': 800, fill: '#b84d24', direction: 'ltr' });
+        svgText(g, (B.x + C.x) / 2, 302, 'a = 8 ס״מ', { 'font-size': 14, 'font-weight': 800, fill: '#175676' });
+        if (step >= 2) {
+          const mid = { x: (A.x + C.x) / 2, y: (A.y + C.y) / 2 };
+          const dup = el('g', { transform: `rotate(180 ${mid.x} ${mid.y})` }, g);
+          el('polygon', { points: `${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}`, fill: 'rgba(184,77,36,0.28)', stroke: '#b84d24', 'stroke-width': 2.4 }, dup);
+        }
+        if (step >= 3) {
+          svgText(g, 300, 62, step === 3 ? 'שטח כל המקבילית = 8 × 5 = 40 סמ״ר' : 'משולש אחד = 40 ÷ 2 = 20 סמ״ר ✓', {
+            'font-size': 16, 'font-weight': 800, fill: '#236647'
+          });
+        }
+      }
+      function drawGuideComp(g, step) {
+        const U = 34, x0 = 164, y0 = 96;
+        // 8×6 L-shape missing top-right 4×3
+        if (step === 2) {
+          el('rect', { x: x0, y: y0, width: 4 * U, height: 3 * U, fill: 'rgba(23,86,118,0.28)', stroke: '#175676', 'stroke-width': 2.5 }, g);
+          el('rect', { x: x0, y: y0 + 3 * U, width: 8 * U, height: 3 * U, fill: 'rgba(35,102,71,0.28)', stroke: '#236647', 'stroke-width': 2.5 }, g);
+          svgText(g, x0 + 2 * U, y0 + 1.5 * U, '4×3 = 12', { 'font-size': 14, 'font-weight': 800, fill: '#12445e', direction: 'ltr' });
+          svgText(g, x0 + 4 * U, y0 + 4.5 * U, '8×3 = 24', { 'font-size': 14, 'font-weight': 800, fill: '#16442f', direction: 'ltr' });
+        } else if (step === 3) {
+          el('rect', { x: x0, y: y0, width: 8 * U, height: 6 * U, fill: 'rgba(23,86,118,0.16)', stroke: '#175676', 'stroke-width': 2.4 }, g);
+          el('rect', { x: x0 + 4 * U, y: y0, width: 4 * U, height: 3 * U, fill: 'rgba(184,77,36,0.22)', stroke: '#b84d24', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }, g);
+          svgText(g, x0 + 6 * U, y0 + 1.5 * U, '−12', { 'font-size': 16, 'font-weight': 800, fill: '#b84d24', direction: 'ltr' });
+          svgText(g, x0 + 3 * U, y0 + 4.3 * U, 'מלבן מלא = 48', { 'font-size': 15, 'font-weight': 800, fill: '#12445e' });
+        } else {
+          el('polygon', {
+            points: `${x0},${y0} ${x0 + 4 * U},${y0} ${x0 + 4 * U},${y0 + 3 * U} ${x0 + 8 * U},${y0 + 3 * U} ${x0 + 8 * U},${y0 + 6 * U} ${x0},${y0 + 6 * U}`,
+            fill: 'rgba(23,86,118,0.12)', stroke: step === 4 ? '#b84d24' : '#16191d', 'stroke-width': step === 4 ? 4 : 2.8
+          }, g);
+        }
+        svgText(g, x0 + 4 * U, y0 + 6 * U + 22, '8', { 'font-size': 14, 'font-weight': 800, fill: '#16191d' });
+        svgText(g, x0 - 20, y0 + 3 * U, '6', { 'font-size': 14, 'font-weight': 800, fill: '#16191d' });
+        svgText(g, x0 + 2 * U, y0 - 16, '4', { 'font-size': 14, 'font-weight': 800, fill: '#16191d' });
+        svgText(g, x0 + 8 * U + 20, y0 + 4.5 * U, '3', { 'font-size': 14, 'font-weight': 800, fill: '#16191d' });
+        svgText(g, x0 + 4 * U - 16, y0 + 1.5 * U, '3', { 'font-size': 13.5, 'font-weight': 800, fill: '#b45309' });
+        svgText(g, x0 + 6 * U, y0 + 3 * U - 16, '4', { 'font-size': 13.5, 'font-weight': 800, fill: '#b45309' });
+      }
+      function drawGuideUnitProof(g, step) {
+        const x = 195, y = 78, s = 210;
+        el('rect', { x, y, width: s, height: s, fill: 'rgba(23,86,118,0.1)', stroke: '#175676', 'stroke-width': 3 }, g);
+        if (step >= 3) {
+          for (let k = 1; k < 10; k++) {
+            const p = k * (s / 10);
+            el('line', { x1: x + p, y1: y, x2: x + p, y2: y + s, stroke: 'rgba(23,86,118,0.28)', 'stroke-width': 1 }, g);
+            el('line', { x1: x, y1: y + p, x2: x + s, y2: y + p, stroke: 'rgba(23,86,118,0.28)', 'stroke-width': 1 }, g);
+          }
+          el('rect', { x, y, width: s / 10, height: s / 10, fill: '#b84d24' }, g);
+        }
+        const lbl = step === 1 ? '1 מ׳' : '100 ס״מ';
+        svgText(g, x + s / 2, y + s + 24, lbl, { 'font-size': 15, 'font-weight': 800, fill: '#175676' });
+        svgText(g, x - 40, y + s / 2, lbl, { 'font-size': 15, 'font-weight': 800, fill: '#175676' });
+        svgText(g, 300, 344, step < 3 ? 'שטח הריבוע = 1 מ״ר' : step === 3 ? '100 × 100 = 10,000 סמ״ר!' : 'לכן: 3 מ״ר = 30,000 סמ״ר ✓', {
+          'font-size': 16, 'font-weight': 800, fill: step >= 3 ? '#236647' : '#16191d'
+        });
+      }
+
+      const guideState = { idx: 0, step: 0 };
+      const gPills = document.getElementById('guideLessonPills');
+      GUIDES.forEach((gd, i) => {
+        const b = document.createElement('button');
+        b.className = 'sub-tab' + (i === 0 ? ' active' : '');
+        b.textContent = gd.pill;
+        b.addEventListener('click', () => { guideState.idx = i; guideState.step = 0; renderGuide(); });
+        gPills.appendChild(b);
+      });
+
+      function renderGuide() {
+        const gd = GUIDES[guideState.idx], st = gd.steps[guideState.step];
+        Array.from(gPills.children).forEach((b, i) => b.classList.toggle('active', i === guideState.idx));
+        document.getElementById('guideTitle').textContent = gd.title;
+        document.getElementById('guideTipBox').innerHTML = `<strong>טיפ לזכור:</strong> ${gd.tip}`;
+        document.getElementById('guideStepCounter').textContent = `שלב ${guideState.step + 1} מתוך ${gd.steps.length}`;
+        document.getElementById('guideStepBody').innerHTML = `
+          <div class="step-num-badge">שלב ${guideState.step + 1}</div>
+          <h3 style="font-size:1.05rem;margin-bottom:6px;">${st.heading}</h3>
+          <p style="margin:0;font-size:0.93rem;color:var(--text-secondary);">${st.body}</p>
+          <div class="step-eq"><span class="math-ltr">${st.eq}</span></div>
+        `;
+        const dots = document.getElementById('guideStepDots');
+        dots.innerHTML = '';
+        gd.steps.forEach((_, i) => {
+          const d = document.createElement('button');
+          d.className = 'step-dot' + (i === guideState.step ? ' active' : i < guideState.step ? ' done' : '');
+          d.addEventListener('click', () => { guideState.step = i; renderGuide(); });
+          dots.appendChild(d);
+        });
+        document.getElementById('guidePrevBtn').disabled = guideState.step === 0;
+        document.getElementById('guideNextBtn').disabled = guideState.step === gd.steps.length - 1;
+        const layer = document.getElementById('guideLayer');
+        clear(layer);
+        st.draw(layer);
+      }
+      document.getElementById('guidePrevBtn').addEventListener('click', () => { if (guideState.step > 0) { guideState.step--; renderGuide(); } });
+      document.getElementById('guideNextBtn').addEventListener('click', () => { if (guideState.step < GUIDES[guideState.idx].steps.length - 1) { guideState.step++; renderGuide(); } });
+
+      /* =====================================================================
+         MODE 3: INFINITE DYNAMIC PRACTICE & CHALLENGE
+         ===================================================================== */
+      const practiceState = { diff: 'basic', topic: 'all', score: 0, streak: 0, total: 0, correct: 0, answered: false, current: null };
+      const diffNames = { basic: 'בסיסי', advanced: 'מתקדם', challenge: 'אתגר' };
+      const topicNames = { heights: 'גבהים', areas: 'שטחים', perim: 'היקף ושטח', units: 'יחידות מידה' };
+
+      function generateQuestion() {
+        const diff = practiceState.diff;
+        const topic = practiceState.topic === 'all' ? pick(['heights', 'areas', 'perim', 'units']) : practiceState.topic;
+
+        /* ---------- HEIGHTS ---------- */
+        if (topic === 'heights') {
+          if (diff === 'basic') {
+            const type = pick(['internal', 'external', 'right']);
+            const ans = type === 'external' ? 'גובה חיצוני' : type === 'right' ? 'על הצלע (ניצב)' : 'גובה פנימי';
+            return {
+              topic, type: 'mc',
+              prompt: 'איזה סוג גובה מסומן בכתום מקווקו במשולש?',
+              sub: 'בדקו היכן פוגעת הזווית הישרה של הגובה.',
+              options: ['גובה פנימי', 'על הצלע (ניצב)', 'גובה חיצוני'],
+              answer: ans,
+              hint: 'אם הגובה מחוץ למשולש ופוגע בהמשך הצלע — זהו גובה חיצוני.',
+              explain: `הגובה פוגע ב<strong>${ans}</strong>.`,
+              draw: g => {
+                if (type === 'internal') {
+                  el('polygon', { points: '290,75 130,295 450,295', fill: 'rgba(23,86,118,0.09)', stroke: '#16191d', 'stroke-width': 2.8 }, g);
+                  el('line', { x1: 290, y1: 75, x2: 290, y2: 295, stroke: '#b84d24', 'stroke-width': 3, 'stroke-dasharray': '7 4' }, g);
+                  drawRightAngle(g, { x: 290, y: 295 }, { x: 450, y: 295 }, { x: 290, y: 75 }, 16, '#b84d24');
+                } else if (type === 'right') {
+                  el('polygon', { points: '170,85 170,295 440,295', fill: 'rgba(23,86,118,0.09)', stroke: '#16191d', 'stroke-width': 2.8 }, g);
+                  el('line', { x1: 170, y1: 85, x2: 170, y2: 295, stroke: '#b84d24', 'stroke-width': 4, 'stroke-dasharray': '7 4' }, g);
+                  drawRightAngle(g, { x: 170, y: 295 }, { x: 440, y: 295 }, { x: 170, y: 85 }, 18, '#b84d24');
+                } else {
+                  el('polygon', { points: '125,95 250,295 470,295', fill: 'rgba(23,86,118,0.09)', stroke: '#16191d', 'stroke-width': 2.8 }, g);
+                  el('line', { x1: 125, y1: 295, x2: 250, y2: 295, stroke: '#16191d', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, g);
+                  el('line', { x1: 125, y1: 95, x2: 125, y2: 295, stroke: '#b84d24', 'stroke-width': 3.2, 'stroke-dasharray': '7 4' }, g);
+                  drawRightAngle(g, { x: 125, y: 295 }, { x: 250, y: 295 }, { x: 125, y: 95 }, 16, '#b84d24');
+                }
+              }
+            };
+          }
+          if (diff === 'advanced') {
+            // Obtuse triangle area with external height + distractor extension!
+            const b = randInt(4, 10), h = pick([4, 6, 8]), ext = randInt(2, 5);
+            const ans = (b * h) / 2;
+            return {
+              topic, type: 'num', unit: 'סמ״ר',
+              prompt: 'מצאו את שטח המשולש קהה-הזווית (זהירות מהארכת הבסיס!):',
+              sub: `הבסיס המקורי הוא ${b} ס״מ, ההארכה ${ext} ס״מ, והגובה החיצוני ${h} ס״מ.`,
+              answer: ans,
+              hint: 'מכפילים את אורך הצלע המקורית בלבד (לא כולל ההארכה!) בגובה, ומחלקים ב-2.',
+              explain: `משתמשים רק בבסיס המקורי <span class="math-ltr">${b}</span> (מתעלמים מההארכה <span class="math-ltr">${ext}</span>):<br><span class="math-ltr">S = (${b} × ${h}) ÷ 2 = ${ans} סמ״ר</span>.`,
+              draw: g => {
+                el('polygon', { points: '125,95 245,280 465,280', fill: 'rgba(23,86,118,0.1)', stroke: '#16191d', 'stroke-width': 2.8 }, g);
+                el('line', { x1: 245, y1: 280, x2: 465, y2: 280, stroke: '#175676', 'stroke-width': 4 }, g);
+                el('line', { x1: 125, y1: 280, x2: 245, y2: 280, stroke: '#666e78', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' }, g);
+                el('line', { x1: 125, y1: 95, x2: 125, y2: 280, stroke: '#b84d24', 'stroke-width': 3, 'stroke-dasharray': '7 4' }, g);
+                drawRightAngle(g, { x: 125, y: 280 }, { x: 245, y: 280 }, { x: 125, y: 95 }, 16, '#b84d24');
+                svgText(g, 355, 304, `בסיס = ${b} ס״מ`, { 'font-size': 14.5, 'font-weight': 800, fill: '#175676' });
+                svgText(g, 185, 304, `${ext} ס״מ`, { 'font-size': 12.5, 'font-weight': 700, fill: '#666e78' });
+                svgText(g, 82, 188, `h = ${h}`, { 'font-size': 14.5, 'font-weight': 800, fill: '#b84d24', direction: 'ltr' });
+              }
+            };
+          }
+          // challenge: reverse problem — find height given area and base
+          const b = randInt(5, 12), h = randInt(3, 9);
+          const S = (b * h) / 2;
+          return {
+            topic, type: 'num', unit: 'ס״מ',
+            prompt: `שטח משולש הוא ${fmtNum(S)} סמ״ר ואורך הבסיס שלו הוא ${b} ס״מ. מה אורך הגובה לבסיס זה?`,
+            sub: 'שאלת הפוך על הפוך! מה כדאי לעשות קודם לשטח?',
+            answer: h,
+            hint: 'מכיוון שבנוסחת המשולש מחלקים ב-2, הכפילו את השטח ב-2 ואז חלקו בבסיס.',
+            explain: `<span class="math-ltr">h = (2 × S) ÷ a = (2 × ${fmtNum(S)}) ÷ ${b} = ${2 * S} ÷ ${b} = ${h} ס״מ</span>.`,
+            draw: g => {
+              el('polygon', { points: '250,82 125,282 455,282', fill: 'rgba(23,86,118,0.1)', stroke: '#16191d', 'stroke-width': 2.8 }, g);
+              el('line', { x1: 250, y1: 82, x2: 250, y2: 282, stroke: '#b84d24', 'stroke-width': 3, 'stroke-dasharray': '6 4' }, g);
+              drawRightAngle(g, { x: 250, y: 282 }, { x: 455, y: 282 }, { x: 250, y: 82 }, 15, '#b84d24');
+              svgText(g, 325, 220, `S = ${fmtNum(S)} סמ״ר`, { 'font-size': 15, 'font-weight': 800, fill: '#175676' });
+              svgText(g, 290, 308, `a = ${b} ס״מ`, { 'font-size': 14.5, 'font-weight': 800, fill: '#16191d' });
+              svgText(g, 212, 182, 'h = ?', { 'font-size': 15, 'font-weight': 800, fill: '#b84d24', direction: 'ltr' });
+            }
+          };
+        }
+
+        /* ---------- AREAS ---------- */
+        if (topic === 'areas') {
+          if (diff === 'basic') {
+            if (Math.random() < 0.5) {
+              const a = randInt(5, 11), h = randInt(3, 7), slant = h + randInt(1, 3);
+              return {
+                topic, type: 'num', unit: 'סמ״ר',
+                prompt: 'מצאו את שטח המקבילית (זהירות מהצלע המשופעת!):',
+                sub: 'זכרו: שטח מקבילית = בסיס × גובה.',
+                answer: a * h,
+                hint: 'אל תכפילו בצלע המשופעת! השתמשו רק בגובה האנכי (90°).',
+                explain: `<span class="math-ltr">S = a × h = ${a} × ${h} = ${a * h} סמ״ר</span>. (הצלע המשופעת <span class="math-ltr">${slant}</span> היא מסיח!).`,
+                draw: g => {
+                  el('polygon', { points: '175,105 455,105 395,275 115,275', fill: 'rgba(23,86,118,0.1)', stroke: '#16191d', 'stroke-width': 2.8 }, g);
+                  el('line', { x1: 175, y1: 105, x2: 175, y2: 275, stroke: '#b84d24', 'stroke-width': 3, 'stroke-dasharray': '6 4' }, g);
+                  drawRightAngle(g, { x: 175, y: 275 }, { x: 395, y: 275 }, { x: 175, y: 105 }, 14, '#b84d24');
+                  svgText(g, 255, 300, `a = ${a} ס״מ`, { 'font-size': 14.5, 'font-weight': 800, fill: '#175676' });
+                  svgText(g, 212, 192, `h = ${h}`, { 'font-size': 14, 'font-weight': 800, fill: '#b84d24', direction: 'ltr' });
+                  svgText(g, 118, 180, `${slant} ס״מ`, { 'font-size': 13, 'font-weight': 700, fill: '#666e78' });
+                }
+              };
+            }
+            const a = randInt(4, 12), h = pick([4, 6, 8]);
+            return {
+              topic, type: 'num', unit: 'סמ״ר',
+              prompt: 'מה שטח המשולש שלפניכם?',
+              sub: 'שטח משולש = (בסיס × גובה) ÷ 2.',
+              answer: (a * h) / 2,
+              hint: `כפלו ${a} × ${h} ואל תשכחו לחלק ב-2!`,
+              explain: `<span class="math-ltr">S = (${a} × ${h}) ÷ 2 = ${a * h} ÷ 2 = ${(a * h) / 2} סמ״ר</span>.`,
+              draw: g => {
+                el('polygon', { points: '285,82 125,282 455,282', fill: 'rgba(35,102,71,0.1)', stroke: '#16191d', 'stroke-width': 2.8 }, g);
+                el('line', { x1: 285, y1: 82, x2: 285, y2: 282, stroke: '#b84d24', 'stroke-width': 2.8, 'stroke-dasharray': '6 4' }, g);
+                drawRightAngle(g, { x: 285, y: 282 }, { x: 455, y: 282 }, { x: 285, y: 82 }, 14, '#b84d24');
+                svgText(g, 290, 308, `a = ${a} ס״מ`, { 'font-size': 14.5, 'font-weight': 800, fill: '#236647' });
+                svgText(g, 322, 185, `h = ${h}`, { 'font-size': 14, 'font-weight': 800, fill: '#b84d24', direction: 'ltr' });
+              }
+            };
+          }
+          if (diff === 'advanced') {
+            const a = randInt(7, 13), b = randInt(3, 6), h = pick([4, 6]);
+            const ans = ((a + b) * h) / 2;
+            return {
+              topic, type: 'num', unit: 'סמ״ר',
+              prompt: 'מה שטח הטרפז שלפניכם?',
+              sub: 'נוסחה: ((בסיס תחתון + בסיס עליון) × גובה) ÷ 2.',
+              answer: ans,
+              hint: `חברו תחילה את שני הבסיסים: ${a} + ${b} = ${a + b}.`,
+              explain: `<span class="math-ltr">S = ((${a} + ${b}) × ${h}) ÷ 2 = (${a + b} × ${h}) ÷ 2 = ${ans} סמ״ר</span>.`,
+              draw: g => {
+                el('polygon', { points: '185,112 375,112 455,275 115,275', fill: 'rgba(23,86,118,0.1)', stroke: '#16191d', 'stroke-width': 2.8 }, g);
+                el('line', { x1: 185, y1: 112, x2: 185, y2: 275, stroke: '#b84d24', 'stroke-width': 2.8, 'stroke-dasharray': '6 4' }, g);
+                drawRightAngle(g, { x: 185, y: 275 }, { x: 455, y: 275 }, { x: 185, y: 112 }, 14, '#b84d24');
+                svgText(g, 280, 92, `b = ${b} ס״מ`, { 'font-size': 14, 'font-weight': 800, fill: '#175676' });
+                svgText(g, 285, 300, `a = ${a} ס״מ`, { 'font-size': 14.5, 'font-weight': 800, fill: '#175676' });
+                svgText(g, 222, 195, `h = ${h}`, { 'font-size': 13.5, 'font-weight': 800, fill: '#b84d24', direction: 'ltr' });
+              }
+            };
+          }
+          // challenge: composite L-shape area
+          const W = randInt(8, 12), H = randInt(6, 9), cW = randInt(3, 5), cH = randInt(2, 4);
+          const ans = W * H - cW * cH;
+          return {
+            topic, type: 'num', unit: 'סמ״ר',
+            prompt: 'מצאו את שטח צורת ה-L שלפניכם (בפירוק למלבנים או בהשלמה למלבן שלם):',
+            sub: 'המידות בס״מ (השרטוט סכמטי).',
+            answer: ans,
+            hint: `דרך מהירה: שטח מלבן גדול (${W}×${H}) פחות הפינה החסרה (${cW}×${cH})!`,
+            explain: `בהשלמה: <span class="math-ltr">${W} × ${H} − ${cW} × ${cH} = ${W * H} − ${cW * cH} = ${ans} סמ״ר</span>.`,
+            draw: g => {
+              const x0 = 150, y0 = 80, scW = 280, scH = 210;
+              const rx = x0 + ((W - cW) / W) * scW, ry = y0 + (cH / H) * scH;
+              el('polygon', { points: `${x0},${y0} ${rx},${y0} ${rx},${ry} ${x0 + scW},${ry} ${x0 + scW},${y0 + scH} ${x0},${y0 + scH}`, fill: 'rgba(23,86,118,0.12)', stroke: '#16191d', 'stroke-width': 2.8 }, g);
+              el('line', { x1: rx, y1: y0, x2: x0 + scW, y2: y0, stroke: '#b84d24', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }, g);
+              el('line', { x1: x0 + scW, y1: y0, x2: x0 + scW, y2: ry, stroke: '#b84d24', 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }, g);
+              svgText(g, x0 + scW / 2, y0 + scH + 22, `${W}`, { 'font-size': 14.5, 'font-weight': 800, fill: '#16191d' });
+              svgText(g, x0 - 20, y0 + scH / 2, `${H}`, { 'font-size': 14.5, 'font-weight': 800, fill: '#16191d' });
+              svgText(g, (x0 + rx) / 2, y0 - 16, `${W - cW}`, { 'font-size': 14, 'font-weight': 800, fill: '#175676' });
+              svgText(g, x0 + scW + 20, (ry + y0 + scH) / 2, `${H - cH}`, { 'font-size': 14, 'font-weight': 800, fill: '#175676' });
+            }
+          };
+        }
+
+        /* ---------- PERIMETER VS AREA ---------- */
+        if (topic === 'perim') {
+          if (diff === 'basic') {
+            const w = randInt(4, 10), h = randInt(3, 7);
+            return {
+              topic, type: 'num', unit: 'ס״מ',
+              prompt: `מה היקף המלבן שצלעותיו ${w} ס״מ ו-${h} ס״מ?`,
+              sub: 'זהירות: מבקשים היקף (גדר), לא שטח!',
+              answer: 2 * (w + h),
+              hint: 'במלבן יש שני זוגות של צלעות שוות: אורך + רוחב + אורך + רוחב.',
+              explain: `<span class="math-ltr">P = 2 × (${w} + ${h}) = 2 × ${w + h} = ${2 * (w + h)} ס״מ</span>.`,
+              draw: g => {
+                el('rect', { x: 145, y: 110, width: 290, height: 155, fill: 'rgba(23,86,118,0.08)', stroke: '#b84d24', 'stroke-width': 4 }, g);
+                svgText(g, 290, 286, `${w} ס״מ`, { 'font-size': 15, 'font-weight': 800, fill: '#b84d24' });
+                svgText(g, 110, 188, `${h} ס״מ`, { 'font-size': 15, 'font-weight': 800, fill: '#b84d24' });
+              }
+            };
+          }
+          if (diff === 'advanced') {
+            const W = randInt(7, 11), H = randInt(5, 8);
+            const cW = randInt(2, 4), cH = randInt(2, 3);
+            return {
+              topic, type: 'num', unit: 'ס״מ',
+              prompt: 'מה היקף צורת ה-L שלפניכם?',
+              sub: 'טיפ גאוני: חשבו מה קורה כשדוחפים את הצלעות הפנימיות החוצה!',
+              answer: 2 * (W + H),
+              hint: 'היקף צורת L זהה להיקף המלבן הגדול שמקיף אותה: 2 × (רוחב כולל + גובה כולל).',
+              explain: `כשמזיזים את הצלע האופקית והאנכית של הפינה החסרה החוצה, מקבלים מלבן <span class="math-ltr">${W}×${H}</span>:<br><span class="math-ltr">P = 2 × (${W} + ${H}) = ${2 * (W + H)} ס״מ</span>.`,
+              draw: g => {
+                const x0 = 150, y0 = 80, scW = 280, scH = 210;
+                const rx = x0 + ((W - cW) / W) * scW, ry = y0 + (cH / H) * scH;
+                el('polygon', { points: `${x0},${y0} ${rx},${y0} ${rx},${ry} ${x0 + scW},${ry} ${x0 + scW},${y0 + scH} ${x0},${y0 + scH}`, fill: 'rgba(23,86,118,0.1)', stroke: '#b84d24', 'stroke-width': 3.5 }, g);
+                svgText(g, x0 + scW / 2, y0 + scH + 22, `${W}`, { 'font-size': 15, 'font-weight': 800, fill: '#b84d24' });
+                svgText(g, x0 - 22, y0 + scH / 2, `${H}`, { 'font-size': 15, 'font-weight': 800, fill: '#b84d24' });
+              }
+            };
+          }
+          // challenge: same perimeter, compare area
+          const p = pick([16, 20, 24]);
+          const s = p / 4; // square side
+          const rW = s + 2, rH = s - 2;
+          return {
+            topic, type: 'num', unit: 'סמ״ר',
+            prompt: `לריבוע ולמלבן יש אותו היקף (${p} ס״מ). אם רוחב המלבן הוא ${rH} ס״מ ואורכו ${rW} ס״מ, בכמה סמ״ר גדול יותר שטח הריבוע?`,
+            sub: 'השוו בין שטח הריבוע לשטח המלבן!',
+            answer: s * s - rW * rH,
+            hint: `צלע הריבוע היא ${p} ÷ 4 = ${s} ס״מ. מצאו את שני השטחים וחִסרו.`,
+            explain: `שטח הריבוע: <span class="math-ltr">${s} × ${s} = ${s * s} סמ״ר</span>.<br>שטח המלבן: <span class="math-ltr">${rW} × ${rH} = ${rW * rH} סמ״ר</span>.<br>ההפרש: <span class="math-ltr">${s * s} − ${rW * rH} = ${s * s - rW * rH} סמ״ר</span>.`,
+            draw: g => {
+              el('rect', { x: 85, y: 105, width: 155, height: 155, fill: 'rgba(23,86,118,0.18)', stroke: '#175676', 'stroke-width': 3 }, g);
+              svgText(g, 162, 182, `${s}×${s}`, { 'font-size': 18, 'font-weight': 800, fill: '#175676', direction: 'ltr' });
+              el('rect', { x: 295, y: 132, width: 205, height: 100, fill: 'rgba(184,77,36,0.15)', stroke: '#b84d24', 'stroke-width': 3 }, g);
+              svgText(g, 397, 182, `${rW}×${rH}`, { 'font-size': 18, 'font-weight': 800, fill: '#b84d24', direction: 'ltr' });
+              svgText(g, 290, 298, `שניהם בהיקף P = ${p} ס״מ`, { 'font-size': 14.5, 'font-weight': 800, fill: '#434a54' });
+            }
+          };
+        }
+
+        /* ---------- UNITS ---------- */
+        if (diff === 'basic') {
+          const bank = [
+            { v: randInt(2, 9), f: 'מ׳', t: 'ס״מ', k: 100 },
+            { v: randInt(3, 15), f: 'ס״מ', t: 'מ״מ', k: 10 },
+            { v: randInt(2, 7), f: 'ק״מ', t: 'מ׳', k: 1000 }
+          ];
+          const b = pick(bank);
+          return {
+            topic: 'units', type: 'num', unit: b.t,
+            prompt: `המירו: ${b.v} ${b.f} ל-${b.t}`,
+            sub: 'השתמשו בסולם יחידות האורך.',
+            answer: b.v * b.k,
+            hint: `1 ${b.f} = ${b.k.toLocaleString('en-US')} ${b.t}.`,
+            explain: `<span class="math-ltr">${b.v} × ${b.k.toLocaleString('en-US')} = ${(b.v * b.k).toLocaleString('en-US')} ${b.t}</span>.`,
+            draw: g => drawUnitQCard(g, `${b.v} ${b.f}`, `? ${b.t}`, `× ${b.k.toLocaleString('en-US')}`)
+          };
+        }
+        if (diff === 'advanced') {
+          const bank = [
+            { v: randInt(2, 6), f: 'מ״ר', t: 'סמ״ר', k: 10000, isMul: true },
+            { v: randInt(3, 12), f: 'סמ״ר', t: 'ממ״ר', k: 100, isMul: true },
+            { v: randInt(2, 8) * 100, f: 'ממ״ר', t: 'סמ״ר', k: 100, isMul: false }
+          ];
+          const b = pick(bank);
+          const ans = b.isMul ? b.v * b.k : b.v / b.k;
+          return {
+            topic: 'units', type: 'num', unit: b.t,
+            prompt: `המירו יחידות שטח: ${b.v.toLocaleString('en-US')} ${b.f} ל-${b.t}`,
+            sub: 'זכרו: בהמרת שטח הפקטור הוא בריבוע!',
+            answer: ans,
+            hint: b.f === 'מ״ר' ? '1 מ׳ = 100 ס״מ, לכן 1 מ״ר = 100 × 100 = 10,000 סמ״ר!' : '1 ס״מ = 10 מ״מ, לכן 1 סמ״ר = 10 × 10 = 100 ממ״ר!',
+            explain: b.isMul
+              ? `<span class="math-ltr">${b.v} × ${b.k.toLocaleString('en-US')} = ${ans.toLocaleString('en-US')} ${b.t}</span>.`
+              : `<span class="math-ltr">${b.v} ÷ ${b.k} = ${ans} ${b.t}</span>.`,
+            draw: g => drawUnitQCard(g, `${b.v} ${b.f}`, `? ${b.t}`, 'יחידות שטח')
+          };
+        }
+        // challenge: area in m² given dims in m and cm!
+        const L_m = randInt(2, 5);
+        const W_cm = pick([50, 150, 200, 250, 300]);
+        const ans = L_m * (W_cm / 100);
+        return {
+          topic: 'units', type: 'num', unit: 'מ״ר',
+          prompt: `מלבן שאורכו ${L_m} מ׳ ורוחבו ${W_cm} ס״מ — מה שטחו במ״ר?`,
+          sub: 'אחדו קודם את היחידות למטרים לפני הכפל!',
+          answer: ans,
+          hint: `המירו ${W_cm} ס״מ למטרים (חלקו ב-100): ${W_cm / 100} מ׳.`,
+          explain: `שלב 1: <span class="math-ltr">${W_cm} ס״מ = ${W_cm / 100} מ׳</span>.<br>שלב 2: <span class="math-ltr">${L_m} × ${W_cm / 100} = ${ans} מ״ר</span>.`,
+          draw: g => {
+            el('rect', { x: 130, y: 112, width: 320, height: 145, fill: 'rgba(23,86,118,0.1)', stroke: '#175676', 'stroke-width': 3 }, g);
+            svgText(g, 290, 282, `${L_m} מ׳`, { 'font-size': 16, 'font-weight': 800, fill: '#175676' });
+            svgText(g, 82, 185, `${W_cm} ס״מ`, { 'font-size': 15, 'font-weight': 800, fill: '#b84d24' });
+            svgText(g, 290, 185, 'S = ? מ״ר', { 'font-size': 18, 'font-weight': 800, fill: '#16191d' });
+          }
+        };
+      }
+
+      function drawUnitQCard(g, left, right, badge) {
+        el('rect', { x: 60, y: 118, width: 175, height: 120, rx: 16, fill: '#eaf1f5', stroke: '#175676', 'stroke-width': 2.4 }, g);
+        svgText(g, 147, 178, left, { 'font-size': 21, 'font-weight': 800, fill: '#175676' });
+        el('rect', { x: 345, y: 118, width: 175, height: 120, rx: 16, fill: '#e8f3ed', stroke: '#236647', 'stroke-width': 2.4 }, g);
+        svgText(g, 432, 178, right, { 'font-size': 21, 'font-weight': 800, fill: '#236647' });
+        svgText(g, 290, 178, '→', { 'font-size': 30, 'font-weight': 800, fill: '#b84d24' });
+        el('rect', { x: 230, y: 266, width: 120, height: 32, rx: 16, fill: '#fdf6e7', stroke: '#b45309' }, g);
+        svgText(g, 290, 282.5, badge, { 'font-size': 13, 'font-weight': 800, fill: '#b45309' });
+      }
+
+      function updateScoreUI() {
+        document.getElementById('pScore').textContent = String(practiceState.score);
+        document.getElementById('pStreak').textContent = String(practiceState.streak);
+        document.getElementById('pAcc').textContent = practiceState.total ? `${Math.round((practiceState.correct / practiceState.total) * 100)}%` : '—';
+      }
+
+      function nextPracticeQuestion() {
+        const q = generateQuestion();
+        practiceState.current = q;
+        practiceState.answered = false;
+        document.getElementById('pBadge').textContent = diffNames[practiceState.diff];
+        document.getElementById('pBadge').className = 'badge ' + (practiceState.diff === 'basic' ? 'badge-success' : practiceState.diff === 'advanced' ? 'badge-warning' : 'badge-danger');
+        document.getElementById('pTopicBadge').textContent = topicNames[q.topic];
+        document.getElementById('pPrompt').textContent = q.prompt;
+        document.getElementById('pSubPrompt').textContent = q.sub || '';
+        document.getElementById('pHintBox').classList.remove('show');
+        document.getElementById('pFeedbackBox').className = 'feedback-box';
+
+        const layer = document.getElementById('practiceLayer');
+        clear(layer); q.draw(layer);
+
+        const optsWrap = document.getElementById('pOptionsWrap');
+        const inpWrap = document.getElementById('pInputWrap');
+        optsWrap.innerHTML = '';
+        if (q.type === 'mc') {
+          optsWrap.style.display = 'grid'; inpWrap.style.display = 'none';
+          q.options.forEach(opt => {
+            const b = document.createElement('button');
+            b.className = 'opt-btn'; b.textContent = opt;
+            b.addEventListener('click', () => checkAnswer(opt, b));
+            optsWrap.appendChild(b);
+          });
+        } else {
+          optsWrap.style.display = 'none'; inpWrap.style.display = 'flex';
+          const inp = document.getElementById('pNumInput');
+          inp.value = ''; inp.disabled = false;
+          document.getElementById('pUnitLabel').textContent = q.unit || '';
+          document.getElementById('pSubmitBtn').disabled = false;
+          setTimeout(() => inp.focus({ preventScroll: true }), 40);
+        }
+      }
+
+      function checkAnswer(val, clickedBtn = null) {
+        if (practiceState.answered || !practiceState.current) return;
+        const q = practiceState.current;
+        const ok = q.type === 'num' ? Math.abs(Number(val) - Number(q.answer)) < 0.01 : val === q.answer;
+        practiceState.answered = true; practiceState.total++;
+        if (ok) {
+          practiceState.correct++; practiceState.streak++;
+          practiceState.score += practiceState.diff === 'basic' ? 10 : practiceState.diff === 'advanced' ? 15 : 25;
+        } else {
+          practiceState.streak = 0;
+        }
+        updateScoreUI();
+
+        if (q.type === 'mc') {
+          Array.from(document.getElementById('pOptionsWrap').children).forEach(b => {
+            b.disabled = true;
+            if (b.textContent === q.answer) b.classList.add('correct');
+            else if (b === clickedBtn && !ok) b.classList.add('wrong');
+          });
+        } else {
+          document.getElementById('pNumInput').disabled = true;
+          document.getElementById('pSubmitBtn').disabled = true;
+        }
+
+        const fBox = document.getElementById('pFeedbackBox');
+        fBox.className = 'feedback-box show ' + (ok ? 'ok' : 'err');
+        fBox.innerHTML = `<strong>${ok ? 'מצוין! תשובה נכונה ✓' : `לא מדויק — התשובה הנכונה היא <span class="math-ltr">${fmtNum(q.answer)} ${q.unit || ''}</span>.`}</strong><div style="margin-top:6px;"><strong>פתרון מלא:</strong> ${q.explain}</div>`;
+      }
+
+      document.getElementById('pSubmitBtn').addEventListener('click', () => {
+        const v = document.getElementById('pNumInput').value.trim();
+        if (v !== '') checkAnswer(v);
+      });
+      document.getElementById('pNumInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          if (practiceState.answered) nextPracticeQuestion();
+          else if (e.target.value.trim() !== '') checkAnswer(e.target.value.trim());
+        }
+      });
+      document.getElementById('pHintBtn').addEventListener('click', () => {
+        if (!practiceState.current) return;
+        const hb = document.getElementById('pHintBox');
+        hb.innerHTML = `<strong>רמז:</strong> ${practiceState.current.hint}`;
+        hb.classList.add('show');
+      });
+      document.getElementById('pNextBtn').addEventListener('click', nextPracticeQuestion);
+      document.getElementById('pResetBtn').addEventListener('click', () => {
+        practiceState.score = 0; practiceState.streak = 0; practiceState.total = 0; practiceState.correct = 0;
+        updateScoreUI();
+      });
+      document.querySelectorAll('[data-diff]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          practiceState.diff = btn.dataset.diff;
+          document.querySelectorAll('[data-diff]').forEach(b => b.classList.toggle('active', b === btn));
+          nextPracticeQuestion();
+        });
+      });
+      document.querySelectorAll('#pTopicPills .sub-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          practiceState.topic = btn.dataset.ptopic;
+          document.querySelectorAll('#pTopicPills .sub-tab').forEach(b => b.classList.toggle('active', b === btn));
+          nextPracticeQuestion();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
