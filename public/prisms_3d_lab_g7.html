@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>גופים במרחב 3D – תיבה ומנסרה משולשת — כיתה ז׳ | VisionLearn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="/vl-embed.js"></script>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --card: #ffffff;
+      --tint: #efece4;
+      --text: #16191d;
+      --text-secondary: #434a54;
+      --muted: #666e78;
+      --border: rgba(22, 25, 29, 0.1);
+      --border-strong: rgba(22, 25, 29, 0.18);
+      --primary: #175676;
+      --primary-hover: #12445e;
+      --primary-soft: #eaf1f5;
+      --accent-exam: #b84d24;
+      --success: #236647;
+      --success-soft: #e8f3ed;
+      --danger: #b84d24;
+      --danger-soft: #f9ede7;
+      --warning: #b45309;
+      --warning-soft: #fdf6e7;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(22, 25, 29, 0.04), 0 4px 14px rgba(22, 25, 29, 0.035);
+    }
+
+    html.large-text { font-size: 18px; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Rubik', 'Heebo', sans-serif;
+      margin: 0;
+    }
+
+    button, input, select { font-family: inherit; }
+
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Rubik', sans-serif;
+    }
+
+    .app-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 16px 36px;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 243, 236, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      margin: 0 -16px 16px;
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .standalone-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 800;
+      font-size: 0.98rem;
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 1.18rem; font-weight: 800; line-height: 1.2; color: var(--text); }
+    .brand-sub { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+
+    /* Embedded mode inside VisionLearn iframe */
+    html.vl-embedded .standalone-brand { display: none !important; }
+    html.vl-embedded .app-header {
+      position: static;
+      background: transparent;
+      border-bottom: none;
+      backdrop-filter: none;
+      padding: 6px 0 12px;
+      margin: 0;
+    }
+    html.vl-embedded .header-inner { justify-content: center; }
+    html.vl-embedded .app-shell { padding-top: 4px; padding-bottom: 20px; }
+
+    /* Top 3 Mode Tabs */
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 14px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      min-height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .mode-tab:hover { color: var(--text); background: rgba(255,255,255,0.65); }
+    .mode-tab.active { background: var(--card); color: var(--primary); box-shadow: var(--shadow); }
+
+    .mode-panel { display: none; }
+    .mode-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sub-lab switcher */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sub-tab {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 15px;
+      min-height: 42px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sub-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .sub-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    /* Responsive 2-column grid */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .lab-grid { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; align-items: stretch; }
+      .mode-tabs { justify-content: center; }
+      .mode-tab { flex: 1; text-align: center; padding: 8px 10px; font-size: 0.84rem; }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .card + .card { margin-top: 12px; }
+    .stage-card { padding: 14px; }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* 3D Canvas Viewport */
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 300px;
+      max-height: 490px;
+      background: radial-gradient(circle at 50% 30%, #ffffff 0%, #f1ede3 100%);
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .canvas-wrap:active { cursor: grabbing; }
+
+    .canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .canvas-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .canvas-proj-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    .canvas-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(22, 25, 29, 0.74);
+      color: #fff;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .cam-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 7px 12px;
+      min-height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn:hover:not(:disabled) { background: var(--tint); border-color: var(--primary); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(23, 86, 118, 0.25);
+    }
+    .btn-soft:hover:not(:disabled) { background: #dae8f0; }
+
+    .btn-accent {
+      background: var(--accent-exam);
+      color: #fff;
+      border-color: var(--accent-exam);
+    }
+    .btn-accent:hover:not(:disabled) { background: #9b3f1c; }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      border-radius: 9px;
+    }
+
+    .btn.active-cam {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip {
+      border: 1px solid var(--border-strong);
+      background: var(--tint);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      min-height: 38px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .chip.active-warm { background: var(--accent-exam); border-color: var(--accent-exam); color: #fff; }
+    .chip.active-green { background: var(--success); border-color: var(--success); color: #fff; }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 11px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.83rem;
+      padding: 6px 12px;
+      min-height: 36px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .pill-btn.active { background: var(--card); color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    /* Sliders */
+    .slider-row { margin: 9px 0; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--tint);
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Toggles */
+    .toggle-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 9px 0;
+    }
+
+    .toggle-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 10px;
+      min-height: 36px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-item input { accent-color: var(--primary); width: 15px; height: 15px; margin: 0; }
+
+    /* Metrics */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .metric-box {
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .metric-box.primary { background: var(--primary-soft); border-color: rgba(23,86,118,0.22); }
+    .metric-box.success { background: var(--success-soft); border-color: rgba(35,102,71,0.22); }
+    .metric-box.warning { background: var(--warning-soft); border-color: rgba(180,83,9,0.24); }
+    .metric-box.danger  { background: var(--danger-soft);  border-color: rgba(184,77,36,0.22); }
+
+    .metric-label { font-size: 0.73rem; font-weight: 600; color: var(--muted); }
+    .metric-value { font-family: 'Rubik', sans-serif; font-size: 1.08rem; font-weight: 800; color: var(--text); }
+
+    .euler-bar {
+      background: linear-gradient(135deg, #eaf1f5 0%, #f4faf6 100%);
+      border: 1.5px solid rgba(23, 86, 118, 0.25);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .formula-box {
+      background: #faf8f2;
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 0.91rem;
+      margin: 9px 0;
+      color: var(--text);
+    }
+
+    .formula-box.warm { border-right-color: var(--accent-exam); background: #fdf8f5; }
+    .formula-box.green { border-right-color: var(--success); background: #f4faf6; }
+
+    .callout {
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 0.87rem;
+      line-height: 1.5;
+      margin-top: 9px;
+      border: 1px solid transparent;
+    }
+    .callout-info { background: var(--primary-soft); border-color: rgba(23,86,118,0.18); color: #12445e; }
+    .callout-success { background: var(--success-soft); border-color: rgba(35,102,71,0.22); color: #1c5339; }
+    .callout-warning { background: var(--warning-soft); border-color: rgba(180,83,9,0.24); color: #92400e; }
+    .callout-danger { background: var(--danger-soft); border-color: rgba(184,77,36,0.24); color: #8c3718; }
+
+    /* Unrolled lateral SVG strip */
+    .lateral-strip-wrap {
+      background: #faf8f2;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* Guide & Step Dots */
+    .step-dots { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; margin: 10px 0; }
+    .step-dot {
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 1.5px solid var(--border-strong); background: var(--card); color: var(--text-secondary);
+      font-family: 'Rubik', sans-serif; font-weight: 700; font-size: 0.82rem;
+      cursor: pointer; display: grid; place-items: center;
+    }
+    .step-dot.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .step-dot.done { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+
+    .guide-step-card {
+      background: #faf8f2;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    /* Practice */
+    .practice-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stats-strip { display: flex; gap: 8px; flex-wrap: wrap; }
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .stat-pill strong { font-family: 'Rubik', sans-serif; color: var(--primary); }
+
+    .answer-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+    .answer-input {
+      width: 140px; min-height: 44px;
+      border: 2px solid var(--border-strong); border-radius: 10px;
+      padding: 6px 12px; font-family: 'Rubik', sans-serif;
+      font-size: 1.08rem; font-weight: 700; text-align: center; direction: ltr;
+      background: #fff; color: var(--text);
+    }
+    .answer-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+    .choices-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 12px 0; }
+    .choice-btn {
+      min-height: 44px; border: 2px solid var(--border-strong);
+      background: var(--card); border-radius: 11px; padding: 8px 12px;
+      font-weight: 700; font-size: 0.9rem; color: var(--text);
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .choice-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .choice-btn.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .choice-btn.correct { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+    .choice-btn.wrong { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+
+    .solution-steps {
+      background: #faf8f2; border: 1px solid var(--border);
+      border-right: 4px solid var(--success); border-radius: 11px;
+      padding: 12px 14px; margin-top: 10px; font-size: 0.9rem;
+    }
+    .solution-steps ol { margin: 6px 0 0; padding-right: 20px; }
+    .solution-steps li { margin-bottom: 4px; }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+    .small { font-size: 0.81rem; }
+    .fw-700 { font-weight: 700; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .hr { border: none; border-top: 1px solid var(--border); margin: 11px 0; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="standalone-brand">
+          <div class="brand-badge">3D</div>
+          <div>
+            <h1 class="brand-title">גופים במרחב 3D – תיבה ומנסרה משולשת</h1>
+            <p class="brand-sub">כיתה ז׳ • סיבוב תלת-ממדי מלא, נוסחת אוילר, פריסות מתקפלות, נפח ושטח פנים</p>
+          </div>
+        </div>
+        <nav class="mode-tabs" aria-label="מצבי עבודה">
+          <button type="button" class="mode-tab active" data-mode="lab">מעבדה ויזואלית</button>
+          <button type="button" class="mode-tab" data-mode="guide">מדריך שלב-אחר-שלב</button>
+          <button type="button" class="mode-tab" data-mode="practice">תרגול ואתגר</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ==================== SHARED 2-COLUMN WORKSPACE (LAB + GUIDE) ==================== -->
+    <div id="shared3dSection">
+      <!-- Lab Station Sub-tabs (visible only in Lab mode) -->
+      <div class="sub-tabs" id="labSubTabs" role="tablist" aria-label="תחנות 3D">
+        <button type="button" class="sub-tab active" data-station="explore">חקר קובייה, תיבה ומנסרה</button>
+        <button type="button" class="sub-tab" data-station="net">פריסה 3D (קיפול ופתיחה)</button>
+        <button type="button" class="sub-tab" data-station="volume">נפח ושטח פנים</button>
+      </div>
+
+      <!-- Guide Lesson Tabs (visible only in Guide mode) -->
+      <div class="sub-tabs hidden" id="guideLessonTabs" role="tablist" aria-label="שיעורי המדריך"></div>
+
+      <div class="lab-grid">
+        <!-- LEFT/MAIN: LIVE 3D CANVAS -->
+        <div class="card stage-card">
+          <div class="canvas-wrap" id="mainCanvasWrap">
+            <canvas id="scene3d"></canvas>
+            <div class="canvas-badge" id="mainCamLabel">מבט: איזומטרי</div>
+            <div class="canvas-proj-badge" id="mainProjBadge">פרספקטיבה</div>
+            <div class="canvas-hint">גררו לסיבוב 360° • גלגלת לזום</div>
+          </div>
+
+          <div class="cam-toolbar">
+            <div class="chip-row" id="mainCamBar">
+              <button type="button" class="btn btn-sm active-cam" data-cam="iso">איזומטרי</button>
+              <button type="button" class="btn btn-sm" data-cam="front">מלפנים</button>
+              <button type="button" class="btn btn-sm" data-cam="right">מימין</button>
+              <button type="button" class="btn btn-sm" data-cam="top">מלמעלה</button>
+            </div>
+            <div class="chip-row">
+              <button type="button" class="btn btn-sm btn-soft" id="btnToggleProj" title="החלף פרספקטיבה / אורתוגרפי">אורתוגרפי</button>
+              <button type="button" class="btn btn-sm" id="btnZoomIn" aria-label="התקרב">+</button>
+              <button type="button" class="btn btn-sm" id="btnZoomOut" aria-label="התרחק">−</button>
+            </div>
+          </div>
+
+          <div class="toggle-list" style="justify-content:center; margin-bottom:2px;">
+            <label class="toggle-item"><input type="checkbox" id="chkXray"> שקיפות (ראיית רנטגן)</label>
+            <label class="toggle-item"><input type="checkbox" id="chkDims" checked> הצג מידות</label>
+            <label class="toggle-item"><input type="checkbox" id="chkGrid" checked> רשת רצפה</label>
+          </div>
+        </div>
+
+        <!-- RIGHT: CONTEXTUAL CONTROLS PANEL -->
+        <div>
+          <!-- LAB CONTROLS -->
+          <div id="panel-lab-controls" class="card">
+            <div class="card-title">
+              <span>בחירת גוף תלת-ממדי</span>
+            </div>
+            <div class="pill-group" id="solidSelector" style="width:100%; justify-content:center; margin-bottom:10px;">
+              <button type="button" class="pill-btn" data-solid="cube">קובייה</button>
+              <button type="button" class="pill-btn active" data-solid="box">תיבה</button>
+              <button type="button" class="pill-btn" data-solid="prism">מנסרה משולשת</button>
+            </div>
+
+            <!-- Dimension Sliders -->
+            <div id="dimCubeWrap" class="hidden">
+              <div class="slider-row">
+                <div class="slider-head"><span>צלע הקובייה (<span class="math-ltr">s</span>)</span><span class="math-ltr" id="valS">5</span></div>
+                <input type="range" id="slS" min="2" max="9" step="1" value="5">
+              </div>
+            </div>
+            <div id="dimBoxWrap">
+              <div class="slider-row">
+                <div class="slider-head"><span>רוחב / בסיס (<span class="math-ltr">a</span>)</span><span class="math-ltr" id="valA">6</span></div>
+                <input type="range" id="slA" min="2" max="10" step="1" value="6">
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>עומק / ניצב שני (<span class="math-ltr">b</span>)</span><span class="math-ltr" id="valB">4</span></div>
+                <input type="range" id="slB" min="2" max="10" step="1" value="4">
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>גובה הגוף (<span class="math-ltr">h</span>)</span><span class="math-ltr" id="valH">5</span></div>
+                <input type="range" id="slH" min="2" max="10" step="1" value="5">
+              </div>
+            </div>
+            <div id="prismTriplesRow" class="chip-row hidden" style="margin-bottom:8px;">
+              <span class="small muted fw-700">בסיס ישר-זווית:</span>
+              <button type="button" class="chip" data-ptriple="3,4,5"><span class="math-ltr">3-4-5</span></button>
+              <button type="button" class="chip" data-ptriple="6,8,5"><span class="math-ltr">6-8-10</span></button>
+              <button type="button" class="chip" data-ptriple="5,12,6"><span class="math-ltr">5-12-13</span></button>
+            </div>
+
+            <hr class="hr">
+
+            <!-- STATION A: EXPLORE -->
+            <div id="station-explore-ui">
+              <div class="small fw-700" style="color:var(--text-secondary); margin-bottom:6px;">הדגשת רכיבים בגוף:</div>
+              <div class="chip-row" id="highlightGroup">
+                <button type="button" class="chip active" data-hl="all">הכול</button>
+                <button type="button" class="chip" data-hl="vertices">קודקודים (<span class="math-ltr">V</span>)</button>
+                <button type="button" class="chip" data-hl="edges">מקצועות (<span class="math-ltr">E</span>)</button>
+                <button type="button" class="chip" data-hl="bases">2 בסיסים</button>
+                <button type="button" class="chip" data-hl="lateral">פאות צדדיות</button>
+              </div>
+
+              <div class="metrics-grid">
+                <div class="metric-box primary">
+                  <div class="metric-label">קודקודים (<span class="math-ltr">V</span>)</div>
+                  <div class="metric-value"><span class="math-ltr" id="mV">8</span></div>
+                </div>
+                <div class="metric-box warning">
+                  <div class="metric-label">מקצועות (<span class="math-ltr">E</span>)</div>
+                  <div class="metric-value"><span class="math-ltr" id="mE">12</span></div>
+                </div>
+                <div class="metric-box success">
+                  <div class="metric-label">פאות (<span class="math-ltr">F</span>)</div>
+                  <div class="metric-value"><span class="math-ltr" id="mF">6</span></div>
+                </div>
+              </div>
+
+              <div class="euler-bar">
+                <span class="fw-700" style="color:var(--primary);">נוסחת אוילר (כל פאון קמור):</span>
+                <span class="math-ltr fw-700" id="eulerEq" style="font-size:1.05rem; color:var(--success);">8 − 12 + 6 = 2 ✓</span>
+              </div>
+
+              <div class="callout callout-info" id="exploreNote"></div>
+            </div>
+
+            <!-- STATION B: 3D NET FOLDING -->
+            <div id="station-net-ui" class="hidden">
+              <div class="slider-row">
+                <div class="slider-head">
+                  <span>קיפול הפריסה (<span class="math-ltr">0%</span> שטוח → <span class="math-ltr">100%</span> סגור)</span>
+                  <span class="math-ltr" id="foldPctVal">35%</span>
+                </div>
+                <input type="range" id="slFold" min="0" max="100" step="1" value="35">
+              </div>
+
+              <div class="chip-row" style="justify-content:center; margin:10px 0;">
+                <button type="button" class="btn btn-sm btn-primary" id="btnFoldAnim">קפל / פתח אוטומטית</button>
+                <button type="button" class="btn btn-sm" id="btnNetFlat">פרוס שטוח (<span class="math-ltr">0%</span>)</button>
+                <button type="button" class="btn btn-sm" id="btnNetClosed">סגור גוף (<span class="math-ltr">100%</span>)</button>
+              </div>
+
+              <div class="formula-box green" id="netFormulaBox"></div>
+
+              <div class="callout callout-info" id="netExplain"></div>
+            </div>
+
+            <!-- STATION C: VOLUME & SURFACE AREA -->
+            <div id="station-volume-ui" class="hidden">
+              <div class="chip-row" id="volModeGroup" style="margin-bottom:8px;">
+                <button type="button" class="chip active" data-vm="volume">נפח (מילוי)</button>
+                <button type="button" class="chip" data-vm="lateral">מעטפת (<span class="math-ltr">P·h</span>)</button>
+                <button type="button" class="chip" data-vm="surface">שטח פנים כולל</button>
+              </div>
+
+              <div id="fillCtrlWrap" class="slider-row">
+                <div class="slider-head">
+                  <span>מילוי שכבות גובה (<span class="math-ltr">V = Sבסיס × h</span>)</span>
+                  <span class="math-ltr" id="fillPctVal">70%</span>
+                </div>
+                <input type="range" id="slFill" min="0" max="100" step="1" value="70">
+              </div>
+
+              <div id="ghostBoxToggleWrap" class="toggle-list hidden">
+                <label class="toggle-item" style="background:var(--warning-soft); border-color:rgba(180,83,9,0.28); color:#92400e;">
+                  <input type="checkbox" id="chkGhostBox" checked>
+                  השלם לתיבה שלמה (הוכחת <span class="math-ltr">÷ 2</span> בנפח!)
+                </label>
+              </div>
+
+              <div class="metrics-grid">
+                <div class="metric-box primary">
+                  <div class="metric-label">שטח בסיס (<span class="math-ltr">Sבסיס</span>)</div>
+                  <div class="metric-value"><span class="math-ltr" id="mSbase">24</span></div>
+                </div>
+                <div class="metric-box warning">
+                  <div class="metric-label">היקף בסיס (<span class="math-ltr">Pבסיס</span>)</div>
+                  <div class="metric-value"><span class="math-ltr" id="mPbase">20</span></div>
+                </div>
+                <div class="metric-box success">
+                  <div class="metric-label">נפח (<span class="math-ltr">V</span>)</div>
+                  <div class="metric-value"><span class="math-ltr" id="mVol">120</span></div>
+                </div>
+                <div class="metric-box danger">
+                  <div class="metric-label">שטח פנים (<span class="math-ltr">Sפנים</span>)</div>
+                  <div class="metric-value"><span class="math-ltr" id="mSurf">148</span></div>
+                </div>
+              </div>
+
+              <div class="formula-box" id="volFormulaBox"></div>
+
+              <div class="lateral-strip-wrap">
+                <div class="small fw-700" style="color:var(--text-secondary); margin-bottom:4px;">מעטפת פרוסה למלבן אחד: <span class="math-ltr">Sצדדי = Pבסיס × h</span></div>
+                <svg id="lateralStripSvg" viewBox="0 0 360 95" style="width:100%; height:auto; max-width:340px;"></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- GUIDE CONTROLS (shown when mode === 'guide') -->
+          <div id="panel-guide-controls" class="card hidden">
+            <div class="card-title">
+              <span id="guideTitle"></span>
+              <span class="muted small" id="guideCounter"></span>
+            </div>
+            <div class="step-dots" id="guideDots"></div>
+            <div class="guide-step-card">
+              <h3 id="guideStepHeading" style="font-size:1.02rem; color:var(--primary); margin-bottom:6px;"></h3>
+              <p id="guideStepText" style="margin:0; font-size:0.94rem;"></p>
+              <div id="guideStepFormula" class="formula-box"></div>
+            </div>
+            <div id="guideTipBox" class="callout callout-warning"></div>
+            <div class="chip-row mt-12" style="justify-content:space-between;">
+              <button type="button" class="btn" id="guidePrevBtn">→ שלב קודם</button>
+              <button type="button" class="btn btn-primary" id="guideNextBtn">שלב הבא ←</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODE 3: PRACTICE & CHALLENGE (with LIVE 3D CANVAS!) ==================== -->
+    <main id="panel-practice" class="mode-panel">
+      <div class="practice-bar">
+        <div class="chip-row">
+          <div class="pill-group" id="diffGroup">
+            <button type="button" class="pill-btn active" data-diff="basic">בסיסי</button>
+            <button type="button" class="pill-btn" data-diff="advanced">מתקדם</button>
+            <button type="button" class="pill-btn" data-diff="challenge">אתגר</button>
+          </div>
+          <div class="pill-group" id="topicGroup">
+            <button type="button" class="pill-btn active" data-topic="all">הכול</button>
+            <button type="button" class="pill-btn" data-topic="parts">חלקים ופריסה</button>
+            <button type="button" class="pill-btn" data-topic="volume">נפח</button>
+            <button type="button" class="pill-btn" data-topic="surface">שטח פנים</button>
+          </div>
+        </div>
+        <div class="stats-strip">
+          <div class="stat-pill">ניקוד: <strong id="statScore">0</strong></div>
+          <div class="stat-pill">רצף: <strong id="statStreak">0</strong></div>
+          <div class="stat-pill">נענו: <strong id="statDone">0</strong></div>
+        </div>
+      </div>
+
+      <div class="lab-grid">
+        <div class="card stage-card">
+          <div class="canvas-wrap" id="practiceCanvasWrap">
+            <canvas id="practice3d"></canvas>
+            <div class="canvas-badge" id="practiceBadge">סובבו כדי לחקור!</div>
+            <div class="canvas-hint">גררו לסיבוב 3D חופשי</div>
+          </div>
+          <div class="chip-row mt-8" style="justify-content:center;" id="practiceCamBar">
+            <button type="button" class="btn btn-sm active-cam" data-pcam="iso">איזומטרי</button>
+            <button type="button" class="btn btn-sm" data-pcam="front">מלפנים</button>
+            <button type="button" class="btn btn-sm" data-pcam="right">מימין</button>
+            <button type="button" class="btn btn-sm" data-pcam="top">מלמעלה</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span id="qCategoryLabel">שאלה</span>
+            <span class="chip active-green" id="qDiffTag" style="cursor:default; min-height:28px; padding:2px 10px;">בסיסי</span>
+          </div>
+          <p id="qPrompt" style="font-size:1.02rem; font-weight:700; margin:4px 0 12px;"></p>
+
+          <div id="qInputArea" class="answer-row">
+            <input type="text" inputmode="decimal" id="qAnswerInput" class="answer-input" placeholder="תשובה..." aria-label="תשובה מספרית">
+            <span id="qUnitLabel" class="fw-700" style="color:var(--text-secondary);"></span>
+          </div>
+
+          <div id="qChoicesArea" class="choices-grid hidden"></div>
+
+          <div class="chip-row mt-8">
+            <button type="button" class="btn btn-primary" id="qCheckBtn">בדוק תשובה</button>
+            <button type="button" class="btn btn-soft" id="qHintBtn">רמז</button>
+            <button type="button" class="btn" id="qSolBtn">פתרון מלא</button>
+            <button type="button" class="btn" id="qNextBtn">שאלה הבאה ←</button>
+          </div>
+
+          <div id="qHintBox" class="callout callout-warning hidden"></div>
+          <div id="qFeedbackBox" class="callout hidden"></div>
+          <div id="qSolutionBox" class="solution-steps hidden"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    const DEG = Math.PI / 180;
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+
+    /* =========================================================================
+     * 1. PURE 3D MATH HELPERS (ZERO DEPENDENCIES)
+     * ========================================================================= */
+    function vAdd(a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; }
+    function vSub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+    function vScale(a, s) { return [a[0] * s, a[1] * s, a[2] * s]; }
+    function vDot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+    function vCross(a, b) {
+      return [
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0]
+      ];
+    }
+    function vLen(a) { return Math.hypot(a[0], a[1], a[2]); }
+    function vNorm(a) {
+      const l = vLen(a) || 1;
+      return [a[0] / l, a[1] / l, a[2] / l];
+    }
+
+    // Rodrigues' axis-angle rotation around arbitrary 3D axis passing through origin
+    function rotatePointAroundAxis(p, origin, axisUnit, angle) {
+      if (Math.abs(angle) < 1e-8) return [p[0], p[1], p[2]];
+      const rel = vSub(p, origin);
+      const c = Math.cos(angle);
+      const s = Math.sin(angle);
+      const dot = vDot(axisUnit, rel);
+      const cr = vCross(axisUnit, rel);
+      return [
+        origin[0] + rel[0] * c + cr[0] * s + axisUnit[0] * dot * (1 - c),
+        origin[1] + rel[1] * c + cr[1] * s + axisUnit[1] * dot * (1 - c),
+        origin[2] + rel[2] * c + cr[2] * s + axisUnit[2] * dot * (1 - c)
+      ];
+    }
+
+    function normalizeAngle(a) {
+      while (a > Math.PI) a -= 2 * Math.PI;
+      while (a < -Math.PI) a += 2 * Math.PI;
+      return a;
+    }
+
+    function hexToRgb(hex) {
+      const h = hex.replace('#', '');
+      return [
+        parseInt(h.slice(0, 2), 16),
+        parseInt(h.slice(2, 4), 16),
+        parseInt(h.slice(4, 6), 16)
+      ];
+    }
+
+    function shadeColor(hex, factor, alpha = 1) {
+      const [r, g, b] = hexToRgb(hex);
+      const rr = Math.max(0, Math.min(255, Math.round(r * factor)));
+      const gg = Math.max(0, Math.min(255, Math.round(g * factor)));
+      const bb = Math.max(0, Math.min(255, Math.round(b * factor)));
+      return alpha >= 0.999 ? `rgb(${rr},${gg},${bb})` : `rgba(${rr},${gg},${bb},${alpha})`;
+    }
+
+    function fmtNum(n) {
+      if (Math.abs(n - Math.round(n)) < 1e-6) return String(Math.round(n));
+      return (Math.round(n * 100) / 100).toString();
+    }
+
+    function isPerfectSquare(n) {
+      const r = Math.round(Math.sqrt(n));
+      return r * r === n;
+    }
+
+    /* =========================================================================
+     * 2. GEOMETRY GENERATORS (SOLID, FOLDING NET, VOLUME FILL, GHOST BOX)
+     * ========================================================================= */
+    function getSolidMetrics(solid, a, b, h) {
+      const effA = solid === 'cube' ? a : a;
+      const effB = solid === 'cube' ? a : b;
+      const effH = solid === 'cube' ? a : h;
+
+      if (solid === 'prism') {
+        const cSq = effA * effA + effB * effB;
+        const c = Math.sqrt(cSq);
+        const sBase = (effA * effB) / 2;
+        const pBase = effA + effB + c;
+        const sLat = pBase * effH;
+        const sTotal = sLat + 2 * sBase;
+        const vol = sBase * effH;
+        return {
+          solid, a: effA, b: effB, c, cSq, h: effH, exactC: isPerfectSquare(cSq),
+          V: 6, E: 9, F: 5, sBase, pBase, sLat, sTotal, vol
+        };
+      }
+      const sBase = effA * effB;
+      const pBase = 2 * (effA + effB);
+      const sLat = pBase * effH;
+      const sTotal = sLat + 2 * sBase;
+      const vol = sBase * effH;
+      return {
+        solid, a: effA, b: effB, c: 0, h: effH, exactC: true,
+        V: 8, E: 12, F: 6, sBase, pBase, sLat, sTotal, vol
+      };
+    }
+
+    // Build exact 3D scene description for a solid / net / fill state
+    function buildSceneData(cfg) {
+      const m = getSolidMetrics(cfg.solid, cfg.a, cfg.b, cfg.h);
+      const { a, b, c, h } = m;
+      const faces = [];     // { pts, color, role, label?, doubleSided?, alpha?, stroke?, lineWidth?, dashed? }
+      const edges = [];     // { p0, p1, color, lw, dashed?, role }
+      const vertices = [];  // { p, name }
+      const labels = [];    // { p, text, color, bg? }
+      const markers = [];   // extra tiny lines (right angle corner marks!)
+
+      const COL_BASE = '#236647';
+      const COL_LAT1 = '#175676';
+      const COL_LAT2 = '#2a7497';
+      const COL_HYP  = '#b84d24';
+      const COL_FILL = '#1e88a8';
+
+      if (cfg.viewMode === 'net') {
+        const u = Math.max(0, Math.min(1, cfg.fold));
+        if (cfg.solid === 'prism') {
+          // Exact Right Triangular Prism Net (classic textbook strip of 3 rectangles + 2 right-triangle bases!)
+          const ang90 = u * (Math.PI / 2);
+          const alpha = Math.atan2(b, a);
+          const angHyp = u * (Math.PI - alpha);
+
+          // Center rectangle (a x h) flat on Y = 0
+          const rA = [-a / 2, 0, -h / 2];
+          const rB = [ a / 2, 0, -h / 2];
+          const rC = [ a / 2, 0,  h / 2];
+          const rD = [-a / 2, 0,  h / 2];
+
+          // Left flap (b x h) hinges around (-a/2, 0, 0), axis (0,0,-1) by ang90
+          const lOrig = [-a / 2, 0, 0];
+          const lAx = [0, 0, -1];
+          const l0 = rotatePointAroundAxis([-a / 2 - b, 0, -h / 2], lOrig, lAx, ang90);
+          const l1 = rotatePointAroundAxis([-a / 2 - b, 0,  h / 2], lOrig, lAx, ang90);
+
+          // Right flap (c x h) hinges around (+a/2, 0, 0), axis (0,0,+1) by angHyp
+          const hOrig = [a / 2, 0, 0];
+          const hAx = [0, 0, 1];
+          const h0 = rotatePointAroundAxis([a / 2 + c, 0, -h / 2], hOrig, hAx, angHyp);
+          const h1 = rotatePointAroundAxis([a / 2 + c, 0,  h / 2], hOrig, hAx, angHyp);
+
+          // Front triangle base attached to Z = +h/2
+          const fOrig = [0, 0, h / 2];
+          const fAx = [-1, 0, 0];
+          const fTip = rotatePointAroundAxis([-a / 2, 0, h / 2 + b], fOrig, fAx, ang90);
+
+          // Back triangle base attached to Z = -h/2
+          const kOrig = [0, 0, -h / 2];
+          const kAx = [1, 0, 0];
+          const kTip = rotatePointAroundAxis([-a / 2, 0, -h / 2 - b], kOrig, kAx, ang90);
+
+          faces.push({ pts: [rA, rB, rC, rD], color: COL_LAT1, role: 'lateral', doubleSided: true, label: `${a}×${h}` });
+          faces.push({ pts: [l0, rA, rD, l1], color: COL_LAT2, role: 'lateral', doubleSided: true, label: `${b}×${h}` });
+          faces.push({ pts: [rB, h0, h1, rC], color: COL_HYP,  role: 'lateral', doubleSided: true, label: `${fmtNum(c)}×${h}` });
+          faces.push({ pts: [rD, rC, fTip],   color: COL_BASE, role: 'base',    doubleSided: true, label: `בסיס` });
+          faces.push({ pts: [rA, kTip, rB],   color: COL_BASE, role: 'base',    doubleSided: true, label: `בסיס` });
+
+          if (cfg.showDims) {
+            labels.push({ p: vScale(vAdd(rA, rB), 0.5), text: `a=${a}`, color: '#175676' });
+            labels.push({ p: vScale(vAdd(l0, rA), 0.5), text: `b=${b}`, color: '#12445e' });
+            labels.push({ p: vScale(vAdd(rB, h0), 0.5), text: `c=${fmtNum(c)}`, color: '#b84d24' });
+            labels.push({ p: vScale(vAdd(rB, rC), 0.5), text: `h=${h}`, color: '#16191d' });
+          }
+
+          // Re-center vertically/horizontally
+          const allPts = [rA, rB, rC, rD, l0, l1, h0, h1, fTip, kTip];
+          const center = computeBBoxCenter(allPts);
+          return { faces, edges, vertices, labels, markers, center, radius: computeMaxRadius(allPts, center), metrics: m };
+        } else {
+          // Box / Cube Cross Net flat on Y = 0
+          const th = u * (Math.PI / 2);
+          const ha = a / 2, hb = b / 2;
+          const b0 = [-ha, 0, -hb], b1 = [ha, 0, -hb], b2 = [ha, 0, hb], b3 = [-ha, 0, hb];
+          faces.push({ pts: [b0, b1, b2, b3], color: COL_BASE, role: 'base', doubleSided: true, label: `${a}×${b}` });
+
+          // Back lateral flap (-Z), hinges around (0,0,-hb), axis (+1,0,0)
+          const backOrig = [0, 0, -hb], backAx = [1, 0, 0];
+          const bk2 = rotatePointAroundAxis([ha, 0, -hb - h], backOrig, backAx, th);
+          const bk3 = rotatePointAroundAxis([-ha, 0, -hb - h], backOrig, backAx, th);
+          faces.push({ pts: [b0, b1, bk2, bk3], color: COL_LAT1, role: 'lateral', doubleSided: true, label: `${a}×${h}` });
+
+          // Top base (child of back flap!)
+          const topOrig = [0, 0, -hb - h];
+          const topRaw = [[ha, 0, -hb - h], [-ha, 0, -hb - h], [-ha, 0, -hb - h - b], [ha, 0, -hb - h - b]];
+          const topPts = topRaw.map(pt => rotatePointAroundAxis(rotatePointAroundAxis(pt, topOrig, backAx, th), backOrig, backAx, th));
+          faces.push({ pts: topPts, color: COL_BASE, role: 'base', doubleSided: true, label: `${a}×${b}` });
+
+          // Front lateral (+Z), hinges around (0,0,hb), axis (-1,0,0)
+          const frOrig = [0, 0, hb], frAx = [-1, 0, 0];
+          const fr2 = rotatePointAroundAxis([ha, 0, hb + h], frOrig, frAx, th);
+          const fr3 = rotatePointAroundAxis([-ha, 0, hb + h], frOrig, frAx, th);
+          faces.push({ pts: [b3, b2, fr2, fr3], color: COL_LAT1, role: 'lateral', doubleSided: true, label: `${a}×${h}` });
+
+          // Right lateral (+X), hinges around (ha,0,0), axis (0,0,1)
+          const riOrig = [ha, 0, 0], riAx = [0, 0, 1];
+          const ri2 = rotatePointAroundAxis([ha + h, 0, hb], riOrig, riAx, th);
+          const ri3 = rotatePointAroundAxis([ha + h, 0, -hb], riOrig, riAx, th);
+          faces.push({ pts: [b1, b2, ri2, ri3], color: COL_LAT2, role: 'lateral', doubleSided: true, label: `${b}×${h}` });
+
+          // Left lateral (-X), hinges around (-ha,0,0), axis (0,0,-1)
+          const leOrig = [-ha, 0, 0], leAx = [0, 0, -1];
+          const le2 = rotatePointAroundAxis([-ha - h, 0, -hb], leOrig, leAx, th);
+          const le3 = rotatePointAroundAxis([-ha - h, 0, hb], leOrig, leAx, th);
+          faces.push({ pts: [b0, b3, le3, le2], color: COL_LAT2, role: 'lateral', doubleSided: true, label: `${b}×${h}` });
+
+          if (cfg.showDims) {
+            labels.push({ p: vScale(vAdd(b2, b3), 0.5), text: `a=${a}`, color: '#175676' });
+            labels.push({ p: vScale(vAdd(b1, b2), 0.5), text: `b=${b}`, color: '#12445e' });
+            labels.push({ p: vScale(vAdd(b2, fr2), 0.5), text: `h=${h}`, color: '#b84d24' });
+          }
+
+          const allPts = [b0, b1, b2, b3, bk2, bk3, ...topPts, fr2, fr3, ri2, ri3, le2, le3];
+          const center = computeBBoxCenter(allPts);
+          return { faces, edges, vertices, labels, markers, center, radius: computeMaxRadius(allPts, center), metrics: m };
+        }
+      }
+
+      // SOLID / EXPLORE / VOLUME MODE
+      const hl = cfg.highlight || 'all'; // 'all' | 'vertices' | 'edges' | 'bases' | 'lateral' | 'fill' | 'surface'
+      const xray = Boolean(cfg.xray) || cfg.viewMode === 'volume' && cfg.volMode === 'volume';
+      const fillFrac = cfg.viewMode === 'volume' && cfg.volMode === 'volume' ? Math.max(0, Math.min(1, cfg.fill)) : 0;
+
+      if (cfg.solid === 'prism') {
+        const A = [-a / 2, 0,  b / 2]; // right angle vertex!
+        const B = [ a / 2, 0,  b / 2];
+        const C = [-a / 2, 0, -b / 2];
+        const A1 = [A[0], h, A[2]];
+        const B1 = [B[0], h, B[2]];
+        const C1 = [C[0], h, C[2]];
+
+        const faceAlpha = (role) => {
+          if (fillFrac > 0) return 0.14;
+          if (xray) {
+            if (hl === 'bases' && role === 'base') return 0.58;
+            if (hl === 'lateral' && role === 'lateral') return 0.58;
+            return 0.22;
+          }
+          if (hl === 'bases') return role === 'base' ? 0.96 : 0.20;
+          if (hl === 'lateral') return role === 'lateral' ? 0.96 : 0.20;
+          if (cfg.volMode === 'lateral' && cfg.viewMode === 'volume') return role === 'lateral' ? 0.95 : 0.16;
+          return 0.97;
+        };
+
+        // Outward-wound faces (cross((p1-p0),(p2-p0)) points outward!)
+        const fBottom = { pts: [A, B, C], color: COL_BASE, role: 'base', alpha: faceAlpha('base') };      // (a,0,0)x(0,0,-b) = (0,+ab,0) -> flip order!
+        fBottom.pts = [A, C, B]; // normal = (0,0,-b) x (a,0,0) = (0,-ab,0) OUTWARD down!
+        const fTop    = { pts: [A1, B1, C1], color: COL_BASE, role: 'base', alpha: faceAlpha('base') };   // normal (0,+ab,0) OUTWARD up!
+        const fFront  = { pts: [A, B, B1, A1], color: COL_LAT1, role: 'lateral', alpha: faceAlpha('lateral') }; // +Z outward!
+        const fLeft   = { pts: [C, A, A1, C1], color: COL_LAT2, role: 'lateral', alpha: faceAlpha('lateral') }; // -X outward!
+        const fHyp    = { pts: [B, C, C1, B1], color: COL_HYP,  role: 'lateral', alpha: faceAlpha('lateral') }; // (+b,0,+a) outward!
+        faces.push(fBottom, fTop, fFront, fLeft, fHyp);
+
+        // Right-angle corner mark on bottom & top bases at A / A1
+        const rSz = Math.min(0.6, a * 0.22, b * 0.22);
+        markers.push(
+          { pts: [[A[0]+rSz, 0.02, A[2]], [A[0]+rSz, 0.02, A[2]-rSz], [A[0], 0.02, A[2]-rSz]], color: '#b84d24', lw: 2.2 },
+          { pts: [[A1[0]+rSz, h+0.02, A1[2]], [A1[0]+rSz, h+0.02, A1[2]-rSz], [A1[0], h+0.02, A1[2]-rSz]], color: '#b84d24', lw: 2.2 }
+        );
+
+        // Optional volume fill slices
+        if (fillFrac > 0.01) {
+          const fy = h * fillFrac;
+          const Af = [A[0], fy, A[2]], Bf = [B[0], fy, B[2]], Cf = [C[0], fy, C[2]];
+          faces.push(
+            { pts: [A, C, B], color: COL_FILL, role: 'fill', alpha: 0.72, stroke: '#0f5f78', lw: 1 },
+            { pts: [Af, Bf, Cf], color: '#58b4d1', role: 'fill', alpha: 0.85, stroke: '#0f5f78', lw: 1.5 },
+            { pts: [A, B, Bf, Af], color: COL_FILL, role: 'fill', alpha: 0.72, stroke: '#0f5f78', lw: 1 },
+            { pts: [C, A, Af, Cf], color: '#176d8a', role: 'fill', alpha: 0.72, stroke: '#0f5f78', lw: 1 },
+            { pts: [B, C, Cf, Bf], color: '#125870', role: 'fill', alpha: 0.72, stroke: '#0f5f78', lw: 1 }
+          );
+          for (let y = 1; y < fy - 0.05; y++) {
+            markers.push({ pts: [[A[0],y,A[2]], [B[0],y,B[2]], [C[0],y,C[2]], [A[0],y,A[2]]], color: 'rgba(255,255,255,0.65)', lw: 1.2 });
+          }
+        }
+
+        // Optional Ghost complementary half completing into full a x b x h rectangular box!
+        if (cfg.showGhostBox) {
+          const D = [a / 2, 0, -b / 2], D1 = [a / 2, h, -b / 2];
+          edges.push(
+            { p0: B, p1: D, color: '#b45309', lw: 2, dashed: true },
+            { p0: D, p1: C, color: '#b45309', lw: 2, dashed: true },
+            { p0: B1, p1: D1, color: '#b45309', lw: 2, dashed: true },
+            { p0: D1, p1: C1, color: '#b45309', lw: 2, dashed: true },
+            { p0: D, p1: D1, color: '#b45309', lw: 2, dashed: true }
+          );
+          faces.push(
+            { pts: [B, D, D1, B1], color: '#d97706', role: 'ghost', alpha: 0.14, stroke: 'rgba(180,83,9,0.55)', dashed: true },
+            { pts: [D, C, C1, D1], color: '#d97706', role: 'ghost', alpha: 0.14, stroke: 'rgba(180,83,9,0.55)', dashed: true },
+            { pts: [B1, D1, C1],   color: '#d97706', role: 'ghost', alpha: 0.16, stroke: 'rgba(180,83,9,0.55)', dashed: true }
+          );
+        }
+
+        // Highlighted edges
+        if (hl === 'edges') {
+          [[A,B,'#236647'],[B,C,'#236647'],[C,A,'#236647'],[A1,B1,'#236647'],[B1,C1,'#236647'],[C1,A1,'#236647']].forEach(([p0,p1,col]) =>
+            edges.push({ p0, p1, color: col, lw: 4 }));
+          [[A,A1,'#b84d24'],[B,B1,'#b84d24'],[C,C1,'#b84d24']].forEach(([p0,p1,col]) =>
+            edges.push({ p0, p1, color: col, lw: 4 }));
+        }
+
+        if (hl === 'vertices') {
+          vertices.push(
+            { p: A, name: 'A' }, { p: B, name: 'B' }, { p: C, name: 'C' },
+            { p: A1, name: "A'" }, { p: B1, name: "B'" }, { p: C1, name: "C'" }
+          );
+        }
+
+        if (cfg.showDims) {
+          const dl = cfg.dimLabels || { a: `a=${a}`, b: `b=${b}`, c: `c=${fmtNum(c)}`, h: `h=${h}` };
+          if (dl.a) labels.push({ p: [(A[0]+B[0])/2, 0, A[2]+0.45], text: dl.a, color: '#175676' });
+          if (dl.b) labels.push({ p: [A[0]-0.55, 0, (A[2]+C[2])/2], text: dl.b, color: '#12445e' });
+          if (dl.c) labels.push({ p: [(B[0]+C[0])/2 + 0.35, h + 0.25, (B[2]+C[2])/2 - 0.35], text: dl.c, color: '#b84d24' });
+          if (dl.h) labels.push({ p: [B[0]+0.52, h/2, B[2]+0.2], text: dl.h, color: '#236647' });
+        }
+
+        const allPts = [A, B, C, A1, B1, C1];
+        if (cfg.showGhostBox) allPts.push([a/2,0,-b/2], [a/2,h,-b/2]);
+        const center = [0, h / 2, 0];
+        return { faces, edges, vertices, labels, markers, center, radius: computeMaxRadius(allPts, center), metrics: m };
+      } else {
+        // Cube or Rectangular Box
+        const ha = a / 2, hb = b / 2;
+        const A = [-ha, 0,  hb], B = [ha, 0,  hb], C = [ha, 0, -hb], D = [-ha, 0, -hb];
+        const A1 = [-ha, h, hb], B1 = [ha, h, hb], C1 = [ha, h, -hb], D1 = [-ha, h, -hb];
+
+        const faceAlpha = (role) => {
+          if (fillFrac > 0) return 0.14;
+          if (xray) {
+            if (hl === 'bases' && role === 'base') return 0.56;
+            if (hl === 'lateral' && role === 'lateral') return 0.56;
+            return 0.22;
+          }
+          if (hl === 'bases') return role === 'base' ? 0.96 : 0.20;
+          if (hl === 'lateral') return role === 'lateral' ? 0.96 : 0.20;
+          if (cfg.volMode === 'lateral' && cfg.viewMode === 'volume') return role === 'lateral' ? 0.95 : 0.16;
+          return 0.97;
+        };
+
+        // Check outward normals:
+        // Front (+Z): (B-A)x(B1-A) = (a,0,0)x(a,h,0) = (0,0,+ah)
+        // Right (+X): (C-B)x(C1-B) = (0,0,-b)x(0,h,-b) = (+bh,0,0)
+        // Back (-Z):  (D-C)x(D1-C) = (-a,0,0)x(-a,h,0) = (0,0,-ah)
+        // Left (-X):  (A-D)x(A1-D) = (0,0,+b)x(0,h,+b) = (-bh,0,0)
+        // Top (+Y):   (B1-A1)x(C1-A1) = (a,0,0)x(a,0,-b) = (0,+ab,0)
+        // Bottom (-Y):(D-A)x(C-A) = (0,0,-b)x(a,0,-b) = (0,-ab,0)
+        faces.push(
+          { pts: [A, D, C, B],     color: COL_BASE, role: 'base',    alpha: faceAlpha('base') },
+          { pts: [A1, B1, C1, D1], color: COL_BASE, role: 'base',    alpha: faceAlpha('base') },
+          { pts: [A, B, B1, A1],   color: COL_LAT1, role: 'lateral', alpha: faceAlpha('lateral') },
+          { pts: [C, D, D1, C1],   color: COL_LAT1, role: 'lateral', alpha: faceAlpha('lateral') },
+          { pts: [B, C, C1, B1],   color: COL_LAT2, role: 'lateral', alpha: faceAlpha('lateral') },
+          { pts: [D, A, A1, D1],   color: COL_LAT2, role: 'lateral', alpha: faceAlpha('lateral') }
+        );
+
+        if (fillFrac > 0.01) {
+          const fy = h * fillFrac;
+          const Af = [-ha, fy, hb], Bf = [ha, fy, hb], Cf = [ha, fy, -hb], Df = [-ha, fy, -hb];
+          faces.push(
+            { pts: [A, D, C, B],     color: COL_FILL,  role: 'fill', alpha: 0.72, stroke: '#0f5f78', lw: 1 },
+            { pts: [Af, Bf, Cf, Df], color: '#58b4d1', role: 'fill', alpha: 0.86, stroke: '#0f5f78', lw: 1.5 },
+            { pts: [A, B, Bf, Af],   color: COL_FILL,  role: 'fill', alpha: 0.72, stroke: '#0f5f78', lw: 1 },
+            { pts: [C, D, Df, Cf],   color: '#125870', role: 'fill', alpha: 0.72, stroke: '#0f5f78', lw: 1 },
+            { pts: [B, C, Cf, Bf],   color: '#176d8a', role: 'fill', alpha: 0.72, stroke: '#0f5f78', lw: 1 },
+            { pts: [D, A, Af, Df],   color: '#125870', role: 'fill', alpha: 0.72, stroke: '#0f5f78', lw: 1 }
+          );
+          for (let y = 1; y < fy - 0.05; y++) {
+            markers.push({ pts: [[-ha,y,hb],[ha,y,hb],[ha,y,-hb],[-ha,y,-hb],[-ha,y,hb]], color: 'rgba(255,255,255,0.6)', lw: 1.1 });
+          }
+        }
+
+        if (hl === 'edges') {
+          [[A,B],[B,C],[C,D],[D,A],[A1,B1],[B1,C1],[C1,D1],[D1,A1]].forEach(([p0,p1]) =>
+            edges.push({ p0, p1, color: '#236647', lw: 4 }));
+          [[A,A1],[B,B1],[C,C1],[D,D1]].forEach(([p0,p1]) =>
+            edges.push({ p0, p1, color: '#b84d24', lw: 4 }));
+        }
+
+        if (hl === 'vertices') {
+          vertices.push(
+            { p: A, name: 'A' }, { p: B, name: 'B' }, { p: C, name: 'C' }, { p: D, name: 'D' },
+            { p: A1, name: "A'" }, { p: B1, name: "B'" }, { p: C1, name: "C'" }, { p: D1, name: "D'" }
+          );
+        }
+
+        if (cfg.showDims) {
+          const dl = cfg.dimLabels || (cfg.solid === 'cube'
+            ? { a: `s=${a}`, b: `s=${a}`, h: `s=${a}` }
+            : { a: `a=${a}`, b: `b=${b}`, h: `h=${h}` });
+          if (dl.a) labels.push({ p: [0, 0, hb + 0.5], text: dl.a, color: '#175676' });
+          if (dl.b) labels.push({ p: [ha + 0.5, 0, 0], text: dl.b, color: '#12445e' });
+          if (dl.h) labels.push({ p: [ha + 0.5, h / 2, hb + 0.2], text: dl.h, color: '#b84d24' });
+        }
+
+        const allPts = [A, B, C, D, A1, B1, C1, D1];
+        const center = [0, h / 2, 0];
+        return { faces, edges, vertices, labels, markers, center, radius: computeMaxRadius(allPts, center), metrics: m };
+      }
+    }
+
+    function computeBBoxCenter(pts) {
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
+      for (const p of pts) {
+        if (p[0] < minX) minX = p[0]; if (p[0] > maxX) maxX = p[0];
+        if (p[1] < minY) minY = p[1]; if (p[1] > maxY) maxY = p[1];
+        if (p[2] < minZ) minZ = p[2]; if (p[2] > maxZ) maxZ = p[2];
+      }
+      return [(minX + maxX) / 2, (minY + maxY) / 2, (minZ + maxZ) / 2];
+    }
+
+    function computeMaxRadius(pts, center) {
+      let r = 1;
+      for (const p of pts) {
+        const d = Math.hypot(p[0] - center[0], p[1] - center[1], p[2] - center[2]);
+        if (d > r) r = d;
+      }
+      return r;
+    }
+
+    /* =========================================================================
+     * 3. INTERACTIVE 3D CANVAS ENGINE (REUSABLE INSTANCE)
+     * ========================================================================= */
+    const CAM_PRESETS = {
+      iso:   { yaw: 36 * DEG, pitch: 26 * DEG, label: 'מבט: איזומטרי' },
+      front: { yaw: 0,        pitch: 4 * DEG,  label: 'מבט: מלפנים' },
+      right: { yaw: 90 * DEG, pitch: 4 * DEG,  label: 'מבט: מימין' },
+      top:   { yaw: 0,        pitch: 84 * DEG, label: 'מבט: מלמעלה' }
+    };
+
+    const LIGHT_DIR = vNorm([0.45, 0.80, 0.42]);
+
+    function create3DViewer(canvasEl, wrapEl, camLabelEl, camBtnsContainer) {
+      const ctx = canvasEl.getContext('2d');
+      let yaw = CAM_PRESETS.iso.yaw;
+      let pitch = CAM_PRESETS.iso.pitch;
+      let targetYaw = yaw;
+      let targetPitch = pitch;
+      let animating = false;
+      let zoom = 1.0;
+      let projection = 'perspective'; // 'perspective' | 'ortho'
+      let showGrid = true;
+      let sceneGetter = null;
+
+      function camDir() {
+        return [
+          Math.sin(yaw) * Math.cos(pitch),
+          Math.sin(pitch),
+          Math.cos(yaw) * Math.cos(pitch)
+        ];
+      }
+
+      function worldToCam(p, center) {
+        const X = p[0] - center[0];
+        const Y = p[1] - center[1];
+        const Z = p[2] - center[2];
+        const cy = Math.cos(yaw), sy = Math.sin(yaw);
+        const cp = Math.cos(pitch), sp = Math.sin(pitch);
+        const x1 = X * cy - Z * sy;
+        const z1 = X * sy + Z * cy;
+        const y2 = Y * cp - z1 * sp;
+        const z2 = Y * sp + z1 * cp;
+        return [x1, y2, z2];
+      }
+
+      function project(p, center, cx, cy, baseScale, camDist) {
+        const [x, y, z] = worldToCam(p, center);
+        if (projection === 'perspective') {
+          const denom = Math.max(0.8, camDist - z);
+          const persp = camDist / denom;
+          return { sx: cx + x * baseScale * persp, sy: cy - y * baseScale * persp, depth: z };
+        }
+        return { sx: cx + x * baseScale, sy: cy - y * baseScale, depth: z };
+      }
+
+      function drawFloorGrid(center, cx, cy, baseScale, camDist, radius) {
+        const span = Math.max(6, Math.ceil(radius) + 1);
+        ctx.strokeStyle = 'rgba(22, 25, 29, 0.08)';
+        ctx.lineWidth = 1;
+        for (let i = -span; i <= span; i += 2) {
+          const p1 = project([i, -0.02, -span], center, cx, cy, baseScale, camDist);
+          const p2 = project([i, -0.02,  span], center, cx, cy, baseScale, camDist);
+          ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+
+          const q1 = project([-span, -0.02, i], center, cx, cy, baseScale, camDist);
+          const q2 = project([ span, -0.02, i], center, cx, cy, baseScale, camDist);
+          ctx.beginPath(); ctx.moveTo(q1.sx, q1.sy); ctx.lineTo(q2.sx, q2.sy); ctx.stroke();
+        }
+      }
+
+      function render() {
+        if (!sceneGetter) return;
+        const rect = wrapEl.getBoundingClientRect();
+        if (rect.width < 20 || rect.height < 20) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.floor(rect.width), h = Math.floor(rect.height);
+        if (canvasEl.width !== w * dpr || canvasEl.height !== h * dpr) {
+          canvasEl.width = w * dpr;
+          canvasEl.height = h * dpr;
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const scene = sceneGetter();
+        const center = scene.center;
+        const radius = scene.radius;
+        const camDist = radius * 3.8 + 4;
+        const baseScale = (Math.min(w, h) * 0.36 * zoom) / radius;
+        const cx = w / 2;
+        const cy = h / 2;
+        const cd = camDir();
+
+        if (showGrid) drawFloorGrid(center, cx, cy, baseScale, camDist, radius);
+
+        // Prepare face render list
+        const drawList = [];
+        for (const f of scene.faces) {
+          const projPts = f.pts.map(p => project(p, center, cx, cy, baseScale, camDist));
+          const depth = projPts.reduce((acc, q) => acc + q.depth, 0) / projPts.length;
+          const e1 = vSub(f.pts[1], f.pts[0]);
+          const e2 = vSub(f.pts[2], f.pts[0]);
+          let normal = vNorm(vCross(e1, e2));
+          const facing = vDot(normal, cd);
+
+          const alpha = f.alpha !== undefined ? f.alpha : 0.96;
+          if (!f.doubleSided && alpha >= 0.94 && facing < -0.002) {
+            continue; // back-face culling for crisp opaque solids
+          }
+          if (f.doubleSided && facing < 0) normal = vScale(normal, -1);
+
+          const lit = 0.60 + 0.40 * Math.max(0, vDot(normal, LIGHT_DIR));
+          // Slight sorting priority: solid < fill < outer transparent
+          let layerBias = 0;
+          if (f.role === 'fill') layerBias = 0.05;
+          if (f.role === 'ghost') layerBias = -0.15;
+          drawList.push({
+            projPts,
+            depth: depth + layerBias,
+            fill: shadeColor(f.color, lit, alpha),
+            stroke: f.stroke || (f.role === 'fill' ? '#0f5f78' : 'rgba(22,25,29,0.72)'),
+            lw: f.lw || (alpha < 0.3 ? 1.1 : 1.5),
+            dashed: Boolean(f.dashed),
+            label: f.label,
+            facing: f.doubleSided ? Math.abs(facing) : facing
+          });
+        }
+
+        // Painter's algorithm: farthest first!
+        drawList.sort((a, b) => a.depth - b.depth);
+
+        for (const item of drawList) {
+          ctx.beginPath();
+          ctx.moveTo(item.projPts[0].sx, item.projPts[0].sy);
+          for (let i = 1; i < item.projPts.length; i++) {
+            ctx.lineTo(item.projPts[i].sx, item.projPts[i].sy);
+          }
+          ctx.closePath();
+          ctx.fillStyle = item.fill;
+          ctx.fill();
+          ctx.setLineDash(item.dashed ? [6, 4] : []);
+          ctx.strokeStyle = item.stroke;
+          ctx.lineWidth = item.lw;
+          ctx.lineJoin = 'round';
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          if (item.label && item.facing > 0.25) {
+            const mx = item.projPts.reduce((s, q) => s + q.sx, 0) / item.projPts.length;
+            const my = item.projPts.reduce((s, q) => s + q.sy, 0) / item.projPts.length;
+            ctx.font = '700 12px Rubik, Heebo, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const tw = ctx.measureText(item.label).width + 10;
+            ctx.fillStyle = 'rgba(255,255,255,0.86)';
+            ctx.beginPath();
+            ctx.roundRect(mx - tw / 2, my - 9, tw, 18, 5);
+            ctx.fill();
+            ctx.fillStyle = '#16191d';
+            ctx.fillText(item.label, mx, my + 0.5);
+          }
+        }
+
+        // Extra markers (right-angle squares, fill layer rings)
+        for (const mk of scene.markers) {
+          const pts = mk.pts.map(p => project(p, center, cx, cy, baseScale, camDist));
+          ctx.beginPath();
+          ctx.moveTo(pts[0].sx, pts[0].sy);
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].sx, pts[i].sy);
+          ctx.strokeStyle = mk.color;
+          ctx.lineWidth = mk.lw || 2;
+          ctx.lineJoin = 'round';
+          ctx.stroke();
+        }
+
+        // Highlighted / Ghost Edges
+        for (const ed of scene.edges) {
+          const p0 = project(ed.p0, center, cx, cy, baseScale, camDist);
+          const p1 = project(ed.p1, center, cx, cy, baseScale, camDist);
+          ctx.beginPath();
+          ctx.setLineDash(ed.dashed ? [6, 5] : []);
+          ctx.moveTo(p0.sx, p0.sy);
+          ctx.lineTo(p1.sx, p1.sy);
+          ctx.strokeStyle = ed.color;
+          ctx.lineWidth = ed.lw || 3;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Highlighted Vertices
+        for (const vt of scene.vertices) {
+          const q = project(vt.p, center, cx, cy, baseScale, camDist);
+          ctx.beginPath();
+          ctx.arc(q.sx, q.sy, 11, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(184,77,36,0.22)';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(q.sx, q.sy, 6.2, 0, Math.PI * 2);
+          ctx.fillStyle = '#b84d24';
+          ctx.fill();
+          ctx.strokeStyle = '#fff';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.font = '800 11px Rubik, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#16191d';
+          ctx.fillText(vt.name, q.sx, q.sy - 15);
+        }
+
+        // Dimension Pill Labels
+        for (const lb of scene.labels) {
+          const q = project(lb.p, center, cx, cy, baseScale, camDist);
+          ctx.font = '700 12px Rubik, Heebo, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const tw = ctx.measureText(lb.text).width + 12;
+          ctx.fillStyle = lb.bg || 'rgba(255,255,255,0.93)';
+          ctx.strokeStyle = 'rgba(22,25,29,0.16)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(q.sx - tw / 2, q.sy - 10, tw, 20, 6);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = lb.color || '#16191d';
+          ctx.fillText(lb.text, q.sx, q.sy + 0.5);
+        }
+      }
+
+      // Pointer drag (360° yaw, -86°..86° pitch)
+      let dragging = false, lx = 0, ly = 0;
+      wrapEl.addEventListener('pointerdown', e => {
+        dragging = true;
+        animating = false;
+        lx = e.clientX; ly = e.clientY;
+        wrapEl.setPointerCapture(e.pointerId);
+        if (camLabelEl) camLabelEl.textContent = 'מבט: חופשי';
+        if (camBtnsContainer) camBtnsContainer.querySelectorAll('.btn').forEach(b => b.classList.remove('active-cam'));
+      });
+      wrapEl.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        const dx = e.clientX - lx, dy = e.clientY - ly;
+        lx = e.clientX; ly = e.clientY;
+        yaw = normalizeAngle(yaw - dx * 0.01);
+        pitch = Math.max(-85 * DEG, Math.min(85 * DEG, pitch + dy * 0.01));
+        render();
+      });
+      const endD = () => { dragging = false; };
+      wrapEl.addEventListener('pointerup', endD);
+      wrapEl.addEventListener('pointercancel', endD);
+
+      wrapEl.addEventListener('wheel', e => {
+        e.preventDefault();
+        zoom = Math.max(0.65, Math.min(1.85, zoom + (e.deltaY > 0 ? -0.09 : 0.09)));
+        render();
+      }, { passive: false });
+
+      function tick() {
+        if (animating) {
+          const dy = normalizeAngle(targetYaw - yaw);
+          const dp = targetPitch - pitch;
+          yaw = normalizeAngle(yaw + dy * 0.16);
+          pitch += dp * 0.16;
+          if (Math.abs(dy) < 0.004 && Math.abs(dp) < 0.004) {
+            yaw = targetYaw; pitch = targetPitch; animating = false;
+          }
+          render();
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => render()).observe(wrapEl);
+      }
+      window.addEventListener('resize', render);
+
+      return {
+        setSceneGetter(fn) { sceneGetter = fn; render(); },
+        render,
+        snap(key) {
+          const p = CAM_PRESETS[key];
+          if (!p) return;
+          targetYaw = p.yaw; targetPitch = p.pitch; animating = true;
+          if (camLabelEl) camLabelEl.textContent = p.label;
+          if (camBtnsContainer) {
+            camBtnsContainer.querySelectorAll('.btn').forEach(b => {
+              b.classList.toggle('active-cam', (b.dataset.cam || b.dataset.pcam) === key);
+            });
+          }
+        },
+        toggleProjection() {
+          projection = projection === 'perspective' ? 'ortho' : 'perspective';
+          render();
+          return projection;
+        },
+        setZoom(val) { zoom = Math.max(0.65, Math.min(1.85, val)); render(); },
+        getZoom() { return zoom; },
+        setShowGrid(v) { showGrid = Boolean(v); render(); }
+      };
+    }
+
+    /* =========================================================================
+     * 4. APPLICATION STATE
+     * ========================================================================= */
+    let appMode = 'lab';       // 'lab' | 'guide' | 'practice'
+    let labStation = 'explore'; // 'explore' | 'net' | 'volume'
+
+    const STATE = {
+      solid: 'box',
+      a: 6, b: 4, h: 5, s: 5,
+      highlight: 'all',
+      fold: 0.35,
+      volMode: 'volume', // 'volume' | 'lateral' | 'surface'
+      fill: 0.70,
+      showGhostBox: true,
+      xray: false,
+      showDims: true,
+      showGrid: true
+    };
+
+    const mainViewer = create3DViewer(
+      $('scene3d'), $('mainCanvasWrap'), $('mainCamLabel'), $('mainCamBar')
+    );
+    const practiceViewer = create3DViewer(
+      $('practice3d'), $('practiceCanvasWrap'), $('practiceBadge'), $('practiceCamBar')
+    );
+
+    // Override getter depending on mode (Lab vs Guide)
+    let activeGuideScene = null;
+    mainViewer.setSceneGetter(() => {
+      if (appMode === 'guide' && activeGuideScene) {
+        return buildSceneData({ ...activeGuideScene, xray: STATE.xray, showDims: STATE.showDims });
+      }
+      return buildSceneData({
+        solid: STATE.solid,
+        a: STATE.solid === 'cube' ? STATE.s : STATE.a,
+        b: STATE.solid === 'cube' ? STATE.s : STATE.b,
+        h: STATE.solid === 'cube' ? STATE.s : STATE.h,
+        viewMode: labStation,
+        highlight: STATE.highlight,
+        fold: STATE.fold,
+        volMode: STATE.volMode,
+        fill: STATE.fill,
+        showGhostBox: STATE.solid === 'prism' && labStation === 'volume' && STATE.volMode === 'volume' && STATE.showGhostBox,
+        xray: STATE.xray,
+        showDims: STATE.showDims
+      });
+    });
+
+    /* =========================================================================
+     * 5. LAB UI SYNC & UNROLLED LATERAL STRIP SVG
+     * ========================================================================= */
+    function renderLateralStripSvg(m) {
+      const svg = $('lateralStripSvg');
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      const segs = m.solid === 'prism'
+        ? [{ w: m.b, lbl: `b=${m.b}`, col: '#2a7497' }, { w: m.a, lbl: `a=${m.a}`, col: '#175676' }, { w: m.c, lbl: `c=${fmtNum(m.c)}`, col: '#b84d24' }]
+        : [
+            { w: m.a, lbl: `a=${m.a}`, col: '#175676' },
+            { w: m.b, lbl: `b=${m.b}`, col: '#2a7497' },
+            { w: m.a, lbl: `a=${m.a}`, col: '#175676' },
+            { w: m.b, lbl: `b=${m.b}`, col: '#2a7497' }
+          ];
+      const total = segs.reduce((s, x) => s + x.w, 0);
+      const pxW = 290, x0 = 25, y0 = 20, pxH = 44;
+      let curX = x0;
+      for (const sg of segs) {
+        const w = (sg.w / total) * pxW;
+        const r = document.createElementNS(SVG_NS, 'rect');
+        r.setAttribute('x', curX); r.setAttribute('y', y0);
+        r.setAttribute('width', w); r.setAttribute('height', pxH);
+        r.setAttribute('fill', sg.col); r.setAttribute('stroke', '#fff'); r.setAttribute('stroke-width', '1.8');
+        svg.appendChild(r);
+        if (w >= 34) {
+          const t = document.createElementNS(SVG_NS, 'text');
+          t.setAttribute('x', curX + w / 2); t.setAttribute('y', y0 + pxH / 2 + 1);
+          t.setAttribute('fill', '#fff'); t.setAttribute('font-size', '11'); t.setAttribute('font-weight', '700');
+          t.setAttribute('font-family', 'Rubik, sans-serif'); t.setAttribute('text-anchor', 'middle');
+          t.setAttribute('dominant-baseline', 'middle'); t.textContent = sg.lbl;
+          svg.appendChild(t);
+        }
+        curX += w;
+      }
+      // Height label on right
+      const th = document.createElementNS(SVG_NS, 'text');
+      th.setAttribute('x', x0 + pxW + 20); th.setAttribute('y', y0 + pxH / 2 + 2);
+      th.setAttribute('fill', '#16191d'); th.setAttribute('font-size', '11'); th.setAttribute('font-weight', '700');
+      th.setAttribute('font-family', 'Rubik, sans-serif'); th.setAttribute('text-anchor', 'middle');
+      th.textContent = `h=${m.h}`;
+      svg.appendChild(th);
+      // Total perimeter caption
+      const tp = document.createElementNS(SVG_NS, 'text');
+      tp.setAttribute('x', x0 + pxW / 2); tp.setAttribute('y', y0 + pxH + 18);
+      tp.setAttribute('fill', '#434a54'); tp.setAttribute('font-size', '11'); tp.setAttribute('font-weight', '700');
+      tp.setAttribute('font-family', 'Rubik, sans-serif'); tp.setAttribute('text-anchor', 'middle');
+      tp.textContent = `Pבסיס = ${fmtNum(m.pBase)}  →  Sצדדי = ${fmtNum(m.pBase)} × ${m.h} = ${fmtNum(m.sLat)}`;
+      svg.appendChild(tp);
+    }
+
+    function syncLabUI() {
+      const m = getSolidMetrics(
+        STATE.solid,
+        STATE.solid === 'cube' ? STATE.s : STATE.a,
+        STATE.solid === 'cube' ? STATE.s : STATE.b,
+        STATE.solid === 'cube' ? STATE.s : STATE.h
+      );
+
+      document.querySelectorAll('#solidSelector .pill-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.solid === STATE.solid);
+      });
+      $('dimCubeWrap').classList.toggle('hidden', STATE.solid !== 'cube');
+      $('dimBoxWrap').classList.toggle('hidden', STATE.solid === 'cube');
+      $('prismTriplesRow').classList.toggle('hidden', STATE.solid !== 'prism');
+      $('ghostBoxToggleWrap').classList.toggle('hidden', !(STATE.solid === 'prism' && STATE.volMode === 'volume'));
+
+      $('valS').textContent = STATE.s; $('slS').value = STATE.s;
+      $('valA').textContent = STATE.a; $('slA').value = STATE.a;
+      $('valB').textContent = STATE.b; $('slB').value = STATE.b;
+      $('valH').textContent = STATE.h; $('slH').value = STATE.h;
+
+      $('station-explore-ui').classList.toggle('hidden', labStation !== 'explore');
+      $('station-net-ui').classList.toggle('hidden', labStation !== 'net');
+      $('station-volume-ui').classList.toggle('hidden', labStation !== 'volume');
+
+      // Explore metrics + Euler
+      $('mV').textContent = m.V; $('mE').textContent = m.E; $('mF').textContent = m.F;
+      $('eulerEq').textContent = `${m.V} − ${m.E} + ${m.F} = 2 ✓`;
+      if (STATE.solid === 'cube') {
+        $('exploreNote').innerHTML = `<strong>קובייה:</strong> תיבה מיוחדת שבה כל <span class="math-ltr">6</span> הפאות הן ריבועים חופפים (<span class="math-ltr">${m.a}×${m.a}</span>) וכל <span class="math-ltr">12</span> המקצועות שווים.`;
+      } else if (STATE.solid === 'box') {
+        $('exploreNote').innerHTML = `<strong>תיבה:</strong> מורכבת מ-<span class="math-ltr">2</span> בסיסים מלבניים מקבילים ו-<span class="math-ltr">4</span> פאות צדדיות מלבניות. כל זוג פאות נגדיות חופפות.`;
+      } else {
+        $('exploreNote').innerHTML = `<strong>מנסרה משולשת ישרה:</strong> <span class="math-ltr">2</span> בסיסים משולשים חופפים ישרי-זווית + <span class="math-ltr">3</span> פאות צדדיות מלבניות. היתר במשולש הבסיס (לפי פיתגורס): <span class="math-ltr">c = ${m.exactC ? Math.round(m.c) : `√${m.cSq} ≈ ${fmtNum(m.c)}`}</span>.`;
+      }
+
+      // Net station
+      $('slFold').value = Math.round(STATE.fold * 100);
+      $('foldPctVal').textContent = `${Math.round(STATE.fold * 100)}%`;
+      if (STATE.solid === 'prism') {
+        $('netFormulaBox').innerHTML = `
+          <strong>סכום שטחי 5 הפאות בפריסה:</strong><br>
+          • 2 משולשי בסיס: <span class="math-ltr">2 × (${m.a}·${m.b}/2) = ${fmtNum(2 * m.sBase)}</span><br>
+          • 3 מלבני מעטפת: <span class="math-ltr">(${m.a} + ${m.b} + ${fmtNum(m.c)}) × ${m.h} = ${fmtNum(m.sLat)}</span><br>
+          • סה״כ: <span class="math-ltr"><strong>${fmtNum(m.sTotal)}</strong></span>
+        `;
+        $('netExplain').innerHTML = 'פתחו ל-<span class="math-ltr">0%</span> ושימו לב ש-3 הפאות הצדדיות מתחברות לרצועה מלבנית אחת ברוחב <span class="math-ltr">a + b + c = Pבסיס</span>!';
+      } else {
+        $('netFormulaBox').innerHTML = `
+          <strong>סכום שטחי 6 הפאות בפריסה:</strong><br>
+          • 2 בסיסים: <span class="math-ltr">2 × (${m.a}·${m.b}) = ${fmtNum(2 * m.sBase)}</span><br>
+          • 4 פאות צדדיות: <span class="math-ltr">2·(${m.a}·${m.h}) + 2·(${m.b}·${m.h}) = ${fmtNum(m.sLat)}</span><br>
+          • סה״כ: <span class="math-ltr"><strong>${fmtNum(m.sTotal)}</strong></span>
+        `;
+        $('netExplain').innerHTML = 'פתחו ל-<span class="math-ltr">0%</span> וסובבו מלמעלה כדי לראות כיצד כל זוג פאות נגדיות חופפות נסגר במדויק לתיבה!';
+      }
+
+      // Volume & surface station
+      $('fillCtrlWrap').classList.toggle('hidden', STATE.volMode !== 'volume');
+      $('fillPctVal').textContent = `${Math.round(STATE.fill * 100)}%`;
+      $('slFill').value = Math.round(STATE.fill * 100);
+      $('mSbase').textContent = fmtNum(m.sBase);
+      $('mPbase').textContent = fmtNum(m.pBase);
+      $('mVol').textContent = fmtNum(m.vol);
+      $('mSurf').textContent = fmtNum(m.sTotal);
+
+      const curVol = m.vol * STATE.fill;
+      if (STATE.solid === 'prism') {
+        $('volFormulaBox').className = 'formula-box warm';
+        $('volFormulaBox').innerHTML = `
+          <strong>שימו לב לחלוקה ב-2 בשטח משולש הבסיס!</strong><br>
+          <span class="math-ltr">Sבסיס = (${m.a} × ${m.b}) ÷ 2 = ${fmtNum(m.sBase)}</span><br>
+          <span class="math-ltr">V = Sבסיס × h = ${fmtNum(m.sBase)} × ${m.h} = <strong>${fmtNum(m.vol)}</strong></span>${STATE.fill < 0.99 ? ` (כרגע מלא: <span class="math-ltr">${fmtNum(curVol)}</span>)` : ''}<br>
+          <span class="math-ltr">Sפנים = Pבסיס·h + 2·Sבסיס = ${fmtNum(m.sLat)} + ${fmtNum(2 * m.sBase)} = <strong>${fmtNum(m.sTotal)}</strong></span>
+        `;
+      } else {
+        $('volFormulaBox').className = 'formula-box';
+        $('volFormulaBox').innerHTML = `
+          <strong>נוסחאות ${STATE.solid === 'cube' ? 'קובייה' : 'תיבה'}:</strong><br>
+          <span class="math-ltr">Sבסיס = ${m.a} × ${m.b} = ${fmtNum(m.sBase)}</span><br>
+          <span class="math-ltr">V = Sבסיס × h = ${fmtNum(m.sBase)} × ${m.h} = <strong>${fmtNum(m.vol)}</strong></span>${STATE.fill < 0.99 ? ` (כרגע מלא: <span class="math-ltr">${fmtNum(curVol)}</span>)` : ''}<br>
+          <span class="math-ltr">Sפנים = Pבסיס·h + 2·Sבסיס = ${fmtNum(m.sLat)} + ${fmtNum(2 * m.sBase)} = <strong>${fmtNum(m.sTotal)}</strong></span>
+        `;
+      }
+      renderLateralStripSvg(m);
+      mainViewer.render();
+    }
+
+    // Event bindings for top mode tabs
+    document.querySelectorAll('.mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        appMode = btn.dataset.mode;
+        document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b === btn));
+
+        const inPractice = (appMode === 'practice');
+        $('shared3dSection').classList.toggle('hidden', inPractice);
+        $('panel-practice').classList.toggle('active', inPractice);
+
+        $('labSubTabs').classList.toggle('hidden', appMode !== 'lab');
+        $('panel-lab-controls').classList.toggle('hidden', appMode !== 'lab');
+        $('guideLessonTabs').classList.toggle('hidden', appMode !== 'guide');
+        $('panel-guide-controls').classList.toggle('hidden', appMode !== 'guide');
+
+        if (appMode === 'lab') syncLabUI();
+        if (appMode === 'guide') renderGuide();
+        if (appMode === 'practice') {
+          if (!currentQ) loadNextQuestion();
+          else setTimeout(() => practiceViewer.render(), 40);
+        }
+      });
+    });
+
+    // Sub-station tabs
+    document.querySelectorAll('#labSubTabs .sub-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        labStation = btn.dataset.station;
+        document.querySelectorAll('#labSubTabs .sub-tab').forEach(b => b.classList.toggle('active', b === btn));
+        syncLabUI();
+      });
+    });
+
+    // Solid switcher
+    document.querySelectorAll('#solidSelector .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        STATE.solid = btn.dataset.solid;
+        syncLabUI();
+      });
+    });
+
+    // Dimension sliders & prism presets
+    $('slS').addEventListener('input', e => { STATE.s = Number(e.target.value); syncLabUI(); });
+    $('slA').addEventListener('input', e => { STATE.a = Number(e.target.value); syncLabUI(); });
+    $('slB').addEventListener('input', e => { STATE.b = Number(e.target.value); syncLabUI(); });
+    $('slH').addEventListener('input', e => { STATE.h = Number(e.target.value); syncLabUI(); });
+    document.querySelectorAll('[data-ptriple]').forEach(ch => {
+      ch.addEventListener('click', () => {
+        const [a, b, h] = ch.dataset.ptriple.split(',').map(Number);
+        STATE.a = a; STATE.b = b; STATE.h = h;
+        syncLabUI();
+      });
+    });
+
+    // Highlight chips
+    document.querySelectorAll('#highlightGroup .chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        STATE.highlight = ch.dataset.hl;
+        document.querySelectorAll('#highlightGroup .chip').forEach(c => c.classList.toggle('active', c === ch));
+        mainViewer.render();
+      });
+    });
+
+    // Net folding controls
+    let foldAnimActive = false;
+    function animateFold(target) {
+      foldAnimActive = true;
+      const start = STATE.fold, t0 = performance.now(), dur = 1150;
+      function step(now) {
+        if (!foldAnimActive) return;
+        const p = Math.min(1, (now - t0) / dur);
+        const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        STATE.fold = start + (target - start) * ease;
+        syncLabUI();
+        if (p < 1) requestAnimationFrame(step);
+        else foldAnimActive = false;
+      }
+      requestAnimationFrame(step);
+    }
+    $('slFold').addEventListener('input', e => { foldAnimActive = false; STATE.fold = Number(e.target.value) / 100; syncLabUI(); });
+    $('btnFoldAnim').addEventListener('click', () => animateFold(STATE.fold < 0.5 ? 1 : 0));
+    $('btnNetFlat').addEventListener('click', () => animateFold(0));
+    $('btnNetClosed').addEventListener('click', () => animateFold(1));
+
+    // Volume controls
+    document.querySelectorAll('#volModeGroup .chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        STATE.volMode = ch.dataset.vm;
+        document.querySelectorAll('#volModeGroup .chip').forEach(c => c.classList.toggle('active', c === ch));
+        syncLabUI();
+      });
+    });
+    $('slFill').addEventListener('input', e => { STATE.fill = Number(e.target.value) / 100; syncLabUI(); });
+    $('chkGhostBox').addEventListener('change', e => { STATE.showGhostBox = e.target.checked; syncLabUI(); });
+
+    // Camera toolbar & toggles
+    document.querySelectorAll('#mainCamBar .btn').forEach(b => {
+      b.addEventListener('click', () => mainViewer.snap(b.dataset.cam));
+    });
+    $('btnToggleProj').addEventListener('click', () => {
+      const p = mainViewer.toggleProjection();
+      $('mainProjBadge').textContent = p === 'perspective' ? 'פרספקטיבה' : 'אורתוגרפי';
+      $('btnToggleProj').textContent = p === 'perspective' ? 'אורתוגרפי' : 'פרספקטיבה';
+    });
+    $('btnZoomIn').addEventListener('click', () => mainViewer.setZoom(mainViewer.getZoom() + 0.16));
+    $('btnZoomOut').addEventListener('click', () => mainViewer.setZoom(mainViewer.getZoom() - 0.16));
+    $('chkXray').addEventListener('change', e => { STATE.xray = e.target.checked; mainViewer.render(); });
+    $('chkDims').addEventListener('change', e => { STATE.showDims = e.target.checked; mainViewer.render(); });
+    $('chkGrid').addEventListener('change', e => { STATE.showGrid = e.target.checked; mainViewer.setShowGrid(STATE.showGrid); });
+
+    document.querySelectorAll('#practiceCamBar .btn').forEach(b => {
+      b.addEventListener('click', () => practiceViewer.snap(b.dataset.pcam));
+    });
+
+    /* =========================================================================
+     * 6. MODE 2: STEP-BY-STEP GUIDE (LIVE SYNCED TO 3D CANVAS!)
+     * ========================================================================= */
+    const GUIDE_LESSONS = [
+      {
+        title: '1. חלקי הגוף ונוסחת אוילר',
+        steps: [
+          {
+            h: 'תיבה: קודקודים, מקצועות ופאות',
+            t: 'סובבו את התיבה ובדקו: יש לה 8 קודקודים (פינות), 12 מקצועות (צלעות) ו-6 פאות.',
+            f: 'V − E + F = 8 − 12 + 6 = 2',
+            tip: 'הנוסחה עובדת לכל פאון קמור: קובייה, תיבה, מנסרה משולשת ועוד!',
+            cam: 'iso', scene: { solid: 'box', a: 6, b: 4, h: 5, viewMode: 'explore', highlight: 'vertices' }
+          },
+          {
+            h: 'מנסרה משולשת ישרה',
+            t: 'למנסרה משולשת יש 2 בסיסים בצורת משולש ו-3 פאות צדדיות בצורת מלבן — סה״כ 5 פאות, 9 מקצועות ו-6 קודקודים.',
+            f: 'V − E + F = 6 − 9 + 5 = 2',
+            tip: 'זכרו את הכלל למנסרה בעלת n צלעות בבסיס: V=2n, E=3n, F=n+2.',
+            cam: 'iso', scene: { solid: 'prism', a: 6, b: 8, h: 5, viewMode: 'explore', highlight: 'edges' }
+          }
+        ]
+      },
+      {
+        title: '2. פריסת תיבה ומנסרה',
+        steps: [
+          {
+            h: 'פריסה שטוחה של תיבה',
+            t: 'כשפותחים תיבה למישור, מקבלים 6 מלבנים: זוג בסיסים ועוד 4 פאות צדדיות.',
+            f: 'Sפנים = 2ab + 2ah + 2bh',
+            tip: 'סובבו למבט מלמעלה כדי לספור בקלות את כל 6 המלבנים!',
+            cam: 'top', scene: { solid: 'box', a: 5, b: 4, h: 3, viewMode: 'net', fold: 0 }
+          },
+          {
+            h: 'קיפול פריסת מנסרה משולשת',
+            t: '3 המלבנים של המעטפת מחוברים יחד למלבן אחד גדול שאורכו היקף המשולש (a+b+c) וגובהו h.',
+            f: 'Sמעטפת = (a + b + c) · h = Pבסיס · h',
+            tip: 'אל תשכחו להוסיף את 2 משולשי הבסיס כשמבקשים שטח פנים כולל!',
+            cam: 'iso', scene: { solid: 'prism', a: 3, b: 4, h: 5, viewMode: 'net', fold: 0.42 }
+          }
+        ]
+      },
+      {
+        title: '3. נפח מנסרה (למה ÷2?)',
+        steps: [
+          {
+            h: 'חצי מתיבה שלמה!',
+            t: 'שתי מנסרות משולשות ישרי-זווית חופפות מתחברות בדיוק לתיבה אחת שלמה שמידותיה a × b × h!',
+            f: 'Vתיבה = a · b · h  ⇒  Vמנסרה = (a · b · h) ÷ 2',
+            tip: 'כלומר V = Sבסיס × h, כאשר שטח בסיס המשולש הוא (ניצב × ניצב) ÷ 2.',
+            cam: 'iso', scene: { solid: 'prism', a: 6, b: 8, h: 5, viewMode: 'volume', volMode: 'volume', fill: 0.85, showGhostBox: true }
+          },
+          {
+            h: 'דוגמה מספרית מלאה (עם פיתגורס!)',
+            t: 'במנסרה עם ניצבי בסיס 6 ו-8 וגובה 10: קודם מוצאים את היתר c = 10, ואז מחשבים נפח ושטח פנים.',
+            f: 'V = (6·8/2)·10 = 240  |  Sפנים = (6+8+10)·10 + 2·24 = 288',
+            tip: 'שימו לב להבדל ביחידות: נפח ביחידות מעוקבות (סמ״ק), ושטח פנים ביחידות רבועות (סמ״ר).',
+            cam: 'iso', scene: { solid: 'prism', a: 6, b: 8, h: 7, viewMode: 'explore', highlight: 'all' }
+          }
+        ]
+      }
+    ];
+
+    let gLesson = 0, gStep = 0;
+
+    function renderGuide() {
+      const tabsEl = $('guideLessonTabs');
+      tabsEl.innerHTML = '';
+      GUIDE_LESSONS.forEach((ls, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sub-tab' + (i === gLesson ? ' active' : '');
+        b.textContent = ls.title;
+        b.addEventListener('click', () => { gLesson = i; gStep = 0; renderGuide(); });
+        tabsEl.appendChild(b);
+      });
+
+      const lesson = GUIDE_LESSONS[gLesson];
+      const step = lesson.steps[gStep];
+      $('guideTitle').textContent = lesson.title;
+      $('guideCounter').textContent = `${gStep + 1} / ${lesson.steps.length}`;
+      $('guideStepHeading').textContent = step.h;
+      $('guideStepText').textContent = step.t;
+      $('guideStepFormula').innerHTML = `<span class="math-ltr fw-700" style="font-size:1.02rem;">${step.f}</span>`;
+      $('guideTipBox').innerHTML = `<strong>טיפ למבחן:</strong> ${step.tip}`;
+
+      const dots = $('guideDots');
+      dots.innerHTML = '';
+      lesson.steps.forEach((_, idx) => {
+        const d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'step-dot' + (idx === gStep ? ' active' : (idx < gStep ? ' done' : ''));
+        d.textContent = idx + 1;
+        d.addEventListener('click', () => { gStep = idx; renderGuide(); });
+        dots.appendChild(d);
+      });
+
+      $('guidePrevBtn').disabled = (gStep === 0);
+      $('guideNextBtn').textContent = gStep < lesson.steps.length - 1 ? 'שלב הבא ←' : (gLesson < GUIDE_LESSONS.length - 1 ? 'שיעור הבא ←' : 'חזרה להתחלה');
+
+      activeGuideScene = step.scene;
+      mainViewer.snap(step.cam || 'iso');
+      mainViewer.render();
+    }
+
+    $('guidePrevBtn').addEventListener('click', () => { if (gStep > 0) gStep--; renderGuide(); });
+    $('guideNextBtn').addEventListener('click', () => {
+      const lesson = GUIDE_LESSONS[gLesson];
+      if (gStep < lesson.steps.length - 1) gStep++;
+      else { gLesson = (gLesson + 1) % GUIDE_LESSONS.length; gStep = 0; }
+      renderGuide();
+    });
+
+    /* =========================================================================
+     * 7. MODE 3: PRACTICE & CHALLENGE (LIVE 3D CANVAS PER QUESTION!)
+     * ========================================================================= */
+    let pDiff = 'basic', pTopic = 'all';
+    let score = 0, streak = 0, doneCount = 0;
+    let currentQ = null, qAnswered = false, selectedChoice = null;
+
+    const rand = arr => arr[Math.floor(Math.random() * arr.length)];
+    const randInt = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+
+    function genQuestion(diff, topic) {
+      const pool = [];
+      const wantParts = topic === 'all' || topic === 'parts';
+      const wantVol   = topic === 'all' || topic === 'volume';
+      const wantSurf  = topic === 'all' || topic === 'surface';
+
+      if (diff === 'basic') {
+        if (wantParts) {
+          pool.push(() => {
+            const isPrism = Math.random() < 0.5;
+            const kind = rand(['קודקודים', 'מקצועות', 'פאות']);
+            const ans = isPrism
+              ? (kind === 'קודקודים' ? 6 : kind === 'מקצועות' ? 9 : 5)
+              : (kind === 'קודקודים' ? 8 : kind === 'מקצועות' ? 12 : 6);
+            return {
+              cat: 'חלקי הגוף התלת-ממדי', type: 'num', unit: '', ans,
+              prompt: `כמה ${kind} יש ל${isPrism ? 'מנסרה משולשת' : 'תיבה'} שמופיעה בתרשים?`,
+              hint: 'סובבו את הגוף בחופשיות וספרו — ואפשר לבדוק בנוסחת אוילר V − E + F = 2.',
+              steps: isPrism
+                ? ['במנסרה משולשת יש 2 בסיסים (3 קודקודים בכל אחד).', 'לכן: V = 6 קודקודים, E = 9 מקצועות, F = 5 פאות.', 'בדיקת אוילר: 6 − 9 + 5 = 2 ✓']
+                : ['בתיבה יש 2 בסיסים מלבניים ו-4 פאות צדדיות.', 'לכן: V = 8 קודקודים, E = 12 מקצועות, F = 6 פאות.', 'בדיקת אוילר: 8 − 12 + 6 = 2 ✓'],
+              scene: { solid: isPrism ? 'prism' : 'box', a: 5, b: 4, h: 4, viewMode: 'explore', highlight: kind === 'קודקודים' ? 'vertices' : (kind === 'מקצועות' ? 'edges' : 'all'), showDims: false },
+              cam: 'iso'
+            };
+          });
+          pool.push(() => {
+            const isPrism = Math.random() < 0.5;
+            return {
+              cat: 'זיהוי פריסה 3D', type: 'mc', ans: isPrism ? 'מנסרה משולשת' : 'תיבה',
+              choices: ['קובייה', 'תיבה', 'מנסרה משולשת', 'פירמידה'],
+              prompt: 'סובבו את הפריסה השטוחה שלפניכם. איזה גוף מתקבל כשמקפלים אותה?',
+              hint: 'בדקו כמה בסיסים יש ומהי צורתם (מלבנים מול משולשים).',
+              steps: isPrism
+                ? ['יש 2 משולשים חופפים (בסיסים) ו-3 מלבנים (פאות צדדיות).', 'לכן הפריסה מתקפלת למנסרה משולשת!']
+                : ['יש 6 מלבנים במידות שונות (לא כולם ריבועים).', 'לכן הפריסה מתקפלת לתיבה!'],
+              scene: { solid: isPrism ? 'prism' : 'box', a: isPrism ? 3 : 6, b: isPrism ? 4 : 4, h: 3, viewMode: 'net', fold: 0, showDims: false },
+              cam: 'top'
+            };
+          });
+        }
+        if (wantVol) {
+          pool.push(() => {
+            const a = randInt(3, 7), b = randInt(2, 6), h = randInt(3, 8);
+            return {
+              cat: 'נפח תיבה', type: 'num', unit: 'סמ״ק', ans: a * b * h,
+              prompt: `חשבו את נפח התיבה שמידותיה a = ${a}, b = ${b} וגובהה h = ${h} ס״מ.`,
+              hint: 'נפח תיבה: V = a × b × h.',
+              steps: [`V = ${a} × ${b} × ${h} = ${a * b * h} סמ״ק`],
+              scene: { solid: 'box', a, b, h, viewMode: 'volume', volMode: 'volume', fill: 0.75, showDims: true },
+              cam: 'iso'
+            };
+          });
+          pool.push(() => {
+            const [a, b] = rand([[3,4],[4,5],[6,4],[6,8],[5,6]]);
+            const h = randInt(3, 7);
+            const sBase = (a * b) / 2;
+            return {
+              cat: 'נפח מנסרה משולשת', type: 'num', unit: 'סמ״ק', ans: sBase * h,
+              prompt: `במנסרה משולשת ישרה ניצבי הבסיס הם ${a} ס״מ ו-${b} ס״מ, והגובה הוא ${h} ס״מ. מהו הנפח?`,
+              hint: 'אל תשכחו לחלק ב-2 בשטח משולש הבסיס: V = (a · b ÷ 2) × h!',
+              steps: [`שטח הבסיס: S = (${a} × ${b}) ÷ 2 = ${sBase} סמ״ר`, `נפח: V = ${sBase} × ${h} = ${sBase * h} סמ״ק`],
+              scene: { solid: 'prism', a, b, h, viewMode: 'volume', volMode: 'volume', fill: 0.8, showGhostBox: false, showDims: true, dimLabels: { a: `a=${a}`, b: `b=${b}`, h: `h=${h}` } },
+              cam: 'iso'
+            };
+          });
+        }
+        if (wantSurf) {
+          pool.push(() => {
+            const s = randInt(2, 6);
+            return {
+              cat: 'שטח פנים של קובייה', type: 'num', unit: 'סמ״ר', ans: 6 * s * s,
+              prompt: `צלע קובייה היא ${s} ס״מ. מהו שטח הפנים הכולל שלה?`,
+              hint: 'לקובייה יש 6 פאות ריבועיות זהות שכל אחת שטחה s².',
+              steps: [`שטח פאה אחת = ${s}² = ${s*s} סמ״ר`, `6 פאות = 6 × ${s*s} = ${6*s*s} סמ״ר`],
+              scene: { solid: 'cube', a: s, b: s, h: s, viewMode: 'explore', highlight: 'all', showDims: true },
+              cam: 'iso'
+            };
+          });
+        }
+      } else if (diff === 'advanced') {
+        if (wantParts) {
+          pool.push(() => {
+            const a = randInt(3, 6), b = randInt(3, 6), h = randInt(4, 7);
+            const v = a * b * h;
+            return {
+              cat: 'מציאת גובה חסר מנפח', type: 'num', unit: 'ס״מ', ans: h,
+              prompt: `נפח התיבה הוא ${v} סמ״ק. מידות הבסיס הן ${a} ס״מ ו-${b} ס״מ. מהו גובה התיבה (h)?`,
+              hint: 'חלקו את הנפח בשטח הבסיס: h = V ÷ (a · b).',
+              steps: [`שטח הבסיס = ${a} × ${b} = ${a*b} סמ״ר`, `h = ${v} ÷ ${a*b} = ${h} ס״מ`],
+              scene: { solid: 'box', a, b, h, viewMode: 'explore', highlight: 'all', showDims: true, dimLabels: { a: `a=${a}`, b: `b=${b}`, h: 'h=?' } },
+              cam: 'iso'
+            };
+          });
+        }
+        if (wantSurf) {
+          pool.push(() => {
+            const a = randInt(3, 7), b = randInt(2, 6), h = randInt(3, 6);
+            const surf = 2 * (a*b + a*h + b*h);
+            return {
+              cat: 'שטח פנים של תיבה', type: 'num', unit: 'סמ״ר', ans: surf,
+              prompt: `חשבו את שטח הפנים הכולל של תיבה שמידותיה ${a}, ${b} ו-${h} ס״מ.`,
+              hint: 'שטח פנים = 2·(ab + ah + bh).',
+              steps: [`2×${a}×${b} = ${2*a*b}`, `2×${a}×${h} = ${2*a*h}`, `2×${b}×${h} = ${2*b*h}`, `סה״כ = ${surf} סמ״ר`],
+              scene: { solid: 'box', a, b, h, viewMode: 'explore', highlight: 'all', showDims: true },
+              cam: 'iso'
+            };
+          });
+          pool.push(() => {
+            const [a, b, c] = rand([[3,4,5],[6,8,10],[5,12,13]]);
+            const h = randInt(4, 9);
+            const lat = (a + b + c) * h;
+            return {
+              cat: 'שטח מעטפת מנסרה משולשת', type: 'num', unit: 'סמ״ר', ans: lat,
+              prompt: `במנסרה משולשת צלעות הבסיס הן ${a}, ${b} ו-${c} ס״מ, וגובה המנסרה הוא ${h} ס״מ. מהו שטח המעטפת (ללא הבסיסים)?`,
+              hint: 'שטח מעטפת = היקף הבסיס × הגובה: (a + b + c) × h.',
+              steps: [`היקף הבסיס P = ${a} + ${b} + ${c} = ${a+b+c} ס״מ`, `שטח מעטפת = ${a+b+c} × ${h} = ${lat} סמ״ר`],
+              scene: { solid: 'prism', a, b, h, viewMode: 'volume', volMode: 'lateral', showDims: true },
+              cam: 'iso'
+            };
+          });
+        }
+        if (wantVol) {
+          pool.push(() => {
+            const [a, b] = rand([[4,6],[6,8],[5,8]]);
+            const h = randInt(4, 8);
+            const v = (a * b / 2) * h;
+            return {
+              cat: 'נפח וגובה במנסרה משולשת', type: 'num', unit: 'ס״מ', ans: h,
+              prompt: `נפח מנסרה משולשת ישרה הוא ${v} סמ״ק. ניצבי בסיסה הם ${a} ו-${b} ס״מ. מהו גובהה (h)?`,
+              hint: 'מצאו קודם את שטח המשולש (a·b÷2) ואז חלקו בו את הנפח.',
+              steps: [`Sבסיס = (${a}×${b})÷2 = ${a*b/2} סמ״ר`, `h = ${v} ÷ ${a*b/2} = ${h} ס״מ`],
+              scene: { solid: 'prism', a, b, h, viewMode: 'explore', highlight: 'all', showDims: true, dimLabels: { a: `a=${a}`, b: `b=${b}`, h: 'h=?' } },
+              cam: 'iso'
+            };
+          });
+        }
+      } else {
+        // CHALLENGE TIER (integrates Pythagoras + real-world open box / tank!)
+        if (wantSurf || wantParts) {
+          pool.push(() => {
+            const [a, b, c] = rand([[3,4,5],[6,8,10],[5,12,13]]);
+            const h = randInt(4, 8);
+            const sBase = (a * b) / 2;
+            const sLat = (a + b + c) * h;
+            const sTot = sLat + 2 * sBase;
+            return {
+              cat: 'אתגר: שטח פנים + פיתגורס!', type: 'num', unit: 'סמ״ר', ans: sTot,
+              prompt: `במנסרה משולשת ישרה נתונים רק שני ניצבי הבסיס: a = ${a} ס״מ, b = ${b} ס״מ, וגובה המנסרה h = ${h} ס״מ. מצאו את שטח הפנים הכולל!`,
+              hint: 'קודם מצאו את היתר c של משולש הבסיס בעזרת משפט פיתגורס (a²+b²=c²), ורק אז חשבו את שטח המעטפת והבסיסים!',
+              steps: [`יתר הבסיס: c = √(${a}²+${b}²) = √${c*c} = ${c} ס״מ`, `שטח 2 בסיסים = 2 × (${a}·${b}/2) = ${2*sBase} סמ״ר`, `שטח מעטפת = (${a}+${b}+${c})×${h} = ${sLat} סמ״ר`, `סה״כ = ${sLat} + ${2*sBase} = ${sTot} סמ״ר`],
+              scene: { solid: 'prism', a, b, h, viewMode: 'explore', highlight: 'all', showDims: true, dimLabels: { a: `a=${a}`, b: `b=${b}`, c: 'c=?', h: `h=${h}` } },
+              cam: 'iso'
+            };
+          });
+          pool.push(() => {
+            const a = randInt(4, 8), b = randInt(3, 6), h = randInt(3, 7);
+            const openSurf = a * b + 2 * (a * h + b * h);
+            return {
+              cat: 'אתגר: אקווריום פתוח מלמעלה', type: 'num', unit: 'סמ״ר', ans: openSurf,
+              prompt: `בונים אקווריום פתוח מלמעלה (ללא מכסה) בצורת תיבה: אורך ${a} ס״מ, רוחב ${b} ס״מ וגובה ${h} ס״מ. כמה סמ״ר זכוכית צריך?`,
+              hint: 'שימו לב שיש רק בסיס תחתון אחד (5 פאות במקום 6)!',
+              steps: [`בסיס תחתון = ${a}×${b} = ${a*b}`, `מעטפת = 2×(${a}×${h} + ${b}×${h}) = ${2*(a*h+b*h)}`, `סה״כ (5 פאות) = ${openSurf} סמ״ר`],
+              scene: { solid: 'box', a, b, h, viewMode: 'explore', highlight: 'lateral', xray: true, showDims: true },
+              cam: 'iso'
+            };
+          });
+        }
+        if (wantVol) {
+          pool.push(() => {
+            const a = randInt(4, 8), b = randInt(3, 6), totalH = randInt(6, 9);
+            const fillH = randInt(2, totalH - 2);
+            const remVol = a * b * (totalH - fillH);
+            return {
+              cat: 'אתגר: כמה מים חסרים?', type: 'num', unit: 'סמ״ק', ans: remVol,
+              prompt: `מיכל תיבה באורך ${a} ס״מ, רוחב ${b} ס״מ וגובה ${totalH} ס״מ מלא במים עד גובה ${fillH} ס״מ. כמה סמ״ק מים חסרים כדי למלאו עד הסוף?`,
+              hint: 'החלק הריק הוא תיבה בגובה (hכולל − hמים).',
+              steps: [`הגובה הריק = ${totalH} − ${fillH} = ${totalH - fillH} ס״מ`, `נפח חסר = ${a} × ${b} × ${totalH - fillH} = ${remVol} סמ״ק`],
+              scene: { solid: 'box', a, b, h: totalH, viewMode: 'volume', volMode: 'volume', fill: fillH / totalH, showDims: true },
+              cam: 'iso'
+            };
+          });
+        }
+      }
+
+      if (!pool.length) return genQuestion(diff, 'all');
+      return rand(pool)();
+    }
+
+    function loadNextQuestion() {
+      currentQ = genQuestion(pDiff, pTopic);
+      qAnswered = false; selectedChoice = null;
+      const diffMap = { basic: 'בסיסי', advanced: 'מתקדם', challenge: 'אתגר' };
+      $('qDiffTag').textContent = diffMap[pDiff];
+      $('qCategoryLabel').textContent = currentQ.cat;
+      $('qPrompt').textContent = currentQ.prompt;
+
+      $('qHintBox').classList.add('hidden');
+      $('qFeedbackBox').classList.add('hidden');
+      $('qSolutionBox').classList.add('hidden');
+      $('qAnswerInput').value = '';
+      $('qAnswerInput').disabled = false;
+      $('qCheckBtn').disabled = false;
+
+      if (currentQ.type === 'mc') {
+        $('qInputArea').classList.add('hidden');
+        $('qChoicesArea').classList.remove('hidden');
+        $('qChoicesArea').innerHTML = '';
+        currentQ.choices.forEach(ch => {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'choice-btn'; btn.textContent = ch;
+          btn.addEventListener('click', () => {
+            if (qAnswered) return;
+            selectedChoice = ch;
+            document.querySelectorAll('#qChoicesArea .choice-btn').forEach(b => b.classList.toggle('selected', b === btn));
+          });
+          $('qChoicesArea').appendChild(btn);
+        });
+      } else {
+        $('qInputArea').classList.remove('hidden');
+        $('qChoicesArea').classList.add('hidden');
+        $('qUnitLabel').textContent = currentQ.unit || '';
+      }
+
+      practiceViewer.setSceneGetter(() => buildSceneData(currentQ.scene));
+      practiceViewer.snap(currentQ.cam || 'iso');
+      setTimeout(() => practiceViewer.render(), 25);
+    }
+
+    function checkQuestion() {
+      if (!currentQ || qAnswered) return;
+      let ok = false;
+      if (currentQ.type === 'mc') {
+        if (!selectedChoice) {
+          $('qFeedbackBox').className = 'callout callout-warning';
+          $('qFeedbackBox').textContent = 'בחרו אפשרות אחת לפני הבדיקה.';
+          $('qFeedbackBox').classList.remove('hidden');
+          return;
+        }
+        ok = (selectedChoice === currentQ.ans);
+        document.querySelectorAll('#qChoicesArea .choice-btn').forEach(b => {
+          if (b.textContent === currentQ.ans) b.classList.add('correct');
+          else if (b.textContent === selectedChoice && !ok) b.classList.add('wrong');
+        });
+      } else {
+        const raw = $('qAnswerInput').value.trim().replace(',', '.');
+        if (!raw || isNaN(Number(raw))) {
+          $('qFeedbackBox').className = 'callout callout-warning';
+          $('qFeedbackBox').textContent = 'הקלידו מספר תקין לפני הבדיקה.';
+          $('qFeedbackBox').classList.remove('hidden');
+          return;
+        }
+        ok = Math.abs(Number(raw) - Number(currentQ.ans)) < 0.05;
+      }
+
+      qAnswered = true; doneCount++;
+      if (ok) {
+        score += (pDiff === 'basic' ? 10 : pDiff === 'advanced' ? 15 : 25);
+        streak++;
+        $('qFeedbackBox').className = 'callout callout-success';
+        $('qFeedbackBox').innerHTML = `<strong>מצוין! תשובה מדויקת!</strong> ${streak >= 3 ? `רצף של ${streak} תשובות נכונות!` : ''}`;
+      } else {
+        streak = 0;
+        $('qFeedbackBox').className = 'callout callout-danger';
+        $('qFeedbackBox').innerHTML = `<strong>לא מדויק.</strong> התשובה הנכונה היא <span class="math-ltr fw-700">${currentQ.ans}</span>${currentQ.unit ? ' ' + currentQ.unit : ''}.`;
+      }
+      $('qFeedbackBox').classList.remove('hidden');
+      $('statScore').textContent = score;
+      $('statStreak').textContent = streak;
+      $('statDone').textContent = doneCount;
+      $('qCheckBtn').disabled = true;
+      $('qAnswerInput').disabled = true;
+    }
+
+    $('qCheckBtn').addEventListener('click', checkQuestion);
+    $('qAnswerInput').addEventListener('keydown', e => { if (e.key === 'Enter') checkQuestion(); });
+    $('qHintBtn').addEventListener('click', () => {
+      if (!currentQ) return;
+      $('qHintBox').innerHTML = `<strong>רמז:</strong> ${currentQ.hint}`;
+      $('qHintBox').classList.remove('hidden');
+    });
+    $('qSolBtn').addEventListener('click', () => {
+      if (!currentQ) return;
+      $('qSolutionBox').innerHTML = `<strong>פתרון מלא:</strong><ol>${currentQ.steps.map(st => `<li>${st}</li>`).join('')}</ol>`;
+      $('qSolutionBox').classList.remove('hidden');
+    });
+    $('qNextBtn').addEventListener('click', loadNextQuestion);
+
+    document.querySelectorAll('#diffGroup .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pDiff = btn.dataset.diff;
+        document.querySelectorAll('#diffGroup .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+        loadNextQuestion();
+      });
+    });
+    document.querySelectorAll('#topicGroup .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pTopic = btn.dataset.topic;
+        document.querySelectorAll('#topicGroup .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+        loadNextQuestion();
+      });
+    });
+
+    /* Initial Render */
+    syncLabUI();
+  })();
+  </script>
+</body>
+</html>

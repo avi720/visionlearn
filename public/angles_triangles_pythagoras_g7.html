@@ -1,0 +1,2932 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>זוויות, חוצה זווית ומשפט פיתגורס — כיתה ז׳ | VisionLearn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="/vl-embed.js"></script>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --card: #ffffff;
+      --tint: #efece4;
+      --text: #16191d;
+      --text-secondary: #434a54;
+      --muted: #666e78;
+      --border: rgba(22, 25, 29, 0.1);
+      --border-strong: rgba(22, 25, 29, 0.18);
+      --primary: #175676;
+      --primary-hover: #12445e;
+      --primary-soft: #eaf1f5;
+      --accent-exam: #b84d24;
+      --success: #236647;
+      --success-soft: #e8f3ed;
+      --danger: #b84d24;
+      --danger-soft: #f9ede7;
+      --warning: #b45309;
+      --warning-soft: #fdf6e7;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(22, 25, 29, 0.04), 0 4px 14px rgba(22, 25, 29, 0.035);
+    }
+
+    html.large-text { font-size: 18px; }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Rubik', 'Heebo', sans-serif;
+      margin: 0;
+    }
+
+    button, input, select { font-family: inherit; }
+
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Rubik', sans-serif;
+    }
+
+    .app-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px 36px;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 243, 236, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      margin: 0 -16px 16px;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .standalone-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Embedded mode inside VisionLearn iframe */
+    html.vl-embedded .standalone-brand { display: none !important; }
+    html.vl-embedded .app-header {
+      position: static;
+      background: transparent;
+      border-bottom: none;
+      backdrop-filter: none;
+      padding: 6px 0 12px;
+      margin: 0;
+    }
+    html.vl-embedded .header-inner { justify-content: center; }
+    html.vl-embedded .app-shell { padding-top: 4px; padding-bottom: 20px; }
+
+    /* Top 3 Mode Tabs */
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 14px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      min-height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .mode-tab:hover { color: var(--text); background: rgba(255,255,255,0.65); }
+    .mode-tab.active { background: var(--card); color: var(--primary); box-shadow: var(--shadow); }
+
+    .mode-panel { display: none; }
+    .mode-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sub-lab switcher */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sub-tab {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 15px;
+      min-height: 42px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sub-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .sub-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; }
+
+    /* Responsive 2-column grid */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .lab-grid { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; align-items: stretch; }
+      .mode-tabs { justify-content: center; }
+      .mode-tab { flex: 1; text-align: center; padding: 8px 10px; font-size: 0.84rem; }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .card + .card { margin-top: 12px; }
+    .stage-card { padding: 14px; }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stage-box {
+      position: relative;
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f7f4ec 100%);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .stage-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(22, 25, 29, 0.74);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .stage-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      pointer-events: none;
+    }
+
+    /* Buttons & Controls */
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.87rem;
+      padding: 8px 14px;
+      min-height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover:not(:disabled) { background: var(--tint); border-color: var(--primary); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(23, 86, 118, 0.25);
+    }
+    .btn-soft:hover:not(:disabled) { background: #dbe9f0; }
+
+    .btn-accent {
+      background: var(--accent-exam);
+      color: #fff;
+      border-color: var(--accent-exam);
+    }
+    .btn-accent:hover:not(:disabled) { background: #9b3f1c; }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip {
+      border: 1px solid var(--border-strong);
+      background: var(--tint);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      min-height: 36px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .chip.active-warm { background: var(--accent-exam); border-color: var(--accent-exam); color: #fff; }
+    .chip.active-green { background: var(--success); border-color: var(--success); color: #fff; }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 11px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 7px 12px;
+      min-height: 36px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .pill-btn.active { background: var(--card); color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    /* Sliders */
+    .slider-row {
+      margin: 10px 0;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--tint);
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 4px 0;
+    }
+
+    /* Info & Equation Boxes */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .metric-box {
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .metric-box.primary { background: var(--primary-soft); border-color: rgba(23, 86, 118, 0.22); }
+    .metric-box.success { background: var(--success-soft); border-color: rgba(35, 102, 71, 0.22); }
+    .metric-box.warning { background: var(--warning-soft); border-color: rgba(180, 83, 9, 0.25); }
+    .metric-box.danger  { background: var(--danger-soft);  border-color: rgba(184, 77, 36, 0.22); }
+
+    .metric-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .metric-value {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .formula-box {
+      background: #faf8f2;
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 0.94rem;
+      margin: 10px 0;
+      color: var(--text);
+    }
+
+    .formula-box.warm { border-right-color: var(--accent-exam); background: #fdf8f5; }
+    .formula-box.green { border-right-color: var(--success); background: #f4faf6; }
+
+    .callout {
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin-top: 10px;
+      border: 1px solid transparent;
+    }
+
+    .callout-info { background: var(--primary-soft); border-color: rgba(23,86,118,0.18); color: #12445e; }
+    .callout-success { background: var(--success-soft); border-color: rgba(35,102,71,0.22); color: #1c5339; }
+    .callout-warning { background: var(--warning-soft); border-color: rgba(180,83,9,0.24); color: #92400e; }
+    .callout-danger { background: var(--danger-soft); border-color: rgba(184,77,36,0.24); color: #8c3718; }
+
+    /* Toggles */
+    .toggle-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .toggle-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 10px;
+      min-height: 38px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-item input { accent-color: var(--primary); width: 16px; height: 16px; margin: 0; }
+
+    /* Bar Sum Visualizer */
+    .sum-bar {
+      display: flex;
+      width: 100%;
+      height: 22px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      margin-top: 6px;
+      direction: ltr;
+    }
+
+    .sum-bar-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: 'Rubik', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      transition: width 0.08s linear;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    /* Guide mode */
+    .lesson-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .step-dots {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+
+    .step-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text-secondary);
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-dot.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .step-dot.done { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+
+    .guide-step-card {
+      background: #faf8f2;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    /* Practice mode */
+    .practice-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stats-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stat-pill strong { font-family: 'Rubik', sans-serif; color: var(--primary); }
+
+    .answer-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+
+    .answer-input {
+      width: 140px;
+      min-height: 44px;
+      border: 2px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      text-align: center;
+      direction: ltr;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .answer-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .choice-btn {
+      min-height: 44px;
+      border: 2px solid var(--border-strong);
+      background: var(--card);
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .choice-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .choice-btn.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .choice-btn.correct { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+    .choice-btn.wrong { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+
+    .solution-steps {
+      background: #faf8f2;
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--success);
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    .solution-steps ol { margin: 6px 0 0; padding-right: 20px; }
+    .solution-steps li { margin-bottom: 4px; }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    .small { font-size: 0.82rem; }
+    .fw-700 { font-weight: 700; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="standalone-brand">
+          <div class="brand-badge"><span class="math-ltr">c²</span></div>
+          <div>
+            <h1 class="brand-title">זוויות, חוצה זווית ומשפט פיתגורס</h1>
+            <p class="brand-sub">כיתה ז׳ • ישרים נחתכים, משוואות זוויות, ריבועי יחידה, הוכחה ויישומים</p>
+          </div>
+        </div>
+        <nav class="mode-tabs" aria-label="מצבי עבודה">
+          <button type="button" class="mode-tab active" data-mode="lab">מעבדה ויזואלית</button>
+          <button type="button" class="mode-tab" data-mode="guide">מדריך שלב-אחר-שלב</button>
+          <button type="button" class="mode-tab" data-mode="practice">תרגול ואתגר</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ==================== MODE 1: VISUAL LAB ==================== -->
+    <main id="panel-lab" class="mode-panel active">
+      <div class="sub-tabs" role="tablist" aria-label="תחנות המעבדה">
+        <button type="button" class="sub-tab active" data-station="intersect">ישרים נחתכים וזוויות</button>
+        <button type="button" class="sub-tab" data-station="bisector">חוצה זווית</button>
+        <button type="button" class="sub-tab" data-station="pythagoras">משפט פיתגורס והוכחה</button>
+        <button type="button" class="sub-tab" data-station="apps">משפט הפוך ואלכסון מלבן</button>
+      </div>
+
+      <!-- STATION 1: Intersecting Lines -->
+      <section id="station-intersect" class="sub-panel active">
+        <div class="lab-grid">
+          <div class="card stage-card">
+            <div class="stage-box">
+              <svg id="intersectSvg" class="stage-svg" viewBox="0 0 540 400" aria-label="תרשים אינטראקטיבי של שני ישרים נחתכים"></svg>
+              <div class="stage-badge" id="intersectBadge">α = 55° | β = 125°</div>
+              <div class="stage-hint">גררו את הנקודה הכחולה על המעגל</div>
+            </div>
+            <div class="chip-row mt-12" style="justify-content:center;">
+              <span class="muted fw-700">קפיצה מהירה:</span>
+              <button type="button" class="chip" data-iang="30"><span class="math-ltr">30°</span></button>
+              <button type="button" class="chip" data-iang="45"><span class="math-ltr">45°</span></button>
+              <button type="button" class="chip active" data-iang="55"><span class="math-ltr">55°</span></button>
+              <button type="button" class="chip" data-iang="60"><span class="math-ltr">60°</span></button>
+              <button type="button" class="chip" data-iang="90"><span class="math-ltr">90°</span></button>
+              <button type="button" class="chip" data-iang="125"><span class="math-ltr">125°</span></button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>זוויות צמודות וקודקודיות</span>
+              <div class="pill-group">
+                <button type="button" class="pill-btn active" data-imode="numeric">מספרים</button>
+                <button type="button" class="pill-btn" data-imode="algebra">משוואה עם <span class="math-ltr">x</span></button>
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>גודל הזווית <span class="math-ltr">α</span></span>
+                <span class="math-ltr" id="intersectAngleVal">55°</span>
+              </div>
+              <input type="range" id="intersectSlider" min="15" max="165" step="1" value="55">
+            </div>
+
+            <div class="toggle-list">
+              <label class="toggle-item"><input type="checkbox" id="chkShowAdj" checked> הדגש צמודות (<span class="math-ltr">180°</span>)</label>
+              <label class="toggle-item"><input type="checkbox" id="chkShowVert" checked> הדגש קודקודיות (שוות)</label>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-box primary">
+                <div class="metric-label">זווית <span class="math-ltr">α</span> (ימין-מעלה)</div>
+                <div class="metric-value"><span class="math-ltr" id="mAlpha">55°</span></div>
+              </div>
+              <div class="metric-box warning">
+                <div class="metric-label">זווית <span class="math-ltr">β</span> (שמאל-מעלה)</div>
+                <div class="metric-value"><span class="math-ltr" id="mBeta">125°</span></div>
+              </div>
+              <div class="metric-box primary">
+                <div class="metric-label">זווית <span class="math-ltr">γ</span> (קודקודית ל-<span class="math-ltr">α</span>)</div>
+                <div class="metric-value"><span class="math-ltr" id="mGamma">55°</span></div>
+              </div>
+              <div class="metric-box warning">
+                <div class="metric-label">זווית <span class="math-ltr">δ</span> (קודקודית ל-<span class="math-ltr">β</span>)</div>
+                <div class="metric-value"><span class="math-ltr" id="mDelta">125°</span></div>
+              </div>
+            </div>
+
+            <div class="small fw-700" style="color:var(--text-secondary);">פס השלמה ל-<span class="math-ltr">180°</span> (ישר שטוח <span class="math-ltr">AB</span>):</div>
+            <div class="sum-bar" aria-label="יחס זוויות צמודות">
+              <div id="adjBarA" class="sum-bar-seg" style="background:var(--primary); width:30.5%;">α=55°</div>
+              <div id="adjBarB" class="sum-bar-seg" style="background:var(--accent-exam); width:69.5%;">β=125°</div>
+            </div>
+
+            <div id="intersectNumericBox" class="formula-box">
+              <div><strong>כללי זהב בישרים נחתכים:</strong></div>
+              <div class="mt-8">• זוויות צמודות: <span class="math-ltr" id="iAdjEq">α + β = 55° + 125° = 180°</span></div>
+              <div>• זוויות קודקודיות: <span class="math-ltr" id="iVertEq">α = γ = 55°,  β = δ = 125°</span></div>
+              <div>• סכום כל ארבע הזוויות סביב הנקודה: <span class="math-ltr">360°</span></div>
+            </div>
+
+            <div id="intersectAlgebraBox" class="formula-box warm hidden">
+              <div class="card-title" style="margin-bottom:6px;">
+                <span>חיבור לאלגברה</span>
+                <button type="button" class="btn btn-sm btn-soft" id="newAlgBtn">משוואה חדשה</button>
+              </div>
+              <div id="algPrompt"></div>
+              <div class="mt-8">
+                <button type="button" class="btn btn-sm btn-primary" id="revealAlgBtn">הראה פתרון המשוואה</button>
+              </div>
+              <div id="algSolution" class="callout callout-success hidden"></div>
+            </div>
+
+            <div class="callout callout-info" id="intersectInsight">
+              שני ישרים נחתכים יוצרים שני זוגות של זוויות קודקודיות שוות, וארבעה זוגות של זוויות צמודות שסכומן <span class="math-ltr">180°</span>.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATION 2: Angle Bisector -->
+      <section id="station-bisector" class="sub-panel">
+        <div class="lab-grid">
+          <div class="card stage-card">
+            <div class="stage-box">
+              <svg id="bisectorSvg" class="stage-svg" viewBox="0 0 540 400" aria-label="תרשים אינטראקטיבי של חוצה זווית"></svg>
+              <div class="stage-badge" id="bisectorBadge">∠AOB = 80° → 40° + 40°</div>
+              <div class="stage-hint" id="bisectorHint">גררו את הקרן OB לשינוי הזווית</div>
+            </div>
+            <div class="chip-row mt-12" style="justify-content:center;">
+              <span class="muted fw-700">מצבים מוכנים:</span>
+              <button type="button" class="chip" data-bang="60">חדה <span class="math-ltr">60°</span></button>
+              <button type="button" class="chip active" data-bang="80"><span class="math-ltr">80°</span></button>
+              <button type="button" class="chip" data-bang="90">ישרה <span class="math-ltr">90°</span></button>
+              <button type="button" class="chip" data-bang="130">קהה <span class="math-ltr">130°</span></button>
+              <button type="button" class="chip" data-bang="180">שטוחה <span class="math-ltr">180°</span></button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>חקר חוצה זווית (<span class="math-ltr">OC</span>)</span>
+              <div class="pill-group">
+                <button type="button" class="pill-btn active" data-bmode="locked">חוצה נעול</button>
+                <button type="button" class="pill-btn" data-bmode="guess">מקם לבד!</button>
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>גודל הזווית <span class="math-ltr">∠AOB</span></span>
+                <span class="math-ltr" id="bisectorTotalVal">80°</span>
+              </div>
+              <input type="range" id="bisectorSlider" min="20" max="180" step="2" value="80">
+            </div>
+
+            <div id="bisectorGuessCtrl" class="slider-row hidden">
+              <div class="slider-head">
+                <span>מיקום הקרן שלך <span class="math-ltr">OC</span></span>
+                <span class="math-ltr" id="bisectorUserVal">30°</span>
+              </div>
+              <input type="range" id="bisectorUserSlider" min="5" max="175" step="1" value="30">
+            </div>
+
+            <div class="toggle-list">
+              <label class="toggle-item"><input type="checkbox" id="chkAdjBisector"> הראה צמודה + חוצה זווית שני (<span class="math-ltr">90°</span>!)</label>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-box primary">
+                <div class="metric-label">זווית שלמה <span class="math-ltr">∠AOB</span></div>
+                <div class="metric-value"><span class="math-ltr" id="bWhole">80°</span></div>
+              </div>
+              <div class="metric-box success">
+                <div class="metric-label">חצי ראשון <span class="math-ltr">∠AOC</span></div>
+                <div class="metric-value"><span class="math-ltr" id="bPart1">40°</span></div>
+              </div>
+              <div class="metric-box success">
+                <div class="metric-label">חצי שני <span class="math-ltr">∠COB</span></div>
+                <div class="metric-value"><span class="math-ltr" id="bPart2">40°</span></div>
+              </div>
+            </div>
+
+            <div class="formula-box green" id="bisectorFormula">
+              <div><strong>הגדרה:</strong> חוצה זווית מחלק את הזווית לשתי זוויות שוות.</div>
+              <div class="mt-8"><span class="math-ltr" id="bEqText">∠AOC = ∠COB = 80° ÷ 2 = 40°</span></div>
+            </div>
+
+            <div id="adjBisectorCard" class="formula-box warm hidden">
+              <strong>משפט חשוב לכיתה ז׳:</strong> הזווית בין חוצי שתי זוויות צמודות היא תמיד <strong><span class="math-ltr">90°</span></strong>!
+              <div class="mt-8"><span class="math-ltr" id="adjBisEq">∠AOC + ∠BOE ... = 40° + 50° = 90°</span></div>
+            </div>
+
+            <div class="callout callout-info" id="bisectorFeedback">
+              שימו לב לסימן הכפול הזהה על שתי הקשתות — בגאומטריה, סימון זהה אומר שהזוויות שוות.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATION 3: Pythagoras Theorem & Visual Proof -->
+      <section id="station-pythagoras" class="sub-panel">
+        <div class="lab-grid">
+          <div class="card stage-card">
+            <div class="pill-group" style="margin-bottom:10px; width:100%; justify-content:center;">
+              <button type="button" class="pill-btn active" data-pmode="squares">ריבועי יחידה על הצלעות (<span class="math-ltr">a² + b² = c²</span>)</button>
+              <button type="button" class="pill-btn" data-pmode="proof">הוכחה ויזואלית (סידור מחדש)</button>
+            </div>
+            <div class="stage-box">
+              <svg id="pythSvg" class="stage-svg" viewBox="0 0 560 440" aria-label="מעבדת משפט פיתגורס אינטראקטיבית"></svg>
+              <div class="stage-badge" id="pythBadge">3² + 4² = 5² (שלשה!)</div>
+              <div class="stage-hint" id="pythHint">גררו את הקודקודים A או B לשינוי הניצבים</div>
+            </div>
+            <div class="chip-row mt-12" style="justify-content:center;">
+              <span class="muted fw-700">שלשות פיתגוריות:</span>
+              <button type="button" class="chip active" data-triple="3,4"><span class="math-ltr">3-4-5</span></button>
+              <button type="button" class="chip" data-triple="6,8"><span class="math-ltr">6-8-10</span></button>
+              <button type="button" class="chip" data-triple="5,12"><span class="math-ltr">5-12-13</span></button>
+              <button type="button" class="chip" data-triple="8,15"><span class="math-ltr">8-15-17</span></button>
+              <button type="button" class="chip" data-triple="4,6">לא שלם <span class="math-ltr">(4, 6)</span></button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>משפט פיתגורס — ניצבים ויתר</span>
+              <span class="stat-pill" id="triplePill" style="background:var(--success-soft); color:var(--success); border-color:rgba(35,102,71,0.25);">שלשה פיתגורית ✓</span>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>ניצב <span class="math-ltr" style="color:#175676;">a</span> (אופקי)</span>
+                <span class="math-ltr" id="pythAVal">3</span>
+              </div>
+              <input type="range" id="pythASlider" min="1" max="15" step="1" value="3">
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>ניצב <span class="math-ltr" style="color:#236647;">b</span> (אנכי)</span>
+                <span class="math-ltr" id="pythBVal">4</span>
+              </div>
+              <input type="range" id="pythBSlider" min="1" max="15" step="1" value="4">
+            </div>
+
+            <div id="proofControls" class="hidden">
+              <hr class="hr">
+              <div class="slider-row">
+                <div class="slider-head">
+                  <span>החליקו כדי להזיז את 4 המשולשים!</span>
+                  <span class="math-ltr" id="proofPctVal">0%</span>
+                </div>
+                <input type="range" id="proofSlider" min="0" max="100" step="1" value="0">
+              </div>
+              <div class="chip-row" style="justify-content:center;">
+                <button type="button" class="btn btn-sm btn-primary" id="proofAnimateBtn">הפעל אנימציה</button>
+                <button type="button" class="btn btn-sm" id="proofShowCBtn">מצב <span class="math-ltr">c²</span></button>
+                <button type="button" class="btn btn-sm" id="proofShowABBtn">מצב <span class="math-ltr">a² + b²</span></button>
+              </div>
+            </div>
+
+            <div id="squaresOptions" class="toggle-list">
+              <label class="toggle-item"><input type="checkbox" id="chkUnitGrid" checked> הצג רשת ריבועי יחידה</label>
+              <label class="toggle-item"><input type="checkbox" id="chkHypMode"> הצג חישוב ניצב חסר (<span class="math-ltr">c² − b²</span>)</label>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-box primary">
+                <div class="metric-label">שטח <span class="math-ltr">a²</span></div>
+                <div class="metric-value"><span class="math-ltr" id="mA2">9</span></div>
+              </div>
+              <div class="metric-box success">
+                <div class="metric-label">שטח <span class="math-ltr">b²</span></div>
+                <div class="metric-value"><span class="math-ltr" id="mB2">16</span></div>
+              </div>
+              <div class="metric-box danger">
+                <div class="metric-label">שטח <span class="math-ltr">c² = a²+b²</span></div>
+                <div class="metric-value"><span class="math-ltr" id="mC2">25</span></div>
+              </div>
+              <div class="metric-box warning">
+                <div class="metric-label">אורך היתר <span class="math-ltr">c</span></div>
+                <div class="metric-value"><span class="math-ltr" id="mC">5</span></div>
+              </div>
+            </div>
+
+            <div class="formula-box" id="pythFormulaBox">
+              <div id="pythFormulaText"></div>
+            </div>
+
+            <div class="callout callout-info" id="pythExplain">
+              בכל משולש ישר-זווית, סכום שטחי הריבועים הבנויים על שני הניצבים שווה לשטח הריבוע הבנוי על היתר (הצלע מול הזווית הישרה <span class="math-ltr">90°</span>).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATION 4: Converse Check & Rectangle Diagonal -->
+      <section id="station-apps" class="sub-panel">
+        <div class="lab-grid">
+          <div class="card stage-card">
+            <div class="pill-group" style="margin-bottom:10px; width:100%; justify-content:center;">
+              <button type="button" class="pill-btn active" data-amode="converse">משפט הפוך: האם ישר-זווית?</button>
+              <button type="button" class="pill-btn" data-amode="rect">אלכסון במלבן וריבוע</button>
+            </div>
+            <div class="stage-box">
+              <svg id="appsSvg" class="stage-svg" viewBox="0 0 540 400" aria-label="יישומי משפט פיתגורס"></svg>
+              <div class="stage-badge" id="appsBadge">5² + 12² = 13² → ישר-זווית!</div>
+            </div>
+            <div class="chip-row mt-12" id="appsPresets" style="justify-content:center;"></div>
+          </div>
+
+          <div class="card">
+            <!-- Converse Controls -->
+            <div id="converseControls">
+              <div class="card-title"><span>בדיקת משפט פיתגורס ההפוך</span></div>
+              <p class="muted" style="margin:0 0 8px;">היתר הפוטנציאלי הוא תמיד הצלע הארוכה ביותר. נשווה בין סכום ריבועי שתי הקצרות לריבוע הארוכה:</p>
+              <div class="slider-row">
+                <div class="slider-head"><span>צלע ראשונה</span><span class="math-ltr" id="cvAVal">5</span></div>
+                <input type="range" id="cvA" min="2" max="17" step="1" value="5">
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>צלע שנייה</span><span class="math-ltr" id="cvBVal">12</span></div>
+                <input type="range" id="cvB" min="2" max="17" step="1" value="12">
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>צלע שלישית</span><span class="math-ltr" id="cvCVal">13</span></div>
+                <input type="range" id="cvC" min="2" max="17" step="1" value="13">
+              </div>
+
+              <div class="metrics-grid">
+                <div class="metric-box primary">
+                  <div class="metric-label">שתי הקצרות בריבוע</div>
+                  <div class="metric-value"><span class="math-ltr" id="cvShortSum">169</span></div>
+                </div>
+                <div class="metric-box danger">
+                  <div class="metric-label">הארוכה בריבוע</div>
+                  <div class="metric-value"><span class="math-ltr" id="cvLongSq">169</span></div>
+                </div>
+              </div>
+              <div class="formula-box" id="cvResultBox"></div>
+            </div>
+
+            <!-- Rectangle Diagonal Controls -->
+            <div id="rectControls" class="hidden">
+              <div class="card-title"><span>אלכסון במלבן וריבוע</span></div>
+              <p class="muted" style="margin:0 0 8px;">אלכסון המלבן מחלק אותו לשני משולשים ישרי-זווית חופפים. האלכסון הוא היתר!</p>
+              <div class="slider-row">
+                <div class="slider-head"><span>רוחב המלבן (<span class="math-ltr">w</span>)</span><span class="math-ltr" id="rectWVal">8</span></div>
+                <input type="range" id="rectW" min="2" max="16" step="1" value="8">
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>גובה המלבן (<span class="math-ltr">h</span>)</span><span class="math-ltr" id="rectHVal">6</span></div>
+                <input type="range" id="rectH" min="2" max="16" step="1" value="6">
+              </div>
+              <div class="toggle-list">
+                <label class="toggle-item"><input type="checkbox" id="chkRectSquare"> הפוך לריבוע (דוגמת אלכסון <span class="math-ltr">s√2</span>)</label>
+              </div>
+              <div class="metrics-grid">
+                <div class="metric-box danger">
+                  <div class="metric-label">אורך האלכסון (<span class="math-ltr">d</span>)</div>
+                  <div class="metric-value"><span class="math-ltr" id="rectDiagVal">10</span></div>
+                </div>
+                <div class="metric-box primary">
+                  <div class="metric-label">שטח (<span class="math-ltr">w·h</span>)</div>
+                  <div class="metric-value"><span class="math-ltr" id="rectAreaVal">48</span></div>
+                </div>
+                <div class="metric-box success">
+                  <div class="metric-label">היקף (<span class="math-ltr">2(w+h)</span>)</div>
+                  <div class="metric-value"><span class="math-ltr" id="rectPerimVal">28</span></div>
+                </div>
+              </div>
+              <div class="formula-box" id="rectFormulaBox"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== MODE 2: STEP-BY-STEP GUIDE ==================== -->
+    <main id="panel-guide" class="mode-panel">
+      <div class="lesson-list" id="guideLessonTabs"></div>
+      <div class="lab-grid">
+        <div class="card stage-card">
+          <div class="stage-box">
+            <svg id="guideSvg" class="stage-svg" viewBox="0 0 540 390" aria-label="תרשים שלב במדריך"></svg>
+            <div class="stage-badge" id="guideStageBadge">שלב 1 מתוך 4</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span id="guideTitle"></span>
+            <span class="muted small" id="guideCounter"></span>
+          </div>
+          <div class="step-dots" id="guideDots"></div>
+          <div class="guide-step-card">
+            <h3 id="guideStepHeading" style="font-size:1.02rem; color:var(--primary); margin-bottom:6px;"></h3>
+            <p id="guideStepText" style="margin:0; font-size:0.95rem;"></p>
+            <div id="guideStepFormula" class="formula-box"></div>
+          </div>
+          <div id="guideTipBox" class="callout callout-warning"></div>
+          <div class="chip-row mt-12" style="justify-content:space-between;">
+            <button type="button" class="btn" id="guidePrevBtn">→ שלב קודם</button>
+            <button type="button" class="btn btn-primary" id="guideNextBtn">שלב הבא ←</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== MODE 3: PRACTICE & CHALLENGE ==================== -->
+    <main id="panel-practice" class="mode-panel">
+      <div class="practice-bar">
+        <div class="chip-row">
+          <div class="pill-group" id="diffGroup">
+            <button type="button" class="pill-btn active" data-diff="basic">בסיסי</button>
+            <button type="button" class="pill-btn" data-diff="advanced">מתקדם</button>
+            <button type="button" class="pill-btn" data-diff="challenge">אתגר</button>
+          </div>
+          <div class="pill-group" id="topicGroup">
+            <button type="button" class="pill-btn active" data-topic="all">הכול</button>
+            <button type="button" class="pill-btn" data-topic="angles">זוויות וחוצה זווית</button>
+            <button type="button" class="pill-btn" data-topic="pythagoras">פיתגורס</button>
+          </div>
+        </div>
+        <div class="stats-strip">
+          <div class="stat-pill">ניקוד: <strong id="statScore">0</strong></div>
+          <div class="stat-pill">רצף: <strong id="statStreak">0</strong></div>
+          <div class="stat-pill">נענו: <strong id="statDone">0</strong></div>
+        </div>
+      </div>
+
+      <div class="lab-grid">
+        <div class="card stage-card">
+          <div class="stage-box">
+            <svg id="practiceSvg" class="stage-svg" viewBox="0 0 540 390" aria-label="תרשים השאלה"></svg>
+            <div class="stage-badge" id="practiceBadge">רמה: בסיסי</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span id="qCategoryLabel">שאלה</span>
+            <span class="chip active-green" id="qDiffTag" style="cursor:default; min-height:28px; padding:2px 10px;">בסיסי</span>
+          </div>
+          <p id="qPrompt" style="font-size:1.02rem; font-weight:700; margin:4px 0 12px;"></p>
+
+          <div id="qInputArea" class="answer-row">
+            <input type="text" inputmode="decimal" id="qAnswerInput" class="answer-input" placeholder="תשובה..." aria-label="הקלידו תשובה מספרית">
+            <span id="qUnitLabel" class="fw-700" style="color:var(--text-secondary);"></span>
+          </div>
+
+          <div id="qChoicesArea" class="choices-grid hidden"></div>
+
+          <div class="chip-row mt-8">
+            <button type="button" class="btn btn-primary" id="qCheckBtn">בדוק תשובה</button>
+            <button type="button" class="btn btn-soft" id="qHintBtn">רמז</button>
+            <button type="button" class="btn" id="qSolBtn">פתרון מלא</button>
+            <button type="button" class="btn" id="qNextBtn">שאלה הבאה ←</button>
+          </div>
+
+          <div id="qHintBox" class="callout callout-warning hidden"></div>
+          <div id="qFeedbackBox" class="callout hidden"></div>
+          <div id="qSolutionBox" class="solution-steps hidden"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    const DEG = Math.PI / 180;
+    const NS = 'http://www.w3.org/2000/svg';
+
+    function svgEl(tag, attrs = {}, text) {
+      const el = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, String(v));
+      }
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+
+    function clearSvg(svg) {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+    }
+
+    function fmtNum(n) {
+      if (Math.abs(n - Math.round(n)) < 1e-6) return String(Math.round(n));
+      return (Math.round(n * 100) / 100).toString();
+    }
+
+    function gcd(a, b) {
+      a = Math.abs(Math.round(a));
+      b = Math.abs(Math.round(b));
+      while (b) { [a, b] = [b, a % b]; }
+      return a || 1;
+    }
+
+    function isPerfectSquare(n) {
+      const r = Math.round(Math.sqrt(n));
+      return r * r === n;
+    }
+
+    function sectorPath(cx, cy, r, a1Deg, a2Deg) {
+      // Angles in standard math degrees (0 = +X right, CCW positive) -> SVG Y down!
+      const rad1 = a1Deg * DEG;
+      const rad2 = a2Deg * DEG;
+      const x1 = cx + r * Math.cos(rad1);
+      const y1 = cy - r * Math.sin(rad1);
+      const x2 = cx + r * Math.cos(rad2);
+      const y2 = cy - r * Math.sin(rad2);
+      const diff = ((a2Deg - a1Deg) % 360 + 360) % 360;
+      const large = diff > 180 ? 1 : 0;
+      return `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 0 ${x2} ${y2} Z`;
+    }
+
+    function arcPath(cx, cy, r, a1Deg, a2Deg) {
+      const rad1 = a1Deg * DEG;
+      const rad2 = a2Deg * DEG;
+      const x1 = cx + r * Math.cos(rad1);
+      const y1 = cy - r * Math.sin(rad1);
+      const x2 = cx + r * Math.cos(rad2);
+      const y2 = cy - r * Math.sin(rad2);
+      const diff = ((a2Deg - a1Deg) % 360 + 360) % 360;
+      const large = diff > 180 ? 1 : 0;
+      return `M ${x1} ${y1} A ${r} ${r} 0 ${large} 0 ${x2} ${y2}`;
+    }
+
+    function drawTickOnArc(svg, cx, cy, r, midDeg, color, count = 1) {
+      const offsets = count === 1 ? [0] : [-4, 4];
+      offsets.forEach(off => {
+        const rad = (midDeg + off) * DEG;
+        const x1 = cx + (r - 6) * Math.cos(rad);
+        const y1 = cy - (r - 6) * Math.sin(rad);
+        const x2 = cx + (r + 6) * Math.cos(rad);
+        const y2 = cy - (r + 6) * Math.sin(rad);
+        svg.appendChild(svgEl('line', { x1, y1, x2, y2, stroke: color, 'stroke-width': 2.2, 'stroke-linecap': 'round' }));
+      });
+    }
+
+    function drawRightAngleMark(svg, vx, vy, ux, uy, wx, wy, size = 14, color = '#b84d24') {
+      const p1x = vx + ux * size, p1y = vy + uy * size;
+      const p2x = vx + (ux + wx) * size, p2y = vy + (uy + wy) * size;
+      const p3x = vx + wx * size, p3y = vy + wy * size;
+      svg.appendChild(svgEl('path', {
+        d: `M ${p1x} ${p1y} L ${p2x} ${p2y} L ${p3x} ${p3y}`,
+        fill: 'rgba(184,77,36,0.12)',
+        stroke: color,
+        'stroke-width': 2.2,
+        'stroke-linejoin': 'round'
+      }));
+    }
+
+    function svgLabelPill(svg, x, y, text, color = '#16191d', bg = 'rgba(255,255,255,0.92)', fontSize = 14, bold = true) {
+      const w = Math.max(28, text.length * fontSize * 0.62 + 14);
+      const h = fontSize + 10;
+      svg.appendChild(svgEl('rect', {
+        x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 7,
+        fill: bg, stroke: 'rgba(22,25,29,0.12)', 'stroke-width': 1
+      }));
+      const t = svgEl('text', {
+        x, y: y + 1, fill: color,
+        'font-family': 'Rubik, Heebo, sans-serif',
+        'font-size': fontSize,
+        'font-weight': bold ? 700 : 600,
+        'text-anchor': 'middle',
+        'dominant-baseline': 'middle',
+        direction: 'ltr'
+      }, text);
+      svg.appendChild(t);
+    }
+
+    function getSvgPoint(svg, clientX, clientY) {
+      const pt = svg.createSVGPoint();
+      pt.x = clientX; pt.y = clientY;
+      return pt.matrixTransform(svg.getScreenCTM().inverse());
+    }
+
+    /* =========================================================================
+     * GLOBAL TOP TABS & SUB-STATIONS
+     * ========================================================================= */
+    document.querySelectorAll('.mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.mode-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        $('panel-' + btn.dataset.mode).classList.add('active');
+        if (btn.dataset.mode === 'guide') renderGuide();
+        if (btn.dataset.mode === 'practice' && !currentQ) loadNextQuestion();
+      });
+    });
+
+    document.querySelectorAll('.sub-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.sub-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        $('station-' + btn.dataset.station).classList.add('active');
+      });
+    });
+
+    /* =========================================================================
+     * STATION 1: INTERSECTING LINES
+     * ========================================================================= */
+    const I_STATE = {
+      alpha: 55,
+      mode: 'numeric', // 'numeric' | 'algebra'
+      showAdj: true,
+      showVert: true,
+      algIdx: 0,
+      algRevealed: false
+    };
+
+    const ALG_PROBLEMS = [
+      {
+        type: 'adj',
+        alpha: 65,
+        labelA: '2x + 15°',
+        labelB: '4x + 15°',
+        prompt: 'שתי הזוויות הצמודות הן <span class="math-ltr">α = 2x + 15°</span> ו-<span class="math-ltr">β = 4x + 15°</span>. מצאו את <span class="math-ltr">x</span> ואת גודל כל זווית.',
+        steps: '<strong>סכום זוויות צמודות = <span class="math-ltr">180°</span>:</strong><br><span class="math-ltr">(2x + 15) + (4x + 15) = 180</span><br><span class="math-ltr">6x + 30 = 180 ⇒ 6x = 150 ⇒ x = 25°</span><br>לכן: <span class="math-ltr">α = 2·25 + 15 = 65°</span>, <span class="math-ltr">β = 4·25 + 15 = 115°</span>.'
+      },
+      {
+        type: 'vert',
+        alpha: 50,
+        labelA: '3x − 10°',
+        labelC: 'x + 30°',
+        prompt: 'שתי הזוויות הקודקודיות הן <span class="math-ltr">α = 3x − 10°</span> ו-<span class="math-ltr">γ = x + 30°</span>. מצאו את <span class="math-ltr">x</span> ואת <span class="math-ltr">α, β</span>.',
+        steps: '<strong>זוויות קודקודיות שוות:</strong><br><span class="math-ltr">3x − 10 = x + 30</span><br><span class="math-ltr">2x = 40 ⇒ x = 20°</span><br>לכן: <span class="math-ltr">α = γ = 50°</span>, <span class="math-ltr">β = δ = 180° − 50° = 130°</span>.'
+      },
+      {
+        type: 'adj',
+        alpha: 42,
+        labelA: 'x + 12°',
+        labelB: '5x − 12°',
+        prompt: 'הזוויות הצמודות הן <span class="math-ltr">α = x + 12°</span> ו-<span class="math-ltr">β = 5x − 12°</span>. מצאו את <span class="math-ltr">x</span> ואת גודל <span class="math-ltr">α</span> ו-<span class="math-ltr">β</span>.',
+        steps: '<strong>סכום זוויות צמודות = <span class="math-ltr">180°</span>:</strong><br><span class="math-ltr">(x + 12) + (5x − 12) = 180</span><br><span class="math-ltr">6x = 180 ⇒ x = 30°</span><br>לכן: <span class="math-ltr">α = 42°</span>, <span class="math-ltr">β = 138°</span>.'
+      },
+      {
+        type: 'vert',
+        alpha: 110,
+        labelA: '4x − 10°',
+        labelC: '2x + 50°',
+        prompt: 'הזוויות הקודקודיות הן <span class="math-ltr">α = 4x − 10°</span> ו-<span class="math-ltr">γ = 2x + 50°</span>. מצאו את <span class="math-ltr">x</span> וכל הזוויות.',
+        steps: '<strong>זוויות קודקודיות שוות:</strong><br><span class="math-ltr">4x − 10 = 2x + 50</span><br><span class="math-ltr">2x = 60 ⇒ x = 30°</span><br>לכן: <span class="math-ltr">α = γ = 110°</span>, <span class="math-ltr">β = δ = 70°</span>.'
+      }
+    ];
+
+    function renderIntersect() {
+      const svg = $('intersectSvg');
+      clearSvg(svg);
+      const cx = 270, cy = 205, R = 178;
+      const a = I_STATE.alpha;
+      const b = 180 - a;
+
+      // Subtle reference circle
+      svg.appendChild(svgEl('circle', { cx, cy, r: R - 26, fill: 'none', stroke: 'rgba(22,25,29,0.08)', 'stroke-dasharray': '5 5', 'stroke-width': 1.2 }));
+
+      // Sectors
+      const colBlue = 'rgba(23, 86, 118, 0.20)';
+      const colWarm = 'rgba(184, 77, 36, 0.18)';
+      svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 78, 0, a), fill: colBlue }));
+      svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 68, a, 180), fill: colWarm }));
+      if (I_STATE.showVert) {
+        svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 78, 180, 180 + a), fill: colBlue }));
+        svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 68, 180 + a, 360), fill: colWarm }));
+      } else {
+        svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 78, 180, 180 + a), fill: 'rgba(22,25,29,0.04)' }));
+        svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 68, 180 + a, 360), fill: 'rgba(22,25,29,0.04)' }));
+      }
+
+      // Highlight adjacent arc at top
+      if (I_STATE.showAdj) {
+        svg.appendChild(svgEl('path', {
+          d: arcPath(cx, cy, 94, 0, 180),
+          fill: 'none', stroke: '#236647', 'stroke-width': 3, 'stroke-dasharray': '7 4'
+        }));
+        svgLabelPill(svg, cx, cy - 114, '180°', '#236647', '#e8f3ed', 12);
+      }
+
+      // Angle arcs + matching ticks for vertical pairs
+      svg.appendChild(svgEl('path', { d: arcPath(cx, cy, 78, 0, a), fill: 'none', stroke: '#175676', 'stroke-width': 2.6 }));
+      svg.appendChild(svgEl('path', { d: arcPath(cx, cy, 68, a, 180), fill: 'none', stroke: '#b84d24', 'stroke-width': 2.6 }));
+      drawTickOnArc(svg, cx, cy, 78, a / 2, '#175676', 1);
+      drawTickOnArc(svg, cx, cy, 68, a + b / 2, '#b84d24', 2);
+
+      if (I_STATE.showVert) {
+        svg.appendChild(svgEl('path', { d: arcPath(cx, cy, 78, 180, 180 + a), fill: 'none', stroke: '#175676', 'stroke-width': 2.6 }));
+        svg.appendChild(svgEl('path', { d: arcPath(cx, cy, 68, 180 + a, 360), fill: 'none', stroke: '#b84d24', 'stroke-width': 2.6 }));
+        drawTickOnArc(svg, cx, cy, 78, 180 + a / 2, '#175676', 1);
+        drawTickOnArc(svg, cx, cy, 68, 180 + a + b / 2, '#b84d24', 2);
+      }
+
+      // Special 90° marks when perpendicular
+      if (a === 90) {
+        drawRightAngleMark(svg, cx, cy, 1, 0, 0, -1, 18, '#175676');
+        drawRightAngleMark(svg, cx, cy, -1, 0, 0, -1, 18, '#b84d24');
+      }
+
+      // Horizontal line AB
+      svg.appendChild(svgEl('line', { x1: cx - R - 20, y1: cy, x2: cx + R + 20, y2: cy, stroke: '#16191d', 'stroke-width': 3.5, 'stroke-linecap': 'round' }));
+      svg.appendChild(svgEl('text', { x: cx - R - 34, y: cy + 5, fill: '#434a54', 'font-family': 'Rubik, sans-serif', 'font-size': 15, 'font-weight': 700, 'text-anchor': 'middle' }, 'A'));
+      svg.appendChild(svgEl('text', { x: cx + R + 34, y: cy + 5, fill: '#434a54', 'font-family': 'Rubik, sans-serif', 'font-size': 15, 'font-weight': 700, 'text-anchor': 'middle' }, 'B'));
+
+      // Rotatable line CD
+      const dx = R * Math.cos(a * DEG);
+      const dy = -R * Math.sin(a * DEG);
+      svg.appendChild(svgEl('line', { x1: cx - dx, y1: cy - dy, x2: cx + dx, y2: cy + dy, stroke: '#175676', 'stroke-width': 3.5, 'stroke-linecap': 'round' }));
+
+      // Endpoint labels C, D
+      const hRad = (R - 26);
+      const hx = cx + hRad * Math.cos(a * DEG);
+      const hy = cy - hRad * Math.sin(a * DEG);
+      svg.appendChild(svgEl('text', { x: cx + (R + 18) * Math.cos(a * DEG), y: cy - (R + 18) * Math.sin(a * DEG) + 4, fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 15, 'font-weight': 700, 'text-anchor': 'middle' }, 'C'));
+      svg.appendChild(svgEl('text', { x: cx - (R + 18) * Math.cos(a * DEG), y: cy + (R + 18) * Math.sin(a * DEG) + 4, fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 15, 'font-weight': 700, 'text-anchor': 'middle' }, 'D'));
+
+      // Angle labels
+      const prob = ALG_PROBLEMS[I_STATE.algIdx];
+      const lblR1 = 104, lblR2 = 96;
+      const pA = { x: cx + lblR1 * Math.cos((a / 2) * DEG), y: cy - lblR1 * Math.sin((a / 2) * DEG) };
+      const pB = { x: cx + lblR2 * Math.cos((a + b / 2) * DEG), y: cy - lblR2 * Math.sin((a + b / 2) * DEG) };
+      const pG = { x: cx + lblR1 * Math.cos((180 + a / 2) * DEG), y: cy - lblR1 * Math.sin((180 + a / 2) * DEG) };
+      const pD = { x: cx + lblR2 * Math.cos((180 + a + b / 2) * DEG), y: cy - lblR2 * Math.sin((180 + a + b / 2) * DEG) };
+
+      if (I_STATE.mode === 'algebra') {
+        svgLabelPill(svg, pA.x, pA.y, prob.labelA, '#175676', '#eaf1f5', 13);
+        if (prob.type === 'adj') {
+          svgLabelPill(svg, pB.x, pB.y, prob.labelB, '#b84d24', '#f9ede7', 13);
+          svgLabelPill(svg, pG.x, pG.y, 'γ', '#175676', '#fff', 13);
+          svgLabelPill(svg, pD.x, pD.y, 'δ', '#b84d24', '#fff', 13);
+        } else {
+          svgLabelPill(svg, pG.x, pG.y, prob.labelC, '#175676', '#eaf1f5', 13);
+          svgLabelPill(svg, pB.x, pB.y, 'β', '#b84d24', '#fff', 13);
+          svgLabelPill(svg, pD.x, pD.y, 'δ', '#b84d24', '#fff', 13);
+        }
+      } else {
+        svgLabelPill(svg, pA.x, pA.y, `α=${a}°`, '#175676', '#eaf1f5', 13);
+        svgLabelPill(svg, pB.x, pB.y, `β=${b}°`, '#b84d24', '#f9ede7', 13);
+        svgLabelPill(svg, pG.x, pG.y, `γ=${a}°`, '#175676', '#eaf1f5', 13);
+        svgLabelPill(svg, pD.x, pD.y, `δ=${b}°`, '#b84d24', '#f9ede7', 13);
+      }
+
+      // Vertex O & draggable handle
+      svg.appendChild(svgEl('circle', { cx, cy, r: 5, fill: '#16191d' }));
+      svg.appendChild(svgEl('text', { x: cx + 10, y: cy + 20, fill: '#16191d', 'font-family': 'Rubik, sans-serif', 'font-size': 13, 'font-weight': 700 }, 'O'));
+
+      if (I_STATE.mode === 'numeric') {
+        svg.appendChild(svgEl('circle', { cx: hx, cy: hy, r: 16, fill: 'rgba(23,86,118,0.16)' }));
+        svg.appendChild(svgEl('circle', { cx: hx, cy: hy, r: 9, fill: '#175676', stroke: '#fff', 'stroke-width': 2.5, style: 'cursor:grab;' }));
+      }
+
+      // Update UI text
+      $('intersectSlider').value = a;
+      $('intersectSlider').disabled = (I_STATE.mode === 'algebra');
+      $('intersectAngleVal').textContent = `${a}°`;
+      $('intersectBadge').textContent = I_STATE.mode === 'algebra' ? 'מצב אלגברי — מצאו את x!' : `α = ${a}° | β = ${b}°`;
+      $('mAlpha').textContent = I_STATE.mode === 'algebra' && !I_STATE.algRevealed ? '?' : `${a}°`;
+      $('mBeta').textContent  = I_STATE.mode === 'algebra' && !I_STATE.algRevealed ? '?' : `${b}°`;
+      $('mGamma').textContent = I_STATE.mode === 'algebra' && !I_STATE.algRevealed ? '?' : `${a}°`;
+      $('mDelta').textContent = I_STATE.mode === 'algebra' && !I_STATE.algRevealed ? '?' : `${b}°`;
+      $('iAdjEq').textContent = `α + β = ${a}° + ${b}° = 180°`;
+      $('iVertEq').textContent = `α = γ = ${a}°,  β = δ = ${b}°`;
+      $('adjBarA').style.width = `${(a / 180) * 100}%`;
+      $('adjBarB').style.width = `${(b / 180) * 100}%`;
+      $('adjBarA').textContent = a >= 28 ? (I_STATE.mode === 'algebra' && !I_STATE.algRevealed ? 'α' : `α=${a}°`) : '';
+      $('adjBarB').textContent = b >= 28 ? (I_STATE.mode === 'algebra' && !I_STATE.algRevealed ? 'β' : `β=${b}°`) : '';
+
+      document.querySelectorAll('[data-iang]').forEach(c => c.classList.toggle('active', Number(c.dataset.iang) === a));
+
+      if (I_STATE.mode === 'algebra') {
+        $('intersectNumericBox').classList.add('hidden');
+        $('intersectAlgebraBox').classList.remove('hidden');
+        $('algPrompt').innerHTML = prob.prompt;
+        $('algSolution').innerHTML = prob.steps;
+        $('algSolution').classList.toggle('hidden', !I_STATE.algRevealed);
+      } else {
+        $('intersectNumericBox').classList.remove('hidden');
+        $('intersectAlgebraBox').classList.add('hidden');
+      }
+
+      $('intersectInsight').innerHTML = a === 90
+        ? 'כאשר <span class="math-ltr">α = 90°</span>, הישרים <strong>מאונכים</strong> (<span class="math-ltr">AB ⊥ CD</span>) וכל ארבע הזוויות שוות ל-<span class="math-ltr">90°</span>!'
+        : `שני ישרים נחתכים יוצרים זוויות צמודות שסכומן <span class="math-ltr">180°</span> וזוויות קודקודיות שוות (<span class="math-ltr">${a}°</span> ו-<span class="math-ltr">${b}°</span>).`;
+    }
+
+    $('intersectSlider').addEventListener('input', e => {
+      I_STATE.alpha = Number(e.target.value);
+      renderIntersect();
+    });
+    $('chkShowAdj').addEventListener('change', e => { I_STATE.showAdj = e.target.checked; renderIntersect(); });
+    $('chkShowVert').addEventListener('change', e => { I_STATE.showVert = e.target.checked; renderIntersect(); });
+
+    document.querySelectorAll('[data-iang]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        I_STATE.mode = 'numeric';
+        document.querySelectorAll('[data-imode]').forEach(p => p.classList.toggle('active', p.dataset.imode === 'numeric'));
+        I_STATE.alpha = Number(btn.dataset.iang);
+        renderIntersect();
+      });
+    });
+
+    document.querySelectorAll('[data-imode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        I_STATE.mode = btn.dataset.imode;
+        document.querySelectorAll('[data-imode]').forEach(p => p.classList.toggle('active', p === btn));
+        if (I_STATE.mode === 'algebra') {
+          I_STATE.algRevealed = false;
+          I_STATE.alpha = ALG_PROBLEMS[I_STATE.algIdx].alpha;
+        }
+        renderIntersect();
+      });
+    });
+
+    $('newAlgBtn').addEventListener('click', () => {
+      I_STATE.algIdx = (I_STATE.algIdx + 1) % ALG_PROBLEMS.length;
+      I_STATE.algRevealed = false;
+      I_STATE.alpha = ALG_PROBLEMS[I_STATE.algIdx].alpha;
+      renderIntersect();
+    });
+    $('revealAlgBtn').addEventListener('click', () => {
+      I_STATE.algRevealed = true;
+      renderIntersect();
+    });
+
+    // Drag interaction for intersecting line
+    let iDragging = false;
+    $('intersectSvg').addEventListener('pointerdown', e => {
+      if (I_STATE.mode !== 'numeric') return;
+      iDragging = true;
+      $('intersectSvg').setPointerCapture(e.pointerId);
+      updateIntersectFromPointer(e);
+    });
+    $('intersectSvg').addEventListener('pointermove', e => {
+      if (!iDragging) return;
+      updateIntersectFromPointer(e);
+    });
+    const endIDrag = () => { iDragging = false; };
+    $('intersectSvg').addEventListener('pointerup', endIDrag);
+    $('intersectSvg').addEventListener('pointercancel', endIDrag);
+
+    function updateIntersectFromPointer(e) {
+      const p = getSvgPoint($('intersectSvg'), e.clientX, e.clientY);
+      const dx = p.x - 270;
+      const dy = 205 - p.y;
+      let ang = Math.atan2(dy, dx) / DEG;
+      if (ang < 0) ang += 180;
+      ang = Math.max(15, Math.min(165, Math.round(ang)));
+      I_STATE.alpha = ang;
+      renderIntersect();
+    }
+
+    /* =========================================================================
+     * STATION 2: ANGLE BISECTOR
+     * ========================================================================= */
+    const B_STATE = {
+      total: 80,
+      mode: 'locked', // 'locked' | 'guess'
+      userRay: 30,
+      showAdjBis: false
+    };
+
+    function renderBisector() {
+      const svg = $('bisectorSvg');
+      clearSvg(svg);
+      const cx = B_STATE.showAdjBis ? 270 : 195;
+      const cy = 290;
+      const R = 195;
+      const tot = B_STATE.total;
+      const half = tot / 2;
+      const cAng = B_STATE.mode === 'locked' ? half : Math.min(tot - 4, Math.max(4, B_STATE.userRay));
+
+      // Subtle protractor arc
+      svg.appendChild(svgEl('path', {
+        d: arcPath(cx, cy, R - 25, 0, 180),
+        fill: 'none', stroke: 'rgba(22,25,29,0.08)', 'stroke-width': 1.2, 'stroke-dasharray': '4 5'
+      }));
+
+      // If showing adjacent angle + second bisector
+      if (B_STATE.showAdjBis) {
+        const adj = 180 - tot;
+        const adjBis = tot + adj / 2;
+        // Opposite ray OE (180°)
+        svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: cx - R, y2: cy, stroke: '#434a54', 'stroke-width': 3, 'stroke-dasharray': '6 4' }));
+        svg.appendChild(svgEl('text', { x: cx - R - 16, y: cy + 5, fill: '#434a54', 'font-family': 'Rubik, sans-serif', 'font-size': 15, 'font-weight': 700, 'text-anchor': 'middle' }, 'E'));
+
+        // Adjacent angle sectors
+        svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 88, tot, adjBis), fill: 'rgba(184,77,36,0.16)' }));
+        svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 88, adjBis, 180), fill: 'rgba(184,77,36,0.10)' }));
+        svg.appendChild(svgEl('path', { d: arcPath(cx, cy, 88, tot, adjBis), fill: 'none', stroke: '#b84d24', 'stroke-width': 2.2 }));
+        svg.appendChild(svgEl('path', { d: arcPath(cx, cy, 88, adjBis, 180), fill: 'none', stroke: '#b84d24', 'stroke-width': 2.2 }));
+        drawTickOnArc(svg, cx, cy, 88, (tot + adjBis) / 2, '#b84d24', 2);
+        drawTickOnArc(svg, cx, cy, 88, (adjBis + 180) / 2, '#b84d24', 2);
+
+        // Second bisector OD
+        const dx2 = R * Math.cos(adjBis * DEG), dy2 = -R * Math.sin(adjBis * DEG);
+        svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: cx + dx2, y2: cy + dy2, stroke: '#b84d24', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+        svg.appendChild(svgEl('text', { x: cx + (R + 16) * Math.cos(adjBis * DEG), y: cy - (R + 16) * Math.sin(adjBis * DEG), fill: '#b84d24', 'font-family': 'Rubik, sans-serif', 'font-size': 15, 'font-weight': 700, 'text-anchor': 'middle' }, 'D'));
+
+        // Right angle square between OC (half) and OD (adjBis) when locked!
+        if (B_STATE.mode === 'locked' && tot < 180) {
+          const u1x = Math.cos(half * DEG), u1y = -Math.sin(half * DEG);
+          const u2x = Math.cos(adjBis * DEG), u2y = -Math.sin(adjBis * DEG);
+          drawRightAngleMark(svg, cx, cy, u1x, u1y, u2x, u2y, 26, '#16191d');
+          svgLabelPill(svg, cx + 135 * Math.cos((half + 45) * DEG), cy - 135 * Math.sin((half + 45) * DEG), '90°!', '#16191d', '#fdf6e7', 14);
+        }
+
+        const pAdj1 = (tot + adjBis) / 2;
+        if (adj >= 20) svgLabelPill(svg, cx + 115 * Math.cos(pAdj1 * DEG), cy - 115 * Math.sin(pAdj1 * DEG), `${fmtNum(adj / 2)}°`, '#b84d24', '#f9ede7', 12);
+        $('adjBisectorCard').classList.remove('hidden');
+        $('adjBisEq').textContent = `∠COD = ∠COB + ∠BOD = ${fmtNum(half)}° + ${fmtNum(adj / 2)}° = 90°`;
+      } else {
+        $('adjBisectorCard').classList.add('hidden');
+      }
+
+      // Main angle sectors
+      svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 94, 0, cAng), fill: 'rgba(35,102,71,0.18)' }));
+      svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 94, cAng, tot), fill: B_STATE.mode === 'locked' ? 'rgba(23,86,118,0.16)' : 'rgba(180,83,9,0.18)' }));
+      svg.appendChild(svgEl('path', { d: arcPath(cx, cy, 94, 0, cAng), fill: 'none', stroke: '#236647', 'stroke-width': 2.6 }));
+      svg.appendChild(svgEl('path', { d: arcPath(cx, cy, 94, cAng, tot), fill: 'none', stroke: B_STATE.mode === 'locked' ? '#175676' : '#b45309', 'stroke-width': 2.6 }));
+
+      if (B_STATE.mode === 'locked' || Math.abs(cAng - half) < 0.6) {
+        drawTickOnArc(svg, cx, cy, 94, cAng / 2, '#236647', 1);
+        drawTickOnArc(svg, cx, cy, 94, (cAng + tot) / 2, '#175676', 1);
+      }
+
+      if (tot === 90) {
+        drawRightAngleMark(svg, cx, cy, 1, 0, 0, -1, 18, '#16191d');
+      }
+
+      // Base ray OA
+      svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: cx + R, y2: cy, stroke: '#16191d', 'stroke-width': 3.5, 'stroke-linecap': 'round' }));
+      svg.appendChild(svgEl('text', { x: cx + R + 16, y: cy + 5, fill: '#16191d', 'font-family': 'Rubik, sans-serif', 'font-size': 15, 'font-weight': 700, 'text-anchor': 'middle' }, 'A'));
+
+      // Outer ray OB
+      const bx = cx + R * Math.cos(tot * DEG), by = cy - R * Math.sin(tot * DEG);
+      svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: bx, y2: by, stroke: '#175676', 'stroke-width': 3.5, 'stroke-linecap': 'round' }));
+      svg.appendChild(svgEl('text', { x: cx + (R + 18) * Math.cos(tot * DEG), y: cy - (R + 18) * Math.sin(tot * DEG) + 4, fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 15, 'font-weight': 700, 'text-anchor': 'middle' }, 'B'));
+
+      // Bisector ray OC
+      const rx = cx + R * Math.cos(cAng * DEG), ry = cy - R * Math.sin(cAng * DEG);
+      svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: rx, y2: ry, stroke: '#236647', 'stroke-width': 3.2, 'stroke-linecap': 'round', 'stroke-dasharray': B_STATE.mode === 'guess' ? '8 5' : '' }));
+      svg.appendChild(svgEl('text', { x: cx + (R + 18) * Math.cos(cAng * DEG), y: cy - (R + 18) * Math.sin(cAng * DEG) + 4, fill: '#236647', 'font-family': 'Rubik, sans-serif', 'font-size': 15, 'font-weight': 700, 'text-anchor': 'middle' }, 'C'));
+
+      // Half angle labels
+      const p1 = cAng / 2;
+      const p2 = (cAng + tot) / 2;
+      svgLabelPill(svg, cx + 118 * Math.cos(p1 * DEG), cy - 118 * Math.sin(p1 * DEG), `${fmtNum(cAng)}°`, '#236647', '#e8f3ed', 12);
+      svgLabelPill(svg, cx + 118 * Math.cos(p2 * DEG), cy - 118 * Math.sin(p2 * DEG), `${fmtNum(tot - cAng)}°`, B_STATE.mode === 'locked' ? '#175676' : '#b45309', '#fff', 12);
+
+      // Handles
+      svg.appendChild(svgEl('circle', { cx, cy, r: 5.5, fill: '#16191d' }));
+      svg.appendChild(svgEl('text', { x: cx - 10, y: cy + 20, fill: '#16191d', 'font-family': 'Rubik, sans-serif', 'font-size': 13, 'font-weight': 700 }, 'O'));
+
+      if (B_STATE.mode === 'locked') {
+        const hx = cx + (R - 22) * Math.cos(tot * DEG), hy = cy - (R - 22) * Math.sin(tot * DEG);
+        svg.appendChild(svgEl('circle', { cx: hx, cy: hy, r: 15, fill: 'rgba(23,86,118,0.16)' }));
+        svg.appendChild(svgEl('circle', { cx: hx, cy: hy, r: 9, fill: '#175676', stroke: '#fff', 'stroke-width': 2.5, style: 'cursor:grab;' }));
+      } else {
+        const hx = cx + (R - 22) * Math.cos(cAng * DEG), hy = cy - (R - 22) * Math.sin(cAng * DEG);
+        svg.appendChild(svgEl('circle', { cx: hx, cy: hy, r: 15, fill: 'rgba(35,102,71,0.18)' }));
+        svg.appendChild(svgEl('circle', { cx: hx, cy: hy, r: 9, fill: '#236647', stroke: '#fff', 'stroke-width': 2.5, style: 'cursor:grab;' }));
+      }
+
+      // Sync UI
+      $('bisectorSlider').value = tot;
+      $('bisectorTotalVal').textContent = `${tot}°`;
+      $('bWhole').textContent = `${tot}°`;
+      $('bPart1').textContent = `${fmtNum(cAng)}°`;
+      $('bPart2').textContent = `${fmtNum(tot - cAng)}°`;
+      $('bisectorBadge').textContent = `∠AOB = ${tot}° → ${fmtNum(cAng)}° + ${fmtNum(tot - cAng)}°`;
+      $('bisectorGuessCtrl').classList.toggle('hidden', B_STATE.mode !== 'guess');
+      $('bisectorUserSlider').max = tot - 5;
+      $('bisectorUserSlider').value = cAng;
+      $('bisectorUserVal').textContent = `${fmtNum(cAng)}°`;
+      $('bisectorHint').textContent = B_STATE.mode === 'locked' ? 'גררו את הנקודה הכחולה OB לשינוי הזווית' : 'גררו את הקרן הירוקה OC בדיוק לאמצע!';
+
+      if (B_STATE.mode === 'locked') {
+        $('bEqText').textContent = `∠AOC = ∠COB = ${tot}° ÷ 2 = ${fmtNum(half)}°`;
+        $('bisectorFeedback').className = 'callout callout-info';
+        $('bisectorFeedback').innerHTML = 'שימו לב לסימן הזהה על שתי הקשתות — בגאומטריה, סימון זהה אומר ששתי הזוויות שוות.';
+      } else {
+        const diff = Math.abs(cAng - half);
+        $('bEqText').textContent = `כרגע: ${fmtNum(cAng)}° ו-${fmtNum(tot - cAng)}° (הפרש: ${fmtNum(diff * 2)}°)`;
+        if (diff <= 0.5) {
+          $('bisectorFeedback').className = 'callout callout-success';
+          $('bisectorFeedback').innerHTML = `<strong>מדויק! חוצה זווית מושלם!</strong> <span class="math-ltr">OC</span> מחלקת את <span class="math-ltr">${tot}°</span> לשתי זוויות שוות של <span class="math-ltr">${fmtNum(half)}°</span>!`;
+        } else if (diff <= 6) {
+          $('bisectorFeedback').className = 'callout callout-warning';
+          $('bisectorFeedback').innerHTML = `קרוב מאוד! הזיזו עוד קצת כדי ששני החלקים יהיו שווים בדיוק.`;
+        } else {
+          $('bisectorFeedback').className = 'callout callout-danger';
+          $('bisectorFeedback').innerHTML = cAng < half
+            ? 'הקרן הירוקה קרובה מדי ל-<span class="math-ltr">OA</span> — פתחו אותה כלפי מעלה.'
+            : 'הקרן הירוקה קרובה מדי ל-<span class="math-ltr">OB</span> — סגרו אותה כלפי מטה.';
+        }
+      }
+      document.querySelectorAll('[data-bang]').forEach(b => b.classList.toggle('active', Number(b.dataset.bang) === tot));
+    }
+
+    $('bisectorSlider').addEventListener('input', e => {
+      B_STATE.total = Number(e.target.value);
+      if (B_STATE.userRay >= B_STATE.total - 5) B_STATE.userRay = Math.max(5, Math.round(B_STATE.total * 0.35));
+      renderBisector();
+    });
+    $('bisectorUserSlider').addEventListener('input', e => {
+      B_STATE.userRay = Number(e.target.value);
+      renderBisector();
+    });
+    $('chkAdjBisector').addEventListener('change', e => {
+      B_STATE.showAdjBis = e.target.checked;
+      renderBisector();
+    });
+    document.querySelectorAll('[data-bang]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        B_STATE.total = Number(btn.dataset.bang);
+        B_STATE.userRay = Math.max(5, Math.round(B_STATE.total * 0.3));
+        renderBisector();
+      });
+    });
+    document.querySelectorAll('[data-bmode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        B_STATE.mode = btn.dataset.bmode;
+        document.querySelectorAll('[data-bmode]').forEach(b => b.classList.toggle('active', b === btn));
+        if (B_STATE.mode === 'guess') B_STATE.userRay = Math.max(5, Math.round(B_STATE.total * 0.3));
+        renderBisector();
+      });
+    });
+
+    let bDragging = false;
+    $('bisectorSvg').addEventListener('pointerdown', e => {
+      bDragging = true;
+      $('bisectorSvg').setPointerCapture(e.pointerId);
+      updateBisectorFromPointer(e);
+    });
+    $('bisectorSvg').addEventListener('pointermove', e => {
+      if (!bDragging) return;
+      updateBisectorFromPointer(e);
+    });
+    const endBDrag = () => { bDragging = false; };
+    $('bisectorSvg').addEventListener('pointerup', endBDrag);
+    $('bisectorSvg').addEventListener('pointercancel', endBDrag);
+
+    function updateBisectorFromPointer(e) {
+      const cx = B_STATE.showAdjBis ? 270 : 195;
+      const p = getSvgPoint($('bisectorSvg'), e.clientX, e.clientY);
+      let ang = Math.atan2(290 - p.y, p.x - cx) / DEG;
+      if (ang < 0) ang = p.x < cx ? 180 : 0;
+      if (B_STATE.mode === 'locked') {
+        B_STATE.total = Math.max(20, Math.min(180, Math.round(ang / 2) * 2));
+      } else {
+        B_STATE.userRay = Math.max(5, Math.min(B_STATE.total - 5, Math.round(ang)));
+      }
+      renderBisector();
+    }
+
+    /* =========================================================================
+     * STATION 3: PYTHAGOREAN THEOREM (UNIT-GRID SQUARES + VISUAL PROOF)
+     * ========================================================================= */
+    const P_STATE = {
+      a: 3,
+      b: 4,
+      mode: 'squares', // 'squares' | 'proof'
+      showGrid: true,
+      legMode: false,
+      proofT: 0, // 0..1
+      animating: false
+    };
+
+    function drawUnitSquare(svg, p0, vx, vy, sideLen, stroke, fill, showGrid, label) {
+      // p0 + t*vx + s*vy for t,s in [0,1] (vx, vy are full side vectors!)
+      const p1 = { x: p0.x + vx.x, y: p0.y + vx.y };
+      const p2 = { x: p1.x + vy.x, y: p1.y + vy.y };
+      const p3 = { x: p0.x + vy.x, y: p0.y + vy.y };
+
+      svg.appendChild(svgEl('polygon', {
+        points: `${p0.x},${p0.y} ${p1.x},${p1.y} ${p2.x},${p2.y} ${p3.x},${p3.y}`,
+        fill, stroke, 'stroke-width': 2.2, 'stroke-linejoin': 'round'
+      }));
+
+      if (showGrid && sideLen <= 18) {
+        const steps = Math.floor(sideLen + 1e-6);
+        for (let i = 1; i <= steps; i++) {
+          const f = i / sideLen;
+          if (f >= 0.999) continue;
+          svg.appendChild(svgEl('line', {
+            x1: p0.x + vx.x * f, y1: p0.y + vx.y * f,
+            x2: p3.x + vx.x * f, y2: p3.y + vx.y * f,
+            stroke, 'stroke-opacity': 0.28, 'stroke-width': 1
+          }));
+          svg.appendChild(svgEl('line', {
+            x1: p0.x + vy.x * f, y1: p0.y + vy.y * f,
+            x2: p1.x + vy.x * f, y2: p1.y + vy.y * f,
+            stroke, 'stroke-opacity': 0.28, 'stroke-width': 1
+          }));
+        }
+      }
+
+      const midX = (p0.x + p2.x) / 2;
+      const midY = (p0.y + p2.y) / 2;
+      svgLabelPill(svg, midX, midY, label, stroke, 'rgba(255,255,255,0.92)', 13);
+    }
+
+    let pythGeom = null; // saved for pointer dragging
+
+    function renderPythagoras() {
+      const svg = $('pythSvg');
+      clearSvg(svg);
+      const a = P_STATE.a, b = P_STATE.b;
+      const cSq = a * a + b * b;
+      const c = Math.sqrt(cSq);
+      const isTriple = isPerfectSquare(cSq);
+
+      // Update metrics & UI
+      $('pythASlider').value = a;
+      $('pythBSlider').value = b;
+      $('pythAVal').textContent = a;
+      $('pythBVal').textContent = b;
+      $('mA2').textContent = a * a;
+      $('mB2').textContent = b * b;
+      $('mC2').textContent = cSq;
+      $('mC').textContent = isTriple ? String(Math.round(c)) : `√${cSq} ≈ ${c.toFixed(2)}`;
+
+      $('triplePill').textContent = isTriple ? `שלשה פיתגורית ✓ (${a}-${b}-${Math.round(c)})` : 'יתר אי-רציונלי (√)';
+      $('triplePill').style.background = isTriple ? 'var(--success-soft)' : 'var(--warning-soft)';
+      $('triplePill').style.color = isTriple ? 'var(--success)' : 'var(--warning)';
+
+      $('proofControls').classList.toggle('hidden', P_STATE.mode !== 'proof');
+      $('squaresOptions').classList.toggle('hidden', P_STATE.mode !== 'squares');
+      $('pythHint').textContent = P_STATE.mode === 'squares' ? 'גררו את הקודקודים A או B לשינוי הניצבים' : 'החליקו כדי להוכיח ש-c² = a² + b²';
+
+      document.querySelectorAll('[data-triple]').forEach(ch => {
+        ch.classList.toggle('active', ch.dataset.triple === `${a},${b}`);
+      });
+
+      if (P_STATE.mode === 'squares') {
+        $('pythBadge').textContent = isTriple
+          ? `${a}² + ${b}² = ${Math.round(c)}² (שלשה!)`
+          : `${a}² + ${b}² = ${cSq} → c ≈ ${c.toFixed(2)}`;
+
+        // Compute bounding box of triangle + all 3 outward squares in math coordinates (C at origin)
+        // C=(0,0), A=(a,0), B=(0,b)
+        // Sq_a (below CA): [0, a] x [-a, 0]
+        // Sq_b (left of CB): [-b, 0] x [0, b]
+        // Sq_c (outward from AB): AB=(-a, b), outward normal=(b, a)
+        //   corners: A=(a,0), B=(0,b), B+(b,a)=(b, a+b), A+(b,a)=(a+b, a)
+        const minX = -b;
+        const maxX = a + b;
+        const minY = -a;
+        const maxY = a + b;
+        const spanX = maxX - minX;
+        const spanY = maxY - minY;
+        const pad = 34;
+        const scale = Math.min((560 - 2 * pad) / spanX, (440 - 2 * pad) / spanY);
+        const offX = (560 - spanX * scale) / 2 - minX * scale;
+        const offY = (440 - spanY * scale) / 2 + maxY * scale; // Y down
+
+        const toPx = (x, y) => ({ x: offX + x * scale, y: offY - y * scale });
+
+        const pC = toPx(0, 0);
+        const pA = toPx(a, 0);
+        const pB = toPx(0, b);
+        pythGeom = { offX, offY, scale };
+
+        // Outward squares
+        drawUnitSquare(svg, pC, { x: a * scale, y: 0 }, { x: 0, y: a * scale }, a, '#175676', 'rgba(23,86,118,0.16)', P_STATE.showGrid, `a²=${a * a}`);
+        drawUnitSquare(svg, pC, { x: 0, y: -b * scale }, { x: -b * scale, y: 0 }, b, '#236647', 'rgba(35,102,71,0.16)', P_STATE.showGrid, `b²=${b * b}`);
+        drawUnitSquare(svg, pA, { x: -a * scale, y: -b * scale }, { x: b * scale, y: -a * scale }, c, '#b84d24', 'rgba(184,77,36,0.16)', P_STATE.showGrid, `c²=${cSq}`);
+
+        // Triangle fill
+        svg.appendChild(svgEl('polygon', {
+          points: `${pC.x},${pC.y} ${pA.x},${pA.y} ${pB.x},${pB.y}`,
+          fill: '#fdfaf3', stroke: '#16191d', 'stroke-width': 3, 'stroke-linejoin': 'round'
+        }));
+
+        // Right angle mark at C
+        drawRightAngleMark(svg, pC.x, pC.y, 1, 0, 0, -1, Math.min(18, Math.max(10, scale * 0.45)), '#16191d');
+
+        // Vertex dots & draggable handles A, B
+        svg.appendChild(svgEl('circle', { cx: pC.x, cy: pC.y, r: 5, fill: '#16191d' }));
+        svg.appendChild(svgEl('text', { x: pC.x - 10, y: pC.y + 16, fill: '#16191d', 'font-family': 'Rubik, sans-serif', 'font-size': 12, 'font-weight': 700 }, 'C'));
+
+        svg.appendChild(svgEl('circle', { cx: pA.x, cy: pA.y, r: 12, fill: 'rgba(23,86,118,0.18)' }));
+        svg.appendChild(svgEl('circle', { cx: pA.x, cy: pA.y, r: 7, fill: '#175676', stroke: '#fff', 'stroke-width': 2, style: 'cursor:ew-resize;' }));
+
+        svg.appendChild(svgEl('circle', { cx: pB.x, cy: pB.y, r: 12, fill: 'rgba(35,102,71,0.18)' }));
+        svg.appendChild(svgEl('circle', { cx: pB.x, cy: pB.y, r: 7, fill: '#236647', stroke: '#fff', 'stroke-width': 2, style: 'cursor:ns-resize;' }));
+
+        // Side labels
+        svgLabelPill(svg, (pC.x + pA.x) / 2, pC.y + 16, `a=${a}`, '#175676', '#fff', 11);
+        svgLabelPill(svg, pC.x - 20, (pC.y + pB.y) / 2, `b=${b}`, '#236647', '#fff', 11);
+        svgLabelPill(svg, (pA.x + pB.x) / 2 + 12, (pA.y + pB.y) / 2 - 12, isTriple ? `c=${Math.round(c)}` : `c≈${c.toFixed(1)}`, '#b84d24', '#fff', 11);
+
+        // Formula box text
+        if (P_STATE.legMode) {
+          $('pythFormulaBox').className = 'formula-box warm';
+          $('pythFormulaText').innerHTML = `
+            <strong>מציאת ניצב חסר (מחסירים מהיתר!):</strong><br>
+            <span class="math-ltr">a² = c² − b² = ${cSq} − ${b * b} = ${a * a}</span><br>
+            <span class="math-ltr">a = √${a * a} = <strong>${a}</strong></span>
+          `;
+        } else {
+          $('pythFormulaBox').className = 'formula-box';
+          $('pythFormulaText').innerHTML = `
+            <strong>משפט פיתגורס למציאת היתר:</strong><br>
+            <span class="math-ltr">a² + b² = c²</span><br>
+            <span class="math-ltr">${a}² + ${b}² = ${a * a} + ${b * b} = ${cSq}</span><br>
+            <span class="math-ltr">c = √${cSq} ${isTriple ? `= <strong>${Math.round(c)}</strong>` : `≈ <strong>${c.toFixed(2)}</strong>`}</span>
+          `;
+        }
+        $('pythExplain').innerHTML = isTriple
+          ? `<strong>שלשה פיתגורית!</strong> כל שלוש הצלעות <span class="math-ltr">(${a}, ${b}, ${Math.round(c)})</span> הן מספרים שלמים שמקיימים <span class="math-ltr">a² + b² = c²</span>.`
+          : `שטח הריבוע הכתום (<span class="math-ltr">${cSq}</span>) שווה בדיוק לסכום השטחים של הכחול (<span class="math-ltr">${a * a}</span>) והירוק (<span class="math-ltr">${b * b}</span>)!`;
+      } else {
+        // VISUAL REARRANGEMENT PROOF inside (a+b) x (a+b) square!
+        const S = a + b;
+        const sizePx = 330;
+        const sc = sizePx / S;
+        const x0 = (560 - sizePx) / 2;
+        const y0 = (440 - sizePx) / 2 + 6;
+        const tp = (x, y) => ({ x: x0 + x * sc, y: y0 + (S - y) * sc });
+
+        const t = P_STATE.proofT;
+        const ease = x => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+        const clamp = x => Math.max(0, Math.min(1, x));
+
+        // Staggered rigid translations (ZERO rotation, ZERO distortion!)
+        const t2 = ease(clamp((t - 0.0) / 0.45));
+        const t4 = ease(clamp((t - 0.25) / 0.45));
+        const t3 = ease(clamp((t - 0.50) / 0.50));
+
+        // Outer box background
+        svg.appendChild(svgEl('rect', {
+          x: x0, y: y0, width: sizePx, height: sizePx,
+          fill: '#faf7f0', stroke: '#16191d', 'stroke-width': 3, rx: 4
+        }));
+
+        // Reveal area labels behind the triangles!
+        if (t < 0.35) {
+          const op = 1 - t / 0.35;
+          const q = [tp(a, 0), tp(S, a), tp(b, S), tp(0, b)];
+          svg.appendChild(svgEl('polygon', {
+            points: q.map(p => `${p.x},${p.y}`).join(' '),
+            fill: `rgba(184,77,36,${0.22 * op})`, stroke: `rgba(184,77,36,${op})`, 'stroke-width': 2
+          }));
+          const mid = tp(S / 2, S / 2);
+          svg.appendChild(svgEl('text', {
+            x: mid.x, y: mid.y, fill: `rgba(184,77,36,${op})`,
+            'font-family': 'Rubik, sans-serif', 'font-size': 22, 'font-weight': 800,
+            'text-anchor': 'middle', 'dominant-baseline': 'middle', direction: 'ltr'
+          }, `c² = ${cSq}`));
+        }
+
+        if (t > 0.6) {
+          const op = (t - 0.6) / 0.4;
+          // a² empty square: [0,a] x [b,S]
+          const tlA = tp(0, S);
+          svg.appendChild(svgEl('rect', {
+            x: tlA.x, y: tlA.y, width: a * sc, height: a * sc,
+            fill: `rgba(23,86,118,${0.2 * op})`, stroke: `rgba(23,86,118,${op})`, 'stroke-width': 2
+          }));
+          svg.appendChild(svgEl('text', {
+            x: tlA.x + a * sc / 2, y: tlA.y + a * sc / 2,
+            fill: `rgba(23,86,118,${op})`, 'font-family': 'Rubik, sans-serif', 'font-size': 18, 'font-weight': 800,
+            'text-anchor': 'middle', 'dominant-baseline': 'middle', direction: 'ltr'
+          }, `a²=${a * a}`));
+
+          // b² empty square: [a,S] x [0,b]
+          const tlB = tp(a, b);
+          svg.appendChild(svgEl('rect', {
+            x: tlB.x, y: tlB.y, width: b * sc, height: b * sc,
+            fill: `rgba(35,102,71,${0.2 * op})`, stroke: `rgba(35,102,71,${op})`, 'stroke-width': 2
+          }));
+          svg.appendChild(svgEl('text', {
+            x: tlB.x + b * sc / 2, y: tlB.y + b * sc / 2,
+            fill: `rgba(35,102,71,${op})`, 'font-family': 'Rubik, sans-serif', 'font-size': 18, 'font-weight': 800,
+            'text-anchor': 'middle', 'dominant-baseline': 'middle', direction: 'ltr'
+          }, `b²=${b * b}`));
+        }
+
+        // Helper to draw translated right triangle
+        function drawTri(pts0, dx, dy, u, fill, label) {
+          const pts = pts0.map(p => tp(p[0] + dx * u, p[1] + dy * u));
+          svg.appendChild(svgEl('polygon', {
+            points: pts.map(p => `${p.x},${p.y}`).join(' '),
+            fill, stroke: '#16191d', 'stroke-width': 2, 'stroke-linejoin': 'round'
+          }));
+          const mx = (pts[0].x + pts[1].x + pts[2].x) / 3;
+          const my = (pts[0].y + pts[1].y + pts[2].y) / 3;
+          svg.appendChild(svgEl('text', {
+            x: mx, y: my, fill: '#fff', 'font-family': 'Rubik, sans-serif', 'font-size': 12, 'font-weight': 700,
+            'text-anchor': 'middle', 'dominant-baseline': 'middle'
+          }, label));
+        }
+
+        // Exact rigid translations preserving orientation:
+        // T1 fixed: (0,0),(a,0),(0,b)
+        drawTri([[0,0],[a,0],[0,b]], 0, 0, 0, 'rgba(23,86,118,0.82)', '1');
+        // T2 slides by (0, +b): (S,0),(S,a),(a,0) -> (S,b),(S,S),(a,b)
+        drawTri([[S,0],[S,a],[a,0]], 0, b, t2, 'rgba(42,116,151,0.84)', '2');
+        // T4 slides by (+a, 0): (0,S),(0,b),(b,S) -> (a,S),(a,b),(S,S)
+        drawTri([[0,S],[0,b],[b,S]], a, 0, t4, 'rgba(35,102,71,0.82)', '4');
+        // T3 slides by (-b, -a): (S,S),(b,S),(S,a) -> (a,b),(0,b),(a,0)
+        drawTri([[S,S],[b,S],[S,a]], -b, -a, t3, 'rgba(180,83,9,0.82)', '3');
+
+        // Outer dimension labels
+        svgLabelPill(svg, x0 + sizePx / 2, y0 - 18, `a + b = ${a} + ${b} = ${S}`, '#16191d', '#fff', 12);
+        svgLabelPill(svg, x0 - 30, y0 + sizePx / 2, `${S}`, '#16191d', '#fff', 12);
+
+        $('proofSlider').value = Math.round(t * 100);
+        $('proofPctVal').textContent = `${Math.round(t * 100)}%`;
+        $('pythBadge').textContent = t < 0.5 ? `ריבוע ריק = c² (${cSq})` : `שני ריבועים ריקים = a² + b² (${a*a}+${b*b})`;
+        $('pythFormulaBox').className = 'formula-box green';
+        $('pythFormulaText').innerHTML = `
+          <strong>ההוכחה בשורה אחת:</strong><br>
+          בשני המצבים יש אותו ריבוע גדול <span class="math-ltr">(${S}×${S} = ${S*S})</span> ואותם 4 משולשים חופפים.<br>
+          לכן <strong>השטח הריק חייב להיות שווה:</strong> <span class="math-ltr">c² = a² + b²</span>!
+        `;
+        $('pythExplain').innerHTML = `הזיזו את המחוון בין <span class="math-ltr">0%</span> ל-<span class="math-ltr">100%</span> וראו כיצד המשולשים <span class="math-ltr">2, 3, 4</span> פשוט מחליקים ללא סיבוב!`;
+      }
+    }
+
+    $('pythASlider').addEventListener('input', e => { P_STATE.a = Number(e.target.value); renderPythagoras(); });
+    $('pythBSlider').addEventListener('input', e => { P_STATE.b = Number(e.target.value); renderPythagoras(); });
+    $('chkUnitGrid').addEventListener('change', e => { P_STATE.showGrid = e.target.checked; renderPythagoras(); });
+    $('chkHypMode').addEventListener('change', e => { P_STATE.legMode = e.target.checked; renderPythagoras(); });
+
+    document.querySelectorAll('[data-triple]').forEach(ch => {
+      ch.addEventListener('click', () => {
+        const [a, b] = ch.dataset.triple.split(',').map(Number);
+        P_STATE.a = a; P_STATE.b = b;
+        renderPythagoras();
+      });
+    });
+
+    document.querySelectorAll('[data-pmode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        P_STATE.mode = btn.dataset.pmode;
+        P_STATE.animating = false;
+        document.querySelectorAll('[data-pmode]').forEach(b => b.classList.toggle('active', b === btn));
+        renderPythagoras();
+      });
+    });
+
+    $('proofSlider').addEventListener('input', e => {
+      P_STATE.animating = false;
+      P_STATE.proofT = Number(e.target.value) / 100;
+      renderPythagoras();
+    });
+    $('proofShowCBtn').addEventListener('click', () => { P_STATE.animating = false; animateProofTo(0); });
+    $('proofShowABBtn').addEventListener('click', () => { P_STATE.animating = false; animateProofTo(1); });
+    $('proofAnimateBtn').addEventListener('click', () => {
+      animateProofTo(P_STATE.proofT < 0.5 ? 1 : 0);
+    });
+
+    function animateProofTo(target) {
+      P_STATE.animating = true;
+      const start = P_STATE.proofT;
+      const t0 = performance.now();
+      const dur = 1100;
+      function step(now) {
+        if (!P_STATE.animating) return;
+        const p = Math.min(1, (now - t0) / dur);
+        P_STATE.proofT = start + (target - start) * p;
+        renderPythagoras();
+        if (p < 1) requestAnimationFrame(step);
+        else P_STATE.animating = false;
+      }
+      requestAnimationFrame(step);
+    }
+
+    // Drag A or B on Pythagoras SVG
+    let pDragTarget = null;
+    $('pythSvg').addEventListener('pointerdown', e => {
+      if (P_STATE.mode !== 'squares' || !pythGeom) return;
+      const p = getSvgPoint($('pythSvg'), e.clientX, e.clientY);
+      const ax = pythGeom.offX + P_STATE.a * pythGeom.scale, ay = pythGeom.offY;
+      const bx = pythGeom.offX, by = pythGeom.offY - P_STATE.b * pythGeom.scale;
+      const da = Math.hypot(p.x - ax, p.y - ay);
+      const db = Math.hypot(p.x - bx, p.y - by);
+      if (da < 26) pDragTarget = 'a';
+      else if (db < 26) pDragTarget = 'b';
+      else return;
+      $('pythSvg').setPointerCapture(e.pointerId);
+    });
+    $('pythSvg').addEventListener('pointermove', e => {
+      if (!pDragTarget || !pythGeom) return;
+      const p = getSvgPoint($('pythSvg'), e.clientX, e.clientY);
+      if (pDragTarget === 'a') {
+        const na = Math.round((p.x - pythGeom.offX) / pythGeom.scale);
+        P_STATE.a = Math.max(1, Math.min(15, na));
+      } else {
+        const nb = Math.round((pythGeom.offY - p.y) / pythGeom.scale);
+        P_STATE.b = Math.max(1, Math.min(15, nb));
+      }
+      renderPythagoras();
+    });
+    const endPDrag = () => { pDragTarget = null; };
+    $('pythSvg').addEventListener('pointerup', endPDrag);
+    $('pythSvg').addEventListener('pointercancel', endPDrag);
+
+    /* =========================================================================
+     * STATION 4: CONVERSE CHECK & RECTANGLE DIAGONAL
+     * ========================================================================= */
+    const A_STATE = {
+      mode: 'converse', // 'converse' | 'rect'
+      s1: 5, s2: 12, s3: 13,
+      w: 8, h: 6, isSquare: false
+    };
+
+    function renderApps() {
+      const svg = $('appsSvg');
+      clearSvg(svg);
+      const presetsEl = $('appsPresets');
+      presetsEl.innerHTML = '';
+
+      if (A_STATE.mode === 'converse') {
+        $('converseControls').classList.remove('hidden');
+        $('rectControls').classList.add('hidden');
+        $('cvA').value = A_STATE.s1; $('cvAVal').textContent = A_STATE.s1;
+        $('cvB').value = A_STATE.s2; $('cvBVal').textContent = A_STATE.s2;
+        $('cvC').value = A_STATE.s3; $('cvCVal').textContent = A_STATE.s3;
+
+        const presets = [
+          { label: '5, 12, 13 (ישר)', v: [5,12,13] },
+          { label: '3, 4, 5 (ישר)', v: [3,4,5] },
+          { label: '6, 7, 8 (חד)', v: [6,7,8] },
+          { label: '4, 6, 9 (קהה)', v: [4,6,9] },
+          { label: '3, 4, 9 (בלתי אפשרי)', v: [3,4,9] }
+        ];
+        presets.forEach(pr => {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'chip';
+          btn.textContent = pr.label;
+          btn.addEventListener('click', () => {
+            [A_STATE.s1, A_STATE.s2, A_STATE.s3] = pr.v;
+            renderApps();
+          });
+          presetsEl.appendChild(btn);
+        });
+
+        const sorted = [A_STATE.s1, A_STATE.s2, A_STATE.s3].sort((x, y) => x - y);
+        const [x, y, z] = sorted;
+        const shortSum = x * x + y * y;
+        const longSq = z * z;
+        $('cvShortSum').textContent = shortSum;
+        $('cvLongSq').textContent = longSq;
+
+        if (x + y <= z) {
+          $('appsBadge').textContent = 'לא ניתן ליצור משולש!';
+          $('cvResultBox').className = 'formula-box warm';
+          $('cvResultBox').innerHTML = `<strong>אי-שוויון המשולש מופר:</strong> <span class="math-ltr">${x} + ${y} = ${x + y} ≤ ${z}</span> — שתי הצלעות הקצרות לא מגיעות זו לזו!`;
+          // Draw broken segments
+          const sc = 360 / z;
+          const x0 = 90, baseY = 260;
+          svg.appendChild(svgEl('line', { x1: x0, y1: baseY, x2: x0 + z * sc, y2: baseY, stroke: '#16191d', 'stroke-width': 4 }));
+          svg.appendChild(svgEl('line', { x1: x0, y1: baseY, x2: x0 + x * sc * 0.96, y2: baseY - x * sc * 0.28, stroke: '#175676', 'stroke-width': 4 }));
+          svg.appendChild(svgEl('line', { x1: x0 + z * sc, y1: baseY, x2: x0 + (z - y * 0.96) * sc, y2: baseY - y * sc * 0.28, stroke: '#b84d24', 'stroke-width': 4 }));
+          svgLabelPill(svg, 270, 125, 'לא נסגר למשולש!', '#b84d24', '#f9ede7', 16);
+          svgLabelPill(svg, x0 + z * sc / 2, baseY + 24, `${z}`, '#16191d', '#fff', 13);
+          return;
+        }
+
+        // Law of cosines: place longest side z horizontally from (0,0) to (z,0)
+        const cosA = (z * z + x * x - y * y) / (2 * z * x);
+        const cxm = x * cosA;
+        const cym = Math.sqrt(Math.max(0, x * x - cxm * cxm));
+        const maxX = Math.max(z, cxm), minX = Math.min(0, cxm);
+        const sc = Math.min(390 / (maxX - minX), 240 / Math.max(cym, 1));
+        const offX = (540 - (maxX - minX) * sc) / 2 - minX * sc;
+        const offY = 300;
+        const p0 = { x: offX, y: offY };
+        const p1 = { x: offX + z * sc, y: offY };
+        const p2 = { x: offX + cxm * sc, y: offY - cym * sc };
+
+        const kind = shortSum === longSq ? 'right' : (shortSum > longSq ? 'acute' : 'obtuse');
+        const col = kind === 'right' ? '#236647' : (kind === 'acute' ? '#175676' : '#b84d24');
+        const fill = kind === 'right' ? 'rgba(35,102,71,0.16)' : (kind === 'acute' ? 'rgba(23,86,118,0.14)' : 'rgba(184,77,36,0.16)');
+
+        svg.appendChild(svgEl('polygon', {
+          points: `${p0.x},${p0.y} ${p1.x},${p1.y} ${p2.x},${p2.y}`,
+          fill, stroke: col, 'stroke-width': 3.5, 'stroke-linejoin': 'round'
+        }));
+
+        // Largest angle is at p2 (opposite side z!)
+        const v1 = { x: p0.x - p2.x, y: p0.y - p2.y };
+        const v2 = { x: p1.x - p2.x, y: p1.y - p2.y };
+        const l1 = Math.hypot(v1.x, v1.y), l2 = Math.hypot(v2.x, v2.y);
+        const maxAngDeg = Math.round(Math.acos(Math.max(-1, Math.min(1, (v1.x*v2.x + v1.y*v2.y)/(l1*l2)))) / DEG);
+
+        if (kind === 'right') {
+          drawRightAngleMark(svg, p2.x, p2.y, v1.x/l1, v1.y/l1, v2.x/l2, v2.y/l2, 18, '#236647');
+        }
+        svgLabelPill(svg, p2.x, p2.y - 22, `${maxAngDeg}°`, col, '#fff', 13);
+        svgLabelPill(svg, (p0.x + p1.x)/2, p0.y + 22, `הארוכה: ${z}`, col, '#fff', 12);
+        svgLabelPill(svg, (p0.x + p2.x)/2 - 16, (p0.y + p2.y)/2 - 6, `${x}`, '#434a54', '#fff', 12);
+        svgLabelPill(svg, (p1.x + p2.x)/2 + 16, (p1.y + p2.y)/2 - 6, `${y}`, '#434a54', '#fff', 12);
+
+        if (kind === 'right') {
+          $('appsBadge').textContent = `${x}² + ${y}² = ${z}² → ישר-זווית!`;
+          $('cvResultBox').className = 'formula-box green';
+          $('cvResultBox').innerHTML = `<strong>כן! משולש ישר-זווית ✓</strong><br><span class="math-ltr">${x}² + ${y}² = ${shortSum} = ${longSq} = ${z}²</span><br>הזווית מול הצלע <span class="math-ltr">${z}</span> היא בדיוק <span class="math-ltr">90°</span>.`;
+        } else if (kind === 'acute') {
+          $('appsBadge').textContent = `${x}² + ${y}² > ${z}² → חד-זווית`;
+          $('cvResultBox').className = 'formula-box';
+          $('cvResultBox').innerHTML = `<strong>לא ישר-זווית — זהו משולש חד-זווית!</strong><br><span class="math-ltr">${x}² + ${y}² = ${shortSum} &gt; ${longSq} = ${z}²</span><br>הזווית הגדולה ביותר היא <span class="math-ltr">${maxAngDeg}° &lt; 90°</span>.`;
+        } else {
+          $('appsBadge').textContent = `${x}² + ${y}² < ${z}² → קהה-זווית`;
+          $('cvResultBox').className = 'formula-box warm';
+          $('cvResultBox').innerHTML = `<strong>לא ישר-זווית — זהו משולש קהה-זווית!</strong><br><span class="math-ltr">${x}² + ${y}² = ${shortSum} &lt; ${longSq} = ${z}²</span><br>הזווית הגדולה ביותר היא <span class="math-ltr">${maxAngDeg}° &gt; 90°</span>.`;
+        }
+      } else {
+        // Rectangle Diagonal
+        $('converseControls').classList.add('hidden');
+        $('rectControls').classList.remove('hidden');
+        if (A_STATE.isSquare) A_STATE.h = A_STATE.w;
+        $('rectW').value = A_STATE.w; $('rectWVal').textContent = A_STATE.w;
+        $('rectH').value = A_STATE.h; $('rectHVal').textContent = A_STATE.h;
+        $('rectH').disabled = A_STATE.isSquare;
+
+        const presets = [
+          { label: '6×8 (אלכסון 10)', w: 8, h: 6, sq: false },
+          { label: '5×12 (אלכסון 13)', w: 12, h: 5, sq: false },
+          { label: '9×12 (אלכסון 15)', w: 12, h: 9, sq: false },
+          { label: 'ריבוע 6×6', w: 6, h: 6, sq: true }
+        ];
+        presets.forEach(pr => {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'chip';
+          btn.textContent = pr.label;
+          btn.addEventListener('click', () => {
+            A_STATE.w = pr.w; A_STATE.h = pr.h; A_STATE.isSquare = pr.sq;
+            $('chkRectSquare').checked = pr.sq;
+            renderApps();
+          });
+          presetsEl.appendChild(btn);
+        });
+
+        const w = A_STATE.w, h = A_STATE.h;
+        const dSq = w * w + h * h;
+        const d = Math.sqrt(dSq);
+        const exact = isPerfectSquare(dSq);
+        const dStr = exact ? String(Math.round(d)) : `√${dSq} ≈ ${d.toFixed(2)}`;
+
+        $('rectDiagVal').textContent = exact ? Math.round(d) : d.toFixed(2);
+        $('rectAreaVal').textContent = w * h;
+        $('rectPerimVal').textContent = 2 * (w + h);
+        $('appsBadge').textContent = `אלכסון: ${dStr}`;
+        $('rectFormulaBox').className = 'formula-box';
+        $('rectFormulaBox').innerHTML = `
+          <strong>חישוב אלכסון ${A_STATE.isSquare ? 'הריבוע' : 'המלבן'}:</strong><br>
+          <span class="math-ltr">d² = w² + h² = ${w}² + ${h}² = ${w*w} + ${h*h} = ${dSq}</span><br>
+          <span class="math-ltr">d = ${dStr}</span>${A_STATE.isSquare ? `<br><span class="small muted">בריבוע תמיד: <span class="math-ltr">d = s·√2 = ${w}√2</span></span>` : ''}
+        `;
+
+        const sc = Math.min(340 / w, 250 / h);
+        const rw = w * sc, rh = h * sc;
+        const rx = (540 - rw) / 2, ry = (400 - rh) / 2;
+
+        // Top triangle pale, bottom triangle highlighted
+        svg.appendChild(svgEl('polygon', { points: `${rx},${ry} ${rx+rw},${ry} ${rx},${ry+rh}`, fill: 'rgba(22,25,29,0.03)', stroke: '#9aa0a8', 'stroke-width': 1.5 }));
+        svg.appendChild(svgEl('polygon', { points: `${rx},${ry+rh} ${rx+rw},${ry+rh} ${rx+rw},${ry}`, fill: 'rgba(23,86,118,0.16)', stroke: '#175676', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
+        drawRightAngleMark(svg, rx + rw, ry + rh, -1, 0, 0, -1, 16, '#175676');
+
+        // Diagonal
+        svg.appendChild(svgEl('line', { x1: rx, y1: ry + rh, x2: rx + rw, y2: ry, stroke: '#b84d24', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+        svgLabelPill(svg, rx + rw / 2, ry + rh + 22, `w = ${w}`, '#175676', '#fff', 13);
+        svgLabelPill(svg, rx + rw + 30, ry + rh / 2, `h = ${h}`, '#236647', '#fff', 13);
+        svgLabelPill(svg, rx + rw / 2 - 14, ry + rh / 2 - 12, `d = ${exact ? Math.round(d) : d.toFixed(2)}`, '#b84d24', '#f9ede7', 13);
+      }
+    }
+
+    ['cvA', 'cvB', 'cvC'].forEach((id, idx) => {
+      $(id).addEventListener('input', e => {
+        if (idx === 0) A_STATE.s1 = Number(e.target.value);
+        if (idx === 1) A_STATE.s2 = Number(e.target.value);
+        if (idx === 2) A_STATE.s3 = Number(e.target.value);
+        renderApps();
+      });
+    });
+    $('rectW').addEventListener('input', e => { A_STATE.w = Number(e.target.value); renderApps(); });
+    $('rectH').addEventListener('input', e => { A_STATE.h = Number(e.target.value); renderApps(); });
+    $('chkRectSquare').addEventListener('change', e => { A_STATE.isSquare = e.target.checked; renderApps(); });
+    document.querySelectorAll('[data-amode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        A_STATE.mode = btn.dataset.amode;
+        document.querySelectorAll('[data-amode]').forEach(b => b.classList.toggle('active', b === btn));
+        renderApps();
+      });
+    });
+
+    /* =========================================================================
+     * MODE 2: STEP-BY-STEP GUIDE
+     * ========================================================================= */
+    const GUIDE_LESSONS = [
+      {
+        title: '1. זוויות צמודות וקודקודיות',
+        steps: [
+          {
+            h: 'זיהוי קו ישר = 180°',
+            t: 'כאשר שני ישרים נחתכים, כל זוג זוויות שיושבות יחד על קו ישר אחד נקראות זוויות צמודות.',
+            f: 'α + β = 180°',
+            tip: 'חפשו את ה"חצי עיגול" על הישר! זווית שטוחה שווה תמיד ל-180°.',
+            draw: s => drawGuideLines(s, 55, 'adj')
+          },
+          {
+            h: 'חישוב זווית צמודה במשוואה',
+            t: 'אם נתון ש-α = 2x + 10° ו-β = 3x + 20°, נבנה משוואה שסכומה 180°.',
+            f: '(2x + 10) + (3x + 20) = 180  ⇒  5x + 30 = 180  ⇒  x = 30°',
+            tip: 'אחרי שמוצאים את x, אל תשכחו להציב בחזרה כדי למצוא את הזוויות עצמן: α=70°, β=110°.',
+            draw: s => drawGuideLines(s, 70, 'algAdj')
+          },
+          {
+            h: 'זוויות קודקודיות תמיד שוות',
+            t: 'שתי זוויות שנמצאות זו מול זו (בצורת X) הן זוויות קודקודיות — והן תמיד שוות זו לזו!',
+            f: 'α = γ = 70°,   β = δ = 110°',
+            tip: 'אם שתי זוויות קודקודיות מבוטאות עם x — פשוט משווים ביניהן!',
+            draw: s => drawGuideLines(s, 70, 'vert')
+          }
+        ]
+      },
+      {
+        title: '2. חוצה זווית',
+        steps: [
+          {
+            h: 'מה עושה חוצה זווית?',
+            t: 'קרן שיוצאת מקודקוד הזווית ומחלקת אותה לשני חלקים שווים בדיוק.',
+            f: '∠AOC = ∠COB = ∠AOB ÷ 2',
+            tip: 'כשנותנים לכם חצי זווית ומבקשים את השלמה — כופלים ב-2!',
+            draw: s => drawGuideBisector(s, 84, false)
+          },
+          {
+            h: 'חוצי זוויות צמודות',
+            t: 'אם מעבירים חוצה זווית גם בזווית הצמודה לה, שתי הקרניים יוצרות יחד תמיד זווית ישרה!',
+            f: 'α/2 + β/2 = (α + β)/2 = 180°/2 = 90°',
+            tip: 'זהו טריק נפוץ מאוד במבחנים של כיתה ז׳ — התוצאה לא תלויה בגודל α!',
+            draw: s => drawGuideBisector(s, 70, true)
+          }
+        ]
+      },
+      {
+        title: '3. מציאת יתר (פיתגורס)',
+        steps: [
+          {
+            h: 'זיהוי הזווית הישרה והיתר',
+            t: 'שתי הצלעות שצמודות לזווית של 90° הן הניצבים (a, b). הצלע שמול 90° היא היתר (c) — והיא תמיד הארוכה ביותר!',
+            f: 'a = 6,  b = 8,  c = ?',
+            tip: 'לפני כל חישוב, סמנו באדום את הצלע שמול הסימן של ה-90°.',
+            draw: s => drawGuideRightTri(s, 6, 8, '?', 'highlightHyp')
+          },
+          {
+            h: 'העלאה בריבוע וחיבור',
+            t: 'מעלים כל ניצב בריבוע ומחברים את השטחים.',
+            f: 'c² = 6² + 8² = 36 + 64 = 100',
+            tip: 'הרבה תלמידים עוצרים ב-100! זכרו: 100 הוא שטח הריבוע c², לא אורך הצלע c!',
+            draw: s => drawGuideRightTri(s, 6, 8, 'c²=100', 'squares')
+          },
+          {
+            h: 'הוצאת שורש ריבועי',
+            t: 'מוציאים שורש ריבועי כדי לקבל את אורך היתר c.',
+            f: 'c = √100 = 10',
+            tip: 'בדקו סבירות: האם 10 גדול מ-6 ומ-8? כן! שלשת 6-8-10 היא כפולה של 3-4-5.',
+            draw: s => drawGuideRightTri(s, 6, 8, '10', 'done')
+          }
+        ]
+      },
+      {
+        title: '4. מציאת ניצב חסר',
+        steps: [
+          {
+            h: 'היתר ידוע — לא מחברים!',
+            t: 'כשנתונים היתר (c = 13) וניצב אחד (b = 5), כדי למצוא את הניצב השני חייבים לחסר.',
+            f: 'a² + 5² = 13²  ⇒  a² = 13² − 5²',
+            tip: 'מלכודת קלאסית: לעולם אל תעשו 13² + 5² כש-13 הוא היתר! הניצב חייב להיות קצר מהיתר.',
+            draw: s => drawGuideRightTri(s, 12, 5, '13', 'missingLeg')
+          },
+          {
+            h: 'מחסירים ומוציאים שורש',
+            t: 'מחשבים את שני הריבועים, מחסירים ומוציאים שורש.',
+            f: 'a² = 169 − 25 = 144  ⇒  a = √144 = 12',
+            tip: 'כדאי לזכור את השלשות המפורסמות: (3,4,5), (5,12,13), (8,15,17)!',
+            draw: s => drawGuideRightTri(s, 12, 5, '13', 'done')
+          }
+        ]
+      },
+      {
+        title: '5. אלכסון מלבן ומשפט הפוך',
+        steps: [
+          {
+            h: 'אלכסון מלבן = יתר במשולש',
+            t: 'בכל מלבן יש 4 זוויות של 90°. האלכסון מחלק את המלבן לשני משולשים ישרי-זווית.',
+            f: 'd = √(9² + 12²) = √(81 + 144) = √225 = 15',
+            tip: 'אותה נוסחה פועלת גם למציאת צלע של מלבן אם נתון האלכסון (מחסירים!).',
+            draw: s => drawGuideRect(s, 12, 9, 15)
+          },
+          {
+            h: 'בדיקת משפט הפוך',
+            t: 'כדי לבדוק אם 3 צלעות (5, 12, 13) יוצרות משולש ישר-זווית: לוקחים את הארוכה ביותר (13) ובודקים אם ריבועה שווה לסכום ריבועי השתיים האחרות.',
+            f: '5² + 12² = 25 + 144 = 169 = 13²  ✓',
+            tip: 'אם שתי הקצרות בריבוע גדולות מהארוכה → חד-זווית. אם קטנות → קהה-זווית.',
+            draw: s => drawGuideRightTri(s, 12, 5, '13', 'done')
+          }
+        ]
+      }
+    ];
+
+    let gLesson = 0, gStep = 0;
+
+    function drawGuideLines(svg, a, kind) {
+      clearSvg(svg);
+      const cx = 270, cy = 200, R = 165;
+      const b = 180 - a;
+      svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 74, 0, a), fill: 'rgba(23,86,118,0.2)' }));
+      svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 68, a, 180), fill: 'rgba(184,77,36,0.18)' }));
+      if (kind === 'vert') {
+        svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 74, 180, 180 + a), fill: 'rgba(23,86,118,0.2)' }));
+        svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 68, 180 + a, 360), fill: 'rgba(184,77,36,0.18)' }));
+      }
+      if (kind === 'adj' || kind === 'algAdj') {
+        svg.appendChild(svgEl('path', { d: arcPath(cx, cy, 92, 0, 180), fill: 'none', stroke: '#236647', 'stroke-width': 3, 'stroke-dasharray': '7 4' }));
+        svgLabelPill(svg, cx, cy - 110, '180°', '#236647', '#e8f3ed', 13);
+      }
+      svg.appendChild(svgEl('line', { x1: cx - R, y1: cy, x2: cx + R, y2: cy, stroke: '#16191d', 'stroke-width': 3.5 }));
+      const dx = R * Math.cos(a * DEG), dy = -R * Math.sin(a * DEG);
+      svg.appendChild(svgEl('line', { x1: cx - dx, y1: cy - dy, x2: cx + dx, y2: cy + dy, stroke: '#175676', 'stroke-width': 3.5 }));
+      svgLabelPill(svg, cx + 98 * Math.cos(a/2*DEG), cy - 98 * Math.sin(a/2*DEG), kind === 'algAdj' ? '2x+10°' : `α=${a}°`, '#175676', '#eaf1f5', 13);
+      svgLabelPill(svg, cx + 98 * Math.cos((a+b/2)*DEG), cy - 98 * Math.sin((a+b/2)*DEG), kind === 'algAdj' ? '3x+20°' : `β=${b}°`, '#b84d24', '#f9ede7', 13);
+      if (kind === 'vert') {
+        svgLabelPill(svg, cx + 98 * Math.cos((180+a/2)*DEG), cy - 98 * Math.sin((180+a/2)*DEG), `γ=${a}°`, '#175676', '#eaf1f5', 13);
+        svgLabelPill(svg, cx + 98 * Math.cos((180+a+b/2)*DEG), cy - 98 * Math.sin((180+a+b/2)*DEG), `δ=${b}°`, '#b84d24', '#f9ede7', 13);
+      }
+    }
+
+    function drawGuideBisector(svg, tot, withAdj) {
+      clearSvg(svg);
+      const cx = withAdj ? 270 : 185, cy = 275, R = 175;
+      const half = tot / 2;
+      svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 82, 0, half), fill: 'rgba(35,102,71,0.2)' }));
+      svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 82, half, tot), fill: 'rgba(23,86,118,0.18)' }));
+      svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: cx + R, y2: cy, stroke: '#16191d', 'stroke-width': 3.5 }));
+      svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: cx + R*Math.cos(tot*DEG), y2: cy - R*Math.sin(tot*DEG), stroke: '#175676', 'stroke-width': 3.5 }));
+      svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: cx + R*Math.cos(half*DEG), y2: cy - R*Math.sin(half*DEG), stroke: '#236647', 'stroke-width': 3.2 }));
+      drawTickOnArc(svg, cx, cy, 82, half/2, '#236647', 1);
+      drawTickOnArc(svg, cx, cy, 82, (half+tot)/2, '#175676', 1);
+      svgLabelPill(svg, cx + 108*Math.cos(half/2*DEG), cy - 108*Math.sin(half/2*DEG), `${half}°`, '#236647', '#e8f3ed', 13);
+      svgLabelPill(svg, cx + 108*Math.cos((half+tot)/2*DEG), cy - 108*Math.sin((half+tot)/2*DEG), `${half}°`, '#175676', '#eaf1f5', 13);
+      if (withAdj) {
+        const adj = 180 - tot, mid = tot + adj / 2;
+        svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: cx - R, y2: cy, stroke: '#434a54', 'stroke-width': 3, 'stroke-dasharray': '6 4' }));
+        svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 78, tot, mid), fill: 'rgba(184,77,36,0.16)' }));
+        svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 78, mid, 180), fill: 'rgba(184,77,36,0.1)' }));
+        svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: cx + R*Math.cos(mid*DEG), y2: cy - R*Math.sin(mid*DEG), stroke: '#b84d24', 'stroke-width': 3.2 }));
+        drawRightAngleMark(svg, cx, cy, Math.cos(half*DEG), -Math.sin(half*DEG), Math.cos(mid*DEG), -Math.sin(mid*DEG), 26, '#16191d');
+        svgLabelPill(svg, cx + 128*Math.cos((half+45)*DEG), cy - 128*Math.sin((half+45)*DEG), '90°', '#16191d', '#fdf6e7', 14);
+      }
+    }
+
+    function drawGuideRightTri(svg, a, b, cLabel, phase) {
+      clearSvg(svg);
+      const maxDim = Math.max(a, b);
+      const sc = phase === 'squares' ? Math.min(180 / (a + b), 180 / maxDim) : Math.min(280 / a, 210 / b);
+      const offX = phase === 'squares' ? 235 : (540 - a * sc) / 2;
+      const offY = phase === 'squares' ? 225 : (390 + b * sc) / 2;
+      const pC = { x: offX, y: offY };
+      const pA = { x: offX + a * sc, y: offY };
+      const pB = { x: offX, y: offY - b * sc };
+
+      if (phase === 'squares') {
+        drawUnitSquare(svg, pC, { x: a*sc, y: 0 }, { x: 0, y: a*sc }, a, '#175676', 'rgba(23,86,118,0.16)', false, `${a}²=${a*a}`);
+        drawUnitSquare(svg, pC, { x: 0, y: -b*sc }, { x: -b*sc, y: 0 }, b, '#236647', 'rgba(35,102,71,0.16)', false, `${b}²=${b*b}`);
+        drawUnitSquare(svg, pA, { x: -a*sc, y: -b*sc }, { x: b*sc, y: -a*sc }, Math.hypot(a,b), '#b84d24', 'rgba(184,77,36,0.16)', false, `c²=${a*a+b*b}`);
+      }
+      svg.appendChild(svgEl('polygon', { points: `${pC.x},${pC.y} ${pA.x},${pA.y} ${pB.x},${pB.y}`, fill: '#fdfaf3', stroke: '#16191d', 'stroke-width': 3.2, 'stroke-linejoin': 'round' }));
+      if (phase === 'highlightHyp') {
+        svg.appendChild(svgEl('line', { x1: pA.x, y1: pA.y, x2: pB.x, y2: pB.y, stroke: '#b84d24', 'stroke-width': 5 }));
+      }
+      drawRightAngleMark(svg, pC.x, pC.y, 1, 0, 0, -1, 16, '#16191d');
+      svgLabelPill(svg, (pC.x+pA.x)/2, pC.y + 20, phase === 'missingLeg' ? 'a = ?' : `a = ${a}`, phase === 'missingLeg' ? '#b84d24' : '#175676', '#fff', 13);
+      svgLabelPill(svg, pC.x - 28, (pC.y+pB.y)/2, `b = ${b}`, '#236647', '#fff', 13);
+      svgLabelPill(svg, (pA.x+pB.x)/2 + 18, (pA.y+pB.y)/2 - 12, cLabel.includes('=') ? cLabel : `c = ${cLabel}`, '#b84d24', '#f9ede7', 13);
+    }
+
+    function drawGuideRect(svg, w, h, d) {
+      clearSvg(svg);
+      const sc = Math.min(340 / w, 240 / h);
+      const rw = w * sc, rh = h * sc;
+      const rx = (540 - rw) / 2, ry = (390 - rh) / 2;
+      svg.appendChild(svgEl('rect', { x: rx, y: ry, width: rw, height: rh, fill: 'rgba(23,86,118,0.12)', stroke: '#175676', 'stroke-width': 3 }));
+      svg.appendChild(svgEl('line', { x1: rx, y1: ry + rh, x2: rx + rw, y2: ry, stroke: '#b84d24', 'stroke-width': 4 }));
+      drawRightAngleMark(svg, rx + rw, ry + rh, -1, 0, 0, -1, 16, '#175676');
+      svgLabelPill(svg, rx + rw/2, ry + rh + 22, `w = ${w}`, '#175676', '#fff', 13);
+      svgLabelPill(svg, rx + rw + 28, ry + rh/2, `h = ${h}`, '#236647', '#fff', 13);
+      svgLabelPill(svg, rx + rw/2 - 12, ry + rh/2 - 12, `d = ${d}`, '#b84d24', '#f9ede7', 13);
+    }
+
+    function renderGuide() {
+      const tabsEl = $('guideLessonTabs');
+      tabsEl.innerHTML = '';
+      GUIDE_LESSONS.forEach((ls, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sub-tab' + (i === gLesson ? ' active' : '');
+        b.textContent = ls.title;
+        b.addEventListener('click', () => { gLesson = i; gStep = 0; renderGuide(); });
+        tabsEl.appendChild(b);
+      });
+
+      const lesson = GUIDE_LESSONS[gLesson];
+      const step = lesson.steps[gStep];
+      $('guideTitle').textContent = lesson.title;
+      $('guideCounter').textContent = `${gStep + 1} / ${lesson.steps.length}`;
+      $('guideStageBadge').textContent = `שלב ${gStep + 1} מתוך ${lesson.steps.length}`;
+      $('guideStepHeading').textContent = step.h;
+      $('guideStepText').textContent = step.t;
+      $('guideStepFormula').innerHTML = `<span class="math-ltr" style="font-size:1.02rem; font-weight:700;">${step.f}</span>`;
+      $('guideTipBox').innerHTML = `<strong>טיפ למבחן:</strong> ${step.tip}`;
+
+      const dots = $('guideDots');
+      dots.innerHTML = '';
+      lesson.steps.forEach((_, idx) => {
+        const d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'step-dot' + (idx === gStep ? ' active' : (idx < gStep ? ' done' : ''));
+        d.textContent = idx + 1;
+        d.addEventListener('click', () => { gStep = idx; renderGuide(); });
+        dots.appendChild(d);
+      });
+
+      $('guidePrevBtn').disabled = (gStep === 0);
+      $('guideNextBtn').textContent = gStep < lesson.steps.length - 1 ? 'שלב הבא ←' : (gLesson < GUIDE_LESSONS.length - 1 ? 'שיעור הבא ←' : 'סיום ושיבה להתחלה');
+      step.draw($('guideSvg'));
+    }
+
+    $('guidePrevBtn').addEventListener('click', () => {
+      if (gStep > 0) gStep--;
+      renderGuide();
+    });
+    $('guideNextBtn').addEventListener('click', () => {
+      const lesson = GUIDE_LESSONS[gLesson];
+      if (gStep < lesson.steps.length - 1) gStep++;
+      else { gLesson = (gLesson + 1) % GUIDE_LESSONS.length; gStep = 0; }
+      renderGuide();
+    });
+
+    /* =========================================================================
+     * MODE 3: PRACTICE & CHALLENGE
+     * ========================================================================= */
+    let pDiff = 'basic';
+    let pTopic = 'all';
+    let score = 0, streak = 0, doneCount = 0;
+    let currentQ = null;
+    let qAnswered = false;
+    let selectedChoice = null;
+
+    const rand = arr => arr[Math.floor(Math.random() * arr.length)];
+    const randInt = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+
+    const TRIPLES = [
+      [3,4,5], [6,8,10], [9,12,15], [12,16,20], [5,12,13], [8,15,17], [10,24,26]
+    ];
+
+    function genQuestion(diff, topic) {
+      const pool = [];
+      const wantAngles = topic === 'all' || topic === 'angles';
+      const wantPyth = topic === 'all' || topic === 'pythagoras';
+
+      if (diff === 'basic') {
+        if (wantAngles) {
+          pool.push(() => {
+            const a = rand([35,42,48,55,62,68,75,110,125,135]);
+            const b = 180 - a;
+            return {
+              cat: 'זוויות צמודות', type: 'num', unit: '°', ans: b,
+              prompt: `שני ישרים נחתכים. נתון כי α = ${a}°. מהו גודל הזווית הצמודה β?`,
+              hint: 'זוויות צמודות יושבות יחד על קו ישר אחד, ולכן סכומן תמיד 180°.',
+              steps: [`נשתמש בכלל: α + β = 180°`, `β = 180° − ${a}° = ${b}°`],
+              draw: s => drawPracticeLines(s, a, `α=${a}°`, 'β=?')
+            };
+          });
+          pool.push(() => {
+            const a = rand([40,52,64,78,105,118,132]);
+            return {
+              cat: 'זוויות קודקודיות', type: 'num', unit: '°', ans: a,
+              prompt: `בתרשים שני ישרים נחתכים. נתון α = ${a}°. מהו גודל הזווית הקודקודית γ?`,
+              hint: 'זוויות קודקודיות נמצאות זו מול זו והן שוות זו לזו.',
+              steps: [`זוויות קודקודיות שוות: γ = α`, `לכן γ = ${a}°`],
+              draw: s => drawPracticeLines(s, a, `α=${a}°`, '', 'γ=?')
+            };
+          });
+          pool.push(() => {
+            const half = rand([22,28,34,42,48,56,64]);
+            const askWhole = Math.random() < 0.5;
+            return {
+              cat: 'חוצה זווית', type: 'num', unit: '°', ans: askWhole ? half * 2 : half,
+              prompt: askWhole
+                ? `הקרן OC היא חוצה זווית של ∠AOB. נתון ∠AOC = ${half}°. מהו גודל ∠AOB?`
+                : `הקרן OC היא חוצה זווית של ∠AOB = ${half*2}°. מהו גודל ∠AOC?`,
+              hint: 'חוצה זווית מחלק את הזווית לשתי זוויות שוות בדיוק.',
+              steps: askWhole
+                ? [`∠AOC = ∠COB = ${half}°`, `∠AOB = ${half}° × 2 = ${half*2}°`]
+                : [`∠AOC = ∠AOB ÷ 2`, `∠AOC = ${half*2}° ÷ 2 = ${half}°`],
+              draw: s => drawGuideBisectorLabel(s, half*2, askWhole ? `${half}°` : '?', askWhole ? `${half}°` : '?')
+            };
+          });
+        }
+        if (wantPyth) {
+          pool.push(() => {
+            const [a, b, c] = rand([[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17]]);
+            return {
+              cat: 'משפט פיתגורס (יתר)', type: 'num', unit: 'ס״מ', ans: c,
+              prompt: `במשולש ישר-זווית אורכי הניצבים הם ${a} ס״מ ו-${b} ס״מ. מהו אורך היתר c?`,
+              hint: 'השתמשו במשפט פיתגורס: a² + b² = c², ואל תשכחו להוציא שורש בסוף!',
+              steps: [`c² = ${a}² + ${b}² = ${a*a} + ${b*b} = ${c*c}`, `c = √${c*c} = ${c} ס״מ`],
+              draw: s => drawGuideRightTri(s, a, b, '?', 'highlightHyp')
+            };
+          });
+          pool.push(() => {
+            const isRight = Math.random() < 0.5;
+            const tri = isRight ? rand([[3,4,5],[6,8,10],[5,12,13]]) : rand([[4,5,7],[3,5,7],[5,6,9],[6,7,8]]);
+            const [a, b, c] = tri;
+            return {
+              cat: 'משפט פיתגורס ההפוך', type: 'mc', ans: isRight ? 'כן, ישר-זווית' : 'לא, אינו ישר-זווית',
+              choices: ['כן, ישר-זווית', 'לא, אינו ישר-זווית'],
+              prompt: `האם משולש שצלעותיו ${a} ס״מ, ${b} ס״מ ו-${c} ס״מ הוא ישר-זווית?`,
+              hint: `בדקו האם ${a}² + ${b}² שווה ל-${c}².`,
+              steps: [`${a}² + ${b}² = ${a*a} + ${b*b} = ${a*a + b*b}`, `${c}² = ${c*c}`, isRight ? `שווים! לכן המשולש ישר-זווית ✓` : `אינם שווים (${a*a+b*b} ≠ ${c*c}), לכן אינו ישר-זווית.`],
+              draw: s => drawConverseSimple(s, a, b, c)
+            };
+          });
+        }
+      } else if (diff === 'advanced') {
+        if (wantAngles) {
+          pool.push(() => {
+            const x = randInt(12, 35);
+            const k1 = rand([1, 2, 3]), k2 = rand([1, 2, 3, 4]);
+            const rem = 180 - (k1 + k2) * x;
+            const b1 = Math.round(rem / 2);
+            const b2 = rem - b1;
+            const angA = k1 * x + b1;
+            const fmt = (k, b) => (k === 1 ? 'x' : `${k}x`) + (b === 0 ? '' : (b > 0 ? ` + ${b}°` : ` − ${-b}°`));
+            if (angA < 22 || angA > 158) return genQuestion('advanced', 'angles');
+            return {
+              cat: 'משוואה בזוויות צמודות', type: 'num', unit: '°', ans: x,
+              prompt: `שתי זוויות צמודות הן (${fmt(k1,b1)}) ו-(${fmt(k2,b2)}). מצאו את ערך x.`,
+              hint: 'סכום שתי הזוויות הצמודות הוא 180°. בנו משוואה עם x ופתרו אותה!',
+              steps: [`(${fmt(k1,b1)}) + (${fmt(k2,b2)}) = 180`, `${k1+k2}x ${rem>=0?'+':'−'} ${Math.abs(rem)} = 180`, `${k1+k2}x = ${(k1+k2)*x} ⇒ x = ${x}°`],
+              draw: s => drawPracticeLines(s, angA, fmt(k1, b1), fmt(k2, b2))
+            };
+          });
+          pool.push(() => {
+            const x = randInt(15, 32);
+            const a = 3 * x - 15;
+            if (a < 25 || a > 155) return genQuestion('advanced', 'angles');
+            return {
+              cat: 'משוואה בזוויות קודקודיות', type: 'num', unit: '°', ans: x,
+              prompt: `זוויות קודקודיות מבוטאות ע״י (3x − 15°) ו-(x + ${2*x - 15}°). מצאו את x.`,
+              hint: 'זוויות קודקודיות שוות זו לזו! השוו בין שני הביטויים.',
+              steps: [`3x − 15 = x + ${2*x - 15}`, `2x = ${2*x}`, `x = ${x}° (וכל זווית שווה ל-${a}°)`],
+              draw: s => drawPracticeLines(s, a, '3x−15°', '', `x+${2*x-15}°`)
+            };
+          });
+        }
+        if (wantPyth) {
+          pool.push(() => {
+            const [a, b, c] = rand(TRIPLES);
+            const hideA = Math.random() < 0.5;
+            const ans = hideA ? a : b;
+            const known = hideA ? b : a;
+            return {
+              cat: 'מציאת ניצב חסר', type: 'num', unit: 'ס״מ', ans,
+              prompt: `במשולש ישר-זווית היתר הוא ${c} ס״מ וניצב אחד הוא ${known} ס״מ. מהו אורך הניצב החסר?`,
+              hint: 'כשמוצאים ניצב, מחסירים מהיתר בריבוע: ניצב² = יתר² − ניצב².',
+              steps: [`x² = ${c}² − ${known}² = ${c*c} − ${known*known} = ${ans*ans}`, `x = √${ans*ans} = ${ans} ס״מ`],
+              draw: s => drawGuideRightTri(s, a, b, String(c), 'missingLeg')
+            };
+          });
+          pool.push(() => {
+            const [a, b, c] = rand([[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17]]);
+            return {
+              cat: 'אלכסון במלבן', type: 'num', unit: 'ס״מ', ans: c,
+              prompt: `אורך מלבן הוא ${b} ס״מ ורוחבו ${a} ס״מ. מהו אורך אלכסון המלבן?`,
+              hint: 'האלכסון יוצר משולש ישר-זווית עם אורך ורוחב המלבן.',
+              steps: [`d² = ${b}² + ${a}² = ${b*b} + ${a*a} = ${c*c}`, `d = √${c*c} = ${c} ס״מ`],
+              draw: s => drawGuideRect(s, b, a, '?')
+            };
+          });
+        }
+      } else {
+        // challenge
+        if (wantAngles) {
+          pool.push(() => {
+            const x = randInt(14, 28);
+            const alpha = 2 * x + 10;
+            const beta = 180 - alpha;
+            const half = alpha / 2;
+            return {
+              cat: 'חוצה זווית + אלגברה', type: 'num', unit: '°', ans: half,
+              prompt: `הזוויות ∠AOB ו-∠BOE צמודות. נתון ∠AOB = 2x + 10° ו-∠BOE = ${beta}°. הקרן OC חוצה את ∠AOB. מהו גודל ∠AOC?`,
+              hint: 'קודם מצאו את ∠AOB דרך הזווית הצמודה (180° − ∠BOE), ואז חלקו ב-2.',
+              steps: [`∠AOB = 180° − ${beta}° = ${alpha}°`, `OC חוצה זווית ⇒ ∠AOC = ${alpha}° ÷ 2 = ${half}°`],
+              draw: s => {
+                drawGuideBisectorLabel(s, alpha, '?', '?', true, beta);
+              }
+            };
+          });
+        }
+        if (wantPyth) {
+          pool.push(() => {
+            // Isosceles triangle height via Pythagoras
+            const [halfBase, h, leg] = rand([[3,4,5],[4,3,5],[5,12,13],[12,5,13],[6,8,10],[8,6,10],[8,15,17]]);
+            const base = halfBase * 2;
+            return {
+              cat: 'גובה במשולש שווה-שוקיים', type: 'num', unit: 'ס״מ', ans: h,
+              prompt: `במשולש שווה-שוקיים אורך כל שוק הוא ${leg} ס״מ ואורך הבסיס הוא ${base} ס״מ. מהו גובה המשולש לבסיס?`,
+              hint: 'הגובה לבסיס במשולש שווה-שוקיים חוצה את הבסיס ל-2 חלקים שווים ויוצר משולש ישר-זווית!',
+              steps: [`חצי הבסיס = ${base} ÷ 2 = ${halfBase} ס״מ`, `h² = ${leg}² − ${halfBase}² = ${leg*leg} − ${halfBase*halfBase} = ${h*h}`, `h = √${h*h} = ${h} ס״מ`],
+              draw: s => drawIsosceles(s, base, leg, h)
+            };
+          });
+          pool.push(() => {
+            // Ladder against wall
+            const [dist, h, len] = rand([[5,12,13],[6,8,10],[9,12,15],[8,15,17]]);
+            return {
+              cat: 'בעיית סולם וקיר', type: 'num', unit: 'מ׳', ans: h,
+              prompt: `סולם באורך ${len} מ׳ נשען על קיר אנכי. רגל הסולם מרוחקת ${dist} מ׳ מהקיר. לאיזה גובה על הקיר מגיע ראש הסולם?`,
+              hint: 'הקיר והרצפה יוצרים זווית ישרה של 90°, והסולם הוא היתר.',
+              steps: [`הסולם הוא היתר (${len} מ׳), המרחק מהקיר הוא ניצב (${dist} מ׳)`, `h² = ${len}² − ${dist}² = ${len*len} − ${dist*dist} = ${h*h}`, `h = √${h*h} = ${h} מ׳`],
+              draw: s => drawLadder(s, dist, h, len)
+            };
+          });
+          pool.push(() => {
+            // Rectangle given diagonal & one side -> Perimeter!
+            const [w, h, d] = rand([[6,8,10],[5,12,13],[9,12,15],[8,15,17]]);
+            const perim = 2 * (w + h);
+            return {
+              cat: 'היקף מלבן בעזרת אלכסון', type: 'num', unit: 'ס״מ', ans: perim,
+              prompt: `אורך אלכסון המלבן הוא ${d} ס״מ וצלע אחת היא ${w} ס״מ. מהו היקף המלבן?`,
+              hint: 'מצאו קודם את הצלע השנייה עם משפט פיתגורס, ואז חשבו את ההיקף 2(w+h).',
+              steps: [`צלע שנייה: h² = ${d}² − ${w}² = ${h*h} ⇒ h = ${h} ס״מ`, `היקף = 2 × (${w} + ${h}) = ${perim} ס״מ`],
+              draw: s => drawGuideRect(s, w, '?', d)
+            };
+          });
+        }
+      }
+
+      if (!pool.length) return genQuestion(diff, 'all');
+      return rand(pool)();
+    }
+
+    function drawPracticeLines(svg, a, lblA, lblB = '', lblG = '') {
+      clearSvg(svg);
+      const cx = 270, cy = 195, R = 160;
+      const b = 180 - a;
+      svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 70, 0, a), fill: 'rgba(23,86,118,0.18)' }));
+      if (lblB) svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 66, a, 180), fill: 'rgba(184,77,36,0.18)' }));
+      if (lblG) svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 70, 180, 180 + a), fill: 'rgba(184,77,36,0.18)' }));
+      svg.appendChild(svgEl('line', { x1: cx - R, y1: cy, x2: cx + R, y2: cy, stroke: '#16191d', 'stroke-width': 3.5 }));
+      const dx = R * Math.cos(a * DEG), dy = -R * Math.sin(a * DEG);
+      svg.appendChild(svgEl('line', { x1: cx - dx, y1: cy - dy, x2: cx + dx, y2: cy + dy, stroke: '#175676', 'stroke-width': 3.5 }));
+      svgLabelPill(svg, cx + 100*Math.cos(a/2*DEG), cy - 100*Math.sin(a/2*DEG), lblA, '#175676', '#eaf1f5', 13);
+      if (lblB) svgLabelPill(svg, cx + 100*Math.cos((a+b/2)*DEG), cy - 100*Math.sin((a+b/2)*DEG), lblB, '#b84d24', '#f9ede7', 13);
+      if (lblG) svgLabelPill(svg, cx + 100*Math.cos((180+a/2)*DEG), cy - 100*Math.sin((180+a/2)*DEG), lblG, '#b84d24', '#f9ede7', 13);
+    }
+
+    function drawGuideBisectorLabel(svg, tot, l1, l2, withAdj = false, adjDeg = 0) {
+      clearSvg(svg);
+      const cx = withAdj ? 270 : 185, cy = 275, R = 175, half = tot / 2;
+      svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 80, 0, half), fill: 'rgba(35,102,71,0.18)' }));
+      svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 80, half, tot), fill: 'rgba(23,86,118,0.16)' }));
+      if (withAdj) {
+        svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: cx - R, y2: cy, stroke: '#434a54', 'stroke-width': 3 }));
+        svg.appendChild(svgEl('path', { d: sectorPath(cx, cy, 74, tot, 180), fill: 'rgba(184,77,36,0.16)' }));
+        svgLabelPill(svg, cx + 106*Math.cos((tot+180)/2*DEG), cy - 106*Math.sin((tot+180)/2*DEG), `${adjDeg}°`, '#b84d24', '#f9ede7', 13);
+      }
+      svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: cx + R, y2: cy, stroke: '#16191d', 'stroke-width': 3.5 }));
+      svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: cx + R*Math.cos(tot*DEG), y2: cy - R*Math.sin(tot*DEG), stroke: '#175676', 'stroke-width': 3.5 }));
+      svg.appendChild(svgEl('line', { x1: cx, y1: cy, x2: cx + R*Math.cos(half*DEG), y2: cy - R*Math.sin(half*DEG), stroke: '#236647', 'stroke-width': 3.2 }));
+      drawTickOnArc(svg, cx, cy, 80, half/2, '#236647', 1);
+      drawTickOnArc(svg, cx, cy, 80, (half+tot)/2, '#175676', 1);
+      svgLabelPill(svg, cx + 108*Math.cos(half/2*DEG), cy - 108*Math.sin(half/2*DEG), l1, '#236647', '#e8f3ed', 13);
+      svgLabelPill(svg, cx + 108*Math.cos((half+tot)/2*DEG), cy - 108*Math.sin((half+tot)/2*DEG), l2, '#175676', '#eaf1f5', 13);
+      svg.appendChild(svgEl('text', { x: cx + R + 14, y: cy + 5, fill: '#16191d', 'font-family': 'Rubik, sans-serif', 'font-size': 14, 'font-weight': 700 }, 'A'));
+      svg.appendChild(svgEl('text', { x: cx + (R+14)*Math.cos(tot*DEG), y: cy - (R+14)*Math.sin(tot*DEG), fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 14, 'font-weight': 700, 'text-anchor': 'middle' }, 'B'));
+      svg.appendChild(svgEl('text', { x: cx + (R+14)*Math.cos(half*DEG), y: cy - (R+14)*Math.sin(half*DEG), fill: '#236647', 'font-family': 'Rubik, sans-serif', 'font-size': 14, 'font-weight': 700, 'text-anchor': 'middle' }, 'C'));
+    }
+
+    function drawConverseSimple(svg, a, b, c) {
+      clearSvg(svg);
+      const cosA = (c*c + a*a - b*b) / (2 * c * a);
+      const cxm = a * cosA, cym = Math.sqrt(Math.max(0.2, a*a - cxm*cxm));
+      const sc = Math.min(340 / c, 210 / cym);
+      const ox = (540 - c*sc) / 2, oy = 290;
+      const p0 = {x: ox, y: oy}, p1 = {x: ox + c*sc, y: oy}, p2 = {x: ox + cxm*sc, y: oy - cym*sc};
+      svg.appendChild(svgEl('polygon', { points: `${p0.x},${p0.y} ${p1.x},${p1.y} ${p2.x},${p2.y}`, fill: 'rgba(23,86,118,0.12)', stroke: '#175676', 'stroke-width': 3.2, 'stroke-linejoin': 'round' }));
+      svgLabelPill(svg, (p0.x+p1.x)/2, oy + 22, `${c}`, '#b84d24', '#f9ede7', 13);
+      svgLabelPill(svg, (p0.x+p2.x)/2 - 18, (p0.y+p2.y)/2, `${a}`, '#175676', '#fff', 13);
+      svgLabelPill(svg, (p1.x+p2.x)/2 + 18, (p1.y+p2.y)/2, `${b}`, '#236647', '#fff', 13);
+    }
+
+    function drawIsosceles(svg, base, leg, h) {
+      clearSvg(svg);
+      const sc = Math.min(300 / base, 230 / h);
+      const cx = 270, by = 305;
+      const pL = { x: cx - (base/2)*sc, y: by }, pR = { x: cx + (base/2)*sc, y: by }, pT = { x: cx, y: by - h*sc };
+      svg.appendChild(svgEl('polygon', { points: `${pL.x},${pL.y} ${pR.x},${pR.y} ${pT.x},${pT.y}`, fill: 'rgba(23,86,118,0.12)', stroke: '#175676', 'stroke-width': 3.2, 'stroke-linejoin': 'round' }));
+      svg.appendChild(svgEl('line', { x1: pT.x, y1: pT.y, x2: cx, y2: by, stroke: '#b84d24', 'stroke-width': 3, 'stroke-dasharray': '7 4' }));
+      drawRightAngleMark(svg, cx, by, 1, 0, 0, -1, 14, '#b84d24');
+      svgLabelPill(svg, cx, by + 22, `בסיס = ${base}`, '#16191d', '#fff', 12);
+      svgLabelPill(svg, (pL.x+pT.x)/2 - 22, (pL.y+pT.y)/2, `${leg}`, '#175676', '#fff', 13);
+      svgLabelPill(svg, (pR.x+pT.x)/2 + 22, (pR.y+pT.y)/2, `${leg}`, '#175676', '#fff', 13);
+      svgLabelPill(svg, cx + 22, by - h*sc/2, 'h = ?', '#b84d24', '#f9ede7', 13);
+    }
+
+    function drawLadder(svg, dist, h, len) {
+      clearSvg(svg);
+      const sc = Math.min(240 / dist, 230 / h);
+      const wx = 170, fy = 310;
+      const topY = fy - h * sc, footX = wx + dist * sc;
+      // Floor & wall
+      svg.appendChild(svgEl('rect', { x: wx - 26, y: topY - 22, width: 26, height: h*sc + 22, fill: '#e7e2d7', stroke: '#9aa0a8', 'stroke-width': 1.5 }));
+      svg.appendChild(svgEl('line', { x1: wx - 40, y1: fy, x2: footX + 65, y2: fy, stroke: '#434a54', 'stroke-width': 4 }));
+      // Ladder
+      svg.appendChild(svgEl('line', { x1: footX, y1: fy, x2: wx, y2: topY, stroke: '#b84d24', 'stroke-width': 6, 'stroke-linecap': 'round' }));
+      for (let i = 1; i <= 6; i++) {
+        const u = i / 7;
+        const lx = footX + (wx - footX) * u, ly = fy + (topY - fy) * u;
+        svg.appendChild(svgEl('circle', { cx: lx, cy: ly, r: 2.5, fill: '#fdf6e7' }));
+      }
+      drawRightAngleMark(svg, wx, fy, 1, 0, 0, -1, 15, '#175676');
+      svgLabelPill(svg, (wx+footX)/2, fy + 22, `${dist} מ׳`, '#175676', '#fff', 13);
+      svgLabelPill(svg, wx - 46, (topY+fy)/2, 'h = ?', '#236647', '#e8f3ed', 13);
+      svgLabelPill(svg, (wx+footX)/2 + 28, (topY+fy)/2 - 12, `סולם ${len} מ׳`, '#b84d24', '#f9ede7', 12);
+    }
+
+    function loadNextQuestion() {
+      currentQ = genQuestion(pDiff, pTopic);
+      qAnswered = false;
+      selectedChoice = null;
+
+      const diffMap = { basic: 'בסיסי', advanced: 'מתקדם', challenge: 'אתגר' };
+      $('practiceBadge').textContent = `רמה: ${diffMap[pDiff]}`;
+      $('qDiffTag').textContent = diffMap[pDiff];
+      $('qCategoryLabel').textContent = currentQ.cat;
+      $('qPrompt').textContent = currentQ.prompt;
+
+      $('qHintBox').classList.add('hidden');
+      $('qFeedbackBox').classList.add('hidden');
+      $('qSolutionBox').classList.add('hidden');
+      $('qAnswerInput').value = '';
+      $('qAnswerInput').disabled = false;
+      $('qCheckBtn').disabled = false;
+
+      if (currentQ.type === 'mc') {
+        $('qInputArea').classList.add('hidden');
+        $('qChoicesArea').classList.remove('hidden');
+        $('qChoicesArea').innerHTML = '';
+        currentQ.choices.forEach(ch => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-btn';
+          btn.textContent = ch;
+          btn.addEventListener('click', () => {
+            if (qAnswered) return;
+            selectedChoice = ch;
+            document.querySelectorAll('#qChoicesArea .choice-btn').forEach(b => b.classList.toggle('selected', b === btn));
+          });
+          $('qChoicesArea').appendChild(btn);
+        });
+      } else {
+        $('qInputArea').classList.remove('hidden');
+        $('qChoicesArea').classList.add('hidden');
+        $('qUnitLabel').textContent = currentQ.unit || '';
+      }
+
+      currentQ.draw($('practiceSvg'));
+    }
+
+    function checkQuestion() {
+      if (!currentQ || qAnswered) return;
+      let ok = false;
+      if (currentQ.type === 'mc') {
+        if (!selectedChoice) {
+          $('qFeedbackBox').className = 'callout callout-warning';
+          $('qFeedbackBox').textContent = 'בחרו אחת מהאפשרויות לפני הבדיקה.';
+          $('qFeedbackBox').classList.remove('hidden');
+          return;
+        }
+        ok = (selectedChoice === currentQ.ans);
+        document.querySelectorAll('#qChoicesArea .choice-btn').forEach(b => {
+          if (b.textContent === currentQ.ans) b.classList.add('correct');
+          else if (b.textContent === selectedChoice && !ok) b.classList.add('wrong');
+        });
+      } else {
+        const raw = $('qAnswerInput').value.trim().replace(',', '.');
+        if (!raw || isNaN(Number(raw))) {
+          $('qFeedbackBox').className = 'callout callout-warning';
+          $('qFeedbackBox').textContent = 'הקלידו מספר תקין לפני הבדיקה.';
+          $('qFeedbackBox').classList.remove('hidden');
+          return;
+        }
+        ok = Math.abs(Number(raw) - Number(currentQ.ans)) < 0.05;
+      }
+
+      qAnswered = true;
+      doneCount++;
+      if (ok) {
+        score += (pDiff === 'basic' ? 10 : pDiff === 'advanced' ? 15 : 25);
+        streak++;
+        $('qFeedbackBox').className = 'callout callout-success';
+        $('qFeedbackBox').innerHTML = `<strong>מצוין! תשובה נכונה!</strong> ${streak >= 3 ? `רצף של ${streak} תשובות נכונות!` : ''}`;
+      } else {
+        streak = 0;
+        $('qFeedbackBox').className = 'callout callout-danger';
+        $('qFeedbackBox').innerHTML = `<strong>לא מדויק.</strong> התשובה הנכונה היא <span class="math-ltr fw-700">${currentQ.ans}</span>${currentQ.unit ? ' ' + currentQ.unit : ''}. לחצו על "פתרון מלא" כדי לראות את הדרך.`;
+      }
+      $('qFeedbackBox').classList.remove('hidden');
+      $('statScore').textContent = score;
+      $('statStreak').textContent = streak;
+      $('statDone').textContent = doneCount;
+      $('qCheckBtn').disabled = true;
+      $('qAnswerInput').disabled = true;
+    }
+
+    $('qCheckBtn').addEventListener('click', checkQuestion);
+    $('qAnswerInput').addEventListener('keydown', e => { if (e.key === 'Enter') checkQuestion(); });
+    $('qHintBtn').addEventListener('click', () => {
+      if (!currentQ) return;
+      $('qHintBox').innerHTML = `<strong>רמז:</strong> ${currentQ.hint}`;
+      $('qHintBox').classList.remove('hidden');
+    });
+    $('qSolBtn').addEventListener('click', () => {
+      if (!currentQ) return;
+      $('qSolutionBox').innerHTML = `<strong>פתרון מלא:</strong><ol>${currentQ.steps.map(st => `<li>${st}</li>`).join('')}</ol>`;
+      $('qSolutionBox').classList.remove('hidden');
+    });
+    $('qNextBtn').addEventListener('click', loadNextQuestion);
+
+    document.querySelectorAll('#diffGroup .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pDiff = btn.dataset.diff;
+        document.querySelectorAll('#diffGroup .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+        loadNextQuestion();
+      });
+    });
+    document.querySelectorAll('#topicGroup .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pTopic = btn.dataset.topic;
+        document.querySelectorAll('#topicGroup .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+        loadNextQuestion();
+      });
+    });
+
+    /* Initial Render */
+    renderIntersect();
+    renderBisector();
+    renderPythagoras();
+    renderApps();
+  })();
+  </script>
+</body>
+</html>

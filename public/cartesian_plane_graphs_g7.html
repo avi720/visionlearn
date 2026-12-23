@@ -1,0 +1,3483 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מערכת צירים בארבעה רביעים וקריאת גרפים | VisionLearn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="/vl-embed.js"></script>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --card: #ffffff;
+      --tint: #efece4;
+      --text: #16191d;
+      --text-secondary: #434a54;
+      --muted: #666e78;
+      --border: rgba(22,25,29,0.1);
+      --border-strong: rgba(22,25,29,0.18);
+      --primary: #175676;
+      --primary-hover: #12445e;
+      --primary-soft: #eaf1f5;
+      --accent-exam: #b84d24;
+      --success: #236647;
+      --success-soft: #e8f3ed;
+      --danger: #b84d24;
+      --danger-soft: #f9ede7;
+      --warning: #b45309;
+      --warning-soft: #fdf6e7;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(22,25,29,0.04), 0 4px 14px rgba(22,25,29,0.035);
+      --purple: #6b46c1;
+      --purple-soft: #f3effb;
+      --teal: #0f766e;
+      --teal-soft: #e6f4f2;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    html.large-text { font-size: 18px; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Rubik', 'Heebo', sans-serif;
+      margin: 0;
+    }
+
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Rubik', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, input, select { font-family: inherit; }
+
+    button {
+      cursor: pointer;
+      min-height: 40px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease, color 0.16s ease, box-shadow 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    button:hover { background: var(--tint); }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+    .btn-accent {
+      background: var(--accent-exam);
+      color: #fff;
+      border-color: var(--accent-exam);
+    }
+    .btn-accent:hover { background: #9c3f1c; border-color: #9c3f1c; }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .btn-success:hover { background: #1c5339; border-color: #1c5339; }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(23,86,118,0.22);
+    }
+    .btn-soft:hover { background: #dce8ef; }
+
+    .btn-warning-soft {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: rgba(180,83,9,0.24);
+    }
+    .btn-warning-soft:hover { background: #faeccd; }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.3rem 0.68rem;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    .app-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1rem 2.5rem;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246,243,236,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.72rem 1rem;
+      margin: 0 -1rem 1rem;
+    }
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .standalone-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(23,86,118,0.22);
+    }
+    .brand-title h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .brand-title p {
+      margin: 0.1rem 0 0;
+      font-size: 0.79rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Embedded mode */
+    html.vl-embedded .standalone-brand { display: none; }
+    html.vl-embedded .app-header {
+      position: static;
+      background: transparent;
+      backdrop-filter: none;
+      border-bottom: none;
+      padding: 0.4rem 0 0.3rem;
+      margin: 0 0 0.65rem;
+    }
+    html.vl-embedded .header-inner { justify-content: center; }
+
+    /* Top 3 mode tabs */
+    .mode-tabs {
+      display: inline-flex;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 14px;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .mode-tab {
+      min-height: 40px;
+      padding: 0.45rem 1rem;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .mode-tab:hover { background: rgba(255,255,255,0.55); color: var(--text); }
+    .mode-tab.active {
+      background: var(--card);
+      color: var(--primary);
+      border-color: var(--border);
+      box-shadow: 0 1px 3px rgba(22,25,29,0.08);
+    }
+
+    .mode-panel { display: none; }
+    .mode-panel.active { display: block; animation: fadeUp 0.22s ease; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Station bar inside lab */
+    .station-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .station-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+    .station-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .station-panel { display: none; }
+    .station-panel.active { display: block; animation: fadeUp 0.2s ease; }
+
+    /* Two-column layout */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1rem 1.1rem;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .card-subtitle {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    /* Canvas stage */
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      background: #fffdfb;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+    }
+    .canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: none;
+      cursor: grab;
+      direction: ltr;
+    }
+    .canvas-wrap canvas.dragging { cursor: grabbing; }
+    .canvas-wrap canvas.crosshair { cursor: crosshair; }
+
+    .canvas-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    /* Pills & chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .chip {
+      min-height: 36px;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: var(--tint);
+      color: var(--text-secondary);
+    }
+    .chip:hover { background: #e5e0d5; }
+    .chip.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(23,86,118,0.4);
+    }
+    .chip.toggle-on {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Point selector badges */
+    .point-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.75rem;
+    }
+    .pt-pill {
+      min-height: 40px;
+      padding: 0.3rem 0.75rem;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      font-size: 0.85rem;
+      font-weight: 700;
+      gap: 0.45rem;
+    }
+    .pt-pill.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .pt-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.2);
+    }
+
+    /* Info readout cards */
+    .info-box {
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 0.75rem 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+    .info-box.primary {
+      background: var(--primary-soft);
+      border-color: rgba(23,86,118,0.2);
+    }
+    .info-box.success {
+      background: var(--success-soft);
+      border-color: rgba(35,102,71,0.22);
+    }
+    .info-box.warning {
+      background: var(--warning-soft);
+      border-color: rgba(180,83,9,0.22);
+    }
+    .info-box.danger {
+      background: var(--danger-soft);
+      border-color: rgba(184,77,36,0.22);
+    }
+    .info-box.purple {
+      background: var(--purple-soft);
+      border-color: rgba(107,70,193,0.22);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+      margin-bottom: 0.75rem;
+    }
+    .stat-tile {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.6rem 0.7rem;
+      text-align: center;
+    }
+    .stat-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+    .stat-val {
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .stat-val.sm { font-size: 0.9rem; }
+
+    /* Sliders */
+    .slider-row {
+      display: grid;
+      grid-template-columns: 56px 1fr 48px;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
+    }
+    .slider-row label {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+    .slider-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 28px;
+    }
+    .slider-val {
+      text-align: center;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 800;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.18rem 0.3rem;
+      font-size: 0.88rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .badge-inc { background: var(--success-soft); color: var(--success); border: 1px solid rgba(35,102,71,0.25); }
+    .badge-dec { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(184,77,36,0.25); }
+    .badge-const { background: var(--warning-soft); color: var(--warning); border: 1px solid rgba(180,83,9,0.25); }
+    .badge-info { background: var(--primary-soft); color: var(--primary); border: 1px solid rgba(23,86,118,0.25); }
+
+    /* Control sections */
+    .ctrl-section {
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .ctrl-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* Reflection table */
+    .coord-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 0.4rem;
+    }
+    .coord-table th, .coord-table td {
+      padding: 0.45rem 0.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .coord-table th {
+      background: var(--tint);
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+    }
+    .coord-table tr:last-child td { border-bottom: none; }
+    .sign-flip { color: var(--accent-exam); font-weight: 800; }
+
+    /* Process graph controls & gauge */
+    .player-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.75rem;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+    .scrubber-wrap {
+      flex: 1 1 160px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .scrubber-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .interval-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+    .interval-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
+      text-align: right;
+      padding: 0.5rem 0.7rem;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      min-height: 40px;
+    }
+    .interval-item:hover { background: var(--tint); }
+    .interval-item.active {
+      border-width: 2px;
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .interval-item .desc {
+      flex: 1;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .mini-gauge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.6rem 0.8rem;
+      margin-bottom: 0.75rem;
+    }
+    .gauge-track {
+      flex: 1;
+      height: 18px;
+      background: var(--tint);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .gauge-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #2f8db8);
+      border-radius: 999px;
+      transition: width 0.08s linear;
+    }
+
+    /* Step-by-step guide */
+    .guide-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .guide-layout { grid-template-columns: 1fr; }
+    }
+    .guide-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .guide-step-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: right;
+      padding: 0.65rem 0.85rem;
+      border-radius: 13px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 700;
+      gap: 0.6rem;
+      box-shadow: var(--shadow);
+    }
+    .guide-step-btn .num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--tint);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+    .guide-step-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .guide-step-btn.active .num {
+      background: var(--primary);
+      color: #fff;
+    }
+    .guide-step-btn.done .num {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .guide-body-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 1rem;
+      align-items: center;
+      margin: 0.75rem 0;
+    }
+    @media (max-width: 720px) {
+      .guide-body-grid { grid-template-columns: 1fr; }
+    }
+    .guide-visual {
+      background: #fffdfb;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .guide-visual svg { width: 100%; max-width: 340px; height: auto; display: block; }
+
+    .quad-cheat {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+      margin: 0.6rem 0;
+    }
+    .quad-cell {
+      padding: 0.55rem 0.65rem;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.84rem;
+    }
+
+    .micro-check {
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 0.8rem 0.95rem;
+      margin-top: 0.9rem;
+    }
+    .micro-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+    }
+    .micro-feedback {
+      margin-top: 0.55rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .guide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border);
+      gap: 0.5rem;
+    }
+
+    /* Practice mode */
+    .practice-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .diff-tabs {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      box-shadow: var(--shadow);
+    }
+    .diff-btn {
+      min-height: 36px;
+      padding: 0.3rem 0.9rem;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .diff-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .diff-btn.active[data-diff="advanced"] { background: var(--warning); }
+    .diff-btn.active[data-diff="challenge"] { background: var(--accent-exam); }
+
+    .score-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .score-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .practice-grid { grid-template-columns: 1fr; }
+    }
+
+    .q-visual-box {
+      background: #fffdfb;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 290px;
+      touch-action: none;
+    }
+    .q-visual-box svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+    .q-visual-box svg.interactive-svg {
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .q-prompt {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+      margin-bottom: 0.75rem;
+    }
+    @media (max-width: 500px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    .opt-btn {
+      min-height: 46px;
+      padding: 0.55rem 0.8rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: #fff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .pair-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.75rem;
+      direction: ltr;
+      justify-content: center;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      padding: 0.75rem;
+      border-radius: 12px;
+    }
+    .num-input {
+      width: 82px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: #fff;
+      text-align: center;
+      font-family: 'Rubik', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      direction: ltr;
+      padding: 0.3rem;
+    }
+    .num-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(23,86,118,0.14);
+    }
+
+    .feedback-box {
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      margin-top: 0.65rem;
+      font-size: 0.89rem;
+      border: 1px solid transparent;
+    }
+    .feedback-box.ok {
+      background: var(--success-soft);
+      border-color: rgba(35,102,71,0.3);
+      color: #16442f;
+    }
+    .feedback-box.err {
+      background: var(--danger-soft);
+      border-color: rgba(184,77,36,0.3);
+      color: #7c2d12;
+    }
+    .hint-box {
+      background: var(--warning-soft);
+      border: 1px solid rgba(180,83,9,0.28);
+      color: #78350f;
+      border-radius: 12px;
+      padding: 0.65rem 0.85rem;
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+    }
+    .sol-box {
+      background: var(--primary-soft);
+      border: 1px solid rgba(23,86,118,0.24);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      margin-top: 0.6rem;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+    .sol-box ol {
+      margin: 0.35rem 0 0;
+      padding-right: 1.25rem;
+    }
+    .sol-box li { margin-bottom: 0.25rem; }
+
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+    }
+
+    .muted-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .text-sm { font-size: 0.85rem; }
+    .fw-700 { font-weight: 700; }
+    .mt-1 { margin-top: 0.5rem; }
+    .mb-0 { margin-bottom: 0; }
+    .flex-wrap-gap { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="standalone-brand">
+          <div class="brand-badge" aria-hidden="true">(x,y)</div>
+          <div class="brand-title">
+            <h1>מערכת צירים בארבעה רביעים וקריאת גרפים</h1>
+            <p>כיתה ז׳ · מעבדה אינטראקטיבית · VisionLearn</p>
+          </div>
+        </div>
+        <nav class="mode-tabs" role="tablist" aria-label="מצבי למידה">
+          <button class="mode-tab active" role="tab" aria-selected="true" data-mode="lab">מעבדה ויזואלית</button>
+          <button class="mode-tab" role="tab" aria-selected="false" data-mode="guide">מדריך שלב-אחר-שלב</button>
+          <button class="mode-tab" role="tab" aria-selected="false" data-mode="practice">תרגול ואתגר</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===================== MODE 1: VISUAL LAB ===================== -->
+    <section id="panel-lab" class="mode-panel active" aria-label="מעבדה ויזואלית">
+      <div class="station-bar" role="tablist" aria-label="תחנות המעבדה">
+        <button class="station-btn active" data-station="plane">📍 מערכת צירים (4 רביעים)</button>
+        <button class="station-btn" data-station="transform">🪞 צורות, שיקופים והזזה</button>
+        <button class="station-btn" data-station="process">📈 גרף תהליכים מהחיים</button>
+      </div>
+
+      <!-- STATION 1: 4-QUADRANT PLANE -->
+      <div id="station-plane" class="station-panel active">
+        <div class="lab-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">רשת צירים אינטראקטיבית (<span class="math-ltr">x, y</span>)</h2>
+                <div class="card-subtitle">גרור נקודות על הרשת או לחץ במקום ריק להזזת הנקודה הפעילה</div>
+              </div>
+              <div class="chip-row">
+                <button class="chip toggle-on" id="opt-quad-labels" title="הצגת שמות הרביעים">שמות רביעים</button>
+                <button class="chip toggle-on" id="opt-proj" title="הצגת קווי הטלה לצירים">הטלות</button>
+                <button class="chip" id="opt-half" title="הצמדה לחצאים (0.5)">חצאים <span class="math-ltr">0.5</span></button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="plane-canvas" width="600" height="520" aria-label="מערכת צירים בארבעה רביעים אינטראקטיבית"></canvas>
+            </div>
+            <div class="canvas-hint">
+              <span>טיפ: אפשר לגרור את <span class="math-ltr fw-700">A</span>, <span class="math-ltr fw-700">B</span> ושאר הנקודות ישירות עם העכבר או האצבע.</span>
+              <span class="math-ltr muted-note" id="plane-hover-readout"></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">חקירת הנקודה הפעילה</h2>
+              <div class="chip-row">
+                <button class="btn-sm btn-soft" id="btn-add-point">+ הוסף נקודה</button>
+                <button class="btn-sm" id="btn-reset-plane">איפוס</button>
+              </div>
+            </div>
+
+            <div class="point-pills" id="point-pills"></div>
+
+            <div class="stat-grid">
+              <div class="stat-tile">
+                <div class="stat-label">קואורדינטות <span class="math-ltr">(x, y)</span></div>
+                <div class="stat-val" id="pt-coord-val"><span class="math-ltr">(3, 2)</span></div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-label">מיקום במערכת</div>
+                <div class="stat-val sm" id="pt-location-val">רביע I (ראשון)</div>
+              </div>
+            </div>
+
+            <div class="info-box primary" id="pt-walk-box"></div>
+
+            <div class="slider-row">
+              <label for="slider-x">ציר <span class="math-ltr">x</span></label>
+              <input type="range" id="slider-x" min="-6" max="6" step="1" value="3">
+              <div class="slider-val math-ltr" id="slider-x-val">3</div>
+            </div>
+            <div class="slider-row">
+              <label for="slider-y">ציר <span class="math-ltr">y</span></label>
+              <input type="range" id="slider-y" min="-6" max="6" step="1" value="2">
+              <div class="slider-val math-ltr" id="slider-y-val">2</div>
+            </div>
+
+            <!-- Reflections -->
+            <div class="ctrl-section">
+              <div class="ctrl-label">
+                <span>🪞 שיקופים (סימטריה) של הנקודה הפעילה</span>
+                <button class="btn-sm" id="btn-clear-ref">נקה</button>
+              </div>
+              <div class="chip-row">
+                <button class="chip" id="toggle-ref-x">שיקוף ביחס לציר <span class="math-ltr">x</span></button>
+                <button class="chip" id="toggle-ref-y">שיקוף ביחס לציר <span class="math-ltr">y</span></button>
+                <button class="chip" id="toggle-ref-o">שיקוף ביחס לראשית <span class="math-ltr">O</span></button>
+              </div>
+              <div id="ref-readout" class="mt-1"></div>
+            </div>
+
+            <!-- Distance between A and B -->
+            <div class="ctrl-section">
+              <div class="ctrl-label">
+                <span>📏 מרחק בין <span class="math-ltr">A</span> ל-<span class="math-ltr">B</span></span>
+                <button class="chip toggle-on" id="toggle-dist">הצג על הגרף</button>
+              </div>
+              <div class="info-box" id="dist-readout" style="margin-bottom:0"></div>
+            </div>
+
+            <!-- Presets -->
+            <div class="ctrl-section">
+              <div class="ctrl-label"><span>תבניות מהירות להתנסות</span></div>
+              <div class="chip-row">
+                <button class="btn-sm" data-plane-preset="four">4 רביעים</button>
+                <button class="btn-sm" data-plane-preset="axes">נקודות על הצירים</button>
+                <button class="btn-sm" data-plane-preset="horiz">קטע אופקי</button>
+                <button class="btn-sm" data-plane-preset="vert">קטע אנכי</button>
+                <button class="btn-sm" data-plane-preset="rect">מלבן</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATION 2: POLYGON REFLECTIONS & TRANSLATIONS -->
+      <div id="station-transform" class="station-panel">
+        <div class="lab-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">שיקוף והזזה של צורה במישור</h2>
+                <div class="card-subtitle">גרור את קודקודי הצורה המקורית (כחול) וראה את הצורה המשוקפת/מוזזת (כתום)</div>
+              </div>
+              <div class="chip-row">
+                <button class="chip active" data-poly="tri">משולש</button>
+                <button class="chip" data-poly="rect">מלבן</button>
+                <button class="chip" data-poly="flag">חץ / דגל</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="trans-canvas" width="600" height="500" aria-label="שיקוף והזזה של צורה בארבעה רביעים"></canvas>
+            </div>
+            <div class="canvas-hint">
+              <span>כחול = מקור | כתום מקווקו = תמונה לאחר פעולה</span>
+              <span id="trans-rule-badge" class="badge badge-info"></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">בחירת פעולה גיאומטרית</h2>
+            </div>
+
+            <div class="chip-row" id="trans-op-row">
+              <button class="chip active" data-op="rx">שיקוף לציר <span class="math-ltr">x</span></button>
+              <button class="chip" data-op="ry">שיקוף לציר <span class="math-ltr">y</span></button>
+              <button class="chip" data-op="ro">שיקוף לראשית <span class="math-ltr">O</span></button>
+              <button class="chip" data-op="tr">הזזה <span class="math-ltr">(+a, +b)</span></button>
+            </div>
+
+            <div id="trans-sliders" style="display:none; margin-top:0.8rem;">
+              <div class="slider-row">
+                <label for="tr-dx">אופקי</label>
+                <input type="range" id="tr-dx" min="-5" max="5" step="1" value="3">
+                <div class="slider-val math-ltr" id="tr-dx-val">+3</div>
+              </div>
+              <div class="slider-row">
+                <label for="tr-dy">אנכי</label>
+                <input type="range" id="tr-dy" min="-5" max="5" step="1" value="-2">
+                <div class="slider-val math-ltr" id="tr-dy-val">−2</div>
+              </div>
+            </div>
+
+            <div class="info-box purple mt-1" id="trans-rule-explain"></div>
+
+            <div class="ctrl-section">
+              <div class="ctrl-label"><span>השוואת קודקודים — מקור מול תמונה</span></div>
+              <div style="overflow-x:auto">
+                <table class="coord-table" id="trans-table"></table>
+              </div>
+            </div>
+
+            <div class="stat-grid mt-1">
+              <div class="stat-tile">
+                <div class="stat-label">שטח מקור</div>
+                <div class="stat-val" id="area-orig">0</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-label">שטח תמונה</div>
+                <div class="stat-val" id="area-img" style="color:var(--success)">0</div>
+              </div>
+            </div>
+            <div class="info-box success mb-0" style="font-size:0.83rem">
+              <strong>שימור גודל:</strong> שיקוף והזזה הם פעולות חפיפה — אורכי הצלעות והשטח נשארים בדיוק אותו הדבר!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATION 3: REAL-LIFE PROCESS GRAPH -->
+      <div id="station-process" class="station-panel">
+        <div class="card" style="margin-bottom:0.85rem">
+          <div class="flex-wrap-gap" style="justify-content:space-between">
+            <div class="flex-wrap-gap">
+              <span class="fw-700 text-sm" style="color:var(--text-secondary)">בחירת סיפור:</span>
+              <div class="chip-row" id="scenario-pills">
+                <button class="chip active" data-sc="school">🚴 רכיבה לבית הספר</button>
+                <button class="chip" data-sc="temp">🌡️ טמפרטורה ביום</button>
+                <button class="chip" data-sc="water">🚰 גובה מים במיכל</button>
+                <button class="chip" data-sc="hike">⛰️ גובה בטיול הרים</button>
+              </div>
+            </div>
+            <button class="btn-sm btn-soft" id="btn-reset-story">שחזר גרף</button>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="proc-title">רכיבה לבית הספר</h2>
+                <div class="card-subtitle" id="proc-subtitle">גרור את הנקודות העגולות למעלה/למטה כדי לשנות את הסיפור בלייב!</div>
+              </div>
+              <div class="chip-row">
+                <button class="chip toggle-on" id="opt-proc-color">צביעת מגמות</button>
+                <button class="chip toggle-on" id="opt-proc-extrema">שיא/שפל</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="proc-canvas" width="640" height="400" aria-label="גרף תהליך מהחיים עם נקודה נעה"></canvas>
+            </div>
+            <div class="player-bar">
+              <button class="btn-primary btn-sm" id="btn-proc-play">▶ הפעל</button>
+              <button class="btn-sm" id="btn-proc-reset">⏮</button>
+              <div class="scrubber-wrap">
+                <span class="text-sm fw-700 math-ltr" id="proc-time-label">0</span>
+                <input type="range" id="proc-scrubber" min="0" max="1000" value="0" aria-label="ציר הזמן בגרף">
+                <span class="text-sm muted-note math-ltr" id="proc-tmax-label"></span>
+              </div>
+              <select id="proc-speed" aria-label="מהירות אנימציה" style="min-height:36px; border-radius:9px; border:1px solid var(--border-strong); padding:0.2rem 0.45rem; font-weight:700; font-size:0.8rem; background:#fff;">
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+              </select>
+            </div>
+            <div class="canvas-hint">
+              <span>ירוק = עלייה · אדום-כתום = ירידה · צהוב = ללא שינוי (קבוע)</span>
+              <span>ניתן גם לגרור נקודות מפרק אנכית!</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:0.65rem">ניתוח רגעי וקטעי הגרף</h2>
+
+            <div class="mini-gauge-wrap">
+              <div style="font-size:1.65rem; line-height:1" id="proc-emoji">🚴</div>
+              <div style="flex:1">
+                <div class="flex-wrap-gap" style="justify-content:space-between; margin-bottom:0.25rem">
+                  <span class="text-sm fw-700" id="proc-gauge-label">מרחק מהבית</span>
+                  <span class="math-ltr fw-700" id="proc-gauge-val" style="color:var(--primary)">0 ק״מ</span>
+                </div>
+                <div class="gauge-track"><div class="gauge-fill" id="proc-gauge-fill" style="width:0%"></div></div>
+              </div>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat-tile">
+                <div class="stat-label">נקודה נוכחית</div>
+                <div class="stat-val sm" id="proc-cur-coord"><span class="math-ltr">(0, 0)</span></div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-label">מגמה כרגע</div>
+                <div id="proc-cur-trend" style="margin-top:0.15rem"></div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-label">קצב שינוי (איכותי)</div>
+                <div class="stat-val sm" id="proc-rate-qual">—</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-label">קצב מספרי</div>
+                <div class="stat-val sm math-ltr" id="proc-rate-num">—</div>
+              </div>
+            </div>
+
+            <div class="info-box primary" id="proc-now-story" style="font-size:0.86rem"></div>
+
+            <div class="ctrl-section">
+              <div class="ctrl-label"><span>נקודות מפתח בגרף</span></div>
+              <div class="chip-row" id="proc-extrema-badges"></div>
+            </div>
+
+            <div class="ctrl-section">
+              <div class="ctrl-label"><span>קטעי זמן — לחץ לקפיצה אל הקטע</span></div>
+              <div class="interval-list" id="proc-interval-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MODE 2: STEP-BY-STEP GUIDE ===================== -->
+    <section id="panel-guide" class="mode-panel" aria-label="מדריך שלב-אחר-שלב">
+      <div class="guide-layout">
+        <div class="guide-nav" id="guide-nav"></div>
+        <div class="card" id="guide-content"></div>
+      </div>
+    </section>
+
+    <!-- ===================== MODE 3: PRACTICE & CHALLENGE ===================== -->
+    <section id="panel-practice" class="mode-panel" aria-label="תרגול ואתגר">
+      <div class="practice-topbar">
+        <div class="diff-tabs" role="tablist" aria-label="רמת קושי">
+          <button class="diff-btn active" data-diff="basic">בסיסי</button>
+          <button class="diff-btn" data-diff="advanced">מתקדם</button>
+          <button class="diff-btn" data-diff="challenge">אתגר</button>
+        </div>
+        <div class="score-strip">
+          <div class="score-pill">✅ נכונות: <span class="math-ltr" id="sc-correct">0</span>/<span class="math-ltr" id="sc-total">0</span></div>
+          <div class="score-pill">🔥 רצף: <span class="math-ltr" id="sc-streak">0</span></div>
+          <div class="score-pill">⭐ שיא רצף: <span class="math-ltr" id="sc-best">0</span></div>
+        </div>
+      </div>
+
+      <div class="practice-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">תצוגה ויזואלית לשאלה</h2>
+            <span class="muted-note" id="q-visual-caption"></span>
+          </div>
+          <div class="q-visual-box" id="q-visual-box"></div>
+        </div>
+
+        <div class="card">
+          <div id="q-badge" class="q-badge">נושא</div>
+          <div id="q-prompt" class="q-prompt"></div>
+          <div id="q-input-area"></div>
+          <div class="q-actions">
+            <button class="btn-primary" id="btn-check-q">בדיקה</button>
+            <button class="btn-warning-soft" id="btn-hint-q">💡 רמז</button>
+            <button class="btn-soft" id="btn-sol-q">פתרון מלא</button>
+            <button class="btn-success" id="btn-next-q" style="display:none">שאלה הבאה ←</button>
+          </div>
+          <div id="q-hint-area"></div>
+          <div id="q-feedback-area"></div>
+          <div id="q-sol-area"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= HELPERS ================= */
+      const MINUS = '\u2212';
+
+      function fmtNum(n, maxDec) {
+        if (typeof maxDec === 'undefined') maxDec = 2;
+        if (Object.is(n, -0) || Math.abs(n) < 1e-9) return '0';
+        const rounded = Math.round(n * Math.pow(10, maxDec)) / Math.pow(10, maxDec);
+        const s = Number.isInteger(rounded) ? String(rounded) : String(rounded);
+        return s.replace('-', MINUS);
+      }
+
+      function fmtSigned(n) {
+        if (Math.abs(n) < 1e-9) return '0';
+        return n > 0 ? '+' + fmtNum(n) : fmtNum(n);
+      }
+
+      function fmtPt(x, y) {
+        return '(' + fmtNum(x) + ', ' + fmtNum(y) + ')';
+      }
+
+      function mltr(txt) {
+        return '<span class="math-ltr">' + txt + '</span>';
+      }
+
+      function escHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function randInt(a, b) {
+        return Math.floor(Math.random() * (b - a + 1)) + a;
+      }
+
+      function pick(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      function classifyPoint(x, y) {
+        const ax = Math.abs(x) < 1e-9;
+        const ay = Math.abs(y) < 1e-9;
+        if (ax && ay) return { key: 'origin', label: 'ראשית הצירים (0, 0)', short: 'ראשית הצירים', sign: '(0, 0)', color: '#6b46c1' };
+        if (ay) return { key: 'xaxis', label: 'על ציר ה-x', short: 'על ציר x', sign: x > 0 ? '(+, 0)' : '(−, 0)', color: '#b45309' };
+        if (ax) return { key: 'yaxis', label: 'על ציר ה-y', short: 'על ציר y', sign: y > 0 ? '(0, +)' : '(0, −)', color: '#b45309' };
+        if (x > 0 && y > 0) return { key: 'Q1', label: 'רביע ראשון (I)', short: 'רביע I', sign: '(+, +)', color: '#236647' };
+        if (x < 0 && y > 0) return { key: 'Q2', label: 'רביע שני (II)', short: 'רביע II', sign: '(−, +)', color: '#175676' };
+        if (x < 0 && y < 0) return { key: 'Q3', label: 'רביע שלישי (III)', short: 'רביע III', sign: '(−, −)', color: '#b84d24' };
+        return { key: 'Q4', label: 'רביע רביעי (IV)', short: 'רביע IV', sign: '(+, −)', color: '#6b46c1' };
+      }
+
+      function polyArea(pts) {
+        let sum = 0;
+        for (let i = 0; i < pts.length; i++) {
+          const j = (i + 1) % pts.length;
+          sum += pts[i].x * pts[j].y - pts[j].x * pts[i].y;
+        }
+        return Math.abs(sum) / 2;
+      }
+
+      function setupHiDPI(canvas, logicalW, logicalH) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        canvas.width = Math.round(logicalW * dpr);
+        canvas.height = Math.round(logicalH * dpr);
+        canvas.style.aspectRatio = logicalW + ' / ' + logicalH;
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return ctx;
+      }
+
+      function drawArrow(ctx, x1, y1, x2, y2, color, headLen) {
+        const angle = Math.atan2(y2 - y1, x2 - x1);
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawRoundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      /* ================= MODE & STATION SWITCHING ================= */
+      const modeTabs = document.querySelectorAll('.mode-tab');
+      const modePanels = document.querySelectorAll('.mode-panel');
+      modeTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-mode');
+          modeTabs.forEach(function (b) {
+            const act = b === btn;
+            b.classList.toggle('active', act);
+            b.setAttribute('aria-selected', act ? 'true' : 'false');
+          });
+          modePanels.forEach(function (p) {
+            p.classList.toggle('active', p.id === 'panel-' + target);
+          });
+          if (target === 'lab') {
+            drawPlane();
+            drawTrans();
+            drawProcess();
+          } else if (target === 'guide') {
+            renderGuide();
+          } else if (target === 'practice' && !currentQ) {
+            loadNewQuestion();
+          }
+        });
+      });
+
+      const stationBtns = document.querySelectorAll('.station-btn');
+      const stationPanels = document.querySelectorAll('.station-panel');
+      stationBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const st = btn.getAttribute('data-station');
+          stationBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          stationPanels.forEach(function (p) { p.classList.toggle('active', p.id === 'station-' + st); });
+          if (st === 'plane') drawPlane();
+          if (st === 'transform') drawTrans();
+          if (st === 'process') drawProcess();
+        });
+      });
+
+      /* ================================================================
+         STATION 1: 4-QUADRANT COORDINATE PLANE
+         ================================================================ */
+      const PT_COLORS = ['#175676', '#b84d24', '#236647', '#6b46c1', '#0f766e', '#b45309'];
+      const PT_NAMES = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+      const planeState = {
+        range: 6,
+        points: [
+          { name: 'A', x: 3, y: 2, color: PT_COLORS[0] },
+          { name: 'B', x: -4, y: 2, color: PT_COLORS[1] }
+        ],
+        activeIdx: 0,
+        showQuadLabels: true,
+        showProj: true,
+        halfStep: false,
+        refX: false,
+        refY: false,
+        refO: false,
+        showDist: true,
+        connectRect: false,
+        dragIdx: -1
+      };
+
+      const planeCanvas = document.getElementById('plane-canvas');
+      const PLANE_W = 600;
+      const PLANE_H = 520;
+      const PLANE_PAD = 44;
+
+      function planeGeom() {
+        const innerW = PLANE_W - 2 * PLANE_PAD;
+        const innerH = PLANE_H - 2 * PLANE_PAD;
+        const size = Math.min(innerW, innerH);
+        const cx = PLANE_W / 2;
+        const cy = PLANE_H / 2;
+        const step = size / (planeState.range * 2);
+        return {
+          cx: cx,
+          cy: cy,
+          step: step,
+          halfSize: size / 2,
+          toPx: function (x, y) { return { px: cx + x * step, py: cy - y * step }; },
+          toCoord: function (px, py) {
+            const rawX = (px - cx) / step;
+            const rawY = (cy - py) / step;
+            const mult = planeState.halfStep ? 2 : 1;
+            const x = Math.max(-planeState.range, Math.min(planeState.range, Math.round(rawX * mult) / mult));
+            const y = Math.max(-planeState.range, Math.min(planeState.range, Math.round(rawY * mult) / mult));
+            return { x: Object.is(x, -0) ? 0 : x, y: Object.is(y, -0) ? 0 : y };
+          }
+        };
+      }
+
+      function drawGridBase(ctx, g, range, opts) {
+        const half = g.halfSize;
+        const left = g.cx - half;
+        const right = g.cx + half;
+        const top = g.cy - half;
+        const bottom = g.cy + half;
+
+        ctx.clearRect(0, 0, opts.w, opts.h);
+        ctx.fillStyle = '#fffdfb';
+        ctx.fillRect(0, 0, opts.w, opts.h);
+
+        // Subtle quadrant tints
+        if (opts.quadLabels) {
+          ctx.fillStyle = 'rgba(35,102,71,0.035)'; ctx.fillRect(g.cx, top, half, half);
+          ctx.fillStyle = 'rgba(23,86,118,0.035)'; ctx.fillRect(left, top, half, half);
+          ctx.fillStyle = 'rgba(184,77,36,0.035)'; ctx.fillRect(left, g.cy, half, half);
+          ctx.fillStyle = 'rgba(107,70,193,0.035)'; ctx.fillRect(g.cx, g.cy, half, half);
+        }
+
+        // Grid lines
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = 'rgba(22,25,29,0.09)';
+        for (let i = -range; i <= range; i++) {
+          const px = g.cx + i * g.step;
+          const py = g.cy - i * g.step;
+          if (i !== 0) {
+            ctx.beginPath(); ctx.moveTo(px, top); ctx.lineTo(px, bottom); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(left, py); ctx.lineTo(right, py); ctx.stroke();
+          }
+        }
+        // Border frame
+        ctx.strokeStyle = 'rgba(22,25,29,0.16)';
+        ctx.strokeRect(left, top, half * 2, half * 2);
+
+        // Quadrant watermarks
+        if (opts.quadLabels) {
+          ctx.save();
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const qOffX = half * 0.56;
+          const qOffY = half * 0.62;
+          const quads = [
+            { x: g.cx + qOffX, y: g.cy - qOffY, title: 'רביע I', signs: '(+, +)', color: 'rgba(35,102,71,0.45)' },
+            { x: g.cx - qOffX, y: g.cy - qOffY, title: 'רביע II', signs: '(−, +)', color: 'rgba(23,86,118,0.45)' },
+            { x: g.cx - qOffX, y: g.cy + qOffY, title: 'רביע III', signs: '(−, −)', color: 'rgba(184,77,36,0.45)' },
+            { x: g.cx + qOffX, y: g.cy + qOffY, title: 'רביע IV', signs: '(+, −)', color: 'rgba(107,70,193,0.45)' }
+          ];
+          quads.forEach(function (q) {
+            ctx.fillStyle = q.color;
+            ctx.font = '800 15px Rubik, Heebo, sans-serif';
+            ctx.fillText(q.title, q.x, q.y - 9);
+            ctx.font = '700 13px Rubik, sans-serif';
+            ctx.fillText(q.signs, q.x, q.y + 10);
+          });
+          ctx.restore();
+        }
+
+        // Main X & Y Axes with arrows
+        ctx.save();
+        ctx.lineWidth = 2.4;
+        drawArrow(ctx, left - 10, g.cy, right + 18, g.cy, '#16191d', 9);
+        drawArrow(ctx, g.cx, bottom + 10, g.cx, top - 18, '#16191d', 9);
+        ctx.restore();
+
+        // Axis titles
+        ctx.save();
+        ctx.fillStyle = '#16191d';
+        ctx.font = '800 16px Rubik, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('x', right + 24, g.cy);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('y', g.cx, top - 23);
+        ctx.restore();
+
+        // Tick marks & numbers
+        ctx.save();
+        ctx.font = '700 12px Rubik, sans-serif';
+        ctx.fillStyle = '#434a54';
+        for (let i = -range; i <= range; i++) {
+          if (i === 0) continue;
+          const px = g.cx + i * g.step;
+          const py = g.cy - i * g.step;
+          ctx.strokeStyle = '#16191d';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(px, g.cy - 4); ctx.lineTo(px, g.cy + 4); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(g.cx - 4, py); ctx.lineTo(g.cx + 4, py); ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText(fmtNum(i), px, g.cy + 7);
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(fmtNum(i), g.cx - 8, py);
+        }
+        // Origin label
+        ctx.fillStyle = '#666e78';
+        ctx.font = '700 11px Rubik, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'top';
+        ctx.fillText('0', g.cx - 6, g.cy + 6);
+        ctx.restore();
+      }
+
+      function drawTag(ctx, text, px, py, bg, fg, border) {
+        ctx.save();
+        ctx.font = '800 12px Rubik, Heebo, sans-serif';
+        const metrics = ctx.measureText(text);
+        const padX = 7;
+        const w = metrics.width + padX * 2;
+        const h = 22;
+        let x = Math.max(4, Math.min(PLANE_W - w - 4, px - w / 2));
+        let y = Math.max(4, Math.min(PLANE_H - h - 4, py - h / 2));
+        drawRoundRect(ctx, x, y, w, h, 7);
+        ctx.fillStyle = bg;
+        ctx.fill();
+        if (border) {
+          ctx.strokeStyle = border;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+        ctx.fillStyle = fg;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, x + w / 2, y + h / 2 + 0.5);
+        ctx.restore();
+      }
+
+      function drawPlane() {
+        const ctx = setupHiDPI(planeCanvas, PLANE_W, PLANE_H);
+        const g = planeGeom();
+        drawGridBase(ctx, g, planeState.range, { w: PLANE_W, h: PLANE_H, quadLabels: planeState.showQuadLabels });
+
+        // Optional connected rectangle
+        if (planeState.connectRect && planeState.points.length >= 4) {
+          ctx.save();
+          ctx.beginPath();
+          const p0 = g.toPx(planeState.points[0].x, planeState.points[0].y);
+          ctx.moveTo(p0.px, p0.py);
+          for (let i = 1; i < 4; i++) {
+            const pi = g.toPx(planeState.points[i].x, planeState.points[i].y);
+            ctx.lineTo(pi.px, pi.py);
+          }
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(23,86,118,0.11)';
+          ctx.fill();
+          ctx.strokeStyle = '#175676';
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Distance between A and B
+        if (planeState.showDist && planeState.points.length >= 2) {
+          const A = planeState.points[0];
+          const B = planeState.points[1];
+          const pA = g.toPx(A.x, A.y);
+          const pB = g.toPx(B.x, B.y);
+          const dx = Math.abs(B.x - A.x);
+          const dy = Math.abs(B.y - A.y);
+          if (dx > 0 || dy > 0) {
+            ctx.save();
+            if (dy === 0 || dx === 0) {
+              ctx.strokeStyle = '#236647';
+              ctx.lineWidth = 3.5;
+              ctx.beginPath(); ctx.moveTo(pA.px, pA.py); ctx.lineTo(pB.px, pB.py); ctx.stroke();
+              const dist = dx + dy;
+              drawTag(ctx, 'd = ' + fmtNum(dist), (pA.px + pB.px) / 2, (pA.py + pB.py) / 2 - (dy === 0 ? 18 : 0), '#e8f3ed', '#236647', '#236647');
+            } else {
+              const pC = g.toPx(B.x, A.y);
+              ctx.setLineDash([6, 4]);
+              ctx.strokeStyle = '#236647';
+              ctx.lineWidth = 2.4;
+              ctx.beginPath(); ctx.moveTo(pA.px, pA.py); ctx.lineTo(pC.px, pC.py); ctx.stroke();
+              ctx.strokeStyle = '#b45309';
+              ctx.beginPath(); ctx.moveTo(pC.px, pC.py); ctx.lineTo(pB.px, pB.py); ctx.stroke();
+              ctx.setLineDash([]);
+              // Diagonal subtle line
+              ctx.strokeStyle = 'rgba(22,25,29,0.28)';
+              ctx.lineWidth = 1.6;
+              ctx.beginPath(); ctx.moveTo(pA.px, pA.py); ctx.lineTo(pB.px, pB.py); ctx.stroke();
+
+              drawTag(ctx, 'Δx = ' + fmtNum(dx), (pA.px + pC.px) / 2, pA.py + (B.y >= A.y ? 17 : -17), '#e8f3ed', '#236647', 'rgba(35,102,71,0.45)');
+              drawTag(ctx, 'Δy = ' + fmtNum(dy), pC.px + (B.x >= A.x ? 30 : -30), (pC.py + pB.py) / 2, '#fdf6e7', '#b45309', 'rgba(180,83,9,0.45)');
+            }
+            ctx.restore();
+          }
+        }
+
+        // Active point reflections
+        const act = planeState.points[planeState.activeIdx] || planeState.points[0];
+        const pAct = g.toPx(act.x, act.y);
+
+        const refs = [];
+        if (planeState.refX) refs.push({ label: act.name + '₁', x: act.x, y: -act.y, color: '#0f766e', mid: g.toPx(act.x, 0), kind: 'x' });
+        if (planeState.refY) refs.push({ label: act.name + '₂', x: -act.x, y: act.y, color: '#6b46c1', mid: g.toPx(0, act.y), kind: 'y' });
+        if (planeState.refO) refs.push({ label: act.name + '₃', x: -act.x, y: -act.y, color: '#b84d24', mid: g.toPx(0, 0), kind: 'o' });
+
+        refs.forEach(function (r) {
+          const pr = g.toPx(r.x, r.y);
+          ctx.save();
+          ctx.setLineDash([5, 5]);
+          ctx.strokeStyle = r.color;
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(pAct.px, pAct.py); ctx.lineTo(pr.px, pr.py); ctx.stroke();
+          ctx.setLineDash([]);
+          // Highlight mirror axis segment softly
+          ctx.beginPath();
+          ctx.arc(pr.px, pr.py, 9, 0, Math.PI * 2);
+          ctx.fillStyle = '#fff';
+          ctx.fill();
+          ctx.lineWidth = 2.8;
+          ctx.strokeStyle = r.color;
+          ctx.stroke();
+          ctx.restore();
+          drawTag(ctx, r.label + ' ' + fmtPt(r.x, r.y), pr.px, pr.py + (r.y >= 0 ? -22 : 22), '#ffffff', r.color, r.color);
+        });
+
+        // Projection lines for active point
+        if (planeState.showProj) {
+          ctx.save();
+          ctx.setLineDash([5, 4]);
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = 'rgba(23,86,118,0.55)';
+          ctx.beginPath();
+          ctx.moveTo(pAct.px, pAct.py);
+          ctx.lineTo(pAct.px, g.cy);
+          ctx.moveTo(pAct.px, pAct.py);
+          ctx.lineTo(g.cx, pAct.py);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          // Small axis dots
+          ctx.fillStyle = act.color;
+          ctx.beginPath(); ctx.arc(pAct.px, g.cy, 4.2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(g.cx, pAct.py, 4.2, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+
+        // Draw all points
+        planeState.points.forEach(function (pt, idx) {
+          const p = g.toPx(pt.x, pt.y);
+          const isAct = idx === planeState.activeIdx;
+          ctx.save();
+          if (isAct) {
+            ctx.beginPath();
+            ctx.arc(p.px, p.py, 16, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(23,86,118,0.14)';
+            ctx.fill();
+          }
+          ctx.beginPath();
+          ctx.arc(p.px, p.py, isAct ? 9.5 : 8, 0, Math.PI * 2);
+          ctx.fillStyle = pt.color;
+          ctx.fill();
+          ctx.lineWidth = 2.6;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+          ctx.restore();
+
+          const offsetY = pt.y >= 0 ? -22 : 22;
+          drawTag(ctx, pt.name + ' ' + fmtPt(pt.x, pt.y), p.px, p.py + offsetY, isAct ? '#16191d' : '#ffffff', isAct ? '#ffffff' : pt.color, pt.color);
+        });
+
+        updatePlaneUI();
+      }
+
+      function updatePlaneUI() {
+        const pillsEl = document.getElementById('point-pills');
+        pillsEl.innerHTML = '';
+        planeState.points.forEach(function (pt, idx) {
+          const btn = document.createElement('button');
+          btn.className = 'pt-pill' + (idx === planeState.activeIdx ? ' active' : '');
+          btn.innerHTML = '<span class="pt-dot" style="background:' + pt.color + '"></span>' +
+            '<span class="math-ltr">' + pt.name + fmtPt(pt.x, pt.y) + '</span>';
+          btn.addEventListener('click', function () {
+            planeState.activeIdx = idx;
+            drawPlane();
+          });
+          pillsEl.appendChild(btn);
+        });
+
+        const act = planeState.points[planeState.activeIdx] || planeState.points[0];
+        const cls = classifyPoint(act.x, act.y);
+        document.getElementById('pt-coord-val').innerHTML = mltr(fmtPt(act.x, act.y));
+        const locEl = document.getElementById('pt-location-val');
+        locEl.textContent = cls.label;
+        locEl.style.color = cls.color;
+
+        const sx = document.getElementById('slider-x');
+        const sy = document.getElementById('slider-y');
+        const st = planeState.halfStep ? '0.5' : '1';
+        sx.step = st; sy.step = st;
+        sx.value = String(act.x); sy.value = String(act.y);
+        document.getElementById('slider-x-val').textContent = fmtNum(act.x);
+        document.getElementById('slider-y-val').textContent = fmtNum(act.y);
+
+        // Walking explanation from origin
+        const walkX = act.x === 0 ? 'לא זזים אופקית (<span class="math-ltr">x = 0</span>)' :
+          (act.x > 0 ? 'צועדים <span class="math-ltr fw-700">' + fmtNum(Math.abs(act.x)) + '</span> יחידות <strong>ימינה</strong>' :
+            'צועדים <span class="math-ltr fw-700">' + fmtNum(Math.abs(act.x)) + '</span> יחידות <strong>שמאלה</strong>');
+        const walkY = act.y === 0 ? 'ונשארים על ציר ה-<span class="math-ltr">x</span> (<span class="math-ltr">y = 0</span>)' :
+          (act.y > 0 ? 'ואז <span class="math-ltr fw-700">' + fmtNum(Math.abs(act.y)) + '</span> יחידות <strong>למעלה</strong>' :
+            'ואז <span class="math-ltr fw-700">' + fmtNum(Math.abs(act.y)) + '</span> יחידות <strong>למטה</strong>');
+        document.getElementById('pt-walk-box').innerHTML =
+          '<strong>מסלול מהראשית ' + mltr('(0, 0)') + ' אל ' + mltr(act.name) + ':</strong><br>' +
+          '<span class="text-sm">' + walkX + ', ' + walkY + '. תבנית סימנים: ' + mltr(cls.sign) + '</span>';
+
+        // Reflections readout
+        const refParts = [];
+        if (planeState.refX) refParts.push('<div class="info-box" style="padding:0.45rem 0.7rem; margin-bottom:0.35rem; font-size:0.82rem; border-color:rgba(15,118,110,0.3); background:var(--teal-soft)"><strong>שיקוף לציר <span class="math-ltr">x</span>:</strong> <span class="math-ltr">' + act.name + '₁' + fmtPt(act.x, -act.y) + '</span> — סימן ה-<span class="math-ltr">y</span> מתהפך!</div>');
+        if (planeState.refY) refParts.push('<div class="info-box purple" style="padding:0.45rem 0.7rem; margin-bottom:0.35rem; font-size:0.82rem;"><strong>שיקוף לציר <span class="math-ltr">y</span>:</strong> <span class="math-ltr">' + act.name + '₂' + fmtPt(-act.x, act.y) + '</span> — סימן ה-<span class="math-ltr">x</span> מתהפך!</div>');
+        if (planeState.refO) refParts.push('<div class="info-box danger" style="padding:0.45rem 0.7rem; margin-bottom:0.35rem; font-size:0.82rem;"><strong>שיקוף לראשית <span class="math-ltr">O</span>:</strong> <span class="math-ltr">' + act.name + '₃' + fmtPt(-act.x, -act.y) + '</span> — שני הסימנים מתהפכים!</div>');
+        document.getElementById('ref-readout').innerHTML = refParts.join('');
+
+        // Distance A to B
+        const A = planeState.points[0];
+        const B = planeState.points[1];
+        const dEl = document.getElementById('dist-readout');
+        if (!B) {
+          dEl.textContent = 'הוסף נקודה נוספת כדי למדוד מרחק.';
+        } else {
+          const dx = Math.abs(B.x - A.x);
+          const dy = Math.abs(B.y - A.y);
+          if (dx === 0 && dy === 0) {
+            dEl.innerHTML = 'הנקודות ' + mltr('A') + ' ו-' + mltr('B') + ' מתלכדות — המרחק הוא ' + mltr('0') + '.';
+          } else if (dy === 0) {
+            dEl.className = 'info-box success';
+            dEl.innerHTML = '<strong>קטע אופקי</strong> (אותו ערך ' + mltr('y = ' + fmtNum(A.y)) + '):<br>' +
+              mltr('AB = |' + fmtNum(B.x) + ' − (' + fmtNum(A.x) + ')| = ' + fmtNum(dx)) + ' יחידות אורך.';
+          } else if (dx === 0) {
+            dEl.className = 'info-box warning';
+            dEl.innerHTML = '<strong>קטע אנכי</strong> (אותו ערך ' + mltr('x = ' + fmtNum(A.x)) + '):<br>' +
+              mltr('AB = |' + fmtNum(B.y) + ' − (' + fmtNum(A.y) + ')| = ' + fmtNum(dy)) + ' יחידות אורך.';
+          } else {
+            const diag = Math.sqrt(dx * dx + dy * dy);
+            dEl.className = 'info-box';
+            dEl.innerHTML = 'הפרש אופקי: ' + mltr('Δx = ' + fmtNum(dx)) + ' | הפרש אנכי: ' + mltr('Δy = ' + fmtNum(dy)) +
+              '<br><span class="muted-note">הקטע אלכסוני! אורך משולש-ישר-זווית (פיתגורס, כיתה ח׳): ' + mltr('≈ ' + fmtNum(diag, 2)) + '</span>';
+          }
+        }
+
+        document.getElementById('btn-add-point').disabled = planeState.points.length >= 6;
+      }
+
+      // Plane pointer events
+      function getCanvasPos(canvas, e, logicalW, logicalH) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          px: (e.clientX - rect.left) * (logicalW / rect.width),
+          py: (e.clientY - rect.top) * (logicalH / rect.height)
+        };
+      }
+
+      planeCanvas.addEventListener('pointerdown', function (e) {
+        const pos = getCanvasPos(planeCanvas, e, PLANE_W, PLANE_H);
+        const g = planeGeom();
+        let hit = -1;
+        let bestD = 26;
+        planeState.points.forEach(function (pt, idx) {
+          const p = g.toPx(pt.x, pt.y);
+          const d = Math.hypot(pos.px - p.px, pos.py - p.py);
+          if (d < bestD) { bestD = d; hit = idx; }
+        });
+        planeCanvas.setPointerCapture(e.pointerId);
+        if (hit >= 0) {
+          planeState.dragIdx = hit;
+          planeState.activeIdx = hit;
+          planeCanvas.classList.add('dragging');
+          drawPlane();
+        } else {
+          // Move active point to clicked grid coordinate
+          const c = g.toCoord(pos.px, pos.py);
+          planeState.points[planeState.activeIdx].x = c.x;
+          planeState.points[planeState.activeIdx].y = c.y;
+          planeState.dragIdx = planeState.activeIdx;
+          drawPlane();
+        }
+      });
+
+      planeCanvas.addEventListener('pointermove', function (e) {
+        const pos = getCanvasPos(planeCanvas, e, PLANE_W, PLANE_H);
+        const g = planeGeom();
+        const c = g.toCoord(pos.px, pos.py);
+        document.getElementById('plane-hover-readout').textContent = fmtPt(c.x, c.y);
+        if (planeState.dragIdx >= 0) {
+          planeState.points[planeState.dragIdx].x = c.x;
+          planeState.points[planeState.dragIdx].y = c.y;
+          drawPlane();
+        }
+      });
+
+      function endPlaneDrag() {
+        planeState.dragIdx = -1;
+        planeCanvas.classList.remove('dragging');
+      }
+      planeCanvas.addEventListener('pointerup', endPlaneDrag);
+      planeCanvas.addEventListener('pointercancel', endPlaneDrag);
+
+      // Sliders & toggles
+      document.getElementById('slider-x').addEventListener('input', function () {
+        planeState.points[planeState.activeIdx].x = parseFloat(this.value);
+        drawPlane();
+      });
+      document.getElementById('slider-y').addEventListener('input', function () {
+        planeState.points[planeState.activeIdx].y = parseFloat(this.value);
+        drawPlane();
+      });
+
+      document.getElementById('opt-quad-labels').addEventListener('click', function () {
+        planeState.showQuadLabels = !planeState.showQuadLabels;
+        this.classList.toggle('toggle-on', planeState.showQuadLabels);
+        drawPlane();
+      });
+      document.getElementById('opt-proj').addEventListener('click', function () {
+        planeState.showProj = !planeState.showProj;
+        this.classList.toggle('toggle-on', planeState.showProj);
+        drawPlane();
+      });
+      document.getElementById('opt-half').addEventListener('click', function () {
+        planeState.halfStep = !planeState.halfStep;
+        this.classList.toggle('toggle-on', planeState.halfStep);
+        drawPlane();
+      });
+      document.getElementById('toggle-ref-x').addEventListener('click', function () {
+        planeState.refX = !planeState.refX;
+        this.classList.toggle('toggle-on', planeState.refX);
+        drawPlane();
+      });
+      document.getElementById('toggle-ref-y').addEventListener('click', function () {
+        planeState.refY = !planeState.refY;
+        this.classList.toggle('toggle-on', planeState.refY);
+        drawPlane();
+      });
+      document.getElementById('toggle-ref-o').addEventListener('click', function () {
+        planeState.refO = !planeState.refO;
+        this.classList.toggle('toggle-on', planeState.refO);
+        drawPlane();
+      });
+      document.getElementById('btn-clear-ref').addEventListener('click', function () {
+        planeState.refX = planeState.refY = planeState.refO = false;
+        ['toggle-ref-x', 'toggle-ref-y', 'toggle-ref-o'].forEach(function (id) {
+          document.getElementById(id).classList.remove('toggle-on');
+        });
+        drawPlane();
+      });
+      document.getElementById('toggle-dist').addEventListener('click', function () {
+        planeState.showDist = !planeState.showDist;
+        this.classList.toggle('toggle-on', planeState.showDist);
+        drawPlane();
+      });
+
+      document.getElementById('btn-add-point').addEventListener('click', function () {
+        const idx = planeState.points.length;
+        if (idx >= 6) return;
+        const defaults = [{ x: -3, y: -2 }, { x: 4, y: -3 }, { x: 0, y: 4 }, { x: -5, y: 0 }];
+        const d = defaults[idx - 2] || { x: 1, y: -1 };
+        planeState.points.push({ name: PT_NAMES[idx], x: d.x, y: d.y, color: PT_COLORS[idx] });
+        planeState.activeIdx = idx;
+        planeState.connectRect = false;
+        drawPlane();
+      });
+
+      document.getElementById('btn-reset-plane').addEventListener('click', function () {
+        planeState.points = [
+          { name: 'A', x: 3, y: 2, color: PT_COLORS[0] },
+          { name: 'B', x: -4, y: 2, color: PT_COLORS[1] }
+        ];
+        planeState.activeIdx = 0;
+        planeState.connectRect = false;
+        planeState.refX = planeState.refY = planeState.refO = false;
+        ['toggle-ref-x', 'toggle-ref-y', 'toggle-ref-o'].forEach(function (id) {
+          document.getElementById(id).classList.remove('toggle-on');
+        });
+        drawPlane();
+      });
+
+      document.querySelectorAll('[data-plane-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const p = btn.getAttribute('data-plane-preset');
+          planeState.connectRect = false;
+          if (p === 'four') {
+            planeState.points = [
+              { name: 'A', x: 3, y: 4, color: PT_COLORS[0] },
+              { name: 'B', x: -4, y: 3, color: PT_COLORS[1] },
+              { name: 'C', x: -3, y: -4, color: PT_COLORS[2] },
+              { name: 'D', x: 4, y: -2, color: PT_COLORS[3] }
+            ];
+          } else if (p === 'axes') {
+            planeState.points = [
+              { name: 'A', x: 5, y: 0, color: PT_COLORS[0] },
+              { name: 'B', x: 0, y: 4, color: PT_COLORS[1] },
+              { name: 'C', x: -3, y: 0, color: PT_COLORS[2] },
+              { name: 'D', x: 0, y: -5, color: PT_COLORS[3] },
+              { name: 'E', x: 0, y: 0, color: PT_COLORS[4] }
+            ];
+          } else if (p === 'horiz') {
+            planeState.points = [
+              { name: 'A', x: -4, y: 3, color: PT_COLORS[0] },
+              { name: 'B', x: 5, y: 3, color: PT_COLORS[1] }
+            ];
+          } else if (p === 'vert') {
+            planeState.points = [
+              { name: 'A', x: -2, y: -4, color: PT_COLORS[0] },
+              { name: 'B', x: -2, y: 3, color: PT_COLORS[1] }
+            ];
+          } else if (p === 'rect') {
+            planeState.points = [
+              { name: 'A', x: -3, y: 3, color: PT_COLORS[0] },
+              { name: 'B', x: 4, y: 3, color: PT_COLORS[1] },
+              { name: 'C', x: 4, y: -2, color: PT_COLORS[2] },
+              { name: 'D', x: -3, y: -2, color: PT_COLORS[3] }
+            ];
+            planeState.connectRect = true;
+          }
+          planeState.activeIdx = 0;
+          drawPlane();
+        });
+      });
+
+      /* ================================================================
+         STATION 2: POLYGON REFLECTIONS & TRANSLATIONS
+         ================================================================ */
+      const transCanvas = document.getElementById('trans-canvas');
+      const TR_W = 600;
+      const TR_H = 500;
+      const TR_RANGE = 6;
+
+      const POLY_PRESETS = {
+        tri: [{ name: 'A', x: 1, y: 1 }, { name: 'B', x: 5, y: 1 }, { name: 'C', x: 2, y: 4 }],
+        rect: [{ name: 'A', x: 1, y: 1 }, { name: 'B', x: 5, y: 1 }, { name: 'C', x: 5, y: 4 }, { name: 'D', x: 1, y: 4 }],
+        flag: [{ name: 'A', x: 1, y: 1 }, { name: 'B', x: 4, y: 1 }, { name: 'C', x: 3, y: 2.5 }, { name: 'D', x: 4, y: 4 }, { name: 'E', x: 1, y: 4 }]
+      };
+
+      const transState = {
+        pts: POLY_PRESETS.tri.map(function (p) { return { name: p.name, x: p.x, y: p.y }; }),
+        op: 'rx',
+        dx: 3,
+        dy: -2,
+        dragIdx: -1
+      };
+
+      function transGeom() {
+        const size = Math.min(TR_W - 84, TR_H - 76);
+        const cx = TR_W / 2;
+        const cy = TR_H / 2;
+        const step = size / (TR_RANGE * 2);
+        return {
+          cx: cx, cy: cy, step: step, halfSize: size / 2,
+          toPx: function (x, y) { return { px: cx + x * step, py: cy - y * step }; },
+          toCoord: function (px, py) {
+            return {
+              x: Math.max(-TR_RANGE, Math.min(TR_RANGE, Math.round((px - cx) / step))),
+              y: Math.max(-TR_RANGE, Math.min(TR_RANGE, Math.round((cy - py) / step)))
+            };
+          }
+        };
+      }
+
+      function applyTrans(p) {
+        if (transState.op === 'rx') return { x: p.x, y: -p.y };
+        if (transState.op === 'ry') return { x: -p.x, y: p.y };
+        if (transState.op === 'ro') return { x: -p.x, y: -p.y };
+        return { x: p.x + transState.dx, y: p.y + transState.dy };
+      }
+
+      function drawTrans() {
+        const ctx = setupHiDPI(transCanvas, TR_W, TR_H);
+        const g = transGeom();
+        drawGridBase(ctx, g, TR_RANGE, { w: TR_W, h: TR_H, quadLabels: true });
+
+        // Highlight mirror axis
+        ctx.save();
+        if (transState.op === 'rx') {
+          ctx.strokeStyle = 'rgba(184,77,36,0.38)'; ctx.lineWidth = 7;
+          ctx.beginPath(); ctx.moveTo(g.cx - g.halfSize, g.cy); ctx.lineTo(g.cx + g.halfSize, g.cy); ctx.stroke();
+        } else if (transState.op === 'ry') {
+          ctx.strokeStyle = 'rgba(107,70,193,0.35)'; ctx.lineWidth = 7;
+          ctx.beginPath(); ctx.moveTo(g.cx, g.cy - g.halfSize); ctx.lineTo(g.cx, g.cy + g.halfSize); ctx.stroke();
+        } else if (transState.op === 'ro') {
+          ctx.fillStyle = 'rgba(184,77,36,0.22)';
+          ctx.beginPath(); ctx.arc(g.cx, g.cy, 11, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+
+        const imgPts = transState.pts.map(function (p) {
+          const r = applyTrans(p);
+          return { name: p.name + '′', x: r.x, y: r.y };
+        });
+
+        // Correspondence dashed connectors
+        ctx.save();
+        ctx.setLineDash([4, 5]);
+        ctx.strokeStyle = 'rgba(22,25,29,0.22)';
+        ctx.lineWidth = 1.4;
+        transState.pts.forEach(function (p, i) {
+          const a = g.toPx(p.x, p.y);
+          const b = g.toPx(imgPts[i].x, imgPts[i].y);
+          ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.lineTo(b.px, b.py); ctx.stroke();
+        });
+        ctx.restore();
+
+        // Image polygon
+        ctx.save();
+        ctx.beginPath();
+        imgPts.forEach(function (p, i) {
+          const c = g.toPx(p.x, p.y);
+          if (i === 0) ctx.moveTo(c.px, c.py); else ctx.lineTo(c.px, c.py);
+        });
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(184,77,36,0.18)';
+        ctx.fill();
+        ctx.strokeStyle = '#b84d24';
+        ctx.lineWidth = 2.4;
+        ctx.setLineDash([7, 4]);
+        ctx.stroke();
+        ctx.restore();
+
+        // Original polygon
+        ctx.save();
+        ctx.beginPath();
+        transState.pts.forEach(function (p, i) {
+          const c = g.toPx(p.x, p.y);
+          if (i === 0) ctx.moveTo(c.px, c.py); else ctx.lineTo(c.px, c.py);
+        });
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(23,86,118,0.22)';
+        ctx.fill();
+        ctx.strokeStyle = '#175676';
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+        ctx.restore();
+
+        // Vertices
+        imgPts.forEach(function (p) {
+          const c = g.toPx(p.x, p.y);
+          ctx.save();
+          ctx.beginPath(); ctx.arc(c.px, c.py, 6, 0, Math.PI * 2);
+          ctx.fillStyle = '#b84d24'; ctx.fill();
+          ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke();
+          ctx.font = '800 12px Rubik, sans-serif'; ctx.fillStyle = '#b84d24';
+          ctx.textAlign = 'center'; ctx.fillText(p.name, c.px, c.py - 11);
+          ctx.restore();
+        });
+        transState.pts.forEach(function (p) {
+          const c = g.toPx(p.x, p.y);
+          ctx.save();
+          ctx.beginPath(); ctx.arc(c.px, c.py, 7.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#175676'; ctx.fill();
+          ctx.lineWidth = 2.4; ctx.strokeStyle = '#fff'; ctx.stroke();
+          ctx.font = '800 12px Rubik, sans-serif'; ctx.fillStyle = '#175676';
+          ctx.textAlign = 'center'; ctx.fillText(p.name, c.px, c.py - 12);
+          ctx.restore();
+        });
+
+        // Update UI info
+        const ruleMap = {
+          rx: { badge: '(x, y) → (x, −y)', text: '<strong>שיקוף ביחס לציר ' + mltr('x') + ':</strong> שיעור ה-' + mltr('x') + ' נשאר זהה, ושיעור ה-' + mltr('y') + ' הופך את סימנו. ציר ה-' + mltr('x') + ' משמש כמו מראה!' },
+          ry: { badge: '(x, y) → (−x, y)', text: '<strong>שיקוף ביחס לציר ' + mltr('y') + ':</strong> שיעור ה-' + mltr('y') + ' נשאר זהה, ושיעור ה-' + mltr('x') + ' הופך את סימנו. ציר ה-' + mltr('y') + ' משמש כמו מראה!' },
+          ro: { badge: '(x, y) → (−x, −y)', text: '<strong>שיקוף ביחס לראשית הצירים ' + mltr('O') + ':</strong> שני השיעורים הופכים את סימנם! זה שקול לסיבוב הצורה ב-' + mltr('180°') + ' סביב הראשית.' },
+          tr: { badge: '(x, y) → (x ' + (transState.dx >= 0 ? '+ ' + transState.dx : '− ' + Math.abs(transState.dx)) + ', y ' + (transState.dy >= 0 ? '+ ' + transState.dy : '− ' + Math.abs(transState.dy)) + ')', text: '<strong>הזזה מקבילה:</strong> כל קודקוד זז ' + mltr(fmtSigned(transState.dx)) + ' אופקית ו-' + mltr(fmtSigned(transState.dy)) + ' אנכית, ללא היפוך!' }
+        };
+        document.getElementById('trans-rule-badge').innerHTML = mltr(ruleMap[transState.op].badge);
+        document.getElementById('trans-rule-explain').innerHTML = ruleMap[transState.op].text;
+
+        const tbl = document.getElementById('trans-table');
+        let rows = '<tr><th>קודקוד</th><th>מקור</th><th>תמונה</th><th>מה השתנה?</th></tr>';
+        transState.pts.forEach(function (p, i) {
+          const im = imgPts[i];
+          const xCh = Math.abs(p.x - im.x) > 1e-9;
+          const yCh = Math.abs(p.y - im.y) > 1e-9;
+          const imFmt = '(' + (xCh ? '<span class="sign-flip">' + fmtNum(im.x) + '</span>' : fmtNum(im.x)) + ', ' +
+            (yCh ? '<span class="sign-flip">' + fmtNum(im.y) + '</span>' : fmtNum(im.y)) + ')';
+          const note = transState.op === 'tr' ? 'הוזזו שניהם' : (xCh && yCh ? 'שני סימנים' : (xCh ? 'סימן x' : (yCh ? 'סימן y' : 'ללא שינוי (על המראה!)')));
+          rows += '<tr><td>' + mltr(p.name + ' → ' + im.name) + '</td><td>' + mltr(fmtPt(p.x, p.y)) + '</td><td>' + mltr(imFmt) + '</td><td class="muted-note fw-700">' + note + '</td></tr>';
+        });
+        tbl.innerHTML = rows;
+
+        const aOrig = polyArea(transState.pts);
+        const aImg = polyArea(imgPts);
+        document.getElementById('area-orig').innerHTML = mltr(fmtNum(aOrig, 1)) + ' <span class="muted-note text-sm">יח״ר</span>';
+        document.getElementById('area-img').innerHTML = mltr(fmtNum(aImg, 1)) + ' <span class="muted-note text-sm">יח״ר</span>';
+      }
+
+      transCanvas.addEventListener('pointerdown', function (e) {
+        const pos = getCanvasPos(transCanvas, e, TR_W, TR_H);
+        const g = transGeom();
+        let hit = -1; let bestD = 24;
+        transState.pts.forEach(function (p, i) {
+          const c = g.toPx(p.x, p.y);
+          const d = Math.hypot(pos.px - c.px, pos.py - c.py);
+          if (d < bestD) { bestD = d; hit = i; }
+        });
+        if (hit >= 0) {
+          transState.dragIdx = hit;
+          transCanvas.setPointerCapture(e.pointerId);
+          transCanvas.classList.add('dragging');
+        }
+      });
+      transCanvas.addEventListener('pointermove', function (e) {
+        if (transState.dragIdx < 0) return;
+        const pos = getCanvasPos(transCanvas, e, TR_W, TR_H);
+        const c = transGeom().toCoord(pos.px, pos.py);
+        transState.pts[transState.dragIdx].x = c.x;
+        transState.pts[transState.dragIdx].y = c.y;
+        drawTrans();
+      });
+      function endTransDrag() { transState.dragIdx = -1; transCanvas.classList.remove('dragging'); }
+      transCanvas.addEventListener('pointerup', endTransDrag);
+      transCanvas.addEventListener('pointercancel', endTransDrag);
+
+      document.querySelectorAll('[data-poly]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-poly]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          const k = btn.getAttribute('data-poly');
+          transState.pts = POLY_PRESETS[k].map(function (p) { return { name: p.name, x: p.x, y: p.y }; });
+          drawTrans();
+        });
+      });
+
+      document.querySelectorAll('#trans-op-row [data-op]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#trans-op-row [data-op]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          transState.op = btn.getAttribute('data-op');
+          document.getElementById('trans-sliders').style.display = transState.op === 'tr' ? 'block' : 'none';
+          drawTrans();
+        });
+      });
+      document.getElementById('tr-dx').addEventListener('input', function () {
+        transState.dx = parseInt(this.value, 10);
+        document.getElementById('tr-dx-val').textContent = fmtSigned(transState.dx);
+        drawTrans();
+      });
+      document.getElementById('tr-dy').addEventListener('input', function () {
+        transState.dy = parseInt(this.value, 10);
+        document.getElementById('tr-dy-val').textContent = fmtSigned(transState.dy);
+        drawTrans();
+      });
+
+      /* ================================================================
+         STATION 3: REAL-LIFE PROCESS GRAPH
+         ================================================================ */
+      const SCENARIOS = {
+        school: {
+          title: 'רכיבה לבית הספר וחזרה',
+          emoji: '🚴',
+          xLabel: 'זמן (דקות)',
+          yLabel: 'מרחק מהבית (ק״מ)',
+          xUnit: 'דקות',
+          yUnit: 'ק״מ',
+          rateUnit: 'ק״מ/דקה',
+          yMin: 0, yMax: 6, yStep: 1, tMax: 30,
+          pts: [
+            { t: 0, y: 0 }, { t: 6, y: 3 }, { t: 12, y: 3 }, { t: 18, y: 6 }, { t: 22, y: 4 }, { t: 30, y: 0 }
+          ]
+        },
+        temp: {
+          title: 'טמפרטורה לאורך יום סתווי',
+          emoji: '🌡️',
+          xLabel: 'שעה ביום',
+          yLabel: 'טמפרטורה (°C)',
+          xUnit: 'שעה',
+          yUnit: '°C',
+          rateUnit: '°C/שעה',
+          yMin: 0, yMax: 30, yStep: 5, tMax: 24,
+          pts: [
+            { t: 0, y: 12 }, { t: 6, y: 10 }, { t: 10, y: 20 }, { t: 14, y: 28 }, { t: 18, y: 22 }, { t: 24, y: 14 }
+          ]
+        },
+        water: {
+          title: 'גובה מים במיכל',
+          emoji: '🚰',
+          xLabel: 'זמן (דקות)',
+          yLabel: 'גובה המים (ס״מ)',
+          xUnit: 'דקות',
+          yUnit: 'ס״מ',
+          rateUnit: 'ס״מ/דקה',
+          yMin: 0, yMax: 40, yStep: 10, tMax: 20,
+          pts: [
+            { t: 0, y: 5 }, { t: 4, y: 25 }, { t: 8, y: 25 }, { t: 12, y: 40 }, { t: 16, y: 15 }, { t: 20, y: 0 }
+          ]
+        },
+        hike: {
+          title: 'גובה מעל פני הים בטיול',
+          emoji: '⛰️',
+          xLabel: 'זמן הליכה (שעות)',
+          yLabel: 'גובה (מאות מטרים)',
+          xUnit: 'שעות',
+          yUnit: 'מאות מ׳',
+          rateUnit: 'מאות מ׳/שעה',
+          yMin: 0, yMax: 10, yStep: 2, tMax: 10,
+          pts: [
+            { t: 0, y: 2 }, { t: 2, y: 8 }, { t: 4, y: 8 }, { t: 6, y: 4 }, { t: 8, y: 9 }, { t: 10, y: 1 }
+          ]
+        }
+      };
+
+      const procState = {
+        scKey: 'school',
+        pts: SCENARIOS.school.pts.map(function (p) { return { t: p.t, y: p.y }; }),
+        curT: 0,
+        playing: false,
+        rafId: null,
+        lastTs: 0,
+        speed: 1,
+        colorTrends: true,
+        showExtrema: true,
+        dragIdx: -1
+      };
+
+      const procCanvas = document.getElementById('proc-canvas');
+      const PR_W = 640;
+      const PR_H = 400;
+      const PR_PAD = { left: 58, right: 28, top: 32, bottom: 52 };
+
+      function getSc() { return SCENARIOS[procState.scKey]; }
+
+      function procGeom() {
+        const sc = getSc();
+        const plotW = PR_W - PR_PAD.left - PR_PAD.right;
+        const plotH = PR_H - PR_PAD.top - PR_PAD.bottom;
+        return {
+          plotW: plotW, plotH: plotH,
+          toPx: function (t, y) {
+            return {
+              px: PR_PAD.left + (t / sc.tMax) * plotW,
+              py: PR_PAD.top + plotH - ((y - sc.yMin) / (sc.yMax - sc.yMin)) * plotH
+            };
+          },
+          toY: function (py) {
+            const raw = sc.yMin + ((PR_PAD.top + plotH - py) / plotH) * (sc.yMax - sc.yMin);
+            const step = sc.yStep >= 10 ? 5 : (sc.yStep >= 5 ? 2 : 0.5);
+            return Math.max(sc.yMin, Math.min(sc.yMax, Math.round(raw / step) * step));
+          },
+          toT: function (px) {
+            const raw = ((px - PR_PAD.left) / plotW) * sc.tMax;
+            return Math.max(0, Math.min(sc.tMax, raw));
+          }
+        };
+      }
+
+      function evalProc(t) {
+        const pts = procState.pts;
+        if (t <= pts[0].t) return { y: pts[0].y, segIdx: 0 };
+        for (let i = 0; i < pts.length - 1; i++) {
+          if (t <= pts[i + 1].t || i === pts.length - 2) {
+            const p0 = pts[i];
+            const p1 = pts[i + 1];
+            const f = (t - p0.t) / (p1.t - p0.t);
+            return { y: p0.y + f * (p1.y - p0.y), segIdx: i };
+          }
+        }
+        return { y: pts[pts.length - 1].y, segIdx: pts.length - 2 };
+      }
+
+      function classifySegment(p0, p1, sc) {
+        const dt = p1.t - p0.t;
+        const dy = p1.y - p0.y;
+        const rate = dy / dt;
+        const avgScale = (sc.yMax - sc.yMin) / sc.tMax;
+        const rel = Math.abs(rate) / avgScale;
+        if (Math.abs(dy) < 1e-6) return { type: 'const', label: 'קבוע / ללא שינוי', color: '#b45309', soft: '#fdf6e7', rate: 0, qual: 'ללא שינוי (קצב 0)' };
+        if (dy > 0) return {
+          type: 'inc', label: 'עלייה', color: '#236647', soft: '#e8f3ed', rate: rate,
+          qual: rel > 1.35 ? 'עלייה מהירה (תלול)' : (rel > 0.65 ? 'עלייה בינונית' : 'עלייה איטית (מתון)')
+        };
+        return {
+          type: 'dec', label: 'ירידה', color: '#b84d24', soft: '#f9ede7', rate: rate,
+          qual: rel > 1.35 ? 'ירידה מהירה (תלול)' : (rel > 0.65 ? 'ירידה בינונית' : 'ירידה איטית (מתון)')
+        };
+      }
+
+      function drawProcess() {
+        const sc = getSc();
+        const ctx = setupHiDPI(procCanvas, PR_W, PR_H);
+        const g = procGeom();
+        const ev = evalProc(procState.curT);
+
+        ctx.clearRect(0, 0, PR_W, PR_H);
+        ctx.fillStyle = '#fffdfb';
+        ctx.fillRect(0, 0, PR_W, PR_H);
+
+        // Grid lines Y
+        ctx.font = '700 12px Rubik, sans-serif';
+        for (let y = sc.yMin; y <= sc.yMax + 1e-6; y += sc.yStep) {
+          const p = g.toPx(0, y);
+          ctx.strokeStyle = 'rgba(22,25,29,0.08)';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(PR_PAD.left, p.py); ctx.lineTo(PR_W - PR_PAD.right, p.py); ctx.stroke();
+          ctx.fillStyle = '#434a54'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+          ctx.fillText(fmtNum(y), PR_PAD.left - 8, p.py);
+        }
+        // Grid lines X (at breakpoints)
+        procState.pts.forEach(function (pt) {
+          const p = g.toPx(pt.t, sc.yMin);
+          ctx.strokeStyle = 'rgba(22,25,29,0.08)';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(p.px, PR_PAD.top); ctx.lineTo(p.px, PR_H - PR_PAD.bottom); ctx.stroke();
+          ctx.fillStyle = '#434a54'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+          ctx.fillText(fmtNum(pt.t), p.px, PR_H - PR_PAD.bottom + 8);
+        });
+
+        // Subtle shaded highlight of active interval
+        const s0 = procState.pts[ev.segIdx];
+        const s1 = procState.pts[ev.segIdx + 1];
+        const segInfo = classifySegment(s0, s1, sc);
+        const px0 = g.toPx(s0.t, sc.yMin).px;
+        const px1 = g.toPx(s1.t, sc.yMin).px;
+        ctx.fillStyle = segInfo.type === 'inc' ? 'rgba(35,102,71,0.07)' :
+          (segInfo.type === 'dec' ? 'rgba(184,77,36,0.07)' : 'rgba(180,83,9,0.07)');
+        ctx.fillRect(px0, PR_PAD.top, px1 - px0, g.plotH);
+
+        // Axes
+        ctx.strokeStyle = '#16191d';
+        ctx.lineWidth = 2.2;
+        drawArrow(ctx, PR_PAD.left, PR_H - PR_PAD.bottom, PR_W - PR_PAD.right + 12, PR_H - PR_PAD.bottom, '#16191d', 8);
+        drawArrow(ctx, PR_PAD.left, PR_H - PR_PAD.bottom, PR_PAD.left, PR_PAD.top - 14, '#16191d', 8);
+
+        // Axis labels
+        ctx.fillStyle = '#16191d';
+        ctx.font = '700 12.5px Heebo, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(sc.xLabel, PR_PAD.left + g.plotW / 2, PR_H - 12);
+        ctx.save();
+        ctx.translate(16, PR_PAD.top + g.plotH / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.textAlign = 'center';
+        ctx.fillText(sc.yLabel, 0, 0);
+        ctx.restore();
+
+        // Curve segments
+        for (let i = 0; i < procState.pts.length - 1; i++) {
+          const a = g.toPx(procState.pts[i].t, procState.pts[i].y);
+          const b = g.toPx(procState.pts[i + 1].t, procState.pts[i + 1].y);
+          const info = classifySegment(procState.pts[i], procState.pts[i + 1], sc);
+          ctx.save();
+          ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.lineTo(b.px, b.py);
+          ctx.strokeStyle = procState.colorTrends ? info.color : '#175676';
+          ctx.lineWidth = i === ev.segIdx ? 5.5 : 3.2;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Extrema markers (max & min)
+        let maxPt = procState.pts[0]; let minPt = procState.pts[0];
+        procState.pts.forEach(function (p) {
+          if (p.y > maxPt.y) maxPt = p;
+          if (p.y < minPt.y) minPt = p;
+        });
+
+        // Breakpoint handles
+        procState.pts.forEach(function (pt, idx) {
+          const c = g.toPx(pt.t, pt.y);
+          ctx.save();
+          ctx.beginPath(); ctx.arc(c.px, c.py, 7, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.lineWidth = 2.6;
+          ctx.strokeStyle = '#175676';
+          ctx.stroke();
+          ctx.restore();
+
+          if (procState.showExtrema) {
+            if (pt === maxPt) {
+              drawTagSimple(ctx, 'שיא (' + fmtNum(pt.y) + ')', c.px, c.py - 22, '#e8f3ed', '#236647', PR_W);
+            } else if (pt === minPt && minPt.y !== maxPt.y) {
+              drawTagSimple(ctx, 'שפל (' + fmtNum(pt.y) + ')', c.px, c.py + 21, '#f9ede7', '#b84d24', PR_W);
+            }
+          }
+        });
+
+        // Moving dot & crosshair lines
+        const curP = g.toPx(procState.curT, ev.y);
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = '#175676';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(curP.px, curP.py); ctx.lineTo(curP.px, PR_H - PR_PAD.bottom);
+        ctx.moveTo(curP.px, curP.py); ctx.lineTo(PR_PAD.left, curP.py);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // Halo
+        ctx.beginPath(); ctx.arc(curP.px, curP.py, 13, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(23,86,118,0.18)'; ctx.fill();
+        ctx.beginPath(); ctx.arc(curP.px, curP.py, 7.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#175676'; ctx.fill();
+        ctx.lineWidth = 2.5; ctx.strokeStyle = '#fff'; ctx.stroke();
+        ctx.restore();
+
+        updateProcessUI(ev, segInfo, maxPt, minPt);
+      }
+
+      function drawTagSimple(ctx, text, px, py, bg, fg, maxW) {
+        ctx.save();
+        ctx.font = '800 11px Heebo, sans-serif';
+        const w = ctx.measureText(text).width + 12;
+        const h = 19;
+        const x = Math.max(4, Math.min(maxW - w - 4, px - w / 2));
+        const y = Math.max(4, py - h / 2);
+        drawRoundRect(ctx, x, y, w, h, 6);
+        ctx.fillStyle = bg; ctx.fill();
+        ctx.strokeStyle = fg; ctx.lineWidth = 1; ctx.stroke();
+        ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(text, x + w / 2, y + h / 2 + 0.5);
+        ctx.restore();
+      }
+
+      function updateProcessUI(ev, segInfo, maxPt, minPt) {
+        const sc = getSc();
+        document.getElementById('proc-title').textContent = sc.title;
+        document.getElementById('proc-emoji').textContent = sc.emoji;
+        document.getElementById('proc-gauge-label').textContent = sc.yLabel;
+        document.getElementById('proc-gauge-val').textContent = fmtNum(ev.y, 1) + ' ' + sc.yUnit;
+        const pct = Math.max(0, Math.min(100, ((ev.y - sc.yMin) / (sc.yMax - sc.yMin)) * 100));
+        document.getElementById('proc-gauge-fill').style.width = pct + '%';
+
+        document.getElementById('proc-time-label').textContent = fmtNum(procState.curT, 1);
+        document.getElementById('proc-tmax-label').textContent = fmtNum(sc.tMax, 0);
+        document.getElementById('proc-scrubber').value = String(Math.round((procState.curT / sc.tMax) * 1000));
+
+        document.getElementById('proc-cur-coord').innerHTML = mltr(fmtPt(procState.curT, ev.y));
+        const badgeCls = segInfo.type === 'inc' ? 'badge-inc' : (segInfo.type === 'dec' ? 'badge-dec' : 'badge-const');
+        document.getElementById('proc-cur-trend').innerHTML = '<span class="badge ' + badgeCls + '">' + segInfo.label + '</span>';
+        document.getElementById('proc-rate-qual').textContent = segInfo.qual;
+        document.getElementById('proc-rate-num').textContent = (segInfo.rate > 0 ? '+' : '') + fmtNum(segInfo.rate, 2) + ' ' + sc.rateUnit;
+
+        const p0 = procState.pts[ev.segIdx];
+        const p1 = procState.pts[ev.segIdx + 1];
+        const dy = p1.y - p0.y;
+        const dt = p1.t - p0.t;
+        document.getElementById('proc-now-story').innerHTML =
+          '<strong>קטע פעיל ' + mltr('[' + fmtNum(p0.t) + ', ' + fmtNum(p1.t) + ']') + ':</strong> ' +
+          'במשך ' + mltr(fmtNum(dt) + ' ' + sc.xUnit) + ', הערך השתנה מ-' + mltr(fmtNum(p0.y)) + ' ל-' + mltr(fmtNum(p1.y)) +
+          ' (שינוי של ' + mltr(fmtSigned(dy) + ' ' + sc.yUnit) + ').';
+
+        document.getElementById('proc-extrema-badges').innerHTML =
+          '<span class="badge badge-inc">▲ שיא (מקסימום): ' + mltr(fmtNum(maxPt.y)) + ' בזמן ' + mltr(fmtNum(maxPt.t)) + '</span>' +
+          '<span class="badge badge-dec">▼ שפל (מינימום): ' + mltr(fmtNum(minPt.y)) + ' בזמן ' + mltr(fmtNum(minPt.t)) + '</span>';
+
+        const listEl = document.getElementById('proc-interval-list');
+        listEl.innerHTML = '';
+        for (let i = 0; i < procState.pts.length - 1; i++) {
+          const a = procState.pts[i]; const b = procState.pts[i + 1];
+          const info = classifySegment(a, b, sc);
+          const bCls = info.type === 'inc' ? 'badge-inc' : (info.type === 'dec' ? 'badge-dec' : 'badge-const');
+          const btn = document.createElement('button');
+          btn.className = 'interval-item' + (i === ev.segIdx ? ' active' : '');
+          btn.innerHTML = '<span class="badge ' + bCls + '">' + info.label + '</span>' +
+            '<span class="desc">' + mltr(fmtNum(a.t) + ' → ' + fmtNum(b.t)) + ' · ' + info.qual + '</span>' +
+            '<span class="math-ltr muted-note" style="font-size:0.78rem">' + fmtNum(a.y) + '→' + fmtNum(b.y) + '</span>';
+          btn.addEventListener('click', (function (midT) {
+            return function () {
+              stopProcPlay();
+              procState.curT = midT;
+              drawProcess();
+            };
+          })((a.t + b.t) / 2));
+          listEl.appendChild(btn);
+        }
+      }
+
+      function tickProc(ts) {
+        if (!procState.playing) return;
+        if (!procState.lastTs) procState.lastTs = ts;
+        const dtSec = (ts - procState.lastTs) / 1000;
+        procState.lastTs = ts;
+        const sc = getSc();
+        procState.curT += dtSec * (sc.tMax / 8) * procState.speed;
+        if (procState.curT >= sc.tMax) {
+          procState.curT = sc.tMax;
+          drawProcess();
+          stopProcPlay();
+          return;
+        }
+        drawProcess();
+        procState.rafId = requestAnimationFrame(tickProc);
+      }
+
+      function stopProcPlay() {
+        procState.playing = false;
+        procState.lastTs = 0;
+        if (procState.rafId) cancelAnimationFrame(procState.rafId);
+        document.getElementById('btn-proc-play').textContent = '▶ הפעל';
+      }
+
+      document.getElementById('btn-proc-play').addEventListener('click', function () {
+        if (procState.playing) {
+          stopProcPlay();
+        } else {
+          if (procState.curT >= getSc().tMax - 0.01) procState.curT = 0;
+          procState.playing = true;
+          procState.lastTs = 0;
+          this.textContent = '⏸ השהה';
+          procState.rafId = requestAnimationFrame(tickProc);
+        }
+      });
+      document.getElementById('btn-proc-reset').addEventListener('click', function () {
+        stopProcPlay();
+        procState.curT = 0;
+        drawProcess();
+      });
+      document.getElementById('proc-scrubber').addEventListener('input', function () {
+        stopProcPlay();
+        procState.curT = (parseFloat(this.value) / 1000) * getSc().tMax;
+        drawProcess();
+      });
+      document.getElementById('proc-speed').addEventListener('change', function () {
+        procState.speed = parseFloat(this.value);
+      });
+      document.getElementById('opt-proc-color').addEventListener('click', function () {
+        procState.colorTrends = !procState.colorTrends;
+        this.classList.toggle('toggle-on', procState.colorTrends);
+        drawProcess();
+      });
+      document.getElementById('opt-proc-extrema').addEventListener('click', function () {
+        procState.showExtrema = !procState.showExtrema;
+        this.classList.toggle('toggle-on', procState.showExtrema);
+        drawProcess();
+      });
+      document.getElementById('btn-reset-story').addEventListener('click', function () {
+        stopProcPlay();
+        procState.pts = getSc().pts.map(function (p) { return { t: p.t, y: p.y }; });
+        procState.curT = 0;
+        drawProcess();
+      });
+      document.querySelectorAll('#scenario-pills [data-sc]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          stopProcPlay();
+          document.querySelectorAll('#scenario-pills [data-sc]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          procState.scKey = btn.getAttribute('data-sc');
+          procState.pts = getSc().pts.map(function (p) { return { t: p.t, y: p.y }; });
+          procState.curT = 0;
+          drawProcess();
+        });
+      });
+
+      procCanvas.addEventListener('pointerdown', function (e) {
+        const pos = getCanvasPos(procCanvas, e, PR_W, PR_H);
+        const g = procGeom();
+        let hit = -1; let bestD = 22;
+        procState.pts.forEach(function (pt, idx) {
+          const c = g.toPx(pt.t, pt.y);
+          const d = Math.hypot(pos.px - c.px, pos.py - c.py);
+          if (d < bestD) { bestD = d; hit = idx; }
+        });
+        procCanvas.setPointerCapture(e.pointerId);
+        if (hit >= 0) {
+          stopProcPlay();
+          procState.dragIdx = hit;
+          procCanvas.classList.add('dragging');
+        } else {
+          stopProcPlay();
+          procState.curT = g.toT(pos.px);
+          drawProcess();
+        }
+      });
+      procCanvas.addEventListener('pointermove', function (e) {
+        if (procState.dragIdx < 0) return;
+        const pos = getCanvasPos(procCanvas, e, PR_W, PR_H);
+        procState.pts[procState.dragIdx].y = procGeom().toY(pos.py);
+        drawProcess();
+      });
+      function endProcDrag() { procState.dragIdx = -1; procCanvas.classList.remove('dragging'); }
+      procCanvas.addEventListener('pointerup', endProcDrag);
+      procCanvas.addEventListener('pointercancel', endProcDrag);
+
+      /* ================================================================
+         SHARED SVG BUILDERS (Guide + Practice)
+         ================================================================ */
+      function buildPlaneSVG(opts) {
+        const range = opts.range || 5;
+        const size = opts.size || 320;
+        const pad = 34;
+        const inner = size - pad * 2;
+        const cx = size / 2;
+        const cy = size / 2;
+        const step = inner / (range * 2);
+        const tx = function (x) { return cx + x * step; };
+        const ty = function (y) { return cy - y * step; };
+
+        let s = '<svg viewBox="0 0 ' + size + ' ' + size + '" ' + (opts.interactive ? 'class="interactive-svg" id="practice-svg-plane"' : '') + ' role="img" aria-label="מערכת צירים">';
+        s += '<rect width="' + size + '" height="' + size + '" fill="#fffdfb" rx="10"/>';
+
+        if (opts.showQuads) {
+          s += '<rect x="' + cx + '" y="' + pad + '" width="' + (inner / 2) + '" height="' + (inner / 2) + '" fill="rgba(35,102,71,0.05)"/>';
+          s += '<rect x="' + pad + '" y="' + pad + '" width="' + (inner / 2) + '" height="' + (inner / 2) + '" fill="rgba(23,86,118,0.05)"/>';
+          s += '<rect x="' + pad + '" y="' + cy + '" width="' + (inner / 2) + '" height="' + (inner / 2) + '" fill="rgba(184,77,36,0.05)"/>';
+          s += '<rect x="' + cx + '" y="' + cy + '" width="' + (inner / 2) + '" height="' + (inner / 2) + '" fill="rgba(107,70,193,0.05)"/>';
+          s += '<text x="' + (cx + inner * 0.25) + '" y="' + (cy - inner * 0.28) + '" text-anchor="middle" font-family="Rubik,Heebo,sans-serif" font-weight="800" font-size="13" fill="rgba(35,102,71,0.65)">I (+,+)</text>';
+          s += '<text x="' + (cx - inner * 0.25) + '" y="' + (cy - inner * 0.28) + '" text-anchor="middle" font-family="Rubik,Heebo,sans-serif" font-weight="800" font-size="13" fill="rgba(23,86,118,0.65)">II (−,+)</text>';
+          s += '<text x="' + (cx - inner * 0.25) + '" y="' + (cy + inner * 0.31) + '" text-anchor="middle" font-family="Rubik,Heebo,sans-serif" font-weight="800" font-size="13" fill="rgba(184,77,36,0.65)">III (−,−)</text>';
+          s += '<text x="' + (cx + inner * 0.25) + '" y="' + (cy + inner * 0.31) + '" text-anchor="middle" font-family="Rubik,Heebo,sans-serif" font-weight="800" font-size="13" fill="rgba(107,70,193,0.65)">IV (+,−)</text>';
+        }
+
+        // Grid
+        for (let i = -range; i <= range; i++) {
+          if (i === 0) continue;
+          s += '<line x1="' + tx(i) + '" y1="' + pad + '" x2="' + tx(i) + '" y2="' + (size - pad) + '" stroke="rgba(22,25,29,0.1)" stroke-width="1"/>';
+          s += '<line x1="' + pad + '" y1="' + ty(i) + '" x2="' + (size - pad) + '" y2="' + ty(i) + '" stroke="rgba(22,25,29,0.1)" stroke-width="1"/>';
+        }
+        s += '<rect x="' + pad + '" y="' + pad + '" width="' + inner + '" height="' + inner + '" fill="none" stroke="rgba(22,25,29,0.18)" stroke-width="1"/>';
+
+        // Highlight mirror axis
+        if (opts.highlightAxis === 'x') s += '<line x1="' + pad + '" y1="' + cy + '" x2="' + (size - pad) + '" y2="' + cy + '" stroke="rgba(15,118,110,0.45)" stroke-width="6"/>';
+        if (opts.highlightAxis === 'y') s += '<line x1="' + cx + '" y1="' + pad + '" x2="' + cx + '" y2="' + (size - pad) + '" stroke="rgba(107,70,193,0.4)" stroke-width="6"/>';
+
+        // Axes + arrowheads
+        s += '<line x1="' + (pad - 6) + '" y1="' + cy + '" x2="' + (size - pad + 11) + '" y2="' + cy + '" stroke="#16191d" stroke-width="2.1"/>';
+        s += '<polygon points="' + (size - pad + 15) + ',' + cy + ' ' + (size - pad + 6) + ',' + (cy - 4.5) + ' ' + (size - pad + 6) + ',' + (cy + 4.5) + '" fill="#16191d"/>';
+        s += '<line x1="' + cx + '" y1="' + (size - pad + 6) + '" x2="' + cx + '" y2="' + (pad - 11) + '" stroke="#16191d" stroke-width="2.1"/>';
+        s += '<polygon points="' + cx + ',' + (pad - 15) + ' ' + (cx - 4.5) + ',' + (pad - 6) + ' ' + (cx + 4.5) + ',' + (pad - 6) + '" fill="#16191d"/>';
+
+        s += '<text x="' + (size - pad + 21) + '" y="' + (cy + 4) + '" font-family="Rubik,sans-serif" font-weight="800" font-size="13" fill="#16191d">x</text>';
+        s += '<text x="' + cx + '" y="' + (pad - 18) + '" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="13" fill="#16191d">y</text>';
+
+        // Ticks
+        for (let i = -range; i <= range; i++) {
+          if (i === 0) continue;
+          const lbl = fmtNum(i);
+          s += '<text x="' + tx(i) + '" y="' + (cy + 14) + '" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" font-size="10" fill="#434a54">' + lbl + '</text>';
+          s += '<text x="' + (cx - 6) + '" y="' + (ty(i) + 3.5) + '" text-anchor="end" font-family="Rubik,sans-serif" font-weight="700" font-size="10" fill="#434a54">' + lbl + '</text>';
+        }
+
+        // Polygons / segments
+        if (opts.segments) {
+          opts.segments.forEach(function (seg) {
+            s += '<line x1="' + tx(seg.x1) + '" y1="' + ty(seg.y1) + '" x2="' + tx(seg.x2) + '" y2="' + ty(seg.y2) + '" stroke="' + (seg.color || '#175676') + '" stroke-width="' + (seg.width || 2.5) + '" ' + (seg.dash ? 'stroke-dasharray="' + seg.dash + '"' : '') + '/>';
+          });
+        }
+        if (opts.polygon) {
+          const d = opts.polygon.map(function (p) { return tx(p.x) + ',' + ty(p.y); }).join(' ');
+          s += '<polygon points="' + d + '" fill="rgba(23,86,118,0.16)" stroke="#175676" stroke-width="2.2"/>';
+        }
+
+        // Points
+        (opts.points || []).forEach(function (p) {
+          const px = tx(p.x); const py = ty(p.y);
+          if (p.proj) {
+            s += '<line x1="' + px + '" y1="' + py + '" x2="' + px + '" y2="' + cy + '" stroke="' + (p.color || '#175676') + '" stroke-dasharray="4 3" stroke-width="1.6"/>';
+            s += '<line x1="' + px + '" y1="' + py + '" x2="' + cx + '" y2="' + py + '" stroke="' + (p.color || '#175676') + '" stroke-dasharray="4 3" stroke-width="1.6"/>';
+          }
+          s += '<circle cx="' + px + '" cy="' + py + '" r="' + (p.r || 6.5) + '" fill="' + (p.color || '#175676') + '" stroke="#fff" stroke-width="2"/>';
+          if (p.label) {
+            const ly = p.y >= 0 ? py - 12 : py + 20;
+            s += '<text x="' + px + '" y="' + ly + '" text-anchor="middle" font-family="Rubik,Heebo,sans-serif" font-weight="800" font-size="11.5" fill="' + (p.color || '#175676') + '" stroke="#fff" stroke-width="3" paint-order="stroke">' + escHtml(p.label) + '</text>';
+          }
+        });
+
+        s += '</svg>';
+        return s;
+      }
+
+      function buildProcessSVG(pts, opts) {
+        const w = opts.w || 420;
+        const h = opts.h || 240;
+        const pL = 42; const pR = 20; const pT = 22; const pB = 34;
+        const pw = w - pL - pR; const ph = h - pT - pB;
+        const tMax = opts.tMax;
+        const yMax = opts.yMax;
+        const yStep = opts.yStep || 1;
+        const tx = function (t) { return pL + (t / tMax) * pw; };
+        const ty = function (y) { return pT + ph - (y / yMax) * ph; };
+
+        let s = '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="גרף תהליך">';
+        s += '<rect width="' + w + '" height="' + h + '" fill="#fffdfb" rx="10"/>';
+
+        for (let y = 0; y <= yMax + 1e-6; y += yStep) {
+          s += '<line x1="' + pL + '" y1="' + ty(y) + '" x2="' + (w - pR) + '" y2="' + ty(y) + '" stroke="rgba(22,25,29,0.09)" stroke-width="1"/>';
+          s += '<text x="' + (pL - 6) + '" y="' + (ty(y) + 3.5) + '" text-anchor="end" font-family="Rubik,sans-serif" font-weight="700" font-size="10.5" fill="#434a54">' + fmtNum(y) + '</text>';
+        }
+        pts.forEach(function (pt) {
+          s += '<line x1="' + tx(pt.t) + '" y1="' + pT + '" x2="' + tx(pt.t) + '" y2="' + (h - pB) + '" stroke="rgba(22,25,29,0.08)" stroke-width="1"/>';
+          s += '<text x="' + tx(pt.t) + '" y="' + (h - pB + 15) + '" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" font-size="10.5" fill="#434a54">' + fmtNum(pt.t) + '</text>';
+        });
+
+        // Axes
+        s += '<line x1="' + pL + '" y1="' + (h - pB) + '" x2="' + (w - pR + 8) + '" y2="' + (h - pB) + '" stroke="#16191d" stroke-width="2"/>';
+        s += '<line x1="' + pL + '" y1="' + (h - pB) + '" x2="' + pL + '" y2="' + (pT - 8) + '" stroke="#16191d" stroke-width="2"/>';
+        if (opts.xLabel) s += '<text x="' + (pL + pw / 2) + '" y="' + (h - 5) + '" text-anchor="middle" font-family="Heebo,sans-serif" font-weight="700" font-size="11" fill="#434a54">' + escHtml(opts.xLabel) + '</text>';
+
+        for (let i = 0; i < pts.length - 1; i++) {
+          const a = pts[i]; const b = pts[i + 1];
+          let color = '#175676';
+          if (opts.colorSegments) {
+            color = b.y > a.y ? '#236647' : (b.y < a.y ? '#b84d24' : '#b45309');
+          }
+          if (opts.highlightSeg === i) {
+            s += '<line x1="' + tx(a.t) + '" y1="' + ty(a.y) + '" x2="' + tx(b.t) + '" y2="' + ty(b.y) + '" stroke="rgba(23,86,118,0.28)" stroke-width="9" stroke-linecap="round"/>';
+          }
+          s += '<line x1="' + tx(a.t) + '" y1="' + ty(a.y) + '" x2="' + tx(b.t) + '" y2="' + ty(b.y) + '" stroke="' + color + '" stroke-width="3.2" stroke-linecap="round"/>';
+          if (opts.segLabels && opts.segLabels[i]) {
+            const mx = (tx(a.t) + tx(b.t)) / 2;
+            const my = (ty(a.y) + ty(b.y)) / 2 - 11;
+            s += '<text x="' + mx + '" y="' + my + '" text-anchor="middle" font-family="Rubik,Heebo,sans-serif" font-weight="800" font-size="11.5" fill="' + color + '" stroke="#fff" stroke-width="3" paint-order="stroke">' + escHtml(opts.segLabels[i]) + '</text>';
+          }
+        }
+        pts.forEach(function (pt) {
+          s += '<circle cx="' + tx(pt.t) + '" cy="' + ty(pt.y) + '" r="4.5" fill="#fff" stroke="#175676" stroke-width="2.2"/>';
+        });
+        s += '</svg>';
+        return s;
+      }
+
+      /* ================================================================
+         MODE 2: STEP-BY-STEP GUIDE
+         ================================================================ */
+      const GUIDE_STEPS = [
+        {
+          title: 'ארבעת הרביעים והסימנים',
+          lead: 'שני צירים מאונכים — ציר ה-<span class="math-ltr">x</span> (אופקי) וציר ה-<span class="math-ltr">y</span> (אנכי) — נפגשים בראשית הצירים <span class="math-ltr">(0, 0)</span> ומחלקים את המישור לארבעה רביעים.',
+          html: '<div class="quad-cheat">' +
+            '<div class="quad-cell" style="background:var(--success-soft)"><strong>רביע I</strong><br>' + mltr('(+, +)') + '</div>' +
+            '<div class="quad-cell" style="background:var(--primary-soft)"><strong>רביע II</strong><br>' + mltr('(−, +)') + '</div>' +
+            '<div class="quad-cell" style="background:var(--danger-soft)"><strong>רביע III</strong><br>' + mltr('(−, −)') + '</div>' +
+            '<div class="quad-cell" style="background:var(--purple-soft)"><strong>רביע IV</strong><br>' + mltr('(+, −)') + '</div>' +
+            '</div>' +
+            '<div class="info-box warning text-sm"><strong>שימו לב למלכודת נפוצה:</strong> נקודה שאחד משיעוריה הוא <span class="math-ltr">0</span> אינה נמצאת באף רביע — היא יושבת על אחד הצירים!</div>',
+          svg: function () { return buildPlaneSVG({ range: 4, size: 300, showQuads: true, points: [{ x: 2, y: 3, label: 'A', color: '#236647' }, { x: -3, y: 2, label: 'B', color: '#175676' }, { x: -2, y: -3, label: 'C', color: '#b84d24' }, { x: 3, y: -2, label: 'D', color: '#6b46c1' }] }); },
+          check: { q: 'באיזה רביע נמצאת הנקודה ' + mltr('(−4, 2)') + '?', opts: ['רביע I', 'רביע II', 'רביע III', 'רביע IV'], ans: 1, exp: 'ה-' + mltr('x') + ' שלילי (שמאלה) וה-' + mltr('y') + ' חיובי (למעלה) — לכן זה רביע II!' }
+        },
+        {
+          title: 'קריאה וסימון נקודה (x, y)',
+          lead: 'סדר השיעורים חשוב! תמיד הולכים <strong>קודם אופקית</strong> (לפי <span class="math-ltr">x</span>) ורק אחר כך <strong>אנכית</strong> (לפי <span class="math-ltr">y</span>).',
+          html: '<div class="info-box primary text-sm"><ol style="margin:0; padding-right:1.2rem"><li>התחילו מראשית הצירים ' + mltr('(0, 0)') + '.</li><li>זוזו ימינה (חיובי) או שמאלה (שלילי) לפי המספר הראשון (' + mltr('x') + ').</li><li>עלו למעלה (חיובי) או רדו למטה (שלילי) לפי המספר השני (' + mltr('y') + ').</li></ol></div>' +
+            '<p class="text-sm">טיפ לזכירה: קודם נכנסים <strong>בפרוזדור למעלית</strong> (<span class="math-ltr">x</span>), ורק אחר כך <strong>עולים/יורדים בקומות</strong> (<span class="math-ltr">y</span>).</p>',
+          svg: function () {
+            return buildPlaneSVG({
+              range: 4, size: 300,
+              segments: [{ x1: 0, y1: 0, x2: -3, y2: 0, color: '#175676', width: 3.5 }, { x1: -3, y1: 0, x2: -3, y2: 2, color: '#b84d24', width: 3.5 }],
+              points: [{ x: -3, y: 2, label: '(−3, 2)', color: '#175676', proj: true }]
+            });
+          },
+          check: { q: 'היכן נמצאת הנקודה ' + mltr('(0, −3)') + '?', opts: ['רביע III', 'רביע IV', 'על ציר x', 'על ציר y'], ans: 3, exp: 'מאחר ש-' + mltr('x = 0') + ', לא זזים ימינה או שמאלה — יורדים 3 יחידות על ציר ה-' + mltr('y') + '!' }
+        },
+        {
+          title: 'מרחק אופקי ואנכי',
+          lead: 'כשלשתי נקודות יש אותו <span class="math-ltr">y</span> הקטע אופקי, וכשיש להן אותו <span class="math-ltr">x</span> הקטע אנכי.',
+          html: '<div class="info-box success text-sm"><strong>נוסחה קצרה:</strong> מחסרים את השיעור שמשתנה ולוקחים ערך מוחלט (מרחק תמיד חיובי!):<br>' +
+            mltr('d = |x₂ − x₁|') + ' או ' + mltr('d = |y₂ − y₁|') + '</div>' +
+            '<p class="text-sm">דוגמה בציור: בין ' + mltr('A(−3, 2)') + ' ל-' + mltr('B(4, 2)') + ' יש ' + mltr('3') + ' יחידות משמאל לציר ה-' + mltr('y') + ' ועוד ' + mltr('4') + ' יחידות מימין לו: ' + mltr('3 + 4 = 7') + '!</p>',
+          svg: function () {
+            return buildPlaneSVG({
+              range: 5, size: 300,
+              segments: [{ x1: -3, y1: 2, x2: 4, y2: 2, color: '#236647', width: 4 }],
+              points: [{ x: -3, y: 2, label: 'A(−3,2)', color: '#175676' }, { x: 4, y: 2, label: 'B(4,2)', color: '#b84d24' }]
+            });
+          },
+          check: { q: 'מהו המרחק בין ' + mltr('(2, −3)') + ' ל-' + mltr('(2, 4)') + '?', opts: ['1', '5', '7', '−7'], ans: 2, exp: 'אותו ' + mltr('x = 2') + ', לכן מחשבים ' + mltr('|4 − (−3)| = 4 + 3 = 7') + '!' }
+        },
+        {
+          title: 'שיקופים (סימטריה)',
+          lead: 'שיקוף פועל כמו מראה: כל נקודה קופצת בדיוק לאותו מרחק מהצד השני של קו השיקוף.',
+          html: '<div class="info-box text-sm" style="line-height:1.8">' +
+            '• <strong>לציר ' + mltr('x') + ':</strong> ' + mltr('(x, y) → (x, −y)') + ' (ה-' + mltr('y') + ' מתהפך)<br>' +
+            '• <strong>לציר ' + mltr('y') + ':</strong> ' + mltr('(x, y) → (−x, y)') + ' (ה-' + mltr('x') + ' מתהפך)<br>' +
+            '• <strong>לראשית ' + mltr('O') + ':</strong> ' + mltr('(x, y) → (−x, −y)') + ' (שניהם מתהפכים)' +
+            '</div>',
+          svg: function () {
+            return buildPlaneSVG({
+              range: 4, size: 300, highlightAxis: 'y',
+              segments: [{ x1: 3, y1: 2, x2: -3, y2: 2, color: '#6b46c1', dash: '5 4', width: 2 }],
+              points: [{ x: 3, y: 2, label: 'A(3,2)', color: '#175676' }, { x: -3, y: 2, label: 'A′(−3,2)', color: '#6b46c1' }]
+            });
+          },
+          check: { q: 'מהי תמונת הנקודה ' + mltr('(−2, 5)') + ' בשיקוף ביחס לציר ' + mltr('x') + '?', opts: [mltr('(2, 5)'), mltr('(−2, −5)'), mltr('(2, −5)'), mltr('(5, −2)')], ans: 1, exp: 'בשיקוף לציר ' + mltr('x') + ' שיעור ה-' + mltr('x') + ' נשאר ושיעור ה-' + mltr('y') + ' הופך סימן: ' + mltr('(−2, −5)') + '.' }
+        },
+        {
+          title: 'עלייה, ירידה וקטע קבוע בגרף',
+          lead: 'גרף תהליך נקרא תמיד <strong>משמאל לימין</strong> (עם התקדמות הזמן):',
+          html: '<div class="info-box text-sm" style="line-height:1.85">' +
+            '<span class="badge badge-inc">עלייה</span> הקו מטפס למעלה — הערך גדל.<br>' +
+            '<span class="badge badge-const">קבוע</span> הקו אופקי לגמרי — אין שינוי (עצירה/הפסקה).<br>' +
+            '<span class="badge badge-dec">ירידה</span> הקו צונח למטה — הערך קטן.' +
+            '</div>',
+          svg: function () {
+            return buildProcessSVG(
+              [{ t: 0, y: 1 }, { t: 2, y: 4 }, { t: 4, y: 4 }, { t: 6, y: 0 }],
+              { tMax: 6, yMax: 5, yStep: 1, colorSegments: true, segLabels: ['עלייה', 'קבוע', 'ירידה'], xLabel: 'זמן' }
+            );
+          },
+          check: { q: 'מה פירוש קטע אופקי בגרף של מרחק מהבית לפי זמן?', opts: ['נסיעה מהירה', 'עצירה / מנוחה', 'חזרה הביתה', 'עלייה בהר'], ans: 1, exp: 'כאשר הזמן מתקדם אבל המרחק מהבית לא משתנה, האדם עומד במקום (עצירה).' }
+        },
+        {
+          title: 'קצב שינוי ונקודות שיא/שפל',
+          lead: 'ככל שקטע <strong>תלול יותר</strong> (קרוב יותר לאנכי), כך השינוי <strong>מהיר יותר</strong>! קטע מתון מצביע על שינוי איטי.',
+          html: '<div class="info-box primary text-sm">• <strong>שיא (מקסימום):</strong> הנקודה הגבוהה ביותר בגרף.<br>• <strong>שפל (מינימום):</strong> הנקודה הנמוכה ביותר בגרף.<br>• <strong>חישוב קצב:</strong> ' + mltr('(Δy) / (Δt)') + ' — בכמה הערך השתנה בכל יחידת זמן.</div>',
+          svg: function () {
+            return buildProcessSVG(
+              [{ t: 0, y: 0 }, { t: 1, y: 4 }, { t: 4, y: 5 }, { t: 6, y: 1 }],
+              { tMax: 6, yMax: 6, yStep: 1, colorSegments: true, segLabels: ['מהיר!', 'איטי', 'ירידה'], xLabel: 'זמן (שעות)' }
+            );
+          },
+          check: { q: 'בגרף שלמעלה, באיזה קטע העלייה היא המהירה ביותר?', opts: ['0 עד 1', '1 עד 4', '4 עד 6', 'הקצב זהה'], ans: 0, exp: 'בין ' + mltr('0') + ' ל-' + mltr('1') + ' הערך קפץ ב-' + mltr('4') + ' יחידות תוך שעה אחת (קצב ' + mltr('4') + '), לעומת עלייה של ' + mltr('1') + ' ב-' + mltr('3') + ' שעות.' }
+        }
+      ];
+
+      let guideIdx = 0;
+      const guideDone = {};
+
+      function renderGuide() {
+        const nav = document.getElementById('guide-nav');
+        nav.innerHTML = '';
+        GUIDE_STEPS.forEach(function (st, i) {
+          const btn = document.createElement('button');
+          btn.className = 'guide-step-btn' + (i === guideIdx ? ' active' : '') + (guideDone[i] ? ' done' : '');
+          btn.innerHTML = '<span class="num">' + (guideDone[i] ? '✓' : (i + 1)) + '</span><span>' + st.title + '</span>';
+          btn.addEventListener('click', function () { guideIdx = i; renderGuide(); });
+          nav.appendChild(btn);
+        });
+
+        const st = GUIDE_STEPS[guideIdx];
+        const card = document.getElementById('guide-content');
+        let optsHtml = '';
+        st.check.opts.forEach(function (o, oi) {
+          optsHtml += '<button class="btn-sm" data-gchk="' + oi + '">' + o + '</button>';
+        });
+        card.innerHTML =
+          '<div class="badge badge-info" style="margin-bottom:0.45rem">שלב ' + (guideIdx + 1) + ' מתוך ' + GUIDE_STEPS.length + '</div>' +
+          '<h2 style="font-size:1.2rem; margin-bottom:0.4rem">' + st.title + '</h2>' +
+          '<p style="margin:0 0 0.6rem; color:var(--text-secondary)">' + st.lead + '</p>' +
+          '<div class="guide-body-grid">' +
+            '<div>' + st.html + '</div>' +
+            '<div class="guide-visual">' + st.svg() + '</div>' +
+          '</div>' +
+          '<div class="micro-check">' +
+            '<div class="fw-700 text-sm">בדוק הבנה מהיר: ' + st.check.q + '</div>' +
+            '<div class="micro-opts">' + optsHtml + '</div>' +
+            '<div class="micro-feedback" id="guide-micro-fb"></div>' +
+          '</div>' +
+          '<div class="guide-footer">' +
+            '<button id="g-prev" ' + (guideIdx === 0 ? 'disabled' : '') + '>→ שלב קודם</button>' +
+            (guideIdx < GUIDE_STEPS.length - 1
+              ? '<button class="btn-primary" id="g-next">שלב הבא ←</button>'
+              : '<button class="btn-success" id="g-to-practice">מעבר לתרגול ואתגר ←</button>') +
+          '</div>';
+
+        card.querySelectorAll('[data-gchk]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const chosen = parseInt(btn.getAttribute('data-gchk'), 10);
+            const fb = document.getElementById('guide-micro-fb');
+            card.querySelectorAll('[data-gchk]').forEach(function (b) { b.style.borderColor = ''; b.style.background = ''; });
+            if (chosen === st.check.ans) {
+              btn.style.background = 'var(--success-soft)'; btn.style.borderColor = 'var(--success)';
+              fb.style.color = 'var(--success)';
+              fb.innerHTML = '✅ מצוין! ' + st.check.exp;
+              guideDone[guideIdx] = true;
+              const navBtn = nav.children[guideIdx];
+              if (navBtn) { navBtn.classList.add('done'); navBtn.querySelector('.num').textContent = '✓'; }
+            } else {
+              btn.style.background = 'var(--danger-soft)'; btn.style.borderColor = 'var(--danger)';
+              fb.style.color = 'var(--danger)';
+              fb.innerHTML = 'נסה שוב! רמז: בדוק היטב את הכיוון של הצירים או את המגמה.';
+            }
+          });
+        });
+
+        const prev = document.getElementById('g-prev');
+        if (prev) prev.addEventListener('click', function () { guideIdx--; renderGuide(); });
+        const next = document.getElementById('g-next');
+        if (next) next.addEventListener('click', function () { guideIdx++; renderGuide(); });
+        const goPr = document.getElementById('g-to-practice');
+        if (goPr) goPr.addEventListener('click', function () {
+          document.querySelector('.mode-tab[data-mode="practice"]').click();
+        });
+      }
+
+      /* ================================================================
+         MODE 3: PRACTICE & CHALLENGE
+         ================================================================ */
+      let diff = 'basic';
+      let score = { ok: 0, total: 0, streak: 0, best: 0 };
+      let currentQ = null;
+      let qAnswered = false;
+      let selectedOpt = null;
+      let clickedPt = null;
+      let lastQType = '';
+
+      function updateScoreUI() {
+        document.getElementById('sc-correct').textContent = String(score.ok);
+        document.getElementById('sc-total').textContent = String(score.total);
+        document.getElementById('sc-streak').textContent = String(score.streak);
+        document.getElementById('sc-best').textContent = String(score.best);
+      }
+
+      function makeQuestion(level) {
+        const pool = level === 'basic'
+          ? ['quad', 'read_pt', 'plot_pt', 'proc_trend']
+          : (level === 'advanced'
+            ? ['dist_hv', 'reflect', 'proc_val', 'quad_axis']
+            : ['rect_area', 'reflect_origin', 'proc_rate', 'missing_vertex']);
+
+        const choices = pool.filter(function (t) { return t !== lastQType; });
+        const qType = pick(choices);
+        lastQType = qType;
+
+        if (qType === 'quad') {
+          let x = 0; let y = 0;
+          while (x === 0 || y === 0) { x = randInt(-5, 5); y = randInt(-5, 5); }
+          const cls = classifyPoint(x, y);
+          const opts = ['רביע I (ראשון)', 'רביע II (שני)', 'רביע III (שלישי)', 'רביע IV (רביעי)'];
+          const ansIdx = opts.indexOf(cls.label);
+          return {
+            topic: 'זיהוי רביע',
+            kind: 'mcq',
+            prompt: 'באיזה רביע נמצאת הנקודה ' + mltr('P' + fmtPt(x, y)) + '?',
+            caption: 'ניתן להיעזר בכיווני הצירים',
+            svg: function (showHint) {
+              return buildPlaneSVG({ range: 5, size: 320, showQuads: true, points: showHint ? [{ x: x, y: y, label: 'P', color: cls.color, proj: true }] : [] });
+            },
+            opts: opts,
+            ans: ansIdx,
+            hint: 'שיעור ה-' + mltr('x') + ' הוא ' + (x > 0 ? 'חיובי (ימינה)' : 'שלילי (שמאלה)') + ' ושיעור ה-' + mltr('y') + ' הוא ' + (y > 0 ? 'חיובי (למעלה)' : 'שלילי (למטה)') + '.',
+            steps: [
+              'נסמן את ' + mltr('x = ' + fmtNum(x)) + ' (' + (x > 0 ? 'ימינה מציר y' : 'שמאלה מציר y') + ').',
+              'נסמן את ' + mltr('y = ' + fmtNum(y)) + ' (' + (y > 0 ? 'למעלה מציר x' : 'למטה מציר x') + ').',
+              'תבנית הסימנים ' + mltr(cls.sign) + ' מתאימה ל<strong>' + cls.label + '</strong>.'
+            ]
+          };
+        }
+
+        if (qType === 'quad_axis') {
+          const onX = Math.random() < 0.5;
+          const v = pick([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5]);
+          const x = onX ? v : 0;
+          const y = onX ? 0 : v;
+          const opts = ['על ציר x', 'על ציר y', 'רביע I', 'רביע III'];
+          return {
+            topic: 'נקודות על הצירים',
+            kind: 'mcq',
+            prompt: 'היכן נמצאת הנקודה ' + mltr('M' + fmtPt(x, y)) + '?',
+            caption: 'היזהר ממלכודת הרביעים!',
+            svg: function (showHint) {
+              return buildPlaneSVG({ range: 5, size: 320, showQuads: true, highlightAxis: showHint ? (onX ? 'x' : 'y') : null, points: showHint ? [{ x: x, y: y, label: 'M', color: '#b45309' }] : [] });
+            },
+            opts: opts,
+            ans: onX ? 0 : 1,
+            hint: 'כשאחד השיעורים שווה ל-' + mltr('0') + ', הנקודה אינה בתוך אף רביע אלא על אחד הצירים!',
+            steps: [
+              'הנקודה היא ' + mltr(fmtPt(x, y)) + '.',
+              onX ? 'מכיוון ש-' + mltr('y = 0') + ', לא עולים ולא יורדים — נשארים <strong>על ציר x</strong>.' :
+                'מכיוון ש-' + mltr('x = 0') + ', לא זזים ימינה או שמאלה — נשארים <strong>על ציר y</strong>.'
+            ]
+          };
+        }
+
+        if (qType === 'read_pt') {
+          const x = randInt(-4, 4);
+          const y = randInt(-4, 4);
+          const rawOpts = [fmtPt(x, y), fmtPt(y, x === y ? y + 1 : x), fmtPt(-x || 1, y), fmtPt(x, -y || -1)];
+          const uniq = [];
+          rawOpts.forEach(function (o) { if (uniq.indexOf(o) < 0) uniq.push(o); });
+          while (uniq.length < 4) uniq.push(fmtPt(randInt(-4, 4), randInt(-4, 4)));
+          const sh = shuffle(uniq.slice(0, 4));
+          return {
+            topic: 'קריאת נקודה מגרף',
+            kind: 'mcq',
+            prompt: 'מהן הקואורדינטות של הנקודה ' + mltr('A') + ' המסומנת על הרשת?',
+            caption: 'קרא קודם x ואחר כך y',
+            svg: function (showHint) {
+              return buildPlaneSVG({ range: 5, size: 320, points: [{ x: x, y: y, label: 'A', color: '#175676', proj: showHint }] });
+            },
+            opts: sh.map(mltr),
+            ans: sh.indexOf(fmtPt(x, y)),
+            hint: 'הורד קו אנכי מהנקודה אל ציר ה-' + mltr('x') + ' כדי למצוא את המספר הראשון, ואופקי אל ציר ה-' + mltr('y') + ' עבור השני.',
+            steps: [
+              'ההיטל על ציר ה-' + mltr('x') + ' הוא ' + mltr(fmtNum(x)) + '.',
+              'ההיטל על ציר ה-' + mltr('y') + ' הוא ' + mltr(fmtNum(y)) + '.',
+              'לכן הנקודה היא ' + mltr('A' + fmtPt(x, y)) + '.'
+            ]
+          };
+        }
+
+        if (qType === 'plot_pt') {
+          let x = randInt(-4, 4); let y = randInt(-4, 4);
+          if (x === 0 && y === 0) x = 2;
+          return {
+            topic: 'סימון נקודה אינטראקטיבי',
+            kind: 'plot',
+            target: { x: x, y: y },
+            prompt: 'לחץ על הרשת כדי לסמן את הנקודה ' + mltr('K' + fmtPt(x, y)) + '.',
+            caption: 'לחץ או גע בצומת המתאים על הרשת',
+            svg: function (showHint) {
+              const pts = [];
+              if (clickedPt) pts.push({ x: clickedPt.x, y: clickedPt.y, label: 'בחירתך', color: '#b84d24', r: 7 });
+              if (qAnswered) pts.push({ x: x, y: y, label: 'K' + fmtPt(x, y), color: '#236647', r: 7, proj: true });
+              const segs = showHint && !qAnswered ? [{ x1: x, y1: -5, x2: x, y2: 5, color: 'rgba(180,83,9,0.4)', dash: '5 4', width: 2 }] : [];
+              return buildPlaneSVG({ range: 5, size: 340, interactive: true, points: pts, segments: segs });
+            },
+            hint: 'מצא קודם את ' + mltr('x = ' + fmtNum(x)) + ' על הציר האופקי, ואז ' + (y >= 0 ? 'עלה' : 'רד') + ' ' + mltr(fmtNum(Math.abs(y))) + ' יחידות.',
+            steps: [
+              'התחל ב-' + mltr('(0, 0)') + '.',
+              'זוז ' + mltr(fmtNum(Math.abs(x))) + ' יחידות ' + (x >= 0 ? 'ימינה' : 'שמאלה') + ' ל-' + mltr('x = ' + fmtNum(x)) + '.',
+              'זוז ' + mltr(fmtNum(Math.abs(y))) + ' יחידות ' + (y >= 0 ? 'למעלה' : 'למטה') + ' אל ' + mltr('K' + fmtPt(x, y)) + '.'
+            ]
+          };
+        }
+
+        if (qType === 'dist_hv') {
+          const isHoriz = Math.random() < 0.5;
+          const same = randInt(-3, 3);
+          const a = randInt(-4, -1);
+          const b = randInt(1, 5);
+          const p1 = isHoriz ? { x: a, y: same } : { x: same, y: a };
+          const p2 = isHoriz ? { x: b, y: same } : { x: same, y: b };
+          const dist = b - a;
+          return {
+            topic: 'מרחק אופקי / אנכי',
+            kind: 'number',
+            ansVal: dist,
+            prompt: 'מהו המרחק בין ' + mltr('A' + fmtPt(p1.x, p1.y)) + ' לבין ' + mltr('B' + fmtPt(p2.x, p2.y)) + '?',
+            caption: 'קטע ' + (isHoriz ? 'אופקי' : 'אנכי'),
+            svg: function () {
+              return buildPlaneSVG({
+                range: 5, size: 320,
+                segments: [{ x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, color: '#236647', width: 4 }],
+                points: [{ x: p1.x, y: p1.y, label: 'A', color: '#175676' }, { x: p2.x, y: p2.y, label: 'B', color: '#b84d24' }]
+              });
+            },
+            hint: 'ספור את היחידות בין שתי הנקודות — שים לב שהקטע חוצה את הציר ולכן מחברים את המרחקים!',
+            steps: [
+              'הקטע הוא ' + (isHoriz ? 'אופקי (אותו ' + mltr('y = ' + fmtNum(same)) + ')' : 'אנכי (אותו ' + mltr('x = ' + fmtNum(same)) + ')') + '.',
+              'מחשבים את ההפרש: ' + mltr('|' + fmtNum(b) + ' − (' + fmtNum(a) + ')| = ' + fmtNum(b) + ' + ' + fmtNum(Math.abs(a)) + ' = ' + fmtNum(dist)) + '.'
+            ]
+          };
+        }
+
+        if (qType === 'reflect' || qType === 'reflect_origin') {
+          let x = 0; let y = 0;
+          while (x === 0 || y === 0) { x = randInt(-4, 4); y = randInt(-4, 4); }
+          const axis = qType === 'reflect_origin' ? 'o' : (Math.random() < 0.5 ? 'x' : 'y');
+          const ax = axis === 'x' ? x : -x;
+          const ay = axis === 'y' ? y : -y;
+          const axisLabel = axis === 'x' ? 'ציר ה-' + mltr('x') : (axis === 'y' ? 'ציר ה-' + mltr('y') : 'ראשית הצירים ' + mltr('O'));
+          return {
+            topic: 'שיקוף נקודה',
+            kind: 'pair',
+            ansPair: { x: ax, y: ay },
+            prompt: 'מצא את קואורדינטות התמונה ' + mltr('A′') + ' לאחר שיקוף הנקודה ' + mltr('A' + fmtPt(x, y)) + ' ביחס ל<strong>' + axisLabel + '</strong>:',
+            caption: 'הכנס את x ואז את y',
+            svg: function () {
+              return buildPlaneSVG({
+                range: 5, size: 320,
+                highlightAxis: axis === 'o' ? null : axis,
+                points: qAnswered
+                  ? [{ x: x, y: y, label: 'A', color: '#175676' }, { x: ax, y: ay, label: 'A′', color: '#236647' }]
+                  : [{ x: x, y: y, label: 'A', color: '#175676' }],
+                segments: qAnswered ? [{ x1: x, y1: y, x2: ax, y2: ay, color: '#6b46c1', dash: '5 4', width: 2 }] : []
+              });
+            },
+            hint: axis === 'x' ? 'בשיקוף לציר x רק ה-y הופך את סימנו!' : (axis === 'y' ? 'בשיקוף לציר y רק ה-x הופך את סימנו!' : 'בשיקוף לראשית הצירים שני הסימנים מתהפכים!'),
+            steps: [
+              'הנקודה המקורית: ' + mltr('A' + fmtPt(x, y)) + '.',
+              'הכלל: ' + (axis === 'x' ? mltr('(x, y) → (x, −y)') : (axis === 'y' ? mltr('(x, y) → (−x, y)') : mltr('(x, y) → (−x, −y)'))),
+              'לכן התמונה היא: ' + mltr('A′' + fmtPt(ax, ay)) + '.'
+            ]
+          };
+        }
+
+        if (qType === 'rect_area') {
+          const x1 = randInt(-4, -1); const x2 = randInt(1, 4);
+          const y1 = randInt(-4, -1); const y2 = randInt(1, 4);
+          const w = x2 - x1; const h = y2 - y1;
+          const askPerim = Math.random() < 0.45;
+          const ans = askPerim ? 2 * (w + h) : w * h;
+          return {
+            topic: 'מלבן במערכת הצירים',
+            kind: 'number',
+            ansVal: ans,
+            prompt: 'נתון מלבן שקודקודיו ' + mltr('A' + fmtPt(x1, y2)) + ', ' + mltr('B' + fmtPt(x2, y2)) + ', ' + mltr('C' + fmtPt(x2, y1)) + ', ' + mltr('D' + fmtPt(x1, y1)) + '. מהו <strong>' + (askPerim ? 'היקף' : 'שטח') + '</strong> המלבן?',
+            caption: 'מצא תחילה את אורך הצלעות',
+            svg: function () {
+              return buildPlaneSVG({
+                range: 5, size: 320,
+                polygon: [{ x: x1, y: y2 }, { x: x2, y: y2 }, { x: x2, y: y1 }, { x: x1, y: y1 }],
+                points: [{ x: x1, y: y2, label: 'A', color: '#175676' }, { x: x2, y: y2, label: 'B', color: '#175676' }, { x: x2, y: y1, label: 'C', color: '#175676' }, { x: x1, y: y1, label: 'D', color: '#175676' }]
+              });
+            },
+            hint: 'רוחב המלבן הוא המרחק בין ' + mltr(fmtNum(x1)) + ' ל-' + mltr(fmtNum(x2)) + ', והגובה הוא בין ' + mltr(fmtNum(y1)) + ' ל-' + mltr(fmtNum(y2)) + '.',
+            steps: [
+              'רוחב: ' + mltr('|' + fmtNum(x2) + ' − (' + fmtNum(x1) + ')| = ' + w) + '.',
+              'גובה: ' + mltr('|' + fmtNum(y2) + ' − (' + fmtNum(y1) + ')| = ' + h) + '.',
+              askPerim ? 'היקף: ' + mltr('2 × (' + w + ' + ' + h + ') = ' + ans) + ' יחידות.' : 'שטח: ' + mltr(w + ' × ' + h + ' = ' + ans) + ' יח״ר.'
+            ]
+          };
+        }
+
+        if (qType === 'missing_vertex') {
+          const x1 = randInt(-4, -1); const x2 = randInt(1, 4);
+          const y1 = randInt(-4, -1); const y2 = randInt(1, 4);
+          return {
+            topic: 'מציאת קודקוד רביעי של מלבן',
+            kind: 'pair',
+            ansPair: { x: x2, y: y1 },
+            prompt: 'שלושה קודקודים של מלבן מקביל לצירים הם ' + mltr('A' + fmtPt(x1, y2)) + ', ' + mltr('B' + fmtPt(x2, y2)) + ', ' + mltr('D' + fmtPt(x1, y1)) + '. מהן הקואורדינטות של הקודקוד הרביעי ' + mltr('C') + '?',
+            caption: 'קודקודי מלבן חולקים שיעורי x ו-y',
+            svg: function () {
+              return buildPlaneSVG({
+                range: 5, size: 320,
+                segments: [{ x1: x1, y1: y1, x2: x1, y2: y2, color: '#175676', width: 2.5 }, { x1: x1, y1: y2, x2: x2, y2: y2, color: '#175676', width: 2.5 }],
+                points: qAnswered
+                  ? [{ x: x1, y: y2, label: 'A', color: '#175676' }, { x: x2, y: y2, label: 'B', color: '#175676' }, { x: x1, y: y1, label: 'D', color: '#175676' }, { x: x2, y: y1, label: 'C', color: '#236647' }]
+                  : [{ x: x1, y: y2, label: 'A', color: '#175676' }, { x: x2, y: y2, label: 'B', color: '#175676' }, { x: x1, y: y1, label: 'D', color: '#175676' }]
+              });
+            },
+            hint: 'הנקודה ' + mltr('C') + ' נמצאת בדיוק מתחת ל-' + mltr('B') + ' (אותו ' + mltr('x') + ') ובאותו גובה של ' + mltr('D') + ' (אותו ' + mltr('y') + ').',
+            steps: [
+              'במלבן המקביל לצירים, ' + mltr('C') + ' מקבלת את שיעור ה-' + mltr('x') + ' של ' + mltr('B') + ': ' + mltr(fmtNum(x2)) + '.',
+              'ומקבלת את שיעור ה-' + mltr('y') + ' של ' + mltr('D') + ': ' + mltr(fmtNum(y1)) + '.',
+              'לכן ' + mltr('C' + fmtPt(x2, y1)) + '.'
+            ]
+          };
+        }
+
+        // Process graph questions (proc_trend, proc_val, proc_rate)
+        const v1 = randInt(2, 4);
+        const v2 = v1 + randInt(1, 3);
+        const pts = [{ t: 0, y: 0 }, { t: 2, y: v1 }, { t: 4, y: v1 }, { t: 6, y: v2 }, { t: 8, y: 0 }];
+        if (qType === 'proc_trend') {
+          const askKind = pick(['const', 'dec', 'inc']);
+          const labelMap = { const: 'נשאר קבוע (עצירה)', dec: 'ירד (התקרב להתחלה)', inc: 'עלה (התרחק)' };
+          const opts = [mltr('0–2'), mltr('2–4'), mltr('6–8'), 'אף קטע'];
+          const ansIdx = askKind === 'inc' ? 0 : (askKind === 'const' ? 1 : 2);
+          return {
+            topic: 'קריאת גרף תהליך',
+            kind: 'mcq',
+            prompt: 'באיזה מקטעי הזמן שלפניך הערך <strong>' + labelMap[askKind] + '</strong>?',
+            caption: 'קרא את הגרף משמאל לימין',
+            svg: function (showHint) {
+              return buildProcessSVG(pts, { tMax: 8, yMax: 8, yStep: 2, colorSegments: showHint, highlightSeg: qAnswered ? (askKind === 'inc' ? 0 : (askKind === 'const' ? 1 : 3)) : -1, xLabel: 'זמן (שעות)' });
+            },
+            opts: opts,
+            ans: ansIdx,
+            hint: askKind === 'const' ? 'חפש את הקו האופקי!' : (askKind === 'inc' ? 'חפש את הקו שעולה משמאל לימין!' : 'חפש את הקו שיורד משמאל לימין!'),
+            steps: [
+              'מ-' + mltr('0') + ' עד ' + mltr('2') + ': הגרף עולה מ-' + mltr('0') + ' ל-' + mltr(fmtNum(v1)) + '.',
+              'מ-' + mltr('2') + ' עד ' + mltr('4') + ': הגרף אופקי (קבוע על ' + mltr(fmtNum(v1)) + ').',
+              'מ-' + mltr('6') + ' עד ' + mltr('8') + ': הגרף יורד מ-' + mltr(fmtNum(v2)) + ' חזרה ל-' + mltr('0') + '.'
+            ]
+          };
+        }
+
+        if (qType === 'proc_val') {
+          const askT = pick([2, 4, 6]);
+          const ansY = askT === 6 ? v2 : v1;
+          return {
+            topic: 'קריאת ערך מתוך גרף',
+            kind: 'number',
+            ansVal: ansY,
+            prompt: 'לפי הגרף, מהו הערך (גובה/מרחק) בזמן ' + mltr('t = ' + askT) + '?',
+            caption: 'עלה מ-t = ' + askT + ' אל הגרף ופנה שמאלה לציר y',
+            svg: function () {
+              return buildProcessSVG(pts, { tMax: 8, yMax: 8, yStep: 2, colorSegments: false, xLabel: 'זמן (שעות)' });
+            },
+            hint: 'מצא את ' + mltr(String(askT)) + ' על הציר האופקי, עלה עד לנקודה שעל הגרף וקרא את המספר שמול הציר האנכי.',
+            steps: [
+              'בציר הזמן (אופקי) מאתרים את ' + mltr('t = ' + askT) + '.',
+              'בגובה הנקודה שעל הגרף קוראים על הציר האנכי: ' + mltr('y = ' + ansY) + '.'
+            ]
+          };
+        }
+
+        // proc_rate (challenge)
+        const rPts = [{ t: 0, y: 0 }, { t: 2, y: 4 }, { t: 5, y: 4 }, { t: 7, y: 10 }, { t: 9, y: 2 }];
+        const segIdx = pick([0, 2, 3]);
+        const a = rPts[segIdx]; const b = rPts[segIdx + 1];
+        const rate = Math.abs(b.y - a.y) / (b.t - a.t);
+        return {
+          topic: 'חישוב קצב שינוי (מהירות)',
+          kind: 'number',
+          ansVal: rate,
+          prompt: 'בגרף מתואר מרחק (בק״מ) כתלות בזמן (בשעות). מהו <strong>קצב השינוי</strong> (מהירות ממוצעת, בקמ״ש) בקטע שבין ' + mltr('t = ' + a.t) + ' ל-' + mltr('t = ' + b.t) + '?',
+          caption: 'מהירות = שינוי במרחק ÷ שינוי בזמן',
+          svg: function () {
+            return buildProcessSVG(rPts, { tMax: 9, yMax: 10, yStep: 2, colorSegments: true, highlightSeg: segIdx, xLabel: 'זמן (שעות)' });
+          },
+          hint: 'חשב כמה ק״מ השתנה המרחק וחלק במספר השעות שעברו בקטע המודגש.',
+          steps: [
+            'שינוי במרחק: ' + mltr('|' + b.y + ' − ' + a.y + '| = ' + Math.abs(b.y - a.y)) + ' ק״מ.',
+            'שינוי בזמן: ' + mltr(b.t + ' − ' + a.t + ' = ' + (b.t - a.t)) + ' שעות.',
+            'מהירות: ' + mltr(Math.abs(b.y - a.y) + ' / ' + (b.t - a.t) + ' = ' + fmtNum(rate)) + ' קמ״ש.'
+          ]
+        };
+      }
+
+      function renderQuestion() {
+        const q = currentQ;
+        document.getElementById('q-badge').textContent = q.topic;
+        document.getElementById('q-prompt').innerHTML = q.prompt;
+        document.getElementById('q-visual-caption').textContent = q.caption || '';
+        document.getElementById('q-hint-area').innerHTML = '';
+        document.getElementById('q-feedback-area').innerHTML = '';
+        document.getElementById('q-sol-area').innerHTML = '';
+        document.getElementById('btn-check-q').style.display = 'inline-flex';
+        document.getElementById('btn-next-q').style.display = 'none';
+
+        renderQVisual(false);
+
+        const area = document.getElementById('q-input-area');
+        if (q.kind === 'mcq') {
+          let html = '<div class="options-grid">';
+          q.opts.forEach(function (o, i) {
+            html += '<button class="opt-btn" data-opt="' + i + '">' + o + '</button>';
+          });
+          html += '</div>';
+          area.innerHTML = html;
+          area.querySelectorAll('[data-opt]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              if (qAnswered) return;
+              selectedOpt = parseInt(btn.getAttribute('data-opt'), 10);
+              area.querySelectorAll('[data-opt]').forEach(function (b) { b.classList.toggle('selected', b === btn); });
+            });
+          });
+        } else if (q.kind === 'number') {
+          area.innerHTML = '<div class="pair-input-row"><label for="q-num-in" style="font-family:Heebo,sans-serif; font-weight:700;">תשובה:</label><input type="number" step="any" class="num-input" id="q-num-in" placeholder="?"></div>';
+        } else if (q.kind === 'pair') {
+          area.innerHTML = '<div class="pair-input-row"><span class="fw-700 math-ltr">(</span><input type="number" class="num-input" id="q-pair-x" placeholder="x" aria-label="ערך x"><span class="fw-700 math-ltr">,</span><input type="number" class="num-input" id="q-pair-y" placeholder="y" aria-label="ערך y"><span class="fw-700 math-ltr">)</span></div>';
+        } else if (q.kind === 'plot') {
+          area.innerHTML = '<div class="info-box primary text-sm">נקודה שנבחרה: <strong id="plot-chosen-txt" class="math-ltr">טרם נבחרה</strong></div>';
+        }
+      }
+
+      function renderQVisual(showHint) {
+        const box = document.getElementById('q-visual-box');
+        box.innerHTML = currentQ.svg(showHint);
+        if (currentQ.kind === 'plot') {
+          const svg = document.getElementById('practice-svg-plane');
+          if (svg) {
+            svg.addEventListener('pointerdown', function (e) {
+              if (qAnswered) return;
+              const rect = svg.getBoundingClientRect();
+              const size = 340; const pad = 34; const range = 5;
+              const inner = size - pad * 2;
+              const step = inner / (range * 2);
+              const px = (e.clientX - rect.left) * (size / rect.width);
+              const py = (e.clientY - rect.top) * (size / rect.height);
+              const cx = size / 2; const cy = size / 2;
+              const x = Math.max(-range, Math.min(range, Math.round((px - cx) / step)));
+              const y = Math.max(-range, Math.min(range, Math.round((cy - py) / step)));
+              clickedPt = { x: Object.is(x, -0) ? 0 : x, y: Object.is(y, -0) ? 0 : y };
+              const txt = document.getElementById('plot-chosen-txt');
+              if (txt) txt.textContent = fmtPt(clickedPt.x, clickedPt.y);
+              renderQVisual(showHint);
+            });
+          }
+        }
+      }
+
+      function loadNewQuestion() {
+        qAnswered = false;
+        selectedOpt = null;
+        clickedPt = null;
+        currentQ = makeQuestion(diff);
+        renderQuestion();
+      }
+
+      function showFullSolution() {
+        const sArea = document.getElementById('q-sol-area');
+        sArea.innerHTML = '<div class="sol-box"><strong>פתרון מלא:</strong><ol>' +
+          currentQ.steps.map(function (st) { return '<li>' + st + '</li>'; }).join('') +
+          '</ol></div>';
+      }
+
+      document.getElementById('btn-check-q').addEventListener('click', function () {
+        if (qAnswered || !currentQ) return;
+        const q = currentQ;
+        let ok = false;
+        if (q.kind === 'mcq') {
+          if (selectedOpt === null) {
+            document.getElementById('q-feedback-area').innerHTML = '<div class="feedback-box err">בחר תשובה לפני הבדיקה.</div>';
+            return;
+          }
+          ok = selectedOpt === q.ans;
+          document.querySelectorAll('#q-input-area [data-opt]').forEach(function (b, i) {
+            b.disabled = true;
+            if (i === q.ans) b.classList.add('correct');
+            else if (i === selectedOpt && !ok) b.classList.add('wrong');
+          });
+        } else if (q.kind === 'number') {
+          const val = parseFloat(document.getElementById('q-num-in').value);
+          if (Number.isNaN(val)) {
+            document.getElementById('q-feedback-area').innerHTML = '<div class="feedback-box err">הקלד מספר כדי לבדוק.</div>';
+            return;
+          }
+          ok = Math.abs(val - q.ansVal) < 0.05;
+        } else if (q.kind === 'pair') {
+          const vx = parseFloat(document.getElementById('q-pair-x').value);
+          const vy = parseFloat(document.getElementById('q-pair-y').value);
+          if (Number.isNaN(vx) || Number.isNaN(vy)) {
+            document.getElementById('q-feedback-area').innerHTML = '<div class="feedback-box err">מלא את שני הערכים (x ו-y).</div>';
+            return;
+          }
+          ok = Math.abs(vx - q.ansPair.x) < 1e-6 && Math.abs(vy - q.ansPair.y) < 1e-6;
+        } else if (q.kind === 'plot') {
+          if (!clickedPt) {
+            document.getElementById('q-feedback-area').innerHTML = '<div class="feedback-box err">לחץ על הרשת כדי לסמן את הנקודה.</div>';
+            return;
+          }
+          ok = clickedPt.x === q.target.x && clickedPt.y === q.target.y;
+        }
+
+        qAnswered = true;
+        score.total++;
+        if (ok) { score.ok++; score.streak++; if (score.streak > score.best) score.best = score.streak; }
+        else { score.streak = 0; }
+        updateScoreUI();
+        renderQVisual(true);
+
+        const fb = document.getElementById('q-feedback-area');
+        if (ok) {
+          fb.innerHTML = '<div class="feedback-box ok">🎉 <strong>נכון מאוד!</strong> כל הכבוד!</div>';
+        } else {
+          let corrTxt = '';
+          if (q.kind === 'number') corrTxt = 'התשובה הנכונה: ' + mltr(fmtNum(q.ansVal));
+          else if (q.kind === 'pair') corrTxt = 'התשובה הנכונה: ' + mltr(fmtPt(q.ansPair.x, q.ansPair.y));
+          else if (q.kind === 'plot') corrTxt = 'הנקודה הנכונה מסומנת בירוק: ' + mltr(fmtPt(q.target.x, q.target.y));
+          fb.innerHTML = '<div class="feedback-box err"><strong>לא מדויק.</strong> ' + corrTxt + '</div>';
+          showFullSolution();
+        }
+        document.getElementById('btn-check-q').style.display = 'none';
+        document.getElementById('btn-next-q').style.display = 'inline-flex';
+      });
+
+      document.getElementById('btn-hint-q').addEventListener('click', function () {
+        if (!currentQ) return;
+        document.getElementById('q-hint-area').innerHTML = '<div class="hint-box">💡 <strong>רמז:</strong> ' + currentQ.hint + '</div>';
+        renderQVisual(true);
+      });
+      document.getElementById('btn-sol-q').addEventListener('click', function () {
+        if (!currentQ) return;
+        showFullSolution();
+      });
+      document.getElementById('btn-next-q').addEventListener('click', loadNewQuestion);
+
+      document.querySelectorAll('.diff-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.diff-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          diff = btn.getAttribute('data-diff');
+          loadNewQuestion();
+        });
+      });
+
+      /* ================= INIT ================= */
+      drawPlane();
+      drawTrans();
+      drawProcess();
+      renderGuide();
+    })();
+  </script>
+</body>
+</html>
