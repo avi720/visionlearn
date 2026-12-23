@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מודל לינארי פיננסי, השוואת מסלולים ואחוזים · שאלונים 172 ו-371</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="/vl-embed.js"></script>
+<style>
+:root{--bg:#f6f3ec;--surface:#fffdf9;--ink:#1d2428;--muted:#5a656d;--border:#ded8cc;--primary:#175676;--primary-soft:#e3eef3;--accent:#b84d24;--accent-soft:#f6e6dd;--success:#236647;--success-soft:#e1f0e7;--danger:#a33628;--danger-soft:#f6e0dc;--warn:#a16207;--radius:14px;--fs:16px}
+html.large-text{--fs:19px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,sans-serif;font-size:var(--fs);line-height:1.6}
+.math-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Rubik,Heebo,sans-serif;font-weight:600}
+header{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:12px 20px}
+html.vl-embedded header{position:static;background:transparent;border:none;padding:6px 12px}
+html.vl-embedded .standalone-brand{display:none}
+.standalone-brand{font-family:Rubik;font-weight:800;color:var(--primary);font-size:.85em;letter-spacing:.02em}
+h1{font-family:Rubik;font-size:1.45em;margin:2px 0 8px}
+.sub{color:var(--muted);margin:0 0 10px;font-size:.95em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.card h2,.card h3{font-family:Rubik;margin:0 0 10px;font-size:1.1em}
+svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--border);border-radius:10px}
+svg text{font-family:Rubik,Heebo,sans-serif;font-size:12px}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.row label{min-width:150px;font-weight:600}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--primary);min-height:40px}
+input[type=text],input[type=number]{font:inherit;padding:8px 10px;border:1px solid var(--border);border-radius:10px;min-height:40px;width:150px;direction:ltr;text-align:center}
+.btn{min-height:40px;padding:8px 16px;border-radius:10px;border:1px solid var(--primary);background:var(--primary);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--surface);color:var(--primary)}
+.btn.accent{background:var(--accent);border-color:var(--accent)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:600;cursor:pointer}
+.seg button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.readout{background:var(--primary-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.readout div{margin:3px 0}
+.note{background:var(--accent-soft);border-right:4px solid var(--accent);padding:10px 12px;border-radius:8px;margin-top:10px}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff;opacity:.45;transition:.2s}
+.steps li.on{opacity:1;border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.ok{display:block;background:var(--success-soft);color:var(--success)}
+.fb.bad{display:block;background:var(--danger-soft);color:var(--danger)}
+.fb.info{display:block;background:var(--primary-soft);color:var(--primary)}
+.score{display:flex;gap:16px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.choices button{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:#fff;font:inherit;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin-top:8px}
+td,th{border:1px solid var(--border);padding:6px;text-align:center}
+th{background:var(--primary-soft)}
+</style>
+</head>
+<body>
+<header>
+  <div class="standalone-brand">VisionLearn · מתמטיקה 3 יח"ל</div>
+  <h1>מודל לינארי פיננסי, השוואת מסלולים ואחוזים</h1>
+  <p class="sub">אשכול כלכלי-פיננסי · שאלונים 172 ו-371 — מחיר קבוע ותעריף ליחידה, נקודת איזון, הנחות, מע"מ ורווח.</p>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="lab">מעבדה ויזואלית</button>
+    <button class="tab" data-tab="guide">מדריך שלב-אחר-שלב</button>
+    <button class="tab" data-tab="practice">תרגול ואתגר</button>
+  </nav>
+</header>
+<main>
+<!-- LAB -->
+<section class="panel active" id="panel-lab">
+  <div class="seg" id="labMode">
+    <button class="active" data-mode="plans">השוואת מסלולים</button>
+    <button data-mode="pct">מפל אחוזים ורווח</button>
+  </div>
+  <div class="grid" id="plansView">
+    <div class="card">
+      <h2>גרף עלות כפונקציה של כמות</h2>
+      <svg id="planSvg" viewBox="0 0 560 380"></svg>
+    </div>
+    <div class="card">
+      <h3>מסלול א׳ <span class="math-ltr" style="color:var(--primary)">y = m₁x + b₁</span></h3>
+      <div class="row"><label>דמי מנוי קבועים b₁</label><input type="range" id="b1" min="0" max="200" step="5" value="40"><span class="math-ltr" id="b1v"></span></div>
+      <div class="row"><label>תעריף ליחידה m₁</label><input type="range" id="m1" min="0" max="10" step="0.5" value="4"><span class="math-ltr" id="m1v"></span></div>
+      <h3 style="margin-top:14px">מסלול ב׳ <span class="math-ltr" style="color:var(--accent)">y = m₂x + b₂</span></h3>
+      <div class="row"><label>דמי מנוי קבועים b₂</label><input type="range" id="b2" min="0" max="200" step="5" value="100"><span class="math-ltr" id="b2v"></span></div>
+      <div class="row"><label>תעריף ליחידה m₂</label><input type="range" id="m2" min="0" max="10" step="0.5" value="1.5"><span class="math-ltr" id="m2v"></span></div>
+      <div class="row"><label>כמות לבדיקה x</label><input type="range" id="xp" min="0" max="60" step="1" value="15"><span class="math-ltr" id="xpv"></span></div>
+      <div class="readout" id="planOut"></div>
+    </div>
+  </div>
+  <div class="grid" id="pctView" style="display:none">
+    <div class="card">
+      <h2>מפל מחירים: עלות ← רווח ← הנחה ← מע"מ</h2>
+      <svg id="pctSvg" viewBox="0 0 560 360"></svg>
+    </div>
+    <div class="card">
+      <div class="row"><label>מחיר עלות לסוחר (₪)</label><input type="range" id="cost" min="20" max="500" step="10" value="200"><span class="math-ltr" id="costv"></span></div>
+      <div class="row"><label>תוספת רווח %</label><input type="range" id="mark" min="0" max="100" step="5" value="40"><span class="math-ltr" id="markv"></span></div>
+      <div class="row"><label>הנחה ראשונה %</label><input type="range" id="d1" min="0" max="50" step="5" value="20"><span class="math-ltr" id="d1v"></span></div>
+      <div class="row"><label>הנחה שנייה %</label><input type="range" id="d2" min="0" max="50" step="5" value="10"><span class="math-ltr" id="d2v"></span></div>
+      <div class="row"><label>מע"מ %</label><input type="range" id="vat" min="0" max="25" step="1" value="18"><span class="math-ltr" id="vatv"></span></div>
+      <div class="readout" id="pctOut"></div>
+      <div class="note">מלכודת נפוצה: שתי הנחות של <span class="math-ltr">20%</span> ו-<span class="math-ltr">10%</span> אינן הנחה של <span class="math-ltr">30%</span>! מכפילים: <span class="math-ltr">0.8 · 0.9 = 0.72</span>, כלומר הנחה כוללת של <span class="math-ltr">28%</span>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDE -->
+<section class="panel" id="panel-guide">
+  <div class="seg" id="guideSel"></div>
+  <div class="grid">
+    <div class="card"><h2 id="gTitle"></h2><svg id="guideSvg" viewBox="0 0 560 360"></svg></div>
+    <div class="card">
+      <p id="gStory"></p>
+      <ol class="steps" id="gSteps"></ol>
+      <div class="row"><button class="btn ghost" id="gPrev">← שלב קודם</button><button class="btn" id="gNext">שלב הבא →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE -->
+<section class="panel" id="panel-practice">
+  <div class="seg" id="levelSel">
+    <button class="active" data-lvl="0">בסיסי</button>
+    <button data-lvl="1">מתקדם</button>
+    <button data-lvl="2">אתגר</button>
+  </div>
+  <div class="grid">
+    <div class="card"><svg id="qSvg" viewBox="0 0 560 360"></svg></div>
+    <div class="card">
+      <div class="score"><span>ניקוד: <span class="math-ltr" id="sc">0</span></span><span>רצף: <span class="math-ltr" id="st">0</span></span></div>
+      <p id="qText"></p>
+      <div class="row" id="qInputRow"><input type="text" id="qAns" placeholder="תשובה" inputmode="decimal"><button class="btn" id="qCheck">בדיקה</button></div>
+      <div class="choices" id="qChoices"></div>
+      <div class="row"><button class="btn ghost" id="qHint">רמז</button><button class="btn ghost" id="qSol">פתרון מלא</button><button class="btn accent" id="qNew">שאלה חדשה</button></div>
+      <div class="fb" id="qFb"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+function $(id){return document.getElementById(id);}
+function el(tag,attrs,parent,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+function clear(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function r2(v){return Math.round(v*100)/100;}
+function fmt(v){var r=r2(v);return (Math.abs(r-Math.round(r))<1e-9?Math.round(r):r).toString();}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function M(t){return '<span class="math-ltr">'+t+'</span>';}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('active',x===b);});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id==='panel-'+b.dataset.tab);});
+});});
+
+/* ---------- generic line chart ---------- */
+function lineChart(svg,opt){
+  clear(svg);
+  var W=560,H=opt.h||380,L=56,R=20,T=20,B=44;
+  var xmax=opt.xmax,ymax=opt.ymax;
+  function X(x){return L+(x/xmax)*(W-L-R);}
+  function Y(y){return H-B-(y/ymax)*(H-T-B);}
+  var xs=niceStep(xmax),ys=niceStep(ymax),v;
+  for(v=0;v<=xmax+1e-9;v+=xs){el('line',{x1:X(v),y1:T,x2:X(v),y2:H-B,stroke:'#eee'},svg);el('text',{x:X(v),y:H-B+16,'text-anchor':'middle',fill:'#5a656d',direction:'ltr'},svg,fmt(v));}
+  for(v=0;v<=ymax+1e-9;v+=ys){el('line',{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:'#eee'},svg);el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end',fill:'#5a656d',direction:'ltr'},svg,fmt(v));}
+  el('line',{x1:L,y1:H-B,x2:W-R,y2:H-B,stroke:'#1d2428','stroke-width':1.5},svg);
+  el('line',{x1:L,y1:T,x2:L,y2:H-B,stroke:'#1d2428','stroke-width':1.5},svg);
+  el('text',{x:W-R,y:H-8,'text-anchor':'end',fill:'#1d2428'},svg,opt.xlabel||'x');
+  el('text',{x:L+4,y:T-6,fill:'#1d2428'},svg,opt.ylabel||'y');
+  return {X:X,Y:Y,W:W,H:H,L:L,R:R,T:T,B:B};
+}
+function niceStep(m){var raw=m/8,p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p;return (n<1.5?1:n<3?2:n<7?5:10)*p;}
+function drawLine(svg,g,m,b,xmax,color,label){
+  el('line',{x1:g.X(0),y1:g.Y(b),x2:g.X(xmax),y2:g.Y(m*xmax+b),stroke:color,'stroke-width':3},svg);
+  if(label)el('text',{x:g.X(xmax)-4,y:g.Y(m*xmax+b)-8,'text-anchor':'end',fill:color,'font-weight':700},svg,label);
+}
+
+/* ---------- LAB: plans ---------- */
+var ids=['b1','m1','b2','m2','xp'];
+function planDraw(){
+  var b1=+$('b1').value,m1=+$('m1').value,b2=+$('b2').value,m2=+$('m2').value,xp=+$('xp').value;
+  $('b1v').textContent=b1+' ₪';$('m1v').textContent=m1+' ₪';$('b2v').textContent=b2+' ₪';$('m2v').textContent=m2+' ₪';$('xpv').textContent=xp;
+  var xmax=60,ymax=Math.max(b1+m1*xmax,b2+m2*xmax,50)*1.08;
+  var svg=$('planSvg'),g=lineChart(svg,{xmax:xmax,ymax:ymax,xlabel:'כמות (יחידות)',ylabel:'עלות ₪'});
+  var out='',xi=null;
+  if(Math.abs(m1-m2)>1e-9){xi=(b2-b1)/(m1-m2);}
+  if(xi!==null&&xi>0&&xi<xmax){
+    var yi=m1*xi+b1;
+    var cheapLeft=(b1<b2)?'#175676':'#b84d24';var cheapRight=(cheapLeft==='#175676')?'#b84d24':'#175676';
+    el('rect',{x:g.X(0),y:g.T,width:g.X(xi)-g.X(0),height:g.H-g.B-g.T,fill:cheapLeft,opacity:.07},svg);
+    el('rect',{x:g.X(xi),y:g.T,width:g.X(xmax)-g.X(xi),height:g.H-g.B-g.T,fill:cheapRight,opacity:.07},svg);
+    el('line',{x1:g.X(xi),y1:g.Y(yi),x2:g.X(xi),y2:g.H-g.B,stroke:'#a16207','stroke-dasharray':'5 4'},svg);
+    el('circle',{cx:g.X(xi),cy:g.Y(yi),r:7,fill:'#a16207',stroke:'#fff','stroke-width':2},svg);
+    el('text',{x:g.X(xi)+8,y:g.Y(yi)-10,fill:'#a16207','font-weight':700,direction:'ltr'},svg,'('+fmt(xi)+', '+fmt(yi)+')');
+  }
+  drawLine(svg,g,m1,b1,xmax,'#175676','א׳');
+  drawLine(svg,g,m2,b2,xmax,'#b84d24','ב׳');
+  var y1=m1*xp+b1,y2=m2*xp+b2;
+  el('line',{x1:g.X(xp),y1:g.T,x2:g.X(xp),y2:g.H-g.B,stroke:'#5a656d','stroke-dasharray':'2 4'},svg);
+  el('circle',{cx:g.X(xp),cy:g.Y(y1),r:5,fill:'#175676'},svg);
+  el('circle',{cx:g.X(xp),cy:g.Y(y2),r:5,fill:'#b84d24'},svg);
+  out+='<div>מסלול א׳: '+M('y = '+fmt(m1)+'x + '+fmt(b1))+' · עבור '+M('x = '+xp)+' עולה '+M(fmt(y1)+' ₪')+'</div>';
+  out+='<div>מסלול ב׳: '+M('y = '+fmt(m2)+'x + '+fmt(b2))+' · עבור '+M('x = '+xp)+' עולה '+M(fmt(y2)+' ₪')+'</div>';
+  if(xi===null){out+='<div><b>השיפועים שווים</b> — הישרים מקבילים ואין נקודת איזון; '+(b1===b2?'המסלולים זהים.':'המסלול עם דמי המנוי הנמוכים זול תמיד.')+'</div>';}
+  else if(xi<=0||xi>=xmax){out+='<div>נקודת החיתוך '+M('x ≈ '+fmt(xi))+' מחוץ לתחום — מסלול אחד זול בכל התחום המוצג.</div>';}
+  else{
+    var lowB=b1<b2?'א׳':'ב׳',other=lowB==='א׳'?'ב׳':'א׳';
+    out+='<div><b>נקודת איזון:</b> '+M(fmt(m1)+'x + '+fmt(b1)+' = '+fmt(m2)+'x + '+fmt(b2))+' ⇐ '+M('x = '+fmt(xi))+'</div>';
+    out+='<div>עד '+M(fmt(xi))+' יחידות כדאי מסלול '+lowB+'; מעבר לכך כדאי מסלול '+other+'.</div>';
+  }
+  $('planOut').innerHTML=out;
+}
+ids.forEach(function(i){$(i).addEventListener('input',planDraw);});
+
+/* ---------- LAB: percent waterfall ---------- */
+function waterfall(svg,steps){
+  clear(svg);
+  var W=560,H=360,L=40,B=60,T=24,max=0;steps.forEach(function(s){max=Math.max(max,s.v);});max*=1.15;
+  var bw=(W-L-20)/steps.length;
+  el('line',{x1:L,y1:H-B,x2:W-10,y2:H-B,stroke:'#1d2428'},svg);
+  steps.forEach(function(s,i){
+    var h=(s.v/max)*(H-T-B),x=L+i*bw+10;
+    el('rect',{x:x,y:H-B-h,width:bw-20,height:h,rx:6,fill:s.c,opacity:.85},svg);
+    el('text',{x:x+(bw-20)/2,y:H-B-h-6,'text-anchor':'middle','font-weight':700,direction:'ltr'},svg,fmt(s.v)+' ₪');
+    el('text',{x:x+(bw-20)/2,y:H-B+18,'text-anchor':'middle',fill:'#5a656d'},svg,s.n);
+    if(s.f)el('text',{x:x+(bw-20)/2,y:H-B+36,'text-anchor':'middle',fill:s.c,direction:'ltr'},svg,s.f);
+  });
+}
+function pctDraw(){
+  var c=+$('cost').value,mk=+$('mark').value,d1=+$('d1').value,d2=+$('d2').value,vat=+$('vat').value;
+  $('costv').textContent=c+' ₪';$('markv').textContent=mk+'%';$('d1v').textContent=d1+'%';$('d2v').textContent=d2+'%';$('vatv').textContent=vat+'%';
+  var p1=c*(1+mk/100),p2=p1*(1-d1/100),p3=p2*(1-d2/100),p4=p3*(1+vat/100);
+  waterfall($('pctSvg'),[{n:'עלות',v:c,c:'#5a656d'},{n:'מחירון',v:p1,c:'#175676',f:'×'+fmt(1+mk/100)},{n:'הנחה 1',v:p2,c:'#b84d24',f:'×'+fmt(1-d1/100)},{n:'הנחה 2',v:p3,c:'#b84d24',f:'×'+fmt(1-d2/100)},{n:'כולל מע"מ',v:p4,c:'#236647',f:'×'+fmt(1+vat/100)}]);
+  var tot=(1-(1-d1/100)*(1-d2/100))*100,profit=p3-c;
+  $('pctOut').innerHTML='<div>מחירון: '+M(fmt(c)+' · '+fmt(1+mk/100)+' = '+fmt(p1))+'</div>'+
+   '<div>אחרי שתי ההנחות: '+M(fmt(p1)+' · '+fmt(1-d1/100)+' · '+fmt(1-d2/100)+' = '+fmt(p3))+'</div>'+
+   '<div>הנחה כוללת: '+M(fmt(tot)+'%')+' (ולא '+M((d1+d2)+'%')+')</div>'+
+   '<div>מחיר לצרכן כולל מע"מ: '+M(fmt(p4)+' ₪')+' · חילוץ לאחור: '+M(fmt(p4)+' ÷ '+fmt(1+vat/100)+' = '+fmt(p3))+'</div>'+
+   '<div>'+(profit>=0?'רווח':'הפסד')+' לסוחר (לפני מע"מ): '+M(fmt(Math.abs(profit))+' ₪')+' = '+M(fmt(Math.abs(profit)/c*100)+'%')+' ממחיר העלות</div>';
+}
+['cost','mark','d1','d2','vat'].forEach(function(i){$(i).addEventListener('input',pctDraw);});
+document.querySelectorAll('#labMode button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#labMode button').forEach(function(x){x.classList.toggle('active',x===b);});
+  $('plansView').style.display=b.dataset.mode==='plans'?'':'none';
+  $('pctView').style.display=b.dataset.mode==='pct'?'':'none';
+});});
+
+/* ---------- GUIDE ---------- */
+var GUIDES=[
+ {t:'נקודת איזון בין מנויי חדר כושר',s:'מנוי א׳: '+M('150 ₪')+' דמי הרשמה ועוד '+M('20 ₪')+' לכל כניסה. מנוי ב׳: ללא דמי הרשמה, '+M('35 ₪')+' לכניסה. מתי משתלם מנוי א׳?',
+  draw:function(svg,k){var g=lineChart(svg,{xmax:20,ymax:750,h:360,xlabel:'כניסות',ylabel:'₪'});drawLine(svg,g,20,150,20,'#175676','א׳');if(k>=1)drawLine(svg,g,35,0,20,'#b84d24','ב׳');if(k>=2){el('circle',{cx:g.X(10),cy:g.Y(350),r:7,fill:'#a16207'},svg);el('text',{x:g.X(10)+8,y:g.Y(350)-8,fill:'#a16207',direction:'ltr','font-weight':700},svg,'(10, 350)');}if(k>=3)el('rect',{x:g.X(10),y:g.T,width:g.X(20)-g.X(10),height:g.H-g.B-g.T,fill:'#175676',opacity:.08},svg);},
+  steps:['מגדירים משתנה: '+M('x')+' = מספר הכניסות. א׳: '+M('y = 20x + 150'),'ב׳: '+M('y = 35x')+' (ישר דרך הראשית, שיפוע תלול יותר).','משווים: '+M('20x + 150 = 35x')+' ⇐ '+M('15x = 150')+' ⇐ '+M('x = 10')+', עלות '+M('350 ₪'),'מסקנה: ליותר מ-'+M('10')+' כניסות מנוי א׳ זול יותר (הישר שלו נמוך יותר מימין לחיתוך).']},
+ {t:'סף רווח של עסק',s:'מאפייה: הוצאה קבועה '+M('1200 ₪')+' בחודש ועלות '+M('4 ₪')+' לעוגייה. מחיר מכירה '+M('10 ₪')+'. כמה עוגיות צריך למכור כדי להרוויח?',
+  draw:function(svg,k){var g=lineChart(svg,{xmax:400,ymax:4000,h:360,xlabel:'עוגיות',ylabel:'₪'});drawLine(svg,g,4,1200,400,'#b84d24','הוצאות');if(k>=1)drawLine(svg,g,10,0,400,'#236647','הכנסות');if(k>=2){el('circle',{cx:g.X(200),cy:g.Y(2000),r:7,fill:'#a16207'},svg);}if(k>=3){el('line',{x1:g.X(300),y1:g.Y(2400),x2:g.X(300),y2:g.Y(3000),stroke:'#236647','stroke-width':4},svg);el('text',{x:g.X(300)+6,y:g.Y(2700),fill:'#236647',direction:'ltr'},svg,'+600');}},
+  steps:['הוצאות: '+M('C(x) = 4x + 1200'),'הכנסות: '+M('R(x) = 10x'),'איזון: '+M('10x = 4x + 1200')+' ⇐ '+M('x = 200'),'רווח '+M('P(x) = 6x − 1200')+'. למשל עבור '+M('300')+': '+M('600 ₪')+'. מעל '+M('200')+' עוגיות יש רווח.']},
+ {t:'מלכודת שתי הנחות',s:'מעיל במחיר '+M('500 ₪')+'. חנות א׳: הנחה של '+M('30%')+'. חנות ב׳: '+M('20%')+' ואחר כך עוד '+M('10%')+'. איפה זול יותר?',
+  draw:function(svg,k){var st=[{n:'מחיר',v:500,c:'#5a656d'}];if(k>=1)st.push({n:'א׳',v:350,c:'#175676',f:'×0.7'});if(k>=2)st.push({n:'ב׳ שלב 1',v:400,c:'#b84d24',f:'×0.8'});if(k>=2)st.push({n:'ב׳ שלב 2',v:360,c:'#b84d24',f:'×0.9'});waterfall(svg,st);},
+  steps:['הנחה של '+M('p%')+' = כפל ב-'+M('(1 − p/100)'),'חנות א׳: '+M('500 · 0.7 = 350'),'חנות ב׳: '+M('500 · 0.8 · 0.9 = 360')+' — ההנחה השנייה מחושבת מהמחיר החדש!','הנחה כוללת בב׳: '+M('1 − 0.72 = 28%')+'. חנות א׳ זולה ב-'+M('10 ₪')+'.']},
+ {t:'מציאת מחיר מקורי (חילוץ לאחור)',s:'אחרי הנחה של '+M('25%')+' ותוספת מע"מ '+M('18%')+' שילמתי '+M('354 ₪')+'. מה היה המחיר לפני הכול?',
+  draw:function(svg,k){var st=[{n:'מקורי',v:k>=3?400:0.001,c:'#5a656d',f:k>=3?'?':'?'}];st.push({n:'אחרי הנחה',v:k>=2?300:0.001,c:'#b84d24',f:'×0.75'});st.push({n:'שולם',v:354,c:'#236647',f:'×1.18'});waterfall(svg,st);},
+  steps:['רושמים: '+M('x · 0.75 · 1.18 = 354'),'מכפיל כולל: '+M('0.75 · 1.18 = 0.885'),'לפני מע"מ: '+M('354 ÷ 1.18 = 300'),'לפני הנחה: '+M('300 ÷ 0.75 = 400 ₪')+'. בדיקה: '+M('400 · 0.885 = 354')+' ✓']}
+];
+var gi=0,gk=0;
+GUIDES.forEach(function(g,i){var b=document.createElement('button');b.textContent=(i+1)+'. '+g.t;b.addEventListener('click',function(){gi=i;gk=0;guideRender();});$('guideSel').appendChild(b);});
+function guideRender(){
+  var g=GUIDES[gi];
+  document.querySelectorAll('#guideSel button').forEach(function(b,i){b.classList.toggle('active',i===gi);});
+  $('gTitle').textContent=g.t;$('gStory').innerHTML=g.s;
+  $('gSteps').innerHTML=g.steps.map(function(s,i){return '<li class="'+(i<=gk?'on':'')+'"><b>שלב '+(i+1)+':</b> '+s+'</li>';}).join('');
+  clear($('guideSvg'));g.draw($('guideSvg'),gk);
+}
+$('gNext').addEventListener('click',function(){if(gk<GUIDES[gi].steps.length-1){gk++;guideRender();}});
+$('gPrev').addEventListener('click',function(){if(gk>0){gk--;guideRender();}});
+
+/* ---------- PRACTICE ---------- */
+var lvl=0,score=0,streak=0,Q=null,tries=0;
+function genBreakEven(){
+  var m2=ri(1,4)*5,m1=m2+ri(1,4)*5,xi=ri(4,15)*2,b1=ri(0,3)*10,b2=b1+(m1-m2)*xi;
+  return {kind:'num',ans:xi,text:'מסלול א׳: '+M(b1+' ₪')+' קבוע ו-'+M(m1+' ₪')+' ליחידה. מסלול ב׳: '+M(b2+' ₪')+' קבוע ו-'+M(m2+' ₪')+' ליחידה. עבור כמה יחידות העלות שווה?',
+   hint:'השוו: '+M(m1+'x + '+b1+' = '+m2+'x + '+b2),
+   sol:M(m1+'x − '+m2+'x = '+b2+' − '+b1)+' ⇐ '+M((m1-m2)+'x = '+(b2-b1))+' ⇐ '+M('x = '+xi),
+   draw:function(svg,rev){var xm=xi*2,g=lineChart(svg,{xmax:xm,ymax:Math.max(m1*xm+b1,m2*xm+b2)*1.1,h:360,xlabel:'יחידות',ylabel:'₪'});drawLine(svg,g,m1,b1,xm,'#175676','א׳');drawLine(svg,g,m2,b2,xm,'#b84d24','ב׳');if(rev)el('circle',{cx:g.X(xi),cy:g.Y(m1*xi+b1),r:7,fill:'#a16207'},svg);}};
+}
+function genCostAt(){
+  var m=ri(2,9),b=ri(2,12)*10,x=ri(5,30);
+  return {kind:'num',ans:m*x+b,text:'חברת מוניות גובה '+M(b+' ₪')+' מחיר התחלתי ו-'+M(m+' ₪')+' לכל ק"מ. כמה תעלה נסיעה של '+M(x+' ק"מ')+'?',
+   hint:'הנוסחה: '+M('y = '+m+'x + '+b),sol:M(m+' · '+x+' + '+b+' = '+(m*x+b)+' ₪'),
+   draw:function(svg,rev){var g=lineChart(svg,{xmax:40,ymax:m*40+b+20,h:360,xlabel:'ק"מ',ylabel:'₪'});drawLine(svg,g,m,b,40,'#175676');el('line',{x1:g.X(x),y1:g.T,x2:g.X(x),y2:g.H-g.B,stroke:'#5a656d','stroke-dasharray':'3 4'},svg);if(rev)el('circle',{cx:g.X(x),cy:g.Y(m*x+b),r:6,fill:'#a16207'},svg);}};
+}
+function genSlopeMeaning(){
+  var m=ri(3,12),b=ri(2,9)*10;
+  return {kind:'choice',ans:0,choices:['התשלום עבור כל יחידה נוספת: '+m+' ₪','התשלום הקבוע: '+m+' ₪','מספר היחידות המקסימלי','נקודת האיזון'],
+   text:'העלות החודשית נתונה ע"י '+M('y = '+m+'x + '+b)+'. מה המשמעות של המספר '+M(m)+'?',hint:'השיפוע = השינוי ב-y כאשר x גדל ב-1.',sol:'השיפוע '+M(m)+' הוא התעריף ליחידה; '+M(b)+' הוא התשלום הקבוע (החיתוך עם ציר y).',
+   draw:function(svg){var g=lineChart(svg,{xmax:10,ymax:m*10+b+10,h:360,xlabel:'יחידות',ylabel:'₪'});drawLine(svg,g,m,b,10,'#175676');el('path',{d:'M'+g.X(4)+' '+g.Y(4*m+b)+' H'+g.X(5)+' V'+g.Y(5*m+b),fill:'none',stroke:'#b84d24','stroke-width':2.5},svg);el('text',{x:g.X(5)+6,y:g.Y(4.5*m+b),fill:'#b84d24',direction:'ltr'},svg,'+'+m);}};
+}
+function genTwoDiscounts(){
+  var p=ri(4,20)*50,d1=pick([10,20,25,30]),d2=pick([10,20,15]),f=p*(1-d1/100)*(1-d2/100);
+  return {kind:'num',ans:r2(f),text:'מחיר מוצר '+M(p+' ₪')+'. ניתנה הנחה של '+M(d1+'%')+' ולאחריה הנחה נוספת של '+M(d2+'%')+'. מה המחיר הסופי?',
+   hint:'כפלו במכפילים '+M(fmt(1-d1/100))+' ו-'+M(fmt(1-d2/100)),sol:M(p+' · '+fmt(1-d1/100)+' · '+fmt(1-d2/100)+' = '+fmt(f)+' ₪'),
+   draw:function(svg,rev){waterfall(svg,[{n:'מחיר',v:p,c:'#5a656d'},{n:'הנחה 1',v:p*(1-d1/100),c:'#b84d24',f:'×'+fmt(1-d1/100)},{n:'סופי',v:rev?f:p*(1-d1/100)*0.999,c:'#236647',f:rev?'×'+fmt(1-d2/100):'?'}]);}};
+}
+function genReverseVat(){
+  var base=ri(5,40)*10,v=18,tot=base*1.18;
+  return {kind:'num',ans:base,text:'מחיר כולל מע"מ ('+M(v+'%')+') הוא '+M(fmt(tot)+' ₪')+'. מה המחיר לפני מע"מ?',
+   hint:'לא מורידים '+M('18%')+' מהסכום! מחלקים ב-'+M('1.18'),sol:M(fmt(tot)+' ÷ 1.18 = '+base+' ₪'),
+   draw:function(svg,rev){waterfall(svg,[{n:'לפני מע"מ',v:rev?base:base*0.999,c:'#5a656d',f:rev?'':'?'},{n:'כולל מע"מ',v:tot,c:'#236647',f:'×1.18'}]);}};
+}
+function genProfitPct(){
+  var c=ri(4,30)*10,mk=pick([20,25,40,50]),d=pick([10,20,25]),sell=c*(1+mk/100)*(1-d/100),pp=(sell-c)/c*100;
+  return {kind:'num',ans:r2(pp),text:'סוחר קנה במחיר '+M(c+' ₪')+', העלה את המחיר ב-'+M(mk+'%')+' ואז נתן הנחה של '+M(d+'%')+'. כמה אחוזים רווח (שלילי = הפסד) הוא הרוויח ביחס למחיר הקנייה?',
+   hint:'מכפיל כולל: '+M(fmt(1+mk/100)+' · '+fmt(1-d/100)),sol:M(fmt(1+mk/100)+' · '+fmt(1-d/100)+' = '+fmt((1+mk/100)*(1-d/100)))+' ⇐ שינוי של '+M(fmt(pp)+'%'),
+   draw:function(svg){waterfall(svg,[{n:'קנייה',v:c,c:'#5a656d'},{n:'מחירון',v:c*(1+mk/100),c:'#175676',f:'×'+fmt(1+mk/100)},{n:'מכירה',v:sell,c:'#b84d24',f:'×'+fmt(1-d/100)}]);}};
+}
+function genFindParams(){
+  var m=ri(2,8),b=ri(1,10)*10,x1=ri(2,6),x2=x1+ri(3,8);
+  return {kind:'num',ans:b,text:'חשבון חודשי לינארי: עבור '+M(x1)+' שעות שולמו '+M((m*x1+b)+' ₪')+', ועבור '+M(x2)+' שעות שולמו '+M((m*x2+b)+' ₪')+'. מהו התשלום הקבוע?',
+   hint:'מצאו קודם שיפוע: '+M('m = Δy / Δx'),sol:M('m = '+(m*(x2-x1))+' / '+(x2-x1)+' = '+m)+' ; '+M((m*x1+b)+' = '+m+'·'+x1+' + b')+' ⇐ '+M('b = '+b),
+   draw:function(svg,rev){var g=lineChart(svg,{xmax:x2+4,ymax:m*(x2+4)+b+10,h:360,xlabel:'שעות',ylabel:'₪'});[x1,x2].forEach(function(x){el('circle',{cx:g.X(x),cy:g.Y(m*x+b),r:6,fill:'#175676'},svg);});if(rev)drawLine(svg,g,m,b,x2+4,'#175676');}};
+}
+function genThreePlans(){
+  var a={b:0,m:ri(6,9)},b={b:ri(5,10)*10,m:ri(2,4)},x=ri(5,40);
+  var ca=a.m*x,cb=b.b+b.m*x,ans=ca<cb?0:(ca>cb?1:2);
+  return {kind:'choice',ans:ans,choices:['מסלול א׳','מסלול ב׳','שניהם עולים אותו דבר'],
+   text:'מסלול א׳: '+M(a.m+' ₪')+' ליחידה ללא קבוע. מסלול ב׳: '+M(b.b+' ₪')+' קבוע ועוד '+M(b.m+' ₪')+' ליחידה. איזה מסלול זול יותר עבור '+M(x)+' יחידות?',
+   hint:'חשבו את שתי העלויות עבור '+M('x = '+x),sol:'א׳: '+M(a.m+'·'+x+' = '+ca)+' · ב׳: '+M(b.b+' + '+b.m+'·'+x+' = '+cb),
+   draw:function(svg,rev){var g=lineChart(svg,{xmax:50,ymax:Math.max(a.m*50,b.b+b.m*50)*1.1,h:360,xlabel:'יחידות',ylabel:'₪'});drawLine(svg,g,a.m,0,50,'#175676','א׳');drawLine(svg,g,b.m,b.b,50,'#b84d24','ב׳');el('line',{x1:g.X(x),y1:g.T,x2:g.X(x),y2:g.H-g.B,stroke:'#5a656d','stroke-dasharray':'3 4'},svg);}};
+}
+var POOLS=[[genCostAt,genSlopeMeaning,genBreakEven],[genBreakEven,genTwoDiscounts,genReverseVat,genThreePlans],[genProfitPct,genFindParams,genBreakEven,genReverseVat]];
+function newQ(){
+  Q=pick(POOLS[lvl])();tries=0;
+  $('qText').innerHTML=Q.text;$('qAns').value='';$('qFb').className='fb';
+  clear($('qSvg'));Q.draw($('qSvg'),false);
+  var ch=$('qChoices');ch.innerHTML='';
+  $('qInputRow').style.display=Q.kind==='num'?'':'none';
+  if(Q.kind==='choice'){Q.choices.forEach(function(c,i){var b=document.createElement('button');b.textContent=c;b.addEventListener('click',function(){check(i);});ch.appendChild(b);});}
+}
+function fb(cls,html){var f=$('qFb');f.className='fb '+cls;f.innerHTML=html;}
+function check(v){
+  var ok;
+  if(Q.kind==='num'){var x=parseFloat(String($('qAns').value).replace(',','.'));if(isNaN(x)){fb('info','הקלידו מספר.');return;}ok=Math.abs(x-Q.ans)<=Math.max(0.05,Math.abs(Q.ans)*0.005);}
+  else ok=(v===Q.ans);
+  tries++;
+  if(ok){score+=tries===1?10:5;streak++;fb('ok','נכון! '+Q.sol);clear($('qSvg'));Q.draw($('qSvg'),true);}
+  else{streak=0;fb('bad','לא מדויק. '+(tries>=2?'רמז: '+Q.hint:'נסו שוב.'));}
+  $('sc').textContent=score;$('st').textContent=streak;
+}
+$('qCheck').addEventListener('click',function(){check();});
+$('qAns').addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+$('qHint').addEventListener('click',function(){fb('info','רמז: '+Q.hint);});
+$('qSol').addEventListener('click',function(){streak=0;$('st').textContent=0;fb('info','<b>פתרון מלא:</b> '+Q.sol);clear($('qSvg'));Q.draw($('qSvg'),true);});
+$('qNew').addEventListener('click',newQ);
+document.querySelectorAll('#levelSel button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#levelSel button').forEach(function(x){x.classList.toggle('active',x===b);});lvl=+b.dataset.lvl;newQ();});});
+
+planDraw();pctDraw();guideRender();newQ();
+})();
+</script>
+</body>
+</html>

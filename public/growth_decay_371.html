@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>גדילה ודעיכה וריבית דריבית (3 יח"ל) · שאלון 371</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="/vl-embed.js"></script>
+<style>
+:root{--bg:#f6f3ec;--surface:#fffdf9;--ink:#1d2428;--muted:#5a656d;--border:#ded8cc;--primary:#175676;--primary-soft:#e3eef3;--accent:#b84d24;--accent-soft:#f6e6dd;--success:#236647;--success-soft:#e1f0e7;--danger:#a33628;--danger-soft:#f6e0dc;--warn:#a16207;--radius:14px;--fs:16px}
+html.large-text{--fs:19px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,sans-serif;font-size:var(--fs);line-height:1.6}
+.math-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Rubik,Heebo,sans-serif;font-weight:600}
+header{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:12px 20px}
+html.vl-embedded header{position:static;background:transparent;border:none;padding:6px 12px}
+html.vl-embedded .standalone-brand{display:none}
+.standalone-brand{font-family:Rubik;font-weight:800;color:var(--primary);font-size:.85em;letter-spacing:.02em}
+h1{font-family:Rubik;font-size:1.45em;margin:2px 0 8px}
+.sub{color:var(--muted);margin:0 0 10px;font-size:.95em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.card h2,.card h3{font-family:Rubik;margin:0 0 10px;font-size:1.1em}
+svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--border);border-radius:10px}
+svg text{font-family:Rubik,Heebo,sans-serif;font-size:12px}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.row label{min-width:150px;font-weight:600}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--primary);min-height:40px}
+input[type=text],input[type=number]{font:inherit;padding:8px 10px;border:1px solid var(--border);border-radius:10px;min-height:40px;width:150px;direction:ltr;text-align:center}
+.btn{min-height:40px;padding:8px 16px;border-radius:10px;border:1px solid var(--primary);background:var(--primary);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--surface);color:var(--primary)}
+.btn.accent{background:var(--accent);border-color:var(--accent)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:600;cursor:pointer}
+.seg button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.readout{background:var(--primary-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.readout div{margin:3px 0}
+.note{background:var(--accent-soft);border-right:4px solid var(--accent);padding:10px 12px;border-radius:8px;margin-top:10px}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff;opacity:.45;transition:.2s}
+.steps li.on{opacity:1;border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.ok{display:block;background:var(--success-soft);color:var(--success)}
+.fb.bad{display:block;background:var(--danger-soft);color:var(--danger)}
+.fb.info{display:block;background:var(--primary-soft);color:var(--primary)}
+.score{display:flex;gap:16px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.choices button{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:#fff;font:inherit;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin-top:8px}
+td,th{border:1px solid var(--border);padding:6px;text-align:center}
+th{background:var(--primary-soft)}
+</style>
+</head>
+<body>
+<header>
+  <div class="standalone-brand">VisionLearn · מתמטיקה 3 יח"ל</div>
+  <h1>גדילה ודעיכה וריבית דריבית</h1>
+  <p class="sub">אשכול כלכלי-פיננסי · שאלון 371 — המודל <span class="math-ltr">M(t) = M₀ · qᵗ</span>, מעבר בין אחוז שינוי למכפיל, ריבית פשוטה מול דריבית וחישובים לאחור.</p>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="lab">מעבדה ויזואלית</button>
+    <button class="tab" data-tab="guide">מדריך שלב-אחר-שלב</button>
+    <button class="tab" data-tab="practice">תרגול ואתגר</button>
+  </nav>
+</header>
+<main>
+<section class="panel active" id="panel-lab">
+
+  <div class="grid">
+    <div class="card">
+      <h2>עקומת הגדילה/הדעיכה לאורך התקופות</h2>
+      <svg id="labSvg" viewBox="0 0 560 380"></svg>
+      <div class="row"><label><input type="checkbox" id="cmpLin" checked> השוואה לריבית פשוטה (קו ישר)</label><label><input type="checkbox" id="cmpThr"> קו סף</label></div>
+    </div>
+    <div class="card">
+      <div class="seg" id="dirSel"><button class="active" data-d="1">גדילה (+)</button><button data-d="-1">דעיכה (−)</button></div>
+      <div class="row"><label>כמות התחלתית M₀</label><input type="range" id="m0" min="100" max="10000" step="100" value="5000"><span class="math-ltr" id="m0v"></span></div>
+      <div class="row"><label>אחוז שינוי לתקופה p</label><input type="range" id="pp" min="1" max="40" step="1" value="8"><span class="math-ltr" id="ppv"></span></div>
+      <div class="row"><label>מספר תקופות t</label><input type="range" id="tt" min="1" max="20" step="1" value="10"><span class="math-ltr" id="ttv"></span></div>
+      <div class="row"><label>ערך סף</label><input type="range" id="thr" min="100" max="20000" step="100" value="8000"><span class="math-ltr" id="thrv"></span></div>
+      <div class="readout" id="labOut"></div>
+      <div style="overflow-x:auto"><table id="multTable"></table></div>
+      <div class="note">הכלל: עלייה של <span class="math-ltr">p%</span> ⇐ <span class="math-ltr">q = 1 + p/100</span>; ירידה של <span class="math-ltr">p%</span> ⇐ <span class="math-ltr">q = 1 − p/100</span>. בכל תקופה מכפילים ב-<span class="math-ltr">q</span> — לא מוסיפים אותו סכום!</div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="panel-guide">
+  <div class="seg" id="guideSel"></div>
+  <div class="grid">
+    <div class="card"><h2 id="gTitle"></h2><svg id="guideSvg" viewBox="0 0 560 360"></svg></div>
+    <div class="card">
+      <p id="gStory"></p>
+      <ol class="steps" id="gSteps"></ol>
+      <div class="row"><button class="btn ghost" id="gPrev">← שלב קודם</button><button class="btn" id="gNext">שלב הבא →</button></div>
+    </div>
+  </div>
+</section>
+<section class="panel" id="panel-practice">
+  <div class="seg" id="levelSel">
+    <button class="active" data-lvl="0">בסיסי</button>
+    <button data-lvl="1">מתקדם</button>
+    <button data-lvl="2">אתגר</button>
+  </div>
+  <div class="grid">
+    <div class="card"><svg id="qSvg" viewBox="0 0 560 360"></svg></div>
+    <div class="card">
+      <div class="score"><span>ניקוד: <span class="math-ltr" id="sc">0</span></span><span>רצף: <span class="math-ltr" id="st">0</span></span></div>
+      <p id="qText"></p>
+      <div class="row" id="qInputRow"><input type="text" id="qAns" placeholder="תשובה" inputmode="decimal"><button class="btn" id="qCheck">בדיקה</button></div>
+      <div class="choices" id="qChoices"></div>
+      <div class="row"><button class="btn ghost" id="qHint">רמז</button><button class="btn ghost" id="qSol">פתרון מלא</button><button class="btn accent" id="qNew">שאלה חדשה</button></div>
+      <div class="fb" id="qFb"></div>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+function $(id){return document.getElementById(id);}
+function el(tag,attrs,parent,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+function clear(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function r2(v){return Math.round(v*100)/100;}
+function fmt(v){var r=r2(v);return (Math.abs(r-Math.round(r))<1e-9?Math.round(r):r).toString();}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function M(t){return '<span class="math-ltr">'+t+'</span>';}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('active',x===b);});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id==='panel-'+b.dataset.tab);});
+});});
+
+/* ---------- generic line chart ---------- */
+function lineChart(svg,opt){
+  clear(svg);
+  var W=560,H=opt.h||380,L=56,R=20,T=20,B=44;
+  var xmax=opt.xmax,ymax=opt.ymax;
+  function X(x){return L+(x/xmax)*(W-L-R);}
+  function Y(y){return H-B-(y/ymax)*(H-T-B);}
+  var xs=niceStep(xmax),ys=niceStep(ymax),v;
+  for(v=0;v<=xmax+1e-9;v+=xs){el('line',{x1:X(v),y1:T,x2:X(v),y2:H-B,stroke:'#eee'},svg);el('text',{x:X(v),y:H-B+16,'text-anchor':'middle',fill:'#5a656d',direction:'ltr'},svg,fmt(v));}
+  for(v=0;v<=ymax+1e-9;v+=ys){el('line',{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:'#eee'},svg);el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end',fill:'#5a656d',direction:'ltr'},svg,fmt(v));}
+  el('line',{x1:L,y1:H-B,x2:W-R,y2:H-B,stroke:'#1d2428','stroke-width':1.5},svg);
+  el('line',{x1:L,y1:T,x2:L,y2:H-B,stroke:'#1d2428','stroke-width':1.5},svg);
+  el('text',{x:W-R,y:H-8,'text-anchor':'end',fill:'#1d2428'},svg,opt.xlabel||'x');
+  el('text',{x:L+4,y:T-6,fill:'#1d2428'},svg,opt.ylabel||'y');
+  return {X:X,Y:Y,W:W,H:H,L:L,R:R,T:T,B:B};
+}
+function niceStep(m){var raw=m/8,p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p;return (n<1.5?1:n<3?2:n<7?5:10)*p;}
+function drawLine(svg,g,m,b,xmax,color,label){
+  el('line',{x1:g.X(0),y1:g.Y(b),x2:g.X(xmax),y2:g.Y(m*xmax+b),stroke:color,'stroke-width':3},svg);
+  if(label)el('text',{x:g.X(xmax)-4,y:g.Y(m*xmax+b)-8,'text-anchor':'end',fill:color,'font-weight':700},svg,label);
+}
+
+
+
+/* ---------- exponential chart ---------- */
+function expChart(svg,M0,q,T,opts){
+  opts=opts||{};
+  var vals=[],t;for(t=0;t<=T;t++)vals.push(M0*Math.pow(q,t));
+  var ymax=Math.max.apply(null,vals);
+  if(opts.lin)ymax=Math.max(ymax,M0*(1+(q-1)*T));
+  if(opts.thr)ymax=Math.max(ymax,opts.thr);
+  ymax*=1.12;
+  var g=lineChart(svg,{xmax:T,ymax:ymax,h:opts.h||380,xlabel:'t (תקופות)',ylabel:'M'});
+  if(opts.lin){el('line',{x1:g.X(0),y1:g.Y(M0),x2:g.X(T),y2:g.Y(Math.max(0,M0*(1+(q-1)*T))),stroke:'#5a656d','stroke-width':2,'stroke-dasharray':'6 5'},svg);}
+  if(opts.thr){el('line',{x1:g.X(0),y1:g.Y(opts.thr),x2:g.X(T),y2:g.Y(opts.thr),stroke:'#a16207','stroke-width':2,'stroke-dasharray':'3 3'},svg);el('text',{x:g.X(T)-4,y:g.Y(opts.thr)-6,'text-anchor':'end',fill:'#a16207',direction:'ltr'},svg,fmt(opts.thr));}
+  var d='';for(var s=0;s<=T*20;s++){var x=s/20;d+=(s?'L':'M')+g.X(x)+' '+g.Y(M0*Math.pow(q,x));}
+  el('path',{d:d,fill:'none',stroke:q>=1?'#175676':'#b84d24','stroke-width':3},svg);
+  vals.forEach(function(v,i){
+    var hide=opts.hideLast&&i===T;
+    el('circle',{cx:g.X(i),cy:g.Y(v),r:hide?7:4.5,fill:hide?'#fff':(q>=1?'#175676':'#b84d24'),stroke:hide?'#a16207':'none','stroke-width':2},svg);
+    if(hide)el('text',{x:g.X(i),y:g.Y(v)-12,'text-anchor':'middle',fill:'#a16207','font-weight':700},svg,'?');
+  });
+  if(opts.mark!=null){var v=M0*Math.pow(q,opts.mark);el('circle',{cx:g.X(opts.mark),cy:g.Y(v),r:7,fill:'#a16207'},svg);el('text',{x:g.X(opts.mark)+8,y:g.Y(v)-8,fill:'#a16207',direction:'ltr','font-weight':700},svg,fmt(v));}
+  return g;
+}
+
+/* ---------- LAB ---------- */
+var dir=1;
+function labDraw(){
+  var M0=+$('m0').value,p=+$('pp').value,T=+$('tt').value,thr=+$('thr').value;
+  if(dir<0&&p>=100)p=99;
+  var q=1+dir*p/100;
+  $('m0v').textContent=M0;$('ppv').textContent=(dir>0?'+':'−')+p+'%';$('ttv').textContent=T;$('thrv').textContent=thr;
+  expChart($('labSvg'),M0,q,T,{lin:$('cmpLin').checked,thr:$('cmpThr').checked?thr:null,mark:T});
+  var MT=M0*Math.pow(q,T),lin=M0*(1+dir*p/100*T);
+  var cross=null;for(var t=0;t<=200;t++){var v=M0*Math.pow(q,t);if((dir>0&&v>=thr&&M0<thr)||(dir<0&&v<=thr&&M0>thr)){cross=t;break;}}
+  var html='<div>מכפיל: '+M('q = 1 '+(dir>0?'+':'−')+' '+p+'/100 = '+fmt(q))+'</div>'+
+    '<div>'+M('M('+T+') = '+M0+' · '+fmt(q)+'^'+T+' ≈ '+fmt(MT))+'</div>'+
+    '<div>ריבית פשוטה (אותו אחוז מהסכום ההתחלתי בכל תקופה): '+M(fmt(Math.max(0,lin)))+' · הפרש: '+M(fmt(MT-lin))+'</div>'+
+    '<div>שינוי כולל: '+M(fmt((Math.pow(q,T)-1)*100)+'%')+'</div>';
+  if($('cmpThr').checked)html+='<div>'+(cross===null?'הסף לא נחצה בטווח של 200 תקופות.':'הסף '+M(thr)+' נחצה לראשונה אחרי '+M(cross)+' תקופות (שיטת ניסוי בטבלה).')+'</div>';
+  $('labOut').innerHTML=html;
+  var row1='<tr><th>t</th>',row2='<tr><th>M(t)</th>',n=Math.min(T,8);
+  for(var i=0;i<=n;i++){row1+='<td class="math-ltr">'+i+'</td>';row2+='<td class="math-ltr">'+fmt(M0*Math.pow(q,i))+'</td>';}
+  $('multTable').innerHTML=row1+'</tr>'+row2+'</tr><tr><th></th><td colspan="'+(n+1)+'" style="color:#b84d24">בין כל שתי עמודות: <span class="math-ltr">× '+fmt(q)+'</span></td></tr>';
+}
+['m0','pp','tt','thr','cmpLin','cmpThr'].forEach(function(i){$(i).addEventListener('input',labDraw);});
+document.querySelectorAll('#dirSel button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#dirSel button').forEach(function(x){x.classList.toggle('active',x===b);});dir=+b.dataset.d;labDraw();});});
+labDraw();
+
+/* ---------- GUIDES ---------- */
+var GUIDES=[
+ {t:'חיסכון בריבית דריבית',s:'הפקידו '+M('20,000 ₪')+' בתוכנית חיסכון בריבית שנתית של '+M('5%')+'. כמה יהיה בתוכנית אחרי '+M('6')+' שנים?',
+  draw:function(svg,k){expChart(svg,20000,1.05,6,{h:360,lin:k>=3,mark:k>=2?6:null});},
+  steps:['מזהים: '+M('M₀ = 20000')+', '+M('t = 6'),'מכפיל: עלייה של '+M('5%')+' ⇐ '+M('q = 1.05'),M('M(6) = 20000 · 1.05⁶ ≈ 26,801.9 ₪'),'בהשוואה לריבית פשוטה ('+M('20000 + 6 · 1000 = 26000')+') — הדריבית מרוויחה יותר כי הריבית מחושבת גם על הריבית.']},
+ {t:'ירידת ערך של רכב',s:'רכב נקנה ב-'+M('120,000 ₪')+' וערכו יורד ב-'+M('12%')+' בכל שנה. מה ערכו אחרי '+M('4')+' שנים?',
+  draw:function(svg,k){expChart(svg,120000,0.88,4,{h:360,mark:k>=2?4:null});},
+  steps:['דעיכה של '+M('12%')+' ⇐ '+M('q = 1 − 0.12 = 0.88'),'המודל: '+M('M(t) = 120000 · 0.88ᵗ'),M('M(4) = 120000 · 0.88⁴ ≈ 71,962 ₪'),'שימו לב: הירידה הכוללת היא '+M('≈ 40%')+' ולא '+M('4 · 12% = 48%')+'.']},
+ {t:'חישוב לאחור: מציאת M₀',s:'אוכלוסיית חיידקים גדלה ב-'+M('25%')+' בכל שעה. אחרי '+M('3')+' שעות נמדדו '+M('15,625')+' חיידקים. כמה היו בהתחלה?',
+  draw:function(svg,k){expChart(svg,8000,1.25,3,{h:360,mark:k>=3?0:3});},
+  steps:['רושמים: '+M('M₀ · 1.25³ = 15625'),M('1.25³ = 1.953125'),M('M₀ = 15625 ÷ 1.953125 = 8000'),'בדיקה: '+M('8000 · 1.25 · 1.25 · 1.25 = 15625')+' ✓']},
+ {t:'מציאת q ואחוז השינוי',s:'מחיר דירה עלה מ-'+M('1,000,000 ₪')+' ל-'+M('1,210,000 ₪')+' בתוך '+M('2')+' שנים, באחוז קבוע בכל שנה. מה אחוז העלייה השנתי?',
+  draw:function(svg,k){expChart(svg,1000000,1.1,2,{h:360,mark:2});},
+  steps:['רושמים: '+M('1000000 · q² = 1210000'),M('q² = 1.21'),M('q = √1.21 = 1.1')+' (לוקחים שורש חיובי)',M('q = 1.1')+' ⇐ עלייה של '+M('10%')+' בשנה.']}
+];
+
+/* ---------- PRACTICE ---------- */
+function qBase(M0,q,T){return function(svg,rev){expChart(svg,M0,q,T,{h:360,hideLast:!rev,mark:rev?T:null});};}
+function gFindMt(){var M0=ri(2,40)*500,p=pick([3,4,5,6,8,10,12,15,20]),d=pick([1,1,-1]),T=ri(2,8),q=1+d*p/100,a=M0*Math.pow(q,T);
+  return {kind:'num',ans:r2(a),tol:Math.max(1,a*0.002),text:'כמות התחלתית '+M(M0)+' '+(d>0?'גדלה':'קטנה')+' ב-'+M(p+'%')+' בכל תקופה. מה הכמות אחרי '+M(T)+' תקופות? (דיוק של ספרה אחרי הנקודה)',
+   hint:'המכפיל הוא '+M('q = '+fmt(q)),sol:M(M0+' · '+fmt(q)+'^'+T+' ≈ '+fmt(a)),draw:qBase(M0,q,T)};}
+function gFindQ(){var p=pick([5,8,10,12,15,20,25,30]),d=pick([1,-1]),q=1+d*p/100;
+  return {kind:'num',ans:q,tol:0.001,text:'כמות '+(d>0?'עולה':'יורדת')+' ב-'+M(p+'%')+' בכל שנה. מהו המכפיל '+M('q')+'?',
+   hint:(d>0?'עלייה':'ירידה')+' ⇐ '+M('1 '+(d>0?'+':'−')+' p/100'),sol:M('q = 1 '+(d>0?'+':'−')+' '+fmt(p/100)+' = '+fmt(q)),draw:qBase(1000,q,5)};}
+function gMeaningQ(){var q=pick([0.85,0.92,1.07,1.15,0.7,1.3]),p=Math.round(Math.abs(q-1)*100);
+  var ch=[(q>1?'עלייה':'ירידה')+' של '+p+'%',(q>1?'ירידה':'עלייה')+' של '+p+'%',(q>1?'עלייה':'ירידה')+' של '+Math.round(q*100)+'%','ירידה של '+Math.round((1-q)*1000)/10+'% בכל חודש'];
+  return {kind:'choice',ans:0,choices:ch.slice(0,3),text:'במודל '+M('M(t) = 500 · '+fmt(q)+'ᵗ')+', מה המשמעות של '+M(fmt(q))+'?',
+   hint:'השוו את '+M('q')+' ל-'+M('1'),sol:M('q = '+fmt(q))+' ⇐ '+ch[0],draw:qBase(500,q,6)};}
+function gFindM0(){var M0=ri(4,60)*250,p=pick([5,10,20,25]),d=pick([1,-1]),T=ri(2,4),q=1+d*p/100,a=M0*Math.pow(q,T);
+  return {kind:'num',ans:M0,tol:1,text:'אחרי '+M(T)+' שנים של '+(d>0?'עלייה':'ירידה')+' קבועה של '+M(p+'%')+' בשנה, הגיע הערך ל-'+M(fmt(a))+'. מה היה הערך ההתחלתי?',
+   hint:'פתרו '+M('M₀ · '+fmt(q)+'^'+T+' = '+fmt(a)),sol:M('M₀ = '+fmt(a)+' ÷ '+fmt(q)+'^'+T+' = '+M0),
+   draw:function(svg,rev){expChart(svg,M0,q,T,{h:360,mark:rev?0:T});}};}
+function gFindRate(){var p=pick([5,10,20,30]),d=pick([1,-1]),q=1+d*p/100,M0=ri(2,20)*1000,a=M0*q*q;
+  return {kind:'num',ans:d*p,tol:0.2,text:'ערך השתנה מ-'+M(M0)+' ל-'+M(fmt(a))+' בתוך '+M(2)+' שנים באחוז שנתי קבוע. מה אחוז השינוי השנתי? (ירידה — מספר שלילי)',
+   hint:'מצאו '+M('q² = '+fmt(a)+' / '+M0),sol:M('q² = '+fmt(q*q))+' ⇐ '+M('q = '+fmt(q))+' ⇐ '+M((d>0?'+':'−')+p+'%'),draw:function(svg){expChart(svg,M0,q,2,{h:360,mark:2});}};}
+function gThreshold(){var M0=ri(2,10)*1000,p=pick([8,10,12,15,20]),k=pick([2,3]),q=1+p/100,t=Math.ceil(Math.log(k)/Math.log(q));
+  return {kind:'num',ans:t,tol:0,text:'סכום של '+M(M0+' ₪')+' צובר ריבית דריבית של '+M(p+'%')+' לשנה. אחרי כמה שנים שלמות (לפחות) הסכום יגיע ל-'+M(k*M0+' ₪')+' לראשונה?',
+   hint:'בנו טבלה: הכפילו שוב ושוב ב-'+M(fmt(q))+' עד שעוברים את '+M(k*M0),sol:M(M0+' · '+fmt(q)+'^'+(t-1)+' ≈ '+fmt(M0*Math.pow(q,t-1)))+' עדיין קטן, אבל '+M(M0+' · '+fmt(q)+'^'+t+' ≈ '+fmt(M0*Math.pow(q,t)))+' ⇐ '+M('t = '+t),
+   draw:function(svg,rev){expChart(svg,M0,q,t+2,{h:360,thr:k*M0,mark:rev?t:null});}};}
+function gCompare(){var A=ri(5,10)*1000,B=ri(2,4)*1000,pa=pick([2,3,4]),pb=pick([15,20,25]),T=ri(4,8),va=A*Math.pow(1+pa/100,T),vb=B*Math.pow(1+pb/100,T);
+  return {kind:'choice',ans:va>vb?0:1,choices:['תוכנית א׳','תוכנית ב׳'],text:'תוכנית א׳: '+M(A+' ₪')+' ב-'+M(pa+'%')+' לשנה. תוכנית ב׳: '+M(B+' ₪')+' ב-'+M(pb+'%')+' לשנה. באיזו יהיה סכום גדול יותר אחרי '+M(T)+' שנים?',
+   hint:'חשבו את שני הערכים '+M('M₀ · qᵗ'),sol:'א׳: '+M(fmt(va))+' · ב׳: '+M(fmt(vb)),
+   draw:function(svg){var g=expChart(svg,A,1+pa/100,T,{h:360});var d='';for(var s=0;s<=T*20;s++){var x=s/20,y=B*Math.pow(1+pb/100,x);d+=(s?'L':'M')+g.X(x)+' '+g.Y(y);}el('path',{d:d,fill:'none',stroke:'#236647','stroke-width':3,'stroke-dasharray':'7 4'},svg);}};}
+var POOLS=[[gFindQ,gMeaningQ,gFindMt],[gFindMt,gFindM0,gCompare],[gFindRate,gThreshold,gFindM0,gCompare]];
+
+/* ---------- shared practice engine (expects POOLS) ---------- */
+var lvl=0,score=0,streak=0,Q=null,tries=0;
+function newQ(){
+  Q=pick(POOLS[lvl])();tries=0;
+  $('qText').innerHTML=Q.text;$('qAns').value='';$('qFb').className='fb';
+  clear($('qSvg'));Q.draw($('qSvg'),false);
+  var ch=$('qChoices');ch.innerHTML='';
+  $('qInputRow').style.display=Q.kind==='num'?'':'none';
+  if(Q.kind==='choice'){Q.choices.forEach(function(c,i){var b=document.createElement('button');b.innerHTML=c;b.addEventListener('click',function(){check(i);});ch.appendChild(b);});}
+}
+function fb(cls,html){var f=$('qFb');f.className='fb '+cls;f.innerHTML=html;}
+function check(v){
+  var ok;
+  if(Q.kind==='num'){var x=parseFloat(String($('qAns').value).replace(',','.'));if(isNaN(x)){fb('info','הקלידו מספר.');return;}var tol=Q.tol!=null?Q.tol:Math.max(0.05,Math.abs(Q.ans)*0.005);ok=Math.abs(x-Q.ans)<=tol;}
+  else ok=(v===Q.ans);
+  tries++;
+  if(ok){score+=tries===1?10:5;streak++;fb('ok','נכון! '+Q.sol);clear($('qSvg'));Q.draw($('qSvg'),true);}
+  else{streak=0;fb('bad','לא מדויק. '+(tries>=2?'רמז: '+Q.hint:'נסו שוב.'));}
+  $('sc').textContent=score;$('st').textContent=streak;
+}
+$('qCheck').addEventListener('click',function(){check();});
+$('qAns').addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+$('qHint').addEventListener('click',function(){fb('info','רמז: '+Q.hint);});
+$('qSol').addEventListener('click',function(){streak=0;$('st').textContent=0;fb('info','<b>פתרון מלא:</b> '+Q.sol);clear($('qSvg'));Q.draw($('qSvg'),true);});
+$('qNew').addEventListener('click',newQ);
+document.querySelectorAll('#levelSel button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#levelSel button').forEach(function(x){x.classList.toggle('active',x===b);});lvl=+b.dataset.lvl;newQ();});});
+
+/* ---------- shared guide engine (expects GUIDES) ---------- */
+var gi=0,gk=0;
+GUIDES.forEach(function(g,i){var b=document.createElement('button');b.textContent=(i+1)+'. '+g.t;b.addEventListener('click',function(){gi=i;gk=0;guideRender();});$('guideSel').appendChild(b);});
+function guideRender(){
+  var g=GUIDES[gi];
+  document.querySelectorAll('#guideSel button').forEach(function(b,i){b.classList.toggle('active',i===gi);});
+  $('gTitle').textContent=g.t;$('gStory').innerHTML=g.s;
+  $('gSteps').innerHTML=g.steps.map(function(s,i){return '<li class="'+(i<=gk?'on':'')+'"><b>שלב '+(i+1)+':</b> '+s+'</li>';}).join('');
+  clear($('guideSvg'));g.draw($('guideSvg'),gk);
+}
+$('gNext').addEventListener('click',function(){if(gk<GUIDES[gi].steps.length-1){gk++;guideRender();}});
+$('gPrev').addEventListener('click',function(){if(gk>0){gk--;guideRender();}});
+guideRender();newQ();
+
+})();
+</script>
+</body>
+</html>
