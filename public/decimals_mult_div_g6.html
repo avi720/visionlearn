@@ -1,0 +1,2725 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>כפל וחילוק מספרים עשרוניים ואומדן | VisionLearn</title>
+  <script src="/vl-embed.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --card: #ffffff;
+      --tint: #efece4;
+      --text: #16191d;
+      --text-secondary: #434a54;
+      --muted: #666e78;
+      --border: rgba(22,25,29,0.1);
+      --border-strong: rgba(22,25,29,0.18);
+      --primary: #175676;
+      --primary-hover: #12445e;
+      --primary-soft: #eaf1f5;
+      --accent-exam: #b84d24;
+      --success: #236647;
+      --success-soft: #e8f3ed;
+      --danger: #b84d24;
+      --danger-soft: #f9ede7;
+      --warning: #b45309;
+      --warning-soft: #fdf6e7;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(22,25,29,0.04), 0 4px 14px rgba(22,25,29,0.035);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: 16px;
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+    }
+
+    html.large-text { font-size: 18px; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    html.vl-embedded body { min-height: auto; }
+
+    h1, h2, h3, h4 {
+      font-family: 'Rubik', 'Heebo', sans-serif;
+      margin: 0;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    button, input, select { font-family: inherit; font-size: inherit; }
+
+    button {
+      cursor: pointer;
+      min-height: 40px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease, color 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.38rem;
+    }
+
+    button:hover:not(:disabled) { background: var(--tint); }
+    button:active:not(:disabled) { transform: scale(0.97); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-accent { background: var(--accent-exam); color: #fff; border-color: var(--accent-exam); }
+    .btn-accent:hover:not(:disabled) { background: #9c3f1c; border-color: #9c3f1c; }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-success:hover:not(:disabled) { background: #1c5339; border-color: #1c5339; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); border-color: rgba(23,86,118,0.22); }
+    .btn-soft:hover:not(:disabled) { background: #dbe8f0; }
+    .btn-warn-soft { background: var(--warning-soft); color: var(--warning); border-color: rgba(180,83,9,0.25); }
+    .btn-warn-soft:hover:not(:disabled) { background: #f9ebc9; }
+
+    /* Strict bidi math isolation */
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Rubik', sans-serif;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .math-eq {
+      display: inline-flex;
+      direction: ltr;
+      unicode-bidi: isolate;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35em;
+      font-family: 'Rubik', sans-serif;
+      font-variant-numeric: tabular-nums;
+      flex-wrap: wrap;
+      vertical-align: middle;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin: 0 0.1em;
+      font-weight: 700;
+    }
+    .frac .num, .frac .den { padding: 0 0.25em; min-width: 1.25em; text-align: center; display: block; }
+    .frac .num { border-bottom: 2px solid currentColor; padding-bottom: 0.1em; margin-bottom: 0.1em; }
+
+    .c-a { color: var(--primary); }
+    .c-b { color: var(--accent-exam); }
+    .c-ok { color: var(--success); }
+    .c-warn { color: var(--warning); }
+    .c-muted { color: var(--muted); }
+
+    /* Header & Embed */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 243, 236, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    html.vl-embedded .app-header {
+      position: static;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-bottom: none;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    html.vl-embedded .header-inner {
+      padding: 0.4rem 0.75rem 0.45rem;
+      gap: 0;
+    }
+
+    .standalone-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    html.vl-embedded .standalone-brand { display: none; }
+
+    .brand-titles { display: flex; flex-direction: column; gap: 0.18rem; }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      width: fit-content;
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid rgba(23,86,118,0.16);
+    }
+
+    .brand-titles h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.015em; }
+    .brand-titles p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* EXACTLY 3 Top Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+      background: var(--tint);
+      padding: 0.32rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    html.vl-embedded .mode-tabs {
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .mode-tab {
+      min-height: 44px;
+      padding: 0.52rem 0.75rem;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .mode-tab:hover:not(.active) { background: rgba(255,255,255,0.6); color: var(--text); }
+    .mode-tab.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(23,86,118,0.22);
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 1rem 1.25rem 2.2rem; }
+    html.vl-embedded .container { padding: 0.55rem 0.75rem 1.2rem; }
+
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.22s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .submode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .submode-btn {
+      flex: 1 1 170px;
+      min-height: 42px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: 10px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .submode-btn:hover:not(.active) { background: var(--tint); color: var(--text); }
+    .submode-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(23,86,118,0.26);
+    }
+
+    /* 2-Column Layout */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    @media (max-width: 920px) { .lab-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.1rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title { font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 0.45rem; }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--tint);
+      color: var(--text-secondary);
+    }
+    .chip-primary { background: var(--primary-soft); color: var(--primary); border-color: rgba(23,86,118,0.2); }
+    .chip-ok { background: var(--success-soft); color: var(--success); border-color: rgba(35,102,71,0.22); }
+    .chip-warn { background: var(--warning-soft); color: var(--warning); border-color: rgba(180,83,9,0.22); }
+    .chip-accent { background: var(--danger-soft); color: var(--accent-exam); border-color: rgba(184,77,36,0.22); }
+
+    .stage {
+      background: #fcfaf5;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      min-height: 210px;
+    }
+
+    .stage svg { width: 100%; height: auto; display: block; user-select: none; }
+
+    .eq-banner {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.6rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .presets { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
+    .preset-btn {
+      min-height: 36px;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .preset-btn:hover { background: #e6e1d5; }
+    .preset-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .control-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.45rem 0; }
+
+    .callout {
+      border-radius: 12px;
+      padding: 0.7rem 0.88rem;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--tint);
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .callout strong { color: var(--text); }
+    .callout.info { background: var(--primary-soft); border-color: rgba(23,86,118,0.2); color: var(--text); }
+    .callout.ok { background: var(--success-soft); border-color: rgba(35,102,71,0.24); color: var(--text); }
+    .callout.warn { background: var(--warning-soft); border-color: rgba(180,83,9,0.26); color: var(--text); }
+    .callout.danger { background: var(--danger-soft); border-color: rgba(184,77,36,0.26); color: var(--text); }
+
+    .steps-list { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.7rem; }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      background: #faf8f3;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.58rem 0.75rem;
+      font-size: 0.9rem;
+    }
+    .step-item.done-step { background: var(--success-soft); border-color: rgba(35,102,71,0.28); }
+    .step-item.active-step { background: var(--primary-soft); border-color: rgba(23,86,118,0.34); }
+    .step-num {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      font-family: 'Rubik', sans-serif; font-size: 0.78rem; font-weight: 700;
+      display: grid; place-items: center; flex-shrink: 0; margin-top: 2px;
+    }
+    .step-item.done-step .step-num { background: var(--success); }
+
+    .legend-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; font-size: 0.8rem; color: var(--text-secondary); }
+    .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; }
+    .legend-swatch { width: 13px; height: 13px; border-radius: 4px; border: 1px solid rgba(22,25,29,0.2); }
+
+    .toggle-group {
+      display: inline-flex; background: var(--tint); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.2rem; gap: 0.2rem; flex-wrap: wrap;
+    }
+    .toggle-pill {
+      min-height: 34px; padding: 0.26rem 0.65rem; font-size: 0.82rem;
+      border: none; border-radius: 8px; background: transparent; color: var(--text-secondary);
+    }
+    .toggle-pill.active { background: var(--card); color: var(--primary); box-shadow: 0 1px 4px rgba(22,25,29,0.09); }
+
+    .input-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+    @media (max-width: 480px) { .input-pair { grid-template-columns: 1fr; } }
+
+    .field-card {
+      background: #faf8f3;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 0.65rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .field-card.fa { border-color: rgba(23,86,118,0.3); }
+    .field-card.fb { border-color: rgba(184,77,36,0.3); }
+    .field-card label { font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); }
+    .field-card input[type="number"],
+    .field-card input[type="text"] {
+      height: 40px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 0 0.6rem;
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      direction: ltr;
+      text-align: center;
+      background: #fff;
+      color: var(--text);
+    }
+
+    /* Draggable Decimal Point Strip */
+    .drag-dot-widget {
+      width: 100%;
+      background: #fff;
+      border: 1.5px solid rgba(23,86,118,0.25);
+      border-radius: 14px;
+      padding: 0.9rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .digit-track {
+      display: inline-flex;
+      direction: ltr;
+      unicode-bidi: isolate;
+      align-items: center;
+      justify-content: center;
+      gap: 0.08rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 12px;
+      background: #faf8f3;
+      border: 1.5px solid var(--border);
+      touch-action: none;
+      user-select: none;
+      flex-wrap: nowrap;
+    }
+
+    .dt-digit {
+      min-width: 34px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .dt-digit.pad-zero {
+      color: var(--muted);
+      background: #f1eee7;
+      border-style: dashed;
+    }
+
+    .dt-slot {
+      width: 22px;
+      height: 48px;
+      border: none;
+      min-height: 48px;
+      padding: 0;
+      background: transparent;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      cursor: pointer;
+    }
+    .dt-slot::before {
+      content: '';
+      width: 4px;
+      height: 22px;
+      border-radius: 4px;
+      background: rgba(22,25,29,0.12);
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+    .dt-slot:hover::before { background: rgba(184,77,36,0.45); transform: scaleY(1.2); }
+    .dt-slot.has-dot::before { display: none; }
+
+    .dt-dot-handle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-exam);
+      border: 3px solid #fff;
+      box-shadow: 0 2px 8px rgba(184,77,36,0.45);
+      cursor: grab;
+      transform: translateY(10px);
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+    .dt-dot-handle:active { cursor: grabbing; transform: translateY(10px) scale(1.2); }
+    .dt-dot-handle.ok-dot { background: var(--success); box-shadow: 0 2px 8px rgba(35,102,71,0.45); }
+
+    /* Place Value Shift Grid */
+    .pv-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+    }
+
+    .pv-grid {
+      display: grid;
+      direction: ltr;
+      grid-template-columns: repeat(4, minmax(52px, 1fr)) 16px repeat(3, minmax(52px, 1fr));
+      gap: 0.28rem;
+      min-width: 420px;
+      align-items: stretch;
+    }
+
+    .pv-head {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.35rem 0.2rem;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+    .pv-head.dec { background: var(--danger-soft); color: var(--accent-exam); }
+    .pv-head.dot-col { background: transparent; color: var(--text); font-size: 1.4rem; justify-content: flex-end; }
+
+    .pv-cell {
+      height: 54px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+      transition: transform 0.38s cubic-bezier(0.34, 1.4, 0.64, 1), background 0.25s ease, border-color 0.25s ease;
+    }
+    .pv-cell.filled { border-color: rgba(23,86,118,0.42); background: #f2f8fb; }
+    .pv-cell.added-zero { color: var(--success); border-color: rgba(35,102,71,0.45); background: var(--success-soft); }
+    .pv-cell.dot-cell {
+      border: none;
+      background: transparent;
+      font-size: 2.2rem;
+      color: var(--accent-exam);
+      align-items: end;
+      padding-bottom: 4px;
+    }
+    .pv-cell.shifted-anim { animation: popShift 0.38s ease; }
+
+    @keyframes popShift {
+      0% { transform: scale(0.75) translateY(-6px); opacity: 0.35; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .p10-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.38rem;
+      margin: 0.55rem 0;
+    }
+    @media (max-width: 520px) { .p10-btn-grid { grid-template-columns: repeat(3, 1fr); } }
+    .p10-btn {
+      min-height: 42px;
+      font-family: 'Rubik', sans-serif;
+      font-size: 0.92rem;
+      direction: ltr;
+      padding: 0.3rem;
+    }
+    .p10-btn.mul { background: var(--primary-soft); color: var(--primary); border-color: rgba(23,86,118,0.24); }
+    .p10-btn.mul:hover { background: #d5e6ef; }
+    .p10-btn.div { background: var(--warning-soft); color: var(--warning); border-color: rgba(180,83,9,0.24); }
+    .p10-btn.div:hover { background: #f8e9c4; }
+
+    /* Expansion Jump Cards */
+    .exp-fraction {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      direction: ltr;
+      gap: 0.25rem;
+      padding: 0.7rem 1.2rem;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      min-width: 140px;
+    }
+    .exp-line { width: 100%; height: 3px; background: var(--text); border-radius: 2px; }
+    .exp-num { font-family: 'Rubik', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+    .exp-den { font-family: 'Rubik', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--accent-exam); }
+
+    /* Guide & Practice */
+    .lesson-pills {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 760px) { .lesson-pills { grid-template-columns: repeat(2, 1fr); } }
+    .lesson-pill {
+      min-height: 52px; flex-direction: column; gap: 0.12rem; padding: 0.45rem 0.6rem;
+      background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow);
+      font-size: 0.82rem; text-align: center;
+    }
+    .lesson-pill .lp-num { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+    .lesson-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .lesson-pill.active .lp-num { color: rgba(255,255,255,0.82); }
+
+    .progress-track { width: 100%; height: 8px; background: var(--tint); border-radius: 999px; overflow: hidden; margin-bottom: 0.9rem; }
+    .progress-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.3s ease; }
+
+    .guide-nav {
+      display: flex; justify-content: space-between; align-items: center; gap: 0.6rem;
+      margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid var(--border);
+    }
+
+    .practice-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 0.75rem 1rem; box-shadow: var(--shadow); margin-bottom: 1rem;
+    }
+    .diff-group { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .diff-btn { min-height: 38px; padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.86rem; background: var(--tint); border: 1px solid var(--border); }
+    .diff-btn.active[data-diff="basic"] { background: var(--success); color: #fff; border-color: var(--success); }
+    .diff-btn.active[data-diff="advanced"] { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .diff-btn.active[data-diff="challenge"] { background: var(--accent-exam); color: #fff; border-color: var(--accent-exam); }
+
+    .stats-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .stat-pill { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.7rem; border-radius: 999px; background: var(--tint); font-size: 0.84rem; font-weight: 700; }
+    .stat-pill .num { font-family: 'Rubik', sans-serif; color: var(--primary); }
+
+    .choice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55rem; margin: 0.75rem 0; }
+    @media (max-width: 480px) { .choice-grid { grid-template-columns: 1fr; } }
+    .choice-btn { min-height: 50px; background: #faf8f3; border: 1.5px solid var(--border-strong); border-radius: 12px; font-size: 0.96rem; padding: 0.5rem 0.8rem; }
+    .choice-btn:hover:not(:disabled) { background: var(--primary-soft); border-color: var(--primary); }
+    .choice-btn.selected { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .choice-btn.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .choice-btn.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+    .dec-ans-input {
+      width: 190px;
+      height: 48px;
+      border: 2px solid var(--border-strong);
+      border-radius: 12px;
+      text-align: center;
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      direction: ltr;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .practice-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
+
+    .feedback-box {
+      margin-top: 0.8rem; border-radius: 12px; padding: 0.75rem 0.95rem;
+      font-size: 0.92rem; border: 1.5px solid transparent; display: none;
+    }
+    .feedback-box.show { display: block; animation: fadeIn 0.2s ease; }
+    .feedback-box.ok { background: var(--success-soft); border-color: rgba(35,102,71,0.34); color: var(--text); }
+    .feedback-box.err { background: var(--danger-soft); border-color: rgba(184,77,36,0.34); color: var(--text); }
+    .feedback-box.warn { background: var(--warning-soft); border-color: rgba(180,83,9,0.34); color: var(--text); }
+
+    .solution-box {
+      margin-top: 0.75rem; background: #faf8f3; border: 1px solid var(--border-strong);
+      border-radius: 12px; padding: 0.85rem; display: none; font-size: 0.9rem;
+    }
+    .solution-box.show { display: block; animation: fadeIn 0.2s ease; }
+
+    .hover-pill {
+      font-size: 0.84rem; color: var(--text-secondary); background: #fff;
+      border: 1px solid var(--border); border-radius: 999px; padding: 0.22rem 0.75rem;
+      min-height: 28px; display: inline-flex; align-items: center; gap: 0.3rem;
+    }
+
+    .svg-cell { cursor: pointer; transition: opacity 0.2s; }
+    .svg-cell:hover { stroke: #16191d !important; stroke-width: 1.8 !important; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 520px) {
+      .mode-tab { font-size: 0.82rem; padding: 0.45rem 0.35rem; }
+      .brand-titles h1 { font-size: 1.25rem; }
+      .card { padding: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="standalone-brand">
+        <div style="display:flex;align-items:center;gap:0.8rem;">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <rect x="3" y="4" width="22" height="20" rx="4" fill="#eaf1f5" stroke="#175676" stroke-width="2"/>
+              <text x="14" y="18.5" text-anchor="middle" fill="#175676" font-family="Rubik, sans-serif" font-size="11" font-weight="800">0.4</text>
+              <circle cx="14.5" cy="18" r="2.2" fill="#b84d24"/>
+            </svg>
+          </div>
+          <div class="brand-titles">
+            <span class="brand-badge">VisionLearn · מתמטיקה · כיתה ו׳</span>
+            <h1>כפל וחילוק מספרים עשרוניים ואומדן</h1>
+            <p>מודל שטח במאיות, גרירת הנקודה העשרונית לפי אומדן, כפל/חילוק בחזקות של 10 וחילוק ארוך</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="מצבי למידה">
+        <button class="mode-tab active" data-tab="lab" role="tab" aria-selected="true">מעבדה ויזואלית</button>
+        <button class="mode-tab" data-tab="guide" role="tab" aria-selected="false">מדריך שלב-אחר-שלב</button>
+        <button class="mode-tab" data-tab="practice" role="tab" aria-selected="false">תרגול ואתגר</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: VISUAL LAB ==================== -->
+    <section id="panel-lab" class="panel active" role="tabpanel">
+      <div class="submode-bar" role="tablist" aria-label="נושאי המעבדה">
+        <button class="submode-btn active" data-sub="mul">מודל שטח ואומדן הנקודה</button>
+        <button class="submode-btn" data-sub="p10">חזקות של 10 ו-0.1</button>
+        <button class="submode-btn" data-sub="expand">הרחבה למחלק שלם</button>
+        <button class="submode-btn" data-sub="longdiv">חילוק ארוך עשרוני</button>
+      </div>
+
+      <!-- SUB 1: DECIMAL MULTIPLICATION AREA MODEL + DRAG DECIMAL POINT ESTIMATION -->
+      <div id="sub-mul" class="lab-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">מודל שטח לכפל עשרוניים</h2>
+            <span class="chip chip-primary" id="mul-scale-chip">רשת מאיות 10×10</span>
+          </div>
+
+          <div class="stage">
+            <div class="eq-banner" id="mul-eq-banner"></div>
+            <svg id="mul-svg" viewBox="0 0 460 325" aria-label="מודל שטח לכפל מספרים עשרוניים"></svg>
+            <div class="hover-pill" id="mul-hover-info">רחפו או לחצו על אזור במודל כדי לראות את הערך שלו</div>
+            <div class="legend-row" id="mul-legend"></div>
+          </div>
+
+          <!-- Draggable Decimal Point Estimation Sanity Check -->
+          <div class="drag-dot-widget" style="margin-top:0.85rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;width:100%;flex-wrap:wrap;gap:0.4rem;">
+              <strong style="font-size:0.95rem;color:var(--primary);">בדיקת אומדן — גררו את הנקודה למקום הנכון!</strong>
+              <span class="chip chip-warn" id="mul-dot-chip">מיקום נוכחי</span>
+            </div>
+            <div style="font-size:0.84rem;color:var(--text-secondary);text-align:center;" id="mul-est-hint"></div>
+            <div class="digit-track" id="mul-drag-track" aria-label="גררו את הנקודה העשרונית בין הספרות"></div>
+            <div class="control-bar" style="justify-content:center;margin:0;">
+              <button id="mul-dot-left" aria-label="הזז נקודה שמאלה">← הזז שמאלה</button>
+              <button class="btn-primary" id="mul-dot-check">בדוק מיקום</button>
+              <button id="mul-dot-right" aria-label="הזז נקודה ימינה">הזז ימינה →</button>
+            </div>
+            <div id="mul-dot-feedback" class="callout info" style="width:100%;text-align:center;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">בחירת גורמים וספירת מקומות</h2>
+          </div>
+
+          <div class="presets" id="mul-presets"></div>
+
+          <div class="input-pair">
+            <div class="field-card fa">
+              <label for="mul-a">גורם ראשון (שורות)</label>
+              <input type="number" id="mul-a" step="0.1" min="0.1" max="3.9" value="0.4">
+              <input type="range" id="mul-a-range" min="1" max="39" value="4" aria-label="בחר גורם ראשון">
+            </div>
+            <div class="field-card fb">
+              <label for="mul-b">גורם שני (עמודות)</label>
+              <input type="number" id="mul-b" step="0.1" min="0.1" max="3.9" value="0.6">
+              <input type="range" id="mul-b-range" min="1" max="39" value="6" aria-label="בחר גורם שני">
+            </div>
+          </div>
+
+          <div class="callout info" id="mul-place-box"></div>
+          <div class="steps-list" id="mul-steps"></div>
+          <div class="callout warn" style="margin-top:0.75rem;">
+            <strong>זהירות מאפסים מיותרים!</strong> בתרגילים כמו <span class="math-ltr">0.5 × 0.4</span> כופלים קודם <span class="math-ltr">5 × 4 = 20</span>, <strong>ורק אז</strong> מזיזים 2 מקומות שמאלה לקבלת <span class="math-ltr">0.20 = 0.2</span>! אסור למחוק את ה-0 לפני מיקום הנקודה.
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB 2: POWERS OF 10 (10, 100, 1000, 0.1, 0.01) -->
+      <div id="sub-p10" class="lab-grid hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">טבלת ערך המקום — תזוזה חיה</h2>
+            <div class="toggle-group" id="p10-view-toggle">
+              <button class="toggle-pill active" data-pv="digits">תזוזת ספרות</button>
+              <button class="toggle-pill" data-pv="dot">תזוזת נקודה</button>
+            </div>
+          </div>
+
+          <div class="stage" style="align-items:stretch;">
+            <div class="eq-banner" id="p10-eq-banner"></div>
+            <div class="pv-table-wrap">
+              <div class="pv-grid" id="p10-grid"></div>
+            </div>
+            <div class="callout info" id="p10-surprising-box" style="text-align:center;"></div>
+          </div>
+
+          <div class="steps-list" id="p10-history"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">הזינו מספר והפעילו פעולה</h2>
+            <button id="p10-reset-btn" style="min-height:34px;padding:0.2rem 0.65rem;font-size:0.82rem;">איפוס</button>
+          </div>
+
+          <div class="presets" id="p10-presets"></div>
+
+          <div class="field-card fa" style="margin-bottom:0.7rem;">
+            <label for="p10-input">המספר ההתחלתי</label>
+            <input type="text" id="p10-input" value="3.45" inputmode="decimal">
+          </div>
+
+          <div style="font-size:0.84rem;font-weight:700;color:var(--primary);margin-top:0.4rem;">כפל בחזקות של 10:</div>
+          <div class="p10-btn-grid">
+            <button class="p10-btn mul" data-op="mul" data-p="10">×10</button>
+            <button class="p10-btn mul" data-op="mul" data-p="100">×100</button>
+            <button class="p10-btn mul" data-op="mul" data-p="1000">×1000</button>
+            <button class="p10-btn mul" data-op="mul" data-p="0.1">×0.1</button>
+            <button class="p10-btn mul" data-op="mul" data-p="0.01">×0.01</button>
+          </div>
+
+          <div style="font-size:0.84rem;font-weight:700;color:var(--warning);margin-top:0.4rem;">חילוק בחזקות של 10:</div>
+          <div class="p10-btn-grid">
+            <button class="p10-btn div" data-op="div" data-p="10">÷10</button>
+            <button class="p10-btn div" data-op="div" data-p="100">÷100</button>
+            <button class="p10-btn div" data-op="div" data-p="1000">÷1000</button>
+            <button class="p10-btn div" data-op="div" data-p="0.1">÷0.1</button>
+            <button class="p10-btn div" data-op="div" data-p="0.01">÷0.01</button>
+          </div>
+
+          <div class="callout ok" style="margin-top:0.8rem;">
+            <strong>הקשר המפתיע של כיתה ו׳:</strong><br>
+            • <span class="math-ltr"><strong>× 0.1 = ÷ 10</strong></span> (מקטין פי 10)<br>
+            • <span class="math-ltr"><strong>× 0.01 = ÷ 100</strong></span> (מקטין פי 100)<br>
+            • <span class="math-ltr"><strong>÷ 0.1 = × 10</strong></span> (מגדיל פי 10 — כי בכל שלם יש 10 עשיריות!)<br>
+            • <span class="math-ltr"><strong>÷ 0.01 = × 100</strong></span> (מגדיל פי 100 — כי בכל שלם יש 100 מאיות!)
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB 3: DECIMAL DIVISION EXPANSION (×10 / ×100) -->
+      <div id="sub-expand" class="lab-grid hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">הרחבה למחלק שלם — הזזה משותפת!</h2>
+            <span class="chip chip-accent" id="exp-step-chip">שלב 0</span>
+          </div>
+
+          <div class="stage">
+            <svg id="exp-svg" viewBox="0 0 460 215" aria-label="אנימציית הרחבה של חילוק עשרוני"></svg>
+            <div class="control-bar" style="justify-content:center;">
+              <button class="btn-accent" id="exp-play-btn">הפעל הרחבה מונפשת</button>
+              <button id="exp-prev-btn">שלב קודם</button>
+              <button class="btn-primary" id="exp-next-btn">שלב הבא</button>
+            </div>
+            <div id="exp-bar-check" style="width:100%;"></div>
+          </div>
+
+          <div class="callout ok" style="margin-top:0.8rem;" id="exp-verify-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">בחירת תרגיל והסבר</h2>
+          </div>
+
+          <div class="presets" id="exp-presets"></div>
+
+          <div class="input-pair">
+            <div class="field-card fa">
+              <label for="exp-a">מחולק</label>
+              <input type="text" id="exp-a" value="4.8" inputmode="decimal">
+            </div>
+            <div class="field-card fb">
+              <label for="exp-b">מחלק (עשרוני)</label>
+              <input type="text" id="exp-b" value="0.6" inputmode="decimal">
+            </div>
+          </div>
+
+          <div class="callout info" id="exp-explain-box"></div>
+          <div class="steps-list" id="exp-steps"></div>
+          <div class="control-bar" style="margin-top:0.75rem;">
+            <button class="btn-soft" id="exp-to-ld-btn">פתח את התרגיל בחילוק ארוך ←</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB 4: DECIMAL LONG DIVISION STEPPER -->
+      <div id="sub-longdiv" class="lab-grid hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">חילוק ארוך עשרוני — צעד אחר צעד</h2>
+            <span class="chip chip-primary" id="ld-step-chip">שלב 0</span>
+          </div>
+
+          <div class="stage">
+            <div class="eq-banner" id="ld-eq-banner"></div>
+            <svg id="ld-svg" viewBox="0 0 460 320" direction="ltr" aria-label="תרשים חילוק ארוך עשרוני"></svg>
+            <div class="control-bar" style="justify-content:center;">
+              <button id="ld-reset-btn">התחל</button>
+              <button id="ld-prev-btn">שלב קודם</button>
+              <button class="btn-primary" id="ld-next-btn">שלב הבא</button>
+              <button class="btn-soft" id="ld-all-btn">הצג הכל</button>
+              <button class="btn-accent" id="ld-play-btn">הפעלה אוטומטית</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">תרגילים וליווי שלבי</h2>
+          </div>
+
+          <div class="presets" id="ld-presets"></div>
+
+          <div class="input-pair">
+            <div class="field-card fa">
+              <label for="ld-a">מחולק</label>
+              <input type="text" id="ld-a" value="15.6" inputmode="decimal">
+            </div>
+            <div class="field-card fb">
+              <label for="ld-b">מחלק</label>
+              <input type="text" id="ld-b" value="8" inputmode="decimal">
+            </div>
+          </div>
+
+          <div class="callout info" id="ld-narration"></div>
+          <div class="callout ok" style="margin-top:0.7rem;" id="ld-check-box"></div>
+          <div class="callout warn" style="margin-top:0.7rem;">
+            <strong>שני כללי זהב לחילוק ארוך עשרוני:</strong><br>
+            1. ברגע שמגיעים לנקודה העשרונית במחולק — <strong>מעלים אותה ישר למעלה</strong> למנה!<br>
+            2. נשארה שארית? במקום לעצור, <strong>מוסיפים 0 מימין</strong> וממשיכים לחלק עד שאין שארית!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: STEP-BY-STEP GUIDE ==================== -->
+    <section id="panel-guide" class="panel" role="tabpanel">
+      <div class="lesson-pills" id="guide-pills"></div>
+
+      <div class="card">
+        <div class="progress-track"><div class="progress-fill" id="guide-progress" style="width:20%;"></div></div>
+        <div class="lab-grid">
+          <div class="stage">
+            <div class="eq-banner" id="guide-eq"></div>
+            <svg id="guide-svg" viewBox="0 0 460 275" aria-label="תרשים להסבר שלב-אחר-שלב"></svg>
+          </div>
+          <div>
+            <span class="chip chip-primary" id="guide-badge" style="margin-bottom:0.5rem;"></span>
+            <h2 id="guide-title" style="font-size:1.3rem;margin-bottom:0.55rem;"></h2>
+            <p id="guide-body" style="color:var(--text-secondary);font-size:0.95rem;margin:0 0 0.75rem;"></p>
+            <div class="callout ok" id="guide-tip"></div>
+            <div class="steps-list" id="guide-points"></div>
+          </div>
+        </div>
+        <div class="guide-nav">
+          <button id="guide-prev-btn">→ השיעור הקודם</button>
+          <span id="guide-counter" style="font-size:0.88rem;color:var(--muted);font-weight:700;"></span>
+          <button class="btn-primary" id="guide-next-btn">השיעור הבא ←</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PRACTICE & CHALLENGE ==================== -->
+    <section id="panel-practice" class="panel" role="tabpanel">
+      <div class="practice-toolbar">
+        <div class="diff-group" role="group" aria-label="רמת קושי">
+          <button class="diff-btn active" data-diff="basic">בסיסי</button>
+          <button class="diff-btn" data-diff="advanced">מתקדם</button>
+          <button class="diff-btn" data-diff="challenge">אתגר</button>
+        </div>
+        <div class="stats-row">
+          <span class="stat-pill">ניקוד: <span class="num" id="stat-score">0</span></span>
+          <span class="stat-pill">רצף: <span class="num" id="stat-streak">0</span></span>
+          <span class="stat-pill">שאלות: <span class="num" id="stat-total">0</span></span>
+        </div>
+      </div>
+
+      <div class="lab-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">תרשים עזר חי לשאלה</h2>
+            <span class="chip chip-primary" id="pq-topic-chip">כפל עשרוניים</span>
+          </div>
+          <div class="stage">
+            <svg id="pq-svg" viewBox="0 0 460 270" aria-label="תרשים לשאלת התרגול"></svg>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">שאלה פעילה</h2>
+            <span class="chip" id="pq-diff-chip">בסיסי</span>
+          </div>
+
+          <div id="pq-prompt" style="font-size:1.05rem;font-weight:700;margin-bottom:0.55rem;"></div>
+          <div class="eq-banner" id="pq-expr" style="margin-bottom:0.65rem;"></div>
+
+          <div id="pq-input-area"></div>
+
+          <div class="practice-actions">
+            <button class="btn-primary" id="pq-check-btn">בדוק תשובה</button>
+            <button class="btn-warn-soft" id="pq-hint-btn">רמז</button>
+            <button class="btn-soft" id="pq-sol-btn">פתרון מלא</button>
+            <button id="pq-next-btn">שאלה חדשה ↻</button>
+          </div>
+
+          <div id="pq-hint-box" class="callout warn hidden" style="margin-top:0.7rem;"></div>
+          <div id="pq-feedback" class="feedback-box"></div>
+          <div id="pq-solution" class="solution-box"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =====================================================================
+       EXACT DECIMAL STRING ARITHMETIC (NO FLOATING-POINT GLITCHES!)
+       ===================================================================== */
+    function parseDecStr(str) {
+      const clean = String(str).trim().replace(',', '.').replace(/[^0-9.]/g, '');
+      if (!clean || clean === '.') return { intVal: 0, scale: 0, str: '0' };
+      const parts = clean.split('.');
+      const ip = parts[0] || '0';
+      const fp = parts.slice(1).join('');
+      const trimmedIp = ip.replace(/^0+(?=\d)/, '') || '0';
+      const trimmedFp = fp.replace(/0+$/, '');
+      const digits = trimmedIp + trimmedFp;
+      return {
+        intVal: parseInt(digits, 10) || 0,
+        scale: trimmedFp.length,
+        rawFpLen: fp.length,
+        str: trimmedFp ? `${trimmedIp}.${trimmedFp}` : trimmedIp
+      };
+    }
+
+    function formatScaled(intVal, scale, keepTrailing = false) {
+      const neg = intVal < 0;
+      let s = String(Math.abs(Math.round(intVal)));
+      if (scale > 0) {
+        while (s.length <= scale) s = '0' + s;
+        const ip = s.slice(0, s.length - scale);
+        let fp = s.slice(s.length - scale);
+        if (!keepTrailing) fp = fp.replace(/0+$/, '');
+        s = fp ? `${ip}.${fp}` : ip;
+      }
+      return neg ? `-${s}` : s;
+    }
+
+    function mulDecExact(aStr, bStr) {
+      const a = parseDecStr(aStr);
+      const b = parseDecStr(bStr);
+      return formatScaled(a.intVal * b.intVal, a.scale + b.scale, false);
+    }
+
+    function shiftDecStr(numStr, powerDelta) {
+      // Multiplies numStr by 10^powerDelta cleanly
+      const p = parseDecStr(numStr);
+      const newScale = p.scale - powerDelta;
+      if (newScale >= 0) {
+        return formatScaled(p.intVal, newScale, false);
+      }
+      return p.intVal === 0 ? '0' : String(p.intVal) + '0'.repeat(-newScale);
+    }
+
+    function svgEl(tag, attrs = {}, text = null) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      if (text !== null) el.textContent = text;
+      return el;
+    }
+
+    function clearEl(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* =====================================================================
+       NAVIGATION: 3 TOP TABS + 4 SUBMODES
+       ===================================================================== */
+    document.querySelectorAll('.mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-tab').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
+        const t = btn.dataset.tab;
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        document.getElementById('panel-' + t).classList.add('active');
+        if (t === 'guide') renderGuide();
+        if (t === 'practice' && !currentQ) loadNewQuestion();
+      });
+    });
+
+    function switchSub(sub) {
+      document.querySelectorAll('.submode-btn').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
+      ['mul', 'p10', 'expand', 'longdiv'].forEach(id => {
+        document.getElementById('sub-' + id).classList.toggle('hidden', id !== sub);
+      });
+    }
+    document.querySelectorAll('.submode-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchSub(btn.dataset.sub));
+    });
+
+    /* =====================================================================
+       SUB 1: DECIMAL MULTIPLICATION AREA MODEL + DRAG DECIMAL POINT
+       ===================================================================== */
+    const mulState = {
+      aT: 4, // tenths (e.g. 4 -> 0.4)
+      bT: 6, // tenths (e.g. 6 -> 0.6)
+      dotPos: 2, // slots from left in padded digit strip
+      dotChecked: false
+    };
+
+    const MUL_PRESETS = [
+      { a: 4, b: 6, label: '0.4 × 0.6' },
+      { a: 3, b: 7, label: '0.3 × 0.7' },
+      { a: 5, b: 4, label: '0.5 × 0.4' },
+      { a: 14, b: 13, label: '1.4 × 1.3' },
+      { a: 23, b: 15, label: '2.3 × 1.5' },
+      { a: 32, b: 12, label: '3.2 × 1.2' }
+    ];
+
+    function buildMulPresets() {
+      const box = document.getElementById('mul-presets');
+      clearEl(box);
+      MUL_PRESETS.forEach((p, idx) => {
+        const b = document.createElement('button');
+        b.className = 'preset-btn';
+        b.innerHTML = `<span class="math-ltr">${p.label}</span>`;
+        b.addEventListener('click', () => {
+          mulState.aT = p.a;
+          mulState.bT = p.b;
+          resetMulDot();
+          syncMulInputs();
+          renderMul();
+        });
+        b.dataset.idx = idx;
+        box.appendChild(b);
+      });
+    }
+
+    function syncMulInputs() {
+      document.getElementById('mul-a').value = formatScaled(mulState.aT, 1);
+      document.getElementById('mul-a-range').value = mulState.aT;
+      document.getElementById('mul-b').value = formatScaled(mulState.bT, 1);
+      document.getElementById('mul-b-range').value = mulState.bT;
+    }
+
+    function getMulDragData() {
+      const raw = String(mulState.aT * mulState.bT);
+      // Always provide leading zero pad so e.g. 0.24 is reachable
+      const digits = raw.length <= 2 ? ('0'.repeat(3 - raw.length) + raw) : ('0' + raw);
+      const decRight = 2; // always tenths * tenths = 2 decimal places BEFORE trailing zero removal
+      const correctSlot = digits.length - decRight;
+      return { raw, digits, correctSlot };
+    }
+
+    function resetMulDot() {
+      const d = getMulDragData();
+      // Start intentionally one slot off so student practices placing it!
+      mulState.dotPos = d.digits.length;
+      mulState.dotChecked = false;
+    }
+
+    function bindMulControls() {
+      const onChange = (which, val) => {
+        const t = Math.max(1, Math.min(39, Math.round(val * 10)));
+        if (which === 'a') mulState.aT = t; else mulState.bT = t;
+        syncMulInputs();
+        resetMulDot();
+        renderMul();
+      };
+      document.getElementById('mul-a').addEventListener('input', e => {
+        const v = parseFloat(e.target.value);
+        if (!isNaN(v)) onChange('a', v);
+      });
+      document.getElementById('mul-b').addEventListener('input', e => {
+        const v = parseFloat(e.target.value);
+        if (!isNaN(v)) onChange('b', v);
+      });
+      document.getElementById('mul-a-range').addEventListener('input', e => {
+        mulState.aT = parseInt(e.target.value, 10);
+        syncMulInputs();
+        resetMulDot();
+        renderMul();
+      });
+      document.getElementById('mul-b-range').addEventListener('input', e => {
+        mulState.bT = parseInt(e.target.value, 10);
+        syncMulInputs();
+        resetMulDot();
+        renderMul();
+      });
+
+      document.getElementById('mul-dot-left').addEventListener('click', () => {
+        if (mulState.dotPos > 1) { mulState.dotPos--; mulState.dotChecked = false; renderMulDotWidget(); }
+      });
+      document.getElementById('mul-dot-right').addEventListener('click', () => {
+        const d = getMulDragData();
+        if (mulState.dotPos < d.digits.length) { mulState.dotPos++; mulState.dotChecked = false; renderMulDotWidget(); }
+      });
+      document.getElementById('mul-dot-check').addEventListener('click', () => {
+        mulState.dotChecked = true;
+        renderMulDotWidget();
+      });
+    }
+
+    function renderDotTrack(container, digits, dotPos, isOk, onSelectPos) {
+      clearEl(container);
+      // Slots 1..digits.length (after digit i-1)
+      const makeSlot = slotIdx => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dt-slot' + (dotPos === slotIdx ? ' has-dot' : '');
+        btn.dataset.slot = slotIdx;
+        btn.setAttribute('aria-label', `שים נקודה אחרי ספרה ${slotIdx}`);
+        if (dotPos === slotIdx) {
+          const dot = document.createElement('div');
+          dot.className = 'dt-dot-handle' + (isOk ? ' ok-dot' : '');
+          btn.appendChild(dot);
+        }
+        btn.addEventListener('click', () => onSelectPos(slotIdx));
+        return btn;
+      };
+
+      for (let i = 0; i < digits.length; i++) {
+        const dig = document.createElement('div');
+        dig.className = 'dt-digit' + (i === 0 && digits[i] === '0' ? ' pad-zero' : '');
+        dig.textContent = digits[i];
+        container.appendChild(dig);
+        if (i < digits.length - 1) {
+          container.appendChild(makeSlot(i + 1));
+        } else {
+          container.appendChild(makeSlot(digits.length));
+        }
+      }
+
+      // Smooth pointer dragging across the track!
+      let dragging = false;
+      const moveToClientX = clientX => {
+        const slots = Array.from(container.querySelectorAll('.dt-slot'));
+        let best = dotPos, bestDist = Infinity;
+        slots.forEach(s => {
+          const r = s.getBoundingClientRect();
+          const cx = r.left + r.width / 2;
+          const dist = Math.abs(clientX - cx);
+          if (dist < bestDist) { bestDist = dist; best = Number(s.dataset.slot); }
+        });
+        if (best !== dotPos) onSelectPos(best);
+      };
+      container.onpointerdown = e => {
+        if (e.target.classList.contains('dt-dot-handle')) {
+          dragging = true;
+          container.setPointerCapture(e.pointerId);
+        }
+      };
+      container.onpointermove = e => { if (dragging) moveToClientX(e.clientX); };
+      container.onpointerup = () => { dragging = false; };
+      container.onpointercancel = () => { dragging = false; };
+    }
+
+    function valueFromDotSlot(digits, slotIdx) {
+      const ip = digits.slice(0, slotIdx).replace(/^0+(?=\d)/, '') || '0';
+      const fp = digits.slice(slotIdx);
+      return fp ? `${ip}.${fp}` : ip;
+    }
+
+    function renderMulDotWidget() {
+      const d = getMulDragData();
+      const aStr = formatScaled(mulState.aT, 1);
+      const bStr = formatScaled(mulState.bT, 1);
+      const exactStr = formatScaled(mulState.aT * mulState.bT, 2, false);
+      const estA = Math.round(mulState.aT / 10);
+      const estB = Math.round(mulState.bT / 10);
+      const curStr = valueFromDotSlot(d.digits, mulState.dotPos);
+      const isRight = mulState.dotPos === d.correctSlot;
+
+      document.getElementById('mul-est-hint').innerHTML =
+        `אומדן מהיר: <span class="math-ltr">${aStr} ≈ ${estA === 0 ? '½' : estA}</span> · <span class="math-ltr">${bStr} ≈ ${estB === 0 ? '½' : estB}</span> · לכן סביר שהתוצאה תהיה בערך <span class="math-ltr"><strong>${(mulState.aT / 10 < 0.5 && mulState.bT / 10 < 0.5) ? 'קטן מ-1!' : (Math.max(0.5, estA) * Math.max(0.5, estB))}</strong></span>`;
+
+      document.getElementById('mul-dot-chip').textContent = `שמתם: ${curStr}`;
+      document.getElementById('mul-dot-chip').className = mulState.dotChecked
+        ? (isRight ? 'chip chip-ok' : 'chip chip-accent') : 'chip chip-warn';
+
+      renderDotTrack(document.getElementById('mul-drag-track'), d.digits, mulState.dotPos, mulState.dotChecked && isRight, pos => {
+        mulState.dotPos = pos;
+        mulState.dotChecked = false;
+        renderMulDotWidget();
+      });
+
+      const fb = document.getElementById('mul-dot-feedback');
+      if (mulState.dotChecked) {
+        if (isRight) {
+          fb.className = 'callout ok';
+          fb.innerHTML = `<strong>בול במקום!</strong> ספרת <span class="math-ltr">2</span> מקומות אחרי הנקודה וקיבלתם <span class="math-ltr"><strong>${exactStr}</strong></span> — בדיוק מתאים לאומדן!`;
+        } else {
+          const curNum = parseFloat(curStr), exNum = (mulState.aT * mulState.bT) / 100;
+          fb.className = 'callout danger';
+          fb.innerHTML = curNum > exNum
+            ? `<strong><span class="math-ltr">${curStr}</span> גדול מדי!</strong> גררו את הנקודה שמאלה (${d.digits.length - d.correctSlot} מקומות מהסוף).`
+            : `<strong><span class="math-ltr">${curStr}</span> קטן מדי!</strong> גררו את הנקודה ימינה (${d.digits.length - d.correctSlot} מקומות מהסוף).`;
+        }
+      } else {
+        fb.className = 'callout info';
+        fb.innerHTML = `גררו את הנקודה האדומה (או לחצו בין ספרות) ולחצו <strong>"בדוק מיקום"</strong>.`;
+      }
+    }
+
+    function renderMul() {
+      const aT = mulState.aT, bT = mulState.bT;
+      const aStr = formatScaled(aT, 1);
+      const bStr = formatScaled(bT, 1);
+      const prodRaw = aT * bT;
+      const prodStr2 = formatScaled(prodRaw, 2, true);
+      const prodClean = formatScaled(prodRaw, 2, false);
+
+      document.querySelectorAll('#mul-presets .preset-btn').forEach(btn => {
+        const p = MUL_PRESETS[btn.dataset.idx];
+        btn.classList.toggle('active', p.a === aT && p.b === bT);
+      });
+
+      document.getElementById('mul-eq-banner').innerHTML =
+        `<span class="math-eq"><span class="c-a">${aStr}</span> × <span class="c-b">${bStr}</span> = <span class="c-ok">${prodClean}</span>${prodClean !== prodStr2 ? ` <span class="c-muted" style="font-size:0.9rem;">(${prodStr2})</span>` : ''}</span>`;
+
+      const svg = document.getElementById('mul-svg');
+      clearEl(svg);
+      const hoverInfo = document.getElementById('mul-hover-info');
+      const legend = document.getElementById('mul-legend');
+
+      if (aT <= 10 && bT <= 10) {
+        document.getElementById('mul-scale-chip').textContent = 'רשת מאיות 10×10';
+        const ox = 105, oy = 42, W = 250, H = 250;
+        const cw = W / 10, ch = H / 10;
+
+        svg.appendChild(svgEl('text', { x: ox + W / 2, y: 24, 'text-anchor': 'middle', fill: '#b84d24', 'font-family': 'Rubik, sans-serif', 'font-size': 15, 'font-weight': '800' }, `${bStr} (${bT} עשיריות)`));
+        svg.appendChild(svgEl('text', { x: 40, y: oy + H / 2, 'text-anchor': 'middle', fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 15, 'font-weight': '800', transform: `rotate(-90 40 ${oy + H / 2})` }, `${aStr} (${aT} עשיריות)`));
+
+        for (let r = 0; r < 10; r++) {
+          for (let c = 0; c < 10; c++) {
+            const inA = r < aT, inB = c < bT;
+            const fill = inA && inB ? 'rgba(35,102,71,0.56)' : inA ? 'rgba(23,86,118,0.18)' : inB ? 'rgba(184,77,36,0.18)' : '#fff';
+            const rect = svgEl('rect', {
+              x: ox + c * cw, y: oy + r * ch, width: cw, height: ch,
+              fill, stroke: 'rgba(22,25,29,0.18)', 'stroke-width': 0.9, class: 'svg-cell'
+            });
+            rect.addEventListener('pointerenter', () => {
+              hoverInfo.innerHTML = inA && inB
+                ? `ריבוע ירוק #${r * bT + c + 1} מתוך ${prodRaw} מאיות (${formatScaled(r * bT + c + 1, 2, true)})`
+                : `משבצת בודדת = 0.01 (מאית אחת מתוך השלם)`;
+            });
+            svg.appendChild(rect);
+          }
+        }
+        svg.appendChild(svgEl('rect', { x: ox, y: oy, width: W, height: H, fill: 'none', stroke: '#16191d', 'stroke-width': 2.2, 'pointer-events': 'none' }));
+        svg.appendChild(svgEl('rect', { x: ox, y: oy, width: bT * cw, height: aT * ch, fill: 'none', stroke: '#236647', 'stroke-width': 3, 'pointer-events': 'none' }));
+        svg.appendChild(svgEl('text', { x: ox + W / 2, y: oy + H + 24, 'text-anchor': 'middle', fill: '#236647', 'font-family': 'Heebo, sans-serif', 'font-size': 13.5, 'font-weight': '800' }, `${prodRaw} משבצות חפיפה = ${prodRaw} מאיות = ${prodStr2}`));
+
+        legend.innerHTML = `
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(23,86,118,0.25);"></span> ${aStr}</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(184,77,36,0.25);"></span> ${bStr}</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(35,102,71,0.56);"></span> חפיפה: ${prodStr2}</span>
+        `;
+      } else {
+        // Expanded Partial-Products Area Model for numbers > 1.0
+        document.getElementById('mul-scale-chip').textContent = 'מודל שטח מפורק (מכפלות חלקיות)';
+        const aw = Math.floor(aT / 10), af = aT % 10;
+        const bw = Math.floor(bT / 10), bf = bT % 10;
+        const ox = 72, oy = 46, maxW = 345, maxH = 225;
+        const uPx = Math.min(maxW / (bT / 10), maxH / (aT / 10));
+        const wB = bw * uPx, fB = (bf / 10) * uPx;
+        const wA = aw * uPx, fA = (af / 10) * uPx;
+
+        const drawBox = (x, y, w, h, fill, stroke, formula, valStr, desc) => {
+          if (w < 1 || h < 1) return;
+          const r = svgEl('rect', { x, y, width: w, height: h, fill, stroke, 'stroke-width': 2, class: 'svg-cell' });
+          r.addEventListener('pointerenter', () => {
+            hoverInfo.innerHTML = `${desc}: <span class="math-ltr">${formula} = <strong>${valStr}</strong></span>`;
+          });
+          svg.appendChild(r);
+          if (w >= 46 && h >= 36) {
+            svg.appendChild(svgEl('text', { x: x + w / 2, y: y + h / 2 - 4, 'text-anchor': 'middle', fill: '#434a54', 'font-family': 'Rubik, sans-serif', 'font-size': 11, 'font-weight': '700', 'pointer-events': 'none' }, formula));
+            svg.appendChild(svgEl('text', { x: x + w / 2, y: y + h / 2 + 13, 'text-anchor': 'middle', fill: '#16191d', 'font-family': 'Rubik, sans-serif', 'font-size': 15, 'font-weight': '800', 'pointer-events': 'none' }, valStr));
+          }
+        };
+
+        drawBox(ox, oy, wB, wA, 'rgba(23,86,118,0.2)', '#175676', `${aw}×${bw}`, String(aw * bw), 'שלמים × שלמים');
+        drawBox(ox + wB, oy, fB, wA, 'rgba(35,102,71,0.22)', '#236647', `${aw}×0.${bf}`, formatScaled(aw * bf, 1), 'שלמים × עשיריות');
+        drawBox(ox, oy + wA, wB, fA, 'rgba(180,83,9,0.2)', '#b45309', `0.${af}×${bw}`, formatScaled(af * bw, 1), 'עשיריות × שלמים');
+        drawBox(ox + wB, oy + wA, fB, fA, 'rgba(184,77,36,0.28)', '#b84d24', `0.${af}×0.${bf}`, formatScaled(af * bf, 2, true), 'עשיריות × עשיריות');
+
+        if (wB > 0) svg.appendChild(svgEl('text', { x: ox + wB / 2, y: oy - 12, 'text-anchor': 'middle', fill: '#b84d24', 'font-family': 'Rubik, sans-serif', 'font-size': 14, 'font-weight': '800' }, String(bw)));
+        if (fB > 0) svg.appendChild(svgEl('text', { x: ox + wB + fB / 2, y: oy - 12, 'text-anchor': 'middle', fill: '#b84d24', 'font-family': 'Rubik, sans-serif', 'font-size': 13, 'font-weight': '800' }, `0.${bf}`));
+        if (wA > 0) svg.appendChild(svgEl('text', { x: ox - 12, y: oy + wA / 2 + 5, 'text-anchor': 'end', fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 14, 'font-weight': '800' }, String(aw)));
+        if (fA > 0) svg.appendChild(svgEl('text', { x: ox - 10, y: oy + wA + fA / 2 + 5, 'text-anchor': 'end', fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 13, 'font-weight': '800' }, `0.${af}`));
+
+        svg.appendChild(svgEl('text', { x: ox + (wB + fB) / 2, y: oy + wA + fA + 28, 'text-anchor': 'middle', fill: '#236647', 'font-family': 'Heebo, sans-serif', 'font-size': 13.5, 'font-weight': '800' }, `סכום 4 השטחים = ${aw * bw} + ${formatScaled(aw * bf, 1)} + ${formatScaled(af * bw, 1)} + ${formatScaled(af * bf, 2, true)} = ${prodClean}`));
+
+        legend.innerHTML = `
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(23,86,118,0.24);"></span> שלמים</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(35,102,71,0.26);"></span> שלם×עשירית</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(180,83,9,0.24);"></span> עשירית×שלם</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(184,77,36,0.3);"></span> מאיות</span>
+        `;
+      }
+
+      const dA = aStr.includes('.') ? aStr.split('.')[1].length : 0;
+      const dB = bStr.includes('.') ? bStr.split('.')[1].length : 0;
+      document.getElementById('mul-place-box').innerHTML =
+        `<strong>כלל ספירת המקומות אחרי הנקודה:</strong> ` +
+        `ב-<span class="math-ltr"><strong>${aStr}</strong></span> יש <span class="math-ltr">${dA}</span> מקומות אחרי הנקודה, וב-<span class="math-ltr"><strong>${bStr}</strong></span> יש <span class="math-ltr">${dB}</span> מקומות. ` +
+        `יחד: <span class="math-ltr"><strong>${dA} + ${dB} = ${dA + dB}</strong></span> מקומות אחרי הנקודה בתוצאה!`;
+
+      document.getElementById('mul-steps').innerHTML = `
+        <div class="step-item"><span class="step-num">1</span><div>מתעלמים מהנקודה וכופלים כשלמים: <span class="math-ltr"><strong>${parseInt(aStr.replace('.', ''), 10)} × ${parseInt(bStr.replace('.', ''), 10)} = ${formatScaled(Math.round(prodRaw / Math.pow(10, 2 - (dA + dB))), 0)}</strong></span></div></div>
+        <div class="step-item"><span class="step-num">2</span><div>סופרים סה״כ מקומות אחרי הנקודה: <span class="math-ltr">${dA} + ${dB} = ${dA + dB}</span></div></div>
+        <div class="step-item done-step"><span class="step-num">3</span><div>מזיזים את הנקודה <span class="math-ltr">${dA + dB}</span> מקומות שמאלה: <span class="math-ltr"><strong>${prodClean}</strong></span></div></div>
+      `;
+
+      renderMulDotWidget();
+    }
+
+    /* =====================================================================
+       SUB 2: POWERS OF 10 PLACE-VALUE SHIFTER
+       ===================================================================== */
+    const p10State = {
+      curStr: '3.45',
+      view: 'digits', // 'digits' | 'dot'
+      history: [],
+      lastEq: ''
+    };
+
+    const P10_PRESETS = ['3.45', '0.7', '12.8', '4.05', '125', '0.06'];
+
+    function initP10() {
+      const box = document.getElementById('p10-presets');
+      clearEl(box);
+      P10_PRESETS.forEach(s => {
+        const b = document.createElement('button');
+        b.className = 'preset-btn';
+        b.innerHTML = `<span class="math-ltr">${s}</span>`;
+        b.addEventListener('click', () => {
+          p10State.curStr = s;
+          p10State.history = [];
+          p10State.lastEq = '';
+          document.getElementById('p10-input').value = s;
+          renderP10(false);
+        });
+        box.appendChild(b);
+      });
+
+      document.getElementById('p10-input').addEventListener('input', e => {
+        const parsed = parseDecStr(e.target.value);
+        p10State.curStr = parsed.str;
+        p10State.lastEq = '';
+        renderP10(false);
+      });
+
+      document.getElementById('p10-reset-btn').addEventListener('click', () => {
+        p10State.curStr = '3.45';
+        p10State.history = [];
+        p10State.lastEq = '';
+        document.getElementById('p10-input').value = '3.45';
+        renderP10(false);
+      });
+
+      document.querySelectorAll('#p10-view-toggle .toggle-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#p10-view-toggle .toggle-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          p10State.view = btn.dataset.pv;
+          renderP10(false);
+        });
+      });
+
+      document.querySelectorAll('.p10-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const op = btn.dataset.op;
+          const p = btn.dataset.p;
+          const powMap = { '10': 1, '100': 2, '1000': 3, '0.1': -1, '0.01': -2 };
+          const delta = op === 'mul' ? powMap[p] : -powMap[p];
+          const prev = p10State.curStr;
+          const next = shiftDecStr(prev, delta);
+          if (next.replace('.', '').length > 9) {
+            document.getElementById('p10-surprising-box').innerHTML = 'המספר גדול/קטן מדי לטבלה — לחצו "איפוס" כדי לנסות שוב!';
+            return;
+          }
+          p10State.curStr = next;
+          p10State.lastEq = `${prev} ${op === 'mul' ? '×' : '÷'} ${p} = ${next}`;
+          const equiv = getEquivNote(op, p, delta);
+          p10State.history.unshift({ eq: p10State.lastEq, note: equiv });
+          if (p10State.history.length > 4) p10State.history.pop();
+          document.getElementById('p10-input').value = next;
+          renderP10(true, equiv, delta);
+        });
+      });
+
+      renderP10(false);
+    }
+
+    function getEquivNote(op, p, delta) {
+      const dir = delta > 0 ? 'שמאלה (גדל)' : 'ימינה (קטן)';
+      const steps = Math.abs(delta);
+      let extra = '';
+      if (op === 'mul' && p === '0.1') extra = ' · כפל ב-0.1 זהה לחילוק ב-10!';
+      if (op === 'mul' && p === '0.01') extra = ' · כפל ב-0.01 זהה לחילוק ב-100!';
+      if (op === 'div' && p === '0.1') extra = ' · חילוק ב-0.1 זהה לכפל ב-10! (בכל שלם יש 10 עשיריות)';
+      if (op === 'div' && p === '0.01') extra = ' · חילוק ב-0.01 זהה לכפל ב-100! (בכל שלם יש 100 מאיות)';
+      return `הספרות זזות ${steps} ${steps === 1 ? 'מקום' : 'מקומות'} ${dir}${extra}`;
+    }
+
+    function renderP10(animate, note = '', delta = 0) {
+      const s = p10State.curStr;
+      const [ipRaw, fpRaw = ''] = s.split('.');
+      const ip = ipRaw || '0';
+      const fp = fpRaw || '';
+
+      document.getElementById('p10-eq-banner').innerHTML = p10State.lastEq
+        ? `<span class="math-ltr" style="color:var(--primary);">${p10State.lastEq}</span>`
+        : `<span class="math-ltr">המספר הנוכחי: <strong>${s}</strong></span>`;
+
+      const cols = [
+        { lbl: 'אלפים', val: '1000', pos: 3, dec: false },
+        { lbl: 'מאות', val: '100', pos: 2, dec: false },
+        { lbl: 'עשרות', val: '10', pos: 1, dec: false },
+        { lbl: 'אחדות', val: '1', pos: 0, dec: false },
+        { lbl: '.', val: '', dot: true },
+        { lbl: 'עשיריות', val: '0.1', pos: -1, dec: true },
+        { lbl: 'מאיות', val: '0.01', pos: -2, dec: true },
+        { lbl: 'אלפיות', val: '0.001', pos: -3, dec: true }
+      ];
+
+      const grid = document.getElementById('p10-grid');
+      clearEl(grid);
+
+      cols.forEach(c => {
+        const h = document.createElement('div');
+        h.className = 'pv-head' + (c.dec ? ' dec' : '') + (c.dot ? ' dot-col' : '');
+        h.innerHTML = c.dot ? '.' : `<span>${c.lbl}</span><span class="math-ltr">${c.val}</span>`;
+        grid.appendChild(h);
+      });
+
+      cols.forEach(c => {
+        const cell = document.createElement('div');
+        if (c.dot) {
+          cell.className = 'pv-cell dot-cell';
+          cell.textContent = '.';
+        } else {
+          let ch = '';
+          if (c.pos >= 0) {
+            const idx = ip.length - 1 - c.pos;
+            if (idx >= 0) ch = ip[idx];
+          } else {
+            const idx = -c.pos - 1;
+            if (idx < fp.length) ch = fp[idx];
+          }
+          cell.className = 'pv-cell' + (ch !== '' ? ' filled' : '') + (animate && ch !== '' ? ' shifted-anim' : '');
+          if (animate && ch === '0' && ((delta > 0 && c.pos === 0) || (delta < 0 && c.pos === -1))) {
+            cell.classList.add('added-zero');
+          }
+          cell.textContent = ch;
+        }
+        grid.appendChild(cell);
+      });
+
+      const box = document.getElementById('p10-surprising-box');
+      if (note) {
+        box.innerHTML = p10State.view === 'dot'
+          ? `<strong>קיצור דרך (תזוזת נקודה):</strong> ${note.replace('הספרות זזות', 'אפשר לדמיין שהנקודה קופצת בכיוון ההפוך,').replace('שמאלה (גדל)', 'ימינה (גדל)').replace('ימינה (קטן)', 'שמאלה (קטן)')}`
+          : `<strong>ההבנה האמיתית (ערך המקום):</strong> ${note}`;
+      } else {
+        box.innerHTML = p10State.view === 'dot'
+          ? 'בחרו כפתור כפל או חילוק למטה וראו כיצד הנקודה העשרונית קופצת ואפסים נוספים אוטומטית!'
+          : 'הנקודה העשרונית נשארת קבועה במקומה — <strong>הספרות הן שזזות!</strong> לחצו על פעולה כדי לראות זאת.';
+      }
+
+      document.getElementById('p10-history').innerHTML = p10State.history.map((h, i) =>
+        `<div class="step-item ${i === 0 ? 'active-step' : ''}"><span class="step-num">${i + 1}</span><div><span class="math-ltr"><strong>${h.eq}</strong></span><br><span style="font-size:0.82rem;color:var(--text-secondary);">${h.note}</span></div></div>`
+      ).join('');
+    }
+
+    /* =====================================================================
+       SUB 3: DECIMAL DIVISION EXPANSION (×10 / ×100)
+       ===================================================================== */
+    const expState = { aStr: '4.8', bStr: '0.6', step: 0, timer: null };
+    const EXP_PRESETS = [
+      { a: '4.8', b: '0.6' },
+      { a: '7.2', b: '0.8' },
+      { a: '3.6', b: '0.12' },
+      { a: '5', b: '0.25' },
+      { a: '0.84', b: '0.4' },
+      { a: '14.4', b: '1.2' },
+      { a: '2.5', b: '0.05' }
+    ];
+
+    function initExp() {
+      const box = document.getElementById('exp-presets');
+      clearEl(box);
+      EXP_PRESETS.forEach((p, idx) => {
+        const b = document.createElement('button');
+        b.className = 'preset-btn';
+        b.innerHTML = `<span class="math-ltr">${p.a} ÷ ${p.b}</span>`;
+        b.addEventListener('click', () => {
+          stopExpTimer();
+          expState.aStr = p.a; expState.bStr = p.b; expState.step = 0;
+          document.getElementById('exp-a').value = p.a;
+          document.getElementById('exp-b').value = p.b;
+          renderExp();
+        });
+        b.dataset.idx = idx;
+        box.appendChild(b);
+      });
+
+      const onInput = () => {
+        stopExpTimer();
+        const a = parseDecStr(document.getElementById('exp-a').value);
+        const b = parseDecStr(document.getElementById('exp-b').value);
+        if (b.intVal > 0 && a.intVal >= 0) {
+          expState.aStr = a.str;
+          expState.bStr = b.str;
+          expState.step = 0;
+          renderExp();
+        }
+      };
+      document.getElementById('exp-a').addEventListener('input', onInput);
+      document.getElementById('exp-b').addEventListener('input', onInput);
+
+      document.getElementById('exp-prev-btn').addEventListener('click', () => { stopExpTimer(); if (expState.step > 0) { expState.step--; renderExp(); } });
+      document.getElementById('exp-next-btn').addEventListener('click', () => {
+        stopExpTimer();
+        const maxS = getExpInfo().maxSteps;
+        if (expState.step < maxS) { expState.step++; renderExp(); }
+      });
+      document.getElementById('exp-play-btn').addEventListener('click', () => {
+        stopExpTimer();
+        expState.step = 0; renderExp();
+        const maxS = getExpInfo().maxSteps;
+        expState.timer = setInterval(() => {
+          expState.step++; renderExp();
+          if (expState.step >= maxS) stopExpTimer();
+        }, 1050);
+      });
+
+      document.getElementById('exp-to-ld-btn').addEventListener('click', () => {
+        ldState.aStr = expState.aStr;
+        ldState.bStr = expState.bStr;
+        document.getElementById('ld-a').value = expState.aStr;
+        document.getElementById('ld-b').value = expState.bStr;
+        buildLongDiv();
+        switchSub('longdiv');
+      });
+
+      renderExp();
+    }
+
+    function stopExpTimer() { if (expState.timer) { clearInterval(expState.timer); expState.timer = null; } }
+
+    function getExpInfo() {
+      const b = parseDecStr(expState.bStr);
+      const shiftsNeeded = Math.min(3, b.scale);
+      const maxSteps = shiftsNeeded + 1;
+      const curShift = Math.min(expState.step, shiftsNeeded);
+      const curA = shiftDecStr(expState.aStr, curShift);
+      const curB = shiftDecStr(expState.bStr, curShift);
+      const multFactor = Math.pow(10, curShift);
+      const totalFactor = Math.pow(10, shiftsNeeded);
+      const exactNum = Number(expState.aStr) / Number(expState.bStr);
+      const exactStr = Number.isFinite(exactNum) ? formatScaled(Math.round(exactNum * 10000), 4, false) : '?';
+      return { shiftsNeeded, maxSteps, curShift, curA, curB, multFactor, totalFactor, exactNum, exactStr };
+    }
+
+    function renderExp() {
+      const info = getExpInfo();
+      const { shiftsNeeded, maxSteps, curShift, curA, curB, multFactor, totalFactor, exactNum, exactStr } = info;
+
+      document.querySelectorAll('#exp-presets .preset-btn').forEach(btn => {
+        const p = EXP_PRESETS[btn.dataset.idx];
+        btn.classList.toggle('active', p.a === expState.aStr && p.b === expState.bStr);
+      });
+
+      document.getElementById('exp-step-chip').textContent = `שלב ${expState.step} מתוך ${maxSteps}`;
+
+      const svg = document.getElementById('exp-svg');
+      clearEl(svg);
+
+      // Left: Original Fraction Card
+      svg.appendChild(svgEl('rect', { x: 26, y: 38, width: 130, height: 122, rx: 14, fill: '#fff', stroke: 'rgba(22,25,29,0.16)', 'stroke-width': 1.8 }));
+      svg.appendChild(svgEl('text', { x: 91, y: 26, 'text-anchor': 'middle', fill: '#666e78', 'font-family': 'Heebo, sans-serif', 'font-size': 12.5, 'font-weight': '700' }, 'תרגיל מקורי'));
+      svg.appendChild(svgEl('text', { x: 91, y: 86, 'text-anchor': 'middle', fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 26, 'font-weight': '800' }, expState.aStr));
+      svg.appendChild(svgEl('line', { x1: 48, y1: 100, x2: 134, y2: 100, stroke: '#16191d', 'stroke-width': 3 }));
+      svg.appendChild(svgEl('text', { x: 91, y: 134, 'text-anchor': 'middle', fill: '#b84d24', 'font-family': 'Rubik, sans-serif', 'font-size': 26, 'font-weight': '800' }, expState.bStr));
+
+      // Center: Expansion Arrow ×10 / ×100
+      if (curShift > 0) {
+        svg.appendChild(svgEl('rect', { x: 174, y: 66, width: 112, height: 66, rx: 14, fill: '#eaf1f5', stroke: '#175676', 'stroke-width': 2 }));
+        svg.appendChild(svgEl('text', { x: 230, y: 92, 'text-anchor': 'middle', fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 18, 'font-weight': '800' }, `× ${multFactor}`));
+        svg.appendChild(svgEl('line', { x1: 196, y1: 100, x2: 264, y2: 100, stroke: '#175676', 'stroke-width': 2 }));
+        svg.appendChild(svgEl('text', { x: 230, y: 122, 'text-anchor': 'middle', fill: '#b84d24', 'font-family': 'Rubik, sans-serif', 'font-size': 18, 'font-weight': '800' }, `× ${multFactor}`));
+      } else {
+        svg.appendChild(svgEl('text', { x: 230, y: 108, 'text-anchor': 'middle', fill: '#9aa0a8', 'font-family': 'Rubik, sans-serif', 'font-size': 26, 'font-weight': '800' }, '→'));
+      }
+
+      // Right: Expanded Fraction Card with Jump Arcs!
+      const isWholeDone = curShift >= shiftsNeeded;
+      svg.appendChild(svgEl('rect', { x: 304, y: 38, width: 130, height: 122, rx: 14, fill: isWholeDone ? '#e8f3ed' : '#fdf6e7', stroke: isWholeDone ? '#236647' : '#b45309', 'stroke-width': 2.2 }));
+      svg.appendChild(svgEl('text', { x: 369, y: 26, 'text-anchor': 'middle', fill: isWholeDone ? '#236647' : '#b45309', 'font-family': 'Heebo, sans-serif', 'font-size': 12.5, 'font-weight': '800' }, isWholeDone ? 'מחלק שלם!' : 'ממשיכים להרחיב...'));
+      svg.appendChild(svgEl('text', { x: 369, y: 86, 'text-anchor': 'middle', fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 26, 'font-weight': '800' }, curA));
+      svg.appendChild(svgEl('line', { x1: 326, y1: 100, x2: 412, y2: 100, stroke: '#16191d', 'stroke-width': 3 }));
+      svg.appendChild(svgEl('text', { x: 369, y: 134, 'text-anchor': 'middle', fill: isWholeDone ? '#236647' : '#b84d24', 'font-family': 'Rubik, sans-serif', 'font-size': 26, 'font-weight': '800' }, curB));
+
+      // Jump arc badge underneath
+      if (expState.step >= maxSteps) {
+        svg.appendChild(svgEl('rect', { x: 110, y: 175, width: 240, height: 32, rx: 16, fill: '#236647' }));
+        svg.appendChild(svgEl('text', { x: 230, y: 196, 'text-anchor': 'middle', fill: '#fff', 'font-family': 'Rubik, sans-serif', 'font-size': 15.5, 'font-weight': '800' }, `${curA} ÷ ${curB} = ${exactStr}`));
+      } else {
+        svg.appendChild(svgEl('text', { x: 230, y: 196, 'text-anchor': 'middle', fill: '#434a54', 'font-family': 'Heebo, sans-serif', 'font-size': 13, 'font-weight': '700' },
+          shiftsNeeded === 0 ? 'המחלק כבר שלם — אין צורך בהרחבה!' : `כדי להפוך את ${expState.bStr} לשלם מזיזים את שתי הנקודות ${shiftsNeeded} מקומות ימינה (×${totalFactor})`));
+      }
+
+      // Friendly mini bar check if exact integer between 2 and 12
+      const barCheck = document.getElementById('exp-bar-check');
+      if (expState.step >= maxSteps && Number.isInteger(exactNum) && exactNum >= 2 && exactNum <= 12) {
+        let cells = '';
+        for (let i = 0; i < exactNum; i++) {
+          cells += `<span style="flex:1;min-width:26px;height:28px;border-radius:6px;background:${i % 2 === 0 ? '#175676' : '#256c8f'};color:#fff;font-family:'Rubik',sans-serif;font-size:0.75rem;font-weight:700;display:grid;place-items:center;">${expState.bStr}</span>`;
+        }
+        barCheck.innerHTML = `<div style="font-size:0.8rem;font-weight:700;color:var(--text-secondary);text-align:center;margin-bottom:0.3rem;">בדיקה ויזואלית: ${exactNum} קבוצות של <span class="math-ltr">${expState.bStr}</span> מרכיבות <span class="math-ltr">${expState.aStr}</span>!</div><div style="display:flex;direction:ltr;gap:3px;background:#fff;padding:4px;border-radius:9px;border:1px solid var(--border);">${cells}</div>`;
+      } else {
+        barCheck.innerHTML = '';
+      }
+
+      document.getElementById('exp-verify-box').innerHTML =
+        `<strong>בדיקה בעזרת כפל:</strong> <span class="math-ltr"><strong>${exactStr} × ${expState.bStr} = ${expState.aStr}</strong></span> — הרחבת המחולק והמחלק באותו מספר (למשל <span class="math-ltr">×10</span> או <span class="math-ltr">×100</span>) <strong>אינה משנה את המנה</strong>!`;
+
+      document.getElementById('exp-explain-box').innerHTML =
+        `<strong>הסוד של חילוק עשרוני:</strong> במקום לחלק במספר עשרוני (${expState.bStr}), כופלים את <strong>שני המספרים</strong> ב-${totalFactor}. הנקודה זזה בשניהם בדיוק ${shiftsNeeded} ${shiftsNeeded === 1 ? 'מקום' : 'מקומות'} ימינה — וכל מקום ריק מתמלא ב-<span class="math-ltr">0</span>.`;
+
+      document.getElementById('exp-steps').innerHTML = `
+        <div class="step-item ${expState.step >= 0 ? 'done-step' : ''}"><span class="step-num">1</span><div>כותבים כחילוק / שבר: <span class="math-ltr">${expState.aStr} ÷ ${expState.bStr}</span></div></div>
+        <div class="step-item ${curShift >= shiftsNeeded ? 'done-step' : ''}"><span class="step-num">2</span><div>מרחיבים פי <span class="math-ltr">${totalFactor}</span> (הזזת ${shiftsNeeded} מקומות): <span class="math-ltr"><strong>${shiftDecStr(expState.aStr, shiftsNeeded)} ÷ ${shiftDecStr(expState.bStr, shiftsNeeded)}</strong></span></div></div>
+        <div class="step-item ${expState.step >= maxSteps ? 'done-step' : ''}"><span class="step-num">3</span><div>מחלקים כרגיל במחלק שלם: המנה היא <span class="math-ltr"><strong>${exactStr}</strong></span></div></div>
+      `;
+
+      document.getElementById('exp-prev-btn').disabled = expState.step === 0;
+      document.getElementById('exp-next-btn').disabled = expState.step >= maxSteps;
+    }
+
+    /* =====================================================================
+       SUB 4: DECIMAL LONG DIVISION STEPPER (EXACT SVG BRACKET)
+       ===================================================================== */
+    const ldState = {
+      aStr: '15.6',
+      bStr: '8',
+      steps: [],
+      stepIdx: 0,
+      timer: null,
+      expA: '15.6',
+      expB: 8,
+      expandedFactor: 1
+    };
+
+    const LD_PRESETS = [
+      { a: '15.6', b: '8' },
+      { a: '7.35', b: '5' },
+      { a: '14.4', b: '6' },
+      { a: '9.24', b: '0.4' },
+      { a: '1.44', b: '0.12' },
+      { a: '2.5', b: '0.05' },
+      { a: '0.84', b: '4' }
+    ];
+
+    function initLD() {
+      const box = document.getElementById('ld-presets');
+      clearEl(box);
+      LD_PRESETS.forEach((p, idx) => {
+        const b = document.createElement('button');
+        b.className = 'preset-btn';
+        b.innerHTML = `<span class="math-ltr">${p.a} ÷ ${p.b}</span>`;
+        b.addEventListener('click', () => {
+          stopLdTimer();
+          ldState.aStr = p.a; ldState.bStr = p.b;
+          document.getElementById('ld-a').value = p.a;
+          document.getElementById('ld-b').value = p.b;
+          buildLongDiv();
+        });
+        b.dataset.idx = idx;
+        box.appendChild(b);
+      });
+
+      const onInput = () => {
+        stopLdTimer();
+        const a = parseDecStr(document.getElementById('ld-a').value);
+        const b = parseDecStr(document.getElementById('ld-b').value);
+        if (b.intVal > 0 && a.intVal > 0 && b.intVal <= 999) {
+          ldState.aStr = a.str; ldState.bStr = b.str;
+          buildLongDiv();
+        }
+      };
+      document.getElementById('ld-a').addEventListener('input', onInput);
+      document.getElementById('ld-b').addEventListener('input', onInput);
+
+      document.getElementById('ld-reset-btn').addEventListener('click', () => { stopLdTimer(); ldState.stepIdx = 0; renderLD(); });
+      document.getElementById('ld-prev-btn').addEventListener('click', () => { stopLdTimer(); if (ldState.stepIdx > 0) { ldState.stepIdx--; renderLD(); } });
+      document.getElementById('ld-next-btn').addEventListener('click', () => { stopLdTimer(); if (ldState.stepIdx < ldState.steps.length - 1) { ldState.stepIdx++; renderLD(); } });
+      document.getElementById('ld-all-btn').addEventListener('click', () => { stopLdTimer(); ldState.stepIdx = ldState.steps.length - 1; renderLD(); });
+      document.getElementById('ld-play-btn').addEventListener('click', () => {
+        stopLdTimer();
+        ldState.stepIdx = 0; renderLD();
+        ldState.timer = setInterval(() => {
+          if (ldState.stepIdx < ldState.steps.length - 1) { ldState.stepIdx++; renderLD(); }
+          else stopLdTimer();
+        }, 1100);
+      });
+
+      buildLongDiv();
+    }
+
+    function stopLdTimer() { if (ldState.timer) { clearInterval(ldState.timer); ldState.timer = null; } }
+
+    function buildLongDiv() {
+      const bParsed = parseDecStr(ldState.bStr);
+      const shift = Math.min(3, bParsed.scale);
+      const expFactor = Math.pow(10, shift);
+      const expA = shiftDecStr(ldState.aStr, shift);
+      const expB = parseInt(shiftDecStr(ldState.bStr, shift), 10) || 1;
+      ldState.expA = expA;
+      ldState.expB = expB;
+      ldState.expandedFactor = expFactor;
+
+      const [intPart, fracPart = ''] = expA.split('.');
+      const digits = (intPart + fracPart).split('');
+      const intLen = intPart.length;
+
+      const steps = [];
+      let qChars = new Array(digits.length + 4).fill('');
+      let hasDotInQ = false;
+      let workRows = []; // { colEnd, cur, prod, rem, isZeroBring, qDigit }
+      let dividendDisplayDigits = digits.slice();
+      let dotAfterIdx = intLen - 1; // dot sits between dotAfterIdx and dotAfterIdx+1
+
+      const snapshot = (msg, activeCol = -1, highlightDot = false, done = false, remNow = null) => {
+        steps.push({
+          msg,
+          activeCol,
+          highlightDot,
+          done,
+          remNow,
+          digits: dividendDisplayDigits.slice(),
+          dotAfterIdx,
+          hasDotInQ,
+          qChars: qChars.slice(),
+          workRows: workRows.map(r => ({ ...r }))
+        });
+      };
+
+      const startMsg = expFactor > 1
+        ? `קודם מרחיבים פי ${expFactor} כדי לקבל מחלק שלם: ${ldState.aStr} ÷ ${ldState.bStr} = ${expA} ÷ ${expB}. מוכנים לחלק!`
+        : `המחלק כבר שלם (${expB}). מתחילים לחלק את ${expA} משמאל לימין!`;
+      snapshot(startMsg);
+
+      let cur = 0;
+      let started = false;
+      let i = 0;
+      let extraZeros = 0;
+      const MAX_EXTRA = 3;
+
+      while (i < dividendDisplayDigits.length || (cur > 0 && extraZeros < MAX_EXTRA)) {
+        // Cross decimal point?
+        if (i === intLen && !hasDotInQ && (i < dividendDisplayDigits.length || cur > 0)) {
+          hasDotInQ = true;
+          snapshot(`הגענו לנקודה העשרונית במחולק! מעלים אותה ישר למעלה לשורת המנה.`, i - 1, true);
+        }
+
+        let isZeroBring = false;
+        let dVal;
+        if (i < dividendDisplayDigits.length) {
+          dVal = parseInt(dividendDisplayDigits[i], 10);
+        } else {
+          // Append trailing zero after decimal!
+          if (!hasDotInQ) {
+            hasDotInQ = true;
+            snapshot(`נשארה שארית ${cur}! שמים נקודה עשרונית במנה לפני הוספת אפסים משלימים.`, i - 1, true);
+          }
+          isZeroBring = true;
+          dVal = 0;
+          dividendDisplayDigits.push('0');
+          extraZeros++;
+        }
+
+        cur = cur * 10 + dVal;
+        const qDigit = Math.floor(cur / expB);
+        const prod = qDigit * expB;
+        const rem = cur - prod;
+
+        // If still inside integer part before any nonzero digit and not at units digit, skip displaying leading 0
+        if (!started && qDigit === 0 && i < intLen - 1) {
+          qChars[i] = '';
+          i++;
+          continue;
+        }
+
+        started = true;
+        qChars[i] = String(qDigit);
+        workRows.push({ colEnd: i, cur, prod, rem, isZeroBring, qDigit });
+
+        let desc = '';
+        if (isZeroBring) {
+          desc = `נשארה שארית — מוסיפים 0 משלים מימין ומקבלים ${cur}. מחלקים: ${cur} ÷ ${expB} = ${qDigit}, כופלים (${qDigit}×${expB}=${prod}), מחסרים ונשאר ${rem}.`;
+        } else if (workRows.length === 1) {
+          desc = `מחלקים: ${cur} ÷ ${expB} = ${qDigit}. כופלים ${qDigit} × ${expB} = ${prod}. מחסרים: ${cur} − ${prod} = ${rem}.`;
+        } else {
+          desc = `מורידים את הספרה ${dVal} ומקבלים ${cur}. מחלקים: ${cur} ÷ ${expB} = ${qDigit}. כופלים ${qDigit} × ${expB} = ${prod}. מחסרים ונשאר ${rem}.`;
+        }
+        snapshot(desc, i, false, false, rem);
+
+        cur = rem;
+        i++;
+      }
+
+      // Build clean quotient string
+      let finalQStr = '';
+      for (let k = 0; k < dividendDisplayDigits.length; k++) {
+        if (k === intLen && hasDotInQ) finalQStr += '.';
+        if (qChars[k] !== '') finalQStr += qChars[k];
+      }
+      finalQStr = parseDecStr(finalQStr).str;
+      if (cur === 0) {
+        snapshot(`סיימנו! אין שארית — המנה המדויקת היא ${finalQStr}.`, -1, false, true, 0);
+      } else {
+        snapshot(`עצרנו אחרי ${MAX_EXTRA} ספרות עשרוניות (השארית ${cur} ממשיכה): קירוב ≈ ${finalQStr}.`, -1, false, true, cur);
+      }
+
+      ldState.steps = steps;
+      ldState.stepIdx = 0;
+      ldState.finalQStr = finalQStr;
+      renderLD();
+    }
+
+    function renderLD() {
+      document.querySelectorAll('#ld-presets .preset-btn').forEach(btn => {
+        const p = LD_PRESETS[btn.dataset.idx];
+        btn.classList.toggle('active', p.a === ldState.aStr && p.b === ldState.bStr);
+      });
+
+      const s = ldState.steps[ldState.stepIdx];
+      document.getElementById('ld-step-chip').textContent = `שלב ${ldState.stepIdx} מתוך ${ldState.steps.length - 1}`;
+      document.getElementById('ld-eq-banner').innerHTML =
+        `<span class="math-eq"><span class="c-a">${ldState.aStr}</span> ÷ <span class="c-b">${ldState.bStr}</span> = <span class="c-ok">${s.done ? ldState.finalQStr : '?'}</span></span>`;
+
+      document.getElementById('ld-narration').innerHTML = s.msg;
+      document.getElementById('ld-check-box').innerHTML = s.done
+        ? `<strong>בדיקה בעזרת כפל:</strong> <span class="math-ltr"><strong>${ldState.finalQStr} × ${ldState.bStr} = ${mulDecExact(ldState.finalQStr, ldState.bStr)}</strong></span> ✓`
+        : `<strong>בדיקה בעזרת כפל:</strong> בסוף החילוק נכפיל <span class="math-ltr">מנה × ${ldState.bStr}</span> ונוודא שמקבלים <span class="math-ltr">${ldState.aStr}</span>.`;
+
+      document.getElementById('ld-prev-btn').disabled = ldState.stepIdx === 0;
+      document.getElementById('ld-next-btn').disabled = ldState.stepIdx >= ldState.steps.length - 1;
+
+      // Render SVG bracket
+      const svg = document.getElementById('ld-svg');
+      clearEl(svg);
+
+      const nCols = s.digits.length;
+      const cellW = Math.min(46, Math.max(32, 290 / Math.max(nCols, 4)));
+      const divisorStr = String(ldState.expB);
+      const startX = 115 + Math.max(0, (divisorStr.length - 1) * 16);
+      const yQ = 58;
+      const yDiv = 104;
+      const colCenter = idx => startX + idx * cellW + cellW / 2;
+
+      // Divisor
+      svg.appendChild(svgEl('text', {
+        x: startX - 18, y: yDiv, 'text-anchor': 'end', fill: '#b84d24',
+        'font-family': 'Rubik, sans-serif', 'font-size': 26, 'font-weight': '800'
+      }, divisorStr));
+
+      // Bracket line
+      const brEndX = startX + nCols * cellW + 10;
+      svg.appendChild(svgEl('path', {
+        d: `M ${startX - 4} ${yDiv + 10} Q ${startX - 2} ${yDiv - 14} ${startX - 4} ${yDiv - 28} L ${brEndX} ${yDiv - 28}`,
+        fill: 'none', stroke: '#16191d', 'stroke-width': 2.8, 'stroke-linecap': 'round'
+      }));
+
+      // Active column highlight band
+      if (s.activeCol >= 0) {
+        svg.appendChild(svgEl('rect', {
+          x: startX + s.activeCol * cellW + 2, y: yQ - 26, width: cellW - 4, height: 86,
+          rx: 6, fill: 'rgba(23,86,118,0.08)', stroke: 'rgba(23,86,118,0.22)'
+        }));
+      }
+
+      // Dividend digits + dot
+      s.digits.forEach((d, idx) => {
+        const isTrailingZero = idx >= ldState.expA.replace('.', '').length;
+        svg.appendChild(svgEl('text', {
+          x: colCenter(idx), y: yDiv, 'text-anchor': 'middle',
+          fill: isTrailingZero ? '#236647' : '#175676',
+          'font-family': 'Rubik, sans-serif', 'font-size': 26, 'font-weight': '800'
+        }, d));
+      });
+
+      const dotX = startX + (s.dotAfterIdx + 1) * cellW;
+      const showBottomDot = s.dotAfterIdx < s.digits.length - 1;
+      if (showBottomDot) {
+        svg.appendChild(svgEl('circle', { cx: dotX, cy: yDiv - 2, r: 4.2, fill: '#b84d24' }));
+      }
+      if (s.hasDotInQ) {
+        svg.appendChild(svgEl('circle', { cx: dotX, cy: yQ - 2, r: s.highlightDot ? 6.2 : 4.5, fill: '#236647', stroke: s.highlightDot ? '#fff' : 'none', 'stroke-width': 2 }));
+        if (s.highlightDot) {
+          svg.appendChild(svgEl('line', { x1: dotX, y1: yDiv - 10, x2: dotX, y2: yQ + 8, stroke: '#236647', 'stroke-width': 2.2, 'stroke-dasharray': '4 3' }));
+        }
+      }
+
+      // Quotient digits
+      s.qChars.forEach((qc, idx) => {
+        if (qc !== '') {
+          svg.appendChild(svgEl('text', {
+            x: colCenter(idx), y: yQ, 'text-anchor': 'middle', fill: '#236647',
+            'font-family': 'Rubik, sans-serif', 'font-size': 26, 'font-weight': '800'
+          }, qc));
+        }
+      });
+
+      // Work rows (subtraction steps)
+      let y = yDiv + 30;
+      const rowGap = 24;
+      const maxRowsVisible = 4;
+      const startRow = Math.max(0, s.workRows.length - maxRowsVisible);
+      s.workRows.slice(startRow).forEach((row, rIdx) => {
+        const isFirstDrawn = rIdx === 0 && startRow === 0;
+        if (!isFirstDrawn) {
+          const curStr = String(row.cur);
+          for (let c = 0; c < curStr.length; c++) {
+            const colIdx = row.colEnd - (curStr.length - 1 - c);
+            const isAddedZero = row.isZeroBring && c === curStr.length - 1;
+            svg.appendChild(svgEl('text', {
+              x: colCenter(colIdx), y, 'text-anchor': 'middle',
+              fill: isAddedZero ? '#236647' : '#16191d',
+              'font-family': 'Rubik, sans-serif', 'font-size': 21, 'font-weight': '700'
+            }, curStr[c]));
+          }
+          y += rowGap;
+        }
+        // Product row with minus sign
+        const pStr = String(row.prod);
+        const leftCol = row.colEnd - pStr.length + 1;
+        svg.appendChild(svgEl('text', {
+          x: startX + leftCol * cellW - 8, y, 'text-anchor': 'end', fill: '#b84d24',
+          'font-family': 'Rubik, sans-serif', 'font-size': 19, 'font-weight': '800'
+        }, '−'));
+        for (let c = 0; c < pStr.length; c++) {
+          const colIdx = row.colEnd - (pStr.length - 1 - c);
+          svg.appendChild(svgEl('text', {
+            x: colCenter(colIdx), y, 'text-anchor': 'middle', fill: '#b84d24',
+            'font-family': 'Rubik, sans-serif', 'font-size': 21, 'font-weight': '700'
+          }, pStr[c]));
+        }
+        svg.appendChild(svgEl('line', {
+          x1: startX + Math.max(0, leftCol - 0.3) * cellW, y1: y + 6,
+          x2: startX + (row.colEnd + 1) * cellW, y2: y + 6,
+          stroke: '#16191d', 'stroke-width': 2
+        }));
+        y += rowGap + 2;
+
+        // If last row, show remainder right underneath
+        if (startRow + rIdx === s.workRows.length - 1) {
+          const rStr = String(row.rem);
+          for (let c = 0; c < rStr.length; c++) {
+            const colIdx = row.colEnd - (rStr.length - 1 - c);
+            svg.appendChild(svgEl('text', {
+              x: colCenter(colIdx), y, 'text-anchor': 'middle', fill: row.rem === 0 ? '#236647' : '#b45309',
+              'font-family': 'Rubik, sans-serif', 'font-size': 21, 'font-weight': '800'
+            }, rStr[c]));
+          }
+        }
+      });
+
+      if (ldState.expandedFactor > 1) {
+        svg.appendChild(svgEl('text', {
+          x: 230, y: 306, 'text-anchor': 'middle', fill: '#666e78',
+          'font-family': 'Heebo, sans-serif', 'font-size': 12.5, 'font-weight': '700'
+        }, `הורחב פי ${ldState.expandedFactor} מ-${ldState.aStr} ÷ ${ldState.bStr} למחלק שלם`));
+      }
+    }
+
+    /* =====================================================================
+       TAB 2: STEP-BY-STEP GUIDE (5 LESSONS)
+       ===================================================================== */
+    const LESSONS = [
+      {
+        short: 'מודל שטח בכפל',
+        badge: 'שיעור 1 · כפל עשרוניים',
+        title: 'למה עשירית כפול עשירית שווה מאית?',
+        eq: '<span class="c-a">0.4</span> × <span class="c-b">0.6</span> = <span class="c-ok">0.24</span>',
+        body: 'בריבוע שלם של 10×10 יש 100 משבצות קטנות — כל אחת שווה 0.01 (מאית). לוקחים 4 עשיריות לרוחב ו-6 עשיריות לאורך. החפיפה הירוקה מכילה 4×6 = 24 מאיות, כלומר 0.24!',
+        tip: '<strong>סופרים מקומות:</strong> 1 מקום אחרי הנקודה + 1 מקום אחרי הנקודה = <strong>2 מקומות</strong> אחרי הנקודה בתוצאה!',
+        points: [
+          'כופלים ללא נקודה: <span class="math-ltr">4 × 6 = 24</span>.',
+          'סופרים ספרות אחרי הנקודה בשני הגורמים: <span class="math-ltr">1 + 1 = 2</span>.',
+          'מזיזים את הנקודה 2 מקומות שמאלה: <span class="math-ltr">0.24</span>.'
+        ],
+        draw(svg) {
+          const ox = 115, oy = 25, S = 220, cw = S / 10;
+          for (let r = 0; r < 10; r++) {
+            for (let c = 0; c < 10; c++) {
+              const inA = r < 4, inB = c < 6;
+              svg.appendChild(svgEl('rect', { x: ox + c * cw, y: oy + r * cw, width: cw, height: cw, fill: inA && inB ? 'rgba(35,102,71,0.56)' : inA ? 'rgba(23,86,118,0.18)' : inB ? 'rgba(184,77,36,0.18)' : '#fff', stroke: 'rgba(22,25,29,0.2)' }));
+            }
+          }
+          svg.appendChild(svgEl('rect', { x: ox, y: oy, width: S, height: S, fill: 'none', stroke: '#16191d', 'stroke-width': 2.2 }));
+          svg.appendChild(svgEl('text', { x: ox + S / 2, y: 17, 'text-anchor': 'middle', fill: '#b84d24', 'font-family': 'Rubik, sans-serif', 'font-size': 14, 'font-weight': '800' }, '0.6'));
+          svg.appendChild(svgEl('text', { x: ox - 12, y: oy + S / 2 + 5, 'text-anchor': 'end', fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 14, 'font-weight': '800' }, '0.4'));
+          svg.appendChild(svgEl('text', { x: ox + S / 2, y: 266, 'text-anchor': 'middle', fill: '#236647', 'font-family': 'Heebo, sans-serif', 'font-size': 14, 'font-weight': '800' }, '24 מאיות = 0.24'));
+        }
+      },
+      {
+        short: 'אומדן הנקודה',
+        badge: 'שיעור 2 · אומדן ובקרה',
+        title: 'אומדן מהיר מציל מטעויות במיקום הנקודה!',
+        eq: '<span class="c-a">2.4</span> × <span class="c-b">3.5</span> ≈ 2 × 4 = 8 → <span class="c-ok">8.4</span>',
+        body: 'אפילו אם קיבלתם ספרות נכונות (84), קל לשים את הנקודה במקום הלא נכון (84 או 0.84). עגלו כל גורם לשלם הקרוב: 2×4 = 8, לכן ברור שהתשובה חייבת להיות 8.4!',
+        tip: '<strong>מלכודת האפס הסופי:</strong> ב-<span class="math-ltr">0.5 × 0.4 = 20</span> ממקמים קודם <span class="math-ltr">0.20</span> ורק אז מוחקים את האפס → <span class="math-ltr">0.2</span>.',
+        points: [
+          'עגלו את הגורמים לשלמים או חצאים קרובים.',
+          'שום תוצאה לא מתקבלת בלי בדיקה אם היא פי 10 גדולה/קטנה מדי!',
+          'השתמשו במיקום המדויק + בדיקת האומדן יחד.'
+        ],
+        draw(svg) {
+          const vals = [
+            { t: '0.84', lbl: 'קטן מדי פי 10!', c: '#b84d24', bg: '#f9ede7', x: 75 },
+            { t: '8.4', lbl: 'בול לפי אומדן!', c: '#236647', bg: '#e8f3ed', x: 230 },
+            { t: '84', lbl: 'גדול מדי פי 10!', c: '#b84d24', bg: '#f9ede7', x: 385 }
+          ];
+          vals.forEach(v => {
+            svg.appendChild(svgEl('rect', { x: v.x - 62, y: 78, width: 124, height: 105, rx: 14, fill: v.bg, stroke: v.c, 'stroke-width': v.c === '#236647' ? 3 : 1.6 }));
+            svg.appendChild(svgEl('text', { x: v.x, y: 126, 'text-anchor': 'middle', fill: v.c, 'font-family': 'Rubik, sans-serif', 'font-size': 28, 'font-weight': '800' }, v.t));
+            svg.appendChild(svgEl('text', { x: v.x, y: 162, 'text-anchor': 'middle', fill: v.c, 'font-family': 'Heebo, sans-serif', 'font-size': 12.5, 'font-weight': '800' }, v.lbl));
+          });
+          svg.appendChild(svgEl('text', { x: 230, y: 222, 'text-anchor': 'middle', fill: '#175676', 'font-family': 'Heebo, sans-serif', 'font-size': 15, 'font-weight': '800' }, 'אומדן: 2.4 × 3.5 ≈ 8'));
+        }
+      },
+      {
+        short: 'חזקות של 10',
+        badge: 'שיעור 3 · כפל וחילוק מהיר',
+        title: 'למה חילוק ב-0.1 מגדיל את המספר פי 10?',
+        eq: '3.4 ÷ <span class="c-b">0.1</span> = 3.4 × 10 = <span class="c-ok">34</span>',
+        body: 'כפל ב-10 מזיז את הספרות שמאלה (והנקודה ימינה). ההפתעה הגדולה של כיתה ו׳: כפל ב-0.1 מקטין פי 10 (כמו ÷10), ואילו חילוק ב-0.1 מגדיל פי 10 (כמו ×10)!',
+        tip: '<strong>לזכור בהיגיון:</strong> בכל שלם יש <strong>10 עשיריות</strong>. לכן ב-3.4 שלמים יש <span class="math-ltr">34</span> עשיריות!',
+        points: [
+          '<span class="math-ltr">×10</span> ← ספרות מקום אחד שמאלה · <span class="math-ltr">÷10</span> ← ספרות מקום אחד ימינה.',
+          '<span class="math-ltr">×0.1 = ÷10</span> · <span class="math-ltr">×0.01 = ÷100</span>.',
+          '<span class="math-ltr">÷0.1 = ×10</span> · <span class="math-ltr">÷0.01 = ×100</span>.'
+        ],
+        draw(svg) {
+          svg.appendChild(svgEl('rect', { x: 40, y: 50, width: 175, height: 80, rx: 14, fill: '#eaf1f5', stroke: '#175676', 'stroke-width': 2 }));
+          svg.appendChild(svgEl('text', { x: 127, y: 84, 'text-anchor': 'middle', fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 20, 'font-weight': '800' }, '×10  |  ÷0.1'));
+          svg.appendChild(svgEl('text', { x: 127, y: 112, 'text-anchor': 'middle', fill: '#175676', 'font-family': 'Heebo, sans-serif', 'font-size': 13.5, 'font-weight': '700' }, 'מגדיל פי 10!'));
+          svg.appendChild(svgEl('rect', { x: 245, y: 50, width: 175, height: 80, rx: 14, fill: '#fdf6e7', stroke: '#b45309', 'stroke-width': 2 }));
+          svg.appendChild(svgEl('text', { x: 332, y: 84, 'text-anchor': 'middle', fill: '#b45309', 'font-family': 'Rubik, sans-serif', 'font-size': 20, 'font-weight': '800' }, '÷10  |  ×0.1'));
+          svg.appendChild(svgEl('text', { x: 332, y: 112, 'text-anchor': 'middle', fill: '#b45309', 'font-family': 'Heebo, sans-serif', 'font-size': 13.5, 'font-weight': '700' }, 'מקטין פי 10!'));
+          svg.appendChild(svgEl('text', { x: 230, y: 185, 'text-anchor': 'middle', fill: '#236647', 'font-family': 'Rubik, sans-serif', 'font-size': 22, 'font-weight': '800' }, '3.45 × 10 = 34.5'));
+          svg.appendChild(svgEl('text', { x: 230, y: 222, 'text-anchor': 'middle', fill: '#b84d24', 'font-family': 'Rubik, sans-serif', 'font-size': 22, 'font-weight': '800' }, '3.45 × 0.1 = 0.345'));
+        }
+      },
+      {
+        short: 'הרחבה למחלק שלם',
+        badge: 'שיעור 4 · חילוק עשרוניים',
+        title: 'הופכים את המחלק לשלם בלי לשנות את התשובה',
+        eq: '3.6 ÷ <span class="c-b">0.12</span> = 360 ÷ <span class="c-ok">12</span> = <span class="c-ok">30</span>',
+        body: 'אין צורך לנחש איך מחלקים ב-0.12! כופלים גם את המחולק וגם את המחלק באותו מספר (10, 100 או 1000) עד שהמחלק הופך למספר שלם. התוצאה נשארת זהה לחלוטין!',
+        tip: '<strong>אין ספרות מימין?</strong> מוסיפים אפסים! למשל ב-<span class="math-ltr">5 ÷ 0.25</span> מרחיבים פי 100 ומקבלים <span class="math-ltr">500 ÷ 25 = 20</span>.',
+        points: [
+          'בודקים כמה ספרות אחרי הנקודה יש <strong>במחלק</strong>.',
+          'מזיזים את הנקודה באותו מספר מקומות גם במחולק וגם במחלק.',
+          'פותרים חילוק פשוט במחלק שלם!'
+        ],
+        draw(svg) {
+          svg.appendChild(svgEl('rect', { x: 38, y: 65, width: 120, height: 110, rx: 14, fill: '#fff', stroke: '#16191d', 'stroke-width': 2 }));
+          svg.appendChild(svgEl('text', { x: 98, y: 108, 'text-anchor': 'middle', fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 26, 'font-weight': '800' }, '3.6'));
+          svg.appendChild(svgEl('line', { x1: 58, y1: 120, x2: 138, y2: 120, stroke: '#16191d', 'stroke-width': 3 }));
+          svg.appendChild(svgEl('text', { x: 98, y: 154, 'text-anchor': 'middle', fill: '#b84d24', 'font-family': 'Rubik, sans-serif', 'font-size': 26, 'font-weight': '800' }, '0.12'));
+          svg.appendChild(svgEl('rect', { x: 182, y: 86, width: 96, height: 66, rx: 12, fill: '#eaf1f5', stroke: '#175676', 'stroke-width': 2 }));
+          svg.appendChild(svgEl('text', { x: 230, y: 112, 'text-anchor': 'middle', fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 18, 'font-weight': '800' }, '×100'));
+          svg.appendChild(svgEl('line', { x1: 202, y1: 120, x2: 258, y2: 120, stroke: '#175676', 'stroke-width': 2 }));
+          svg.appendChild(svgEl('text', { x: 230, y: 142, 'text-anchor': 'middle', fill: '#b84d24', 'font-family': 'Rubik, sans-serif', 'font-size': 18, 'font-weight': '800' }, '×100'));
+          svg.appendChild(svgEl('rect', { x: 302, y: 65, width: 120, height: 110, rx: 14, fill: '#e8f3ed', stroke: '#236647', 'stroke-width': 2.5 }));
+          svg.appendChild(svgEl('text', { x: 362, y: 108, 'text-anchor': 'middle', fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 26, 'font-weight': '800' }, '360'));
+          svg.appendChild(svgEl('line', { x1: 322, y1: 120, x2: 402, y2: 120, stroke: '#16191d', 'stroke-width': 3 }));
+          svg.appendChild(svgEl('text', { x: 362, y: 154, 'text-anchor': 'middle', fill: '#236647', 'font-family': 'Rubik, sans-serif', 'font-size': 26, 'font-weight': '800' }, '12'));
+          svg.appendChild(svgEl('text', { x: 230, y: 222, 'text-anchor': 'middle', fill: '#236647', 'font-family': 'Rubik, sans-serif', 'font-size': 22, 'font-weight': '800' }, '= 30'));
+        }
+      },
+      {
+        short: 'חילוק ארוך עשרוני',
+        badge: 'שיעור 5 · אלגוריתם מלא',
+        title: 'מתי מעלים את הנקודה ומוסיפים 0 משלים?',
+        eq: '15.6 ÷ 8 = <span class="c-ok">1.95</span>',
+        body: 'חילוק ארוך עשרוני עובד בדיוק כמו חילוק ארוך רגיל — עם שתי תוספות בלבד: מעלים את הנקודה בדיוק מעל עצמה, ואם נשארת שארית מוסיפים 0 מימין וממשיכים!',
+        tip: '<strong>תמיד בודקים בכפל:</strong> <span class="math-ltr">1.95 × 8 = 15.6</span> ✓.',
+        points: [
+          'עוברים ספרה-ספרה: מחלקים → כופלים → מחסרים → מורידים.',
+          'חוצים את הנקודה העשרונית במחולק? מעלים נקודה למנה באותו טור.',
+          'נותרה שארית 4? מוסיפים 0 → 40 מאיות → <span class="math-ltr">40 ÷ 8 = 5</span>!'
+        ],
+        draw(svg) {
+          svg.appendChild(svgEl('text', { x: 145, y: 112, 'text-anchor': 'end', fill: '#b84d24', 'font-family': 'Rubik, sans-serif', 'font-size': 28, 'font-weight': '800' }, '8'));
+          svg.appendChild(svgEl('path', { d: 'M 160 120 L 160 80 L 325 80', fill: 'none', stroke: '#16191d', 'stroke-width': 3 }));
+          svg.appendChild(svgEl('text', { x: 232, y: 112, 'text-anchor': 'middle', fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 28, 'font-weight': '800' }, '1 5 . 6 0'));
+          svg.appendChild(svgEl('text', { x: 234, y: 66, 'text-anchor': 'middle', fill: '#236647', 'font-family': 'Rubik, sans-serif', 'font-size': 28, 'font-weight': '800' }, '  1 . 9 5'));
+          svg.appendChild(svgEl('line', { x1: 229, y1: 102, x2: 229, y2: 68, stroke: '#236647', 'stroke-width': 2.2, 'stroke-dasharray': '4 3' }));
+          svg.appendChild(svgEl('text', { x: 230, y: 165, 'text-anchor': 'middle', fill: '#434a54', 'font-family': 'Heebo, sans-serif', 'font-size': 15, 'font-weight': '700' }, 'הנקודה עולה ישר למעלה באותו טור!'));
+          svg.appendChild(svgEl('text', { x: 230, y: 205, 'text-anchor': 'middle', fill: '#236647', 'font-family': 'Heebo, sans-serif', 'font-size': 14.5, 'font-weight': '700' }, 'ומוסיפים 0 בסוף כדי להמשיך את החילוק ללא שארית'));
+        }
+      }
+    ];
+
+    let guideIdx = 0;
+    function buildGuidePills() {
+      const box = document.getElementById('guide-pills');
+      clearEl(box);
+      LESSONS.forEach((l, i) => {
+        const b = document.createElement('button');
+        b.className = 'lesson-pill';
+        b.innerHTML = `<span class="lp-num">שיעור ${i + 1}</span><span>${l.short}</span>`;
+        b.addEventListener('click', () => { guideIdx = i; renderGuide(); });
+        box.appendChild(b);
+      });
+    }
+    function renderGuide() {
+      const l = LESSONS[guideIdx];
+      document.querySelectorAll('.lesson-pill').forEach((b, i) => b.classList.toggle('active', i === guideIdx));
+      document.getElementById('guide-progress').style.width = `${((guideIdx + 1) / LESSONS.length) * 100}%`;
+      document.getElementById('guide-badge').textContent = l.badge;
+      document.getElementById('guide-title').textContent = l.title;
+      document.getElementById('guide-body').textContent = l.body;
+      document.getElementById('guide-tip').innerHTML = l.tip;
+      document.getElementById('guide-eq').innerHTML = `<span class="math-eq">${l.eq}</span>`;
+      document.getElementById('guide-points').innerHTML = l.points.map((pt, i) => `<div class="step-item"><span class="step-num">${i + 1}</span><div>${pt}</div></div>`).join('');
+      document.getElementById('guide-counter').textContent = `${guideIdx + 1} / ${LESSONS.length}`;
+      document.getElementById('guide-prev-btn').disabled = guideIdx === 0;
+      document.getElementById('guide-next-btn').disabled = guideIdx === LESSONS.length - 1;
+      const svg = document.getElementById('guide-svg'); clearEl(svg); l.draw(svg);
+    }
+    document.getElementById('guide-prev-btn').addEventListener('click', () => { if (guideIdx > 0) { guideIdx--; renderGuide(); } });
+    document.getElementById('guide-next-btn').addEventListener('click', () => { if (guideIdx < LESSONS.length - 1) { guideIdx++; renderGuide(); } });
+
+    /* =====================================================================
+       TAB 3: PRACTICE & CHALLENGE (WITH LIVE DRAG-DOT ESTIMATION & SVGs!)
+       ===================================================================== */
+    let practiceDiff = 'basic';
+    let score = 0, streak = 0, totalQ = 0;
+    let currentQ = null;
+    let selectedChoice = null;
+    let quizDotPos = 1;
+    let answeredCurrent = false;
+
+    document.querySelectorAll('.diff-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        practiceDiff = btn.dataset.diff;
+        loadNewQuestion();
+      });
+    });
+
+    function drawMulQuizSVG(svg, aT, bT, showAns) {
+      if (aT <= 10 && bT <= 10) {
+        const ox = 130, oy = 32, S = 200, cw = S / 10;
+        for (let r = 0; r < 10; r++) {
+          for (let c = 0; c < 10; c++) {
+            const inA = r < aT, inB = c < bT;
+            svg.appendChild(svgEl('rect', { x: ox + c * cw, y: oy + r * cw, width: cw, height: cw, fill: inA && inB ? (showAns ? 'rgba(35,102,71,0.55)' : 'rgba(35,102,71,0.28)') : inA ? 'rgba(23,86,118,0.16)' : inB ? 'rgba(184,77,36,0.16)' : '#fff', stroke: 'rgba(22,25,29,0.2)' }));
+          }
+        }
+        svg.appendChild(svgEl('rect', { x: ox, y: oy, width: S, height: S, fill: 'none', stroke: '#16191d', 'stroke-width': 2 }));
+        svg.appendChild(svgEl('text', { x: ox + S / 2, y: 20, 'text-anchor': 'middle', fill: '#b84d24', 'font-family': 'Rubik, sans-serif', 'font-size': 14, 'font-weight': '800' }, formatScaled(bT, 1)));
+        svg.appendChild(svgEl('text', { x: ox - 12, y: oy + S / 2 + 5, 'text-anchor': 'end', fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 14, 'font-weight': '800' }, formatScaled(aT, 1)));
+        svg.appendChild(svgEl('text', { x: 230, y: 256, 'text-anchor': 'middle', fill: '#434a54', 'font-family': 'Heebo, sans-serif', 'font-size': 13, 'font-weight': '700' }, showAns ? `${aT * bT} מאיות = ${formatScaled(aT * bT, 2)}` : 'כמה מאיות יש בחפיפה הירוקה?'));
+      } else {
+        svg.appendChild(svgEl('rect', { x: 85, y: 55, width: 290, height: 155, rx: 12, fill: '#eaf1f5', stroke: '#175676', 'stroke-width': 2.2 }));
+        svg.appendChild(svgEl('rect', { x: 85, y: 55, width: 185, height: 95, rx: 8, fill: 'rgba(35,102,71,0.24)', stroke: '#236647', 'stroke-width': 2 }));
+        svg.appendChild(svgEl('text', { x: 230, y: 38, 'text-anchor': 'middle', fill: '#b84d24', 'font-family': 'Rubik, sans-serif', 'font-size': 16, 'font-weight': '800' }, formatScaled(bT, 1)));
+        svg.appendChild(svgEl('text', { x: 68, y: 136, 'text-anchor': 'end', fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 16, 'font-weight': '800' }, formatScaled(aT, 1)));
+        svg.appendChild(svgEl('text', { x: 230, y: 138, 'text-anchor': 'middle', fill: '#123826', 'font-family': 'Rubik, sans-serif', 'font-size': 20, 'font-weight': '800' }, showAns ? formatScaled(aT * bT, 2) : '?'));
+        svg.appendChild(svgEl('text', { x: 230, y: 242, 'text-anchor': 'middle', fill: '#434a54', 'font-family': 'Heebo, sans-serif', 'font-size': 13, 'font-weight': '700' }, 'ספרו מקומות אחרי הנקודה ובדקו באומדן!'));
+      }
+    }
+
+    function drawP10QuizSVG(svg, numStr, op, p, ansStr, showAns) {
+      svg.appendChild(svgEl('rect', { x: 42, y: 78, width: 145, height: 74, rx: 14, fill: '#eaf1f5', stroke: '#175676', 'stroke-width': 2 }));
+      svg.appendChild(svgEl('text', { x: 114, y: 123, 'text-anchor': 'middle', fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 24, 'font-weight': '800' }, numStr));
+      svg.appendChild(svgEl('rect', { x: 273, y: 78, width: 145, height: 74, rx: 14, fill: '#e8f3ed', stroke: '#236647', 'stroke-width': 2 }));
+      svg.appendChild(svgEl('text', { x: 345, y: 123, 'text-anchor': 'middle', fill: '#236647', 'font-family': 'Rubik, sans-serif', 'font-size': 24, 'font-weight': '800' }, showAns ? ansStr : '?'));
+      svg.appendChild(svgEl('path', { d: 'M 192 98 Q 230 58 268 98', fill: 'none', stroke: '#b84d24', 'stroke-width': 2.6 }));
+      svg.appendChild(svgEl('text', { x: 230, y: 66, 'text-anchor': 'middle', fill: '#b84d24', 'font-family': 'Rubik, sans-serif', 'font-size': 17, 'font-weight': '800' }, `${op} ${p}`));
+      svg.appendChild(svgEl('text', { x: 230, y: 205, 'text-anchor': 'middle', fill: '#434a54', 'font-family': 'Heebo, sans-serif', 'font-size': 13.5, 'font-weight': '700' }, 'חשבו: המספר צריך לגדול או לקטון?'));
+    }
+
+    function drawDivQuizSVG(svg, aStr, bStr, shift, ansStr, showAns) {
+      const f = Math.pow(10, shift);
+      svg.appendChild(svgEl('rect', { x: 46, y: 55, width: 120, height: 112, rx: 14, fill: '#fff', stroke: '#16191d', 'stroke-width': 2 }));
+      svg.appendChild(svgEl('text', { x: 106, y: 98, 'text-anchor': 'middle', fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 24, 'font-weight': '800' }, aStr));
+      svg.appendChild(svgEl('line', { x1: 68, y1: 110, x2: 144, y2: 110, stroke: '#16191d', 'stroke-width': 3 }));
+      svg.appendChild(svgEl('text', { x: 106, y: 144, 'text-anchor': 'middle', fill: '#b84d24', 'font-family': 'Rubik, sans-serif', 'font-size': 24, 'font-weight': '800' }, bStr));
+      if (shift > 0) {
+        svg.appendChild(svgEl('text', { x: 230, y: 118, 'text-anchor': 'middle', fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 18, 'font-weight': '800' }, `×${f} →`));
+        svg.appendChild(svgEl('rect', { x: 294, y: 55, width: 120, height: 112, rx: 14, fill: showAns ? '#e8f3ed' : '#fdf6e7', stroke: showAns ? '#236647' : '#b45309', 'stroke-width': 2 }));
+        svg.appendChild(svgEl('text', { x: 354, y: 98, 'text-anchor': 'middle', fill: '#175676', 'font-family': 'Rubik, sans-serif', 'font-size': 24, 'font-weight': '800' }, shiftDecStr(aStr, shift)));
+        svg.appendChild(svgEl('line', { x1: 316, y1: 110, x2: 392, y2: 110, stroke: '#16191d', 'stroke-width': 3 }));
+        svg.appendChild(svgEl('text', { x: 354, y: 144, 'text-anchor': 'middle', fill: '#236647', 'font-family': 'Rubik, sans-serif', 'font-size': 24, 'font-weight': '800' }, shiftDecStr(bStr, shift)));
+      }
+      svg.appendChild(svgEl('text', { x: 230, y: 218, 'text-anchor': 'middle', fill: '#236647', 'font-family': 'Heebo, sans-serif', 'font-size': 15, 'font-weight': '800' }, showAns ? `מנה מדויקת: ${ansStr}` : 'הרחיבו למחלק שלם ואז חלקו!'));
+    }
+
+    function generateQuestion(diff) {
+      if (diff === 'basic') {
+        const t = pick(['mul_grid', 'p10_basic', 'dot_drag', 'div_easy']);
+        if (t === 'mul_grid') {
+          const aT = randInt(2, 9), bT = randInt(2, 9);
+          const ansStr = formatScaled(aT * bT, 2, false);
+          return {
+            topic: 'כפל במודל מאיות', kind: 'num',
+            prompt: 'חשבו את המכפלה (ניתן להיעזר ברשת המאיות):',
+            expr: `<span class="c-a">${formatScaled(aT, 1)}</span> × <span class="c-b">${formatScaled(bT, 1)}</span> = ?`,
+            ansStr,
+            hint: `כפלו ${aT}×${bT}=${aT * bT} ומקמו את הנקודה 2 מקומות מהסוף.`,
+            solution: `<span class="math-ltr">${aT} × ${bT} = ${aT * bT}</span> → 2 מקומות אחרי הנקודה: <span class="math-ltr"><strong>${ansStr}</strong></span>.`,
+            draw: (svg, s) => drawMulQuizSVG(svg, aT, bT, s)
+          };
+        }
+        if (t === 'p10_basic') {
+          const numStr = pick(['3.4', '0.75', '12.8', '4.05', '6.2']);
+          const op = pick(['×', '÷']);
+          const p = pick(['10', '100']);
+          const delta = (op === '×' ? 1 : -1) * (p === '10' ? 1 : 2);
+          const ansStr = shiftDecStr(numStr, delta);
+          return {
+            topic: 'חזקות של 10', kind: 'num',
+            prompt: 'חשבו ללא דף טיוטה:',
+            expr: `<span class="c-a">${numStr}</span> ${op} <span class="c-b">${p}</span> = ?`,
+            ansStr,
+            hint: op === '×' ? 'בכפל המספר גדל — הנקודה קופצת ימינה!' : 'בחילוק המספר קטן — הנקודה קופצת שמאלה!',
+            solution: `מזיזים את הנקודה ${Math.abs(delta)} מקומות ${op === '×' ? 'ימינה' : 'שמאלה'}: <span class="math-ltr"><strong>${ansStr}</strong></span>.`,
+            draw: (svg, s) => drawP10QuizSVG(svg, numStr, op, p, ansStr, s)
+          };
+        }
+        if (t === 'dot_drag') {
+          const pairs = [[24, 15, '360', 2], [12, 34, '408', 2], [23, 21, '483', 2], [35, 14, '490', 2]];
+          const [aT, bT, raw, decPlaces] = pick(pairs);
+          const digits = '0' + raw;
+          const correctSlot = digits.length - decPlaces;
+          return {
+            topic: 'אומדן ומיקום הנקודה', kind: 'dragdot',
+            prompt: 'גררו את הנקודה העשרונית למקום הנכון בעזרת אומדן!',
+            expr: `<span class="c-a">${formatScaled(aT, 1)}</span> × <span class="c-b">${formatScaled(bT, 1)}</span>`,
+            digits, correctSlot,
+            ansStr: formatScaled(aT * bT, 2, false),
+            hint: `אומדן: ${formatScaled(aT, 1)} × ${formatScaled(bT, 1)} ≈ ${Math.round(aT / 10)} × ${Math.round(bT / 10)} = ${Math.round(aT / 10) * Math.round(bT / 10)}.`,
+            solution: `יש 2 ספרות אחרי הנקודה יחד → התשובה היא <span class="math-ltr"><strong>${formatScaled(aT * bT, 2, false)}</strong></span>.`,
+            draw: (svg, s) => drawMulQuizSVG(svg, aT, bT, s)
+          };
+        }
+        const pairs = [['4.8', '0.6', '8'], ['3.6', '0.4', '9'], ['7.2', '0.8', '9'], ['6.3', '0.7', '9'], ['5.6', '0.8', '7']];
+        const [aS, bS, qS] = pick(pairs);
+        return {
+          topic: 'חילוק עשרוני פשוט', kind: 'num',
+          prompt: 'הרחיבו פי 10 למחלק שלם ומצאו את המנה:',
+          expr: `<span class="c-a">${aS}</span> ÷ <span class="c-b">${bS}</span> = ?`,
+          ansStr: qS,
+          hint: `כפלו את שניהם פי 10: ${shiftDecStr(aS, 1)} ÷ ${shiftDecStr(bS, 1)}.`,
+          solution: `<span class="math-ltr">${aS} ÷ ${bS} = ${shiftDecStr(aS, 1)} ÷ ${shiftDecStr(bS, 1)} = <strong>${qS}</strong></span>.`,
+          draw: (svg, s) => drawDivQuizSVG(svg, aS, bS, 1, qS, s)
+        };
+      }
+
+      if (diff === 'advanced') {
+        const t = pick(['mul_big', 'p10_adv', 'expand_mc', 'ld_term']);
+        if (t === 'mul_big') {
+          const aT = randInt(12, 28), bT = randInt(11, 24);
+          const ansStr = formatScaled(aT * bT, 2, false);
+          return {
+            topic: 'כפל עשרוניים מעל 1', kind: 'num',
+            prompt: 'חשבו את המכפלה המדויקת:',
+            expr: `<span class="c-a">${formatScaled(aT, 1)}</span> × <span class="c-b">${formatScaled(bT, 1)}</span> = ?`,
+            ansStr,
+            hint: `כפלו כשלמים (${aT}×${bT}=${aT * bT}) ובדקו באומדן היכן לשים את הנקודה.`,
+            solution: `<span class="math-ltr">${aT} × ${bT} = ${aT * bT}</span> → 2 מקומות אחרי הנקודה: <span class="math-ltr"><strong>${ansStr}</strong></span>.`,
+            draw: (svg, s) => drawMulQuizSVG(svg, aT, bT, s)
+          };
+        }
+        if (t === 'p10_adv') {
+          const numStr = pick(['4.2', '0.65', '15.3', '0.08', '7.9']);
+          const op = pick(['×', '÷']);
+          const p = pick(['0.1', '0.01']);
+          const delta = op === '×' ? (p === '0.1' ? -1 : -2) : (p === '0.1' ? 1 : 2);
+          const ansStr = shiftDecStr(numStr, delta);
+          return {
+            topic: 'כפל/חילוק ב-0.1 וב-0.01', kind: 'num',
+            prompt: 'שימו לב! האם התוצאה גדולה יותר או קטנה יותר?',
+            expr: `<span class="c-a">${numStr}</span> ${op} <span class="c-b">${p}</span> = ?`,
+            ansStr,
+            hint: op === '×' ? `כפל ב-${p} זהה לחילוק ב-${p === '0.1' ? 10 : 100}!` : `חילוק ב-${p} זהה לכפל ב-${p === '0.1' ? 10 : 100}!`,
+            solution: `<span class="math-ltr">${numStr} ${op} ${p} = <strong>${ansStr}</strong></span>.`,
+            draw: (svg, s) => drawP10QuizSVG(svg, numStr, op, p, ansStr, s)
+          };
+        }
+        if (t === 'expand_mc') {
+          const set = pick([
+            { a: '3.6', b: '0.12', sh: 2, good: '360 ÷ 12', bad: ['36 ÷ 12', '360 ÷ 1.2', '3.6 ÷ 12'] },
+            { a: '5', b: '0.25', sh: 2, good: '500 ÷ 25', bad: ['50 ÷ 25', '5 ÷ 25', '500 ÷ 2.5'] },
+            { a: '0.84', b: '0.4', sh: 1, good: '8.4 ÷ 4', bad: ['84 ÷ 4', '8.4 ÷ 40', '0.84 ÷ 4'] }
+          ]);
+          const choices = shuffle([set.good, ...set.bad]);
+          return {
+            topic: 'הרחבת חילוק למחלק שלם', kind: 'mc',
+            prompt: 'איזה תרגיל שקול לתרגיל שלפניכם ויש לו מחלק שלם?',
+            expr: `<span class="c-a">${set.a}</span> ÷ <span class="c-b">${set.b}</span>`,
+            choices: choices.map(c => `<span class="math-ltr">${c}</span>`),
+            correctIdx: choices.indexOf(set.good),
+            hint: `כפלו את שני המספרים ב-${Math.pow(10, set.sh)}.`,
+            solution: `הרחבה פי <span class="math-ltr">${Math.pow(10, set.sh)}</span> נותנת <span class="math-ltr"><strong>${set.good}</strong></span>.`,
+            draw: (svg, s) => drawDivQuizSVG(svg, set.a, set.b, set.sh, set.good, s)
+          };
+        }
+        const pairs = [['15.6', '8', '1.95'], ['7.35', '5', '1.47'], ['9.6', '4', '2.4'], ['14.4', '6', '2.4'], ['12.6', '4', '3.15']];
+        const [aS, bS, qS] = pick(pairs);
+        return {
+          topic: 'חילוק ארוך עשרוני', kind: 'num',
+          prompt: 'פתרו בדיוק ללא שארית (הוסיפו 0 משלים אם צריך):',
+          expr: `<span class="c-a">${aS}</span> ÷ <span class="c-b">${bS}</span> = ?`,
+          ansStr: qS,
+          hint: 'העלו את הנקודה למעלה באותו טור, ואם נשארת שארית הוסיפו 0 מימין.',
+          solution: `<span class="math-ltr">${aS} ÷ ${bS} = <strong>${qS}</strong></span> (בדיקה: <span class="math-ltr">${qS} × ${bS} = ${aS}</span>).`,
+          draw: (svg, s) => drawDivQuizSVG(svg, aS, bS, 0, qS, s)
+        };
+      }
+
+      // CHALLENGE
+      const t = pick(['dec_div_dec', 'drag_hard', 'mul_trap', 'p10_missing']);
+      if (t === 'dec_div_dec') {
+        const pairs = [['9.24', '0.4', 1, '23.1'], ['1.44', '0.12', 2, '12'], ['2.5', '0.05', 2, '50'], ['5', '0.25', 2, '20'], ['1.35', '0.15', 2, '9']];
+        const [aS, bS, sh, qS] = pick(pairs);
+        return {
+          topic: 'חילוק עשרוני בעשרוני', kind: 'num',
+          prompt: 'הרחיבו למחלק שלם וחשבו את המנה המדויקת:',
+          expr: `<span class="c-a">${aS}</span> ÷ <span class="c-b">${bS}</span> = ?`,
+          ansStr: qS,
+          hint: `הרחיבו פי ${Math.pow(10, sh)}: <span class="math-ltr">${shiftDecStr(aS, sh)} ÷ ${shiftDecStr(bS, sh)}</span>.`,
+          solution: `<span class="math-ltr">${aS} ÷ ${bS} = ${shiftDecStr(aS, sh)} ÷ ${shiftDecStr(bS, sh)} = <strong>${qS}</strong></span>.`,
+          draw: (svg, s) => drawDivQuizSVG(svg, aS, bS, sh, qS, s)
+        };
+      }
+      if (t === 'drag_hard') {
+        const set = pick([
+          { expr: '0.24 × 0.5', digits: '00120', slot: 2, ans: '0.12', aT: 2, bT: 5 },
+          { expr: '1.25 × 0.4', digits: '00500', slot: 2, ans: '0.5', aT: 13, bT: 4 },
+          { expr: '0.32 × 2.5', digits: '00800', slot: 2, ans: '0.8', aT: 3, bT: 25 }
+        ]);
+        return {
+          topic: 'אומדן עם אפס מוביל/סופי', kind: 'dragdot',
+          prompt: 'זהירות! גררו את הנקודה למקום המדויק (לפני מחיקת אפסים סופיים):',
+          expr: `<span class="math-ltr">${set.expr}</span>`,
+          digits: set.digits, correctSlot: set.slot, ansStr: set.ans,
+          hint: 'ספרו 3 ספרות אחרי הנקודה יחד (2 בגורם הראשון + 1 בגורם השני)!',
+          solution: `לאחר הזזה של 3 מקומות שמאלה מקבלים <span class="math-ltr"><strong>${set.ans}</strong></span>.`,
+          draw: (svg, s) => drawMulQuizSVG(svg, Math.min(39, set.aT), Math.min(39, set.bT), s)
+        };
+      }
+      if (t === 'mul_trap') {
+        const pairs = [['0.5', '0.4', '0.2'], ['0.2', '0.5', '0.1'], ['1.5', '0.4', '0.6'], ['2.5', '0.4', '1']];
+        const [aS, bS, qS] = pick(pairs);
+        return {
+          topic: 'מלכודת האפס הסופי', kind: 'num',
+          prompt: 'זהירות מאפסים! חשבו את המכפלה המדויקת:',
+          expr: `<span class="c-a">${aS}</span> × <span class="c-b">${bS}</span> = ?`,
+          ansStr: qS,
+          hint: 'קודם מציבים את הנקודה לפי סך המקומות אחרי הנקודה, ורק בסוף אפשר להשמיט 0 מימין.',
+          solution: `התוצאה המלאה היא <span class="math-ltr"><strong>${qS}</strong></span>.`,
+          draw: (svg, s) => drawMulQuizSVG(svg, parseDecStr(aS).intVal, parseDecStr(bS).intVal, s)
+        };
+      }
+      const set = pick([
+        { a: '3.7', res: '370', op: '×', ans: '100' },
+        { a: '42', res: '0.42', op: '×', ans: '0.01' },
+        { a: '5.6', res: '56', op: '÷', ans: '0.1' },
+        { a: '0.8', res: '80', op: '÷', ans: '0.01' }
+      ]);
+      return {
+        topic: 'מצא את החזקה החסרה', kind: 'num',
+        prompt: 'איזה מספר (10, 100, 0.1 או 0.01) חסר בריבוע?',
+        expr: `<span class="c-a">${set.a}</span> ${set.op} □ = <span class="c-ok">${set.res}</span>`,
+        ansStr: set.ans,
+        hint: `בדקו בכמה מקומות זזה הנקודה מ-${set.a} ל-${set.res}!`,
+        solution: `<span class="math-ltr">${set.a} ${set.op} <strong>${set.ans}</strong> = ${set.res}</span>.`,
+        draw: (svg, s) => drawP10QuizSVG(svg, set.a, set.op, s ? set.ans : '□', set.res, s)
+      };
+    }
+
+    function loadNewQuestion() {
+      currentQ = generateQuestion(practiceDiff);
+      selectedChoice = null;
+      answeredCurrent = false;
+
+      document.getElementById('pq-topic-chip').textContent = currentQ.topic;
+      document.getElementById('pq-diff-chip').textContent = practiceDiff === 'basic' ? 'בסיסי' : practiceDiff === 'advanced' ? 'מתקדם' : 'אתגר';
+      document.getElementById('pq-prompt').innerHTML = currentQ.prompt;
+      document.getElementById('pq-expr').innerHTML = `<span class="math-eq">${currentQ.expr}</span>`;
+      document.getElementById('pq-hint-box').classList.add('hidden');
+      document.getElementById('pq-feedback').className = 'feedback-box';
+      document.getElementById('pq-solution').className = 'solution-box';
+
+      const svg = document.getElementById('pq-svg'); clearEl(svg); currentQ.draw(svg, false);
+
+      const area = document.getElementById('pq-input-area');
+      if (currentQ.kind === 'mc') {
+        area.innerHTML = `<div class="choice-grid">${currentQ.choices.map((ch, i) => `<button class="choice-btn" data-ci="${i}">${ch}</button>`).join('')}</div>`;
+        area.querySelectorAll('.choice-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (answeredCurrent) return;
+            area.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            selectedChoice = Number(btn.dataset.ci);
+          });
+        });
+      } else if (currentQ.kind === 'dragdot') {
+        quizDotPos = currentQ.digits.length;
+        area.innerHTML = `
+          <div class="drag-dot-widget" style="margin:0.5rem 0;">
+            <div style="font-size:0.86rem;font-weight:700;color:var(--text-secondary);">בחרו / גררו את הנקודה: <span class="math-ltr c-a" id="qz-dot-preview"></span></div>
+            <div class="digit-track" id="qz-dot-track"></div>
+            <div class="control-bar" style="margin:0;">
+              <button type="button" id="qz-dl">← שמאלה</button>
+              <button type="button" id="qz-dr">ימינה →</button>
+            </div>
+          </div>`;
+        const redraw = () => {
+          document.getElementById('qz-dot-preview').textContent = valueFromDotSlot(currentQ.digits, quizDotPos);
+          renderDotTrack(document.getElementById('qz-dot-track'), currentQ.digits, quizDotPos, answeredCurrent && quizDotPos === currentQ.correctSlot, pos => {
+            if (answeredCurrent) return;
+            quizDotPos = pos; redraw();
+          });
+        };
+        document.getElementById('qz-dl').addEventListener('click', () => { if (!answeredCurrent && quizDotPos > 1) { quizDotPos--; redraw(); } });
+        document.getElementById('qz-dr').addEventListener('click', () => { if (!answeredCurrent && quizDotPos < currentQ.digits.length) { quizDotPos++; redraw(); } });
+        redraw();
+      } else {
+        area.innerHTML = `<div style="display:flex;justify-content:center;padding:0.85rem;background:#faf8f3;border:1px solid var(--border);border-radius:14px;margin:0.65rem 0;">
+          <input id="dec-ans" class="dec-ans-input" type="text" inputmode="decimal" placeholder="כתבו כאן תשובה">
+        </div>`;
+        const inp = document.getElementById('dec-ans');
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') checkAnswer(); });
+        setTimeout(() => inp.focus(), 50);
+      }
+    }
+
+    function updateStats() {
+      document.getElementById('stat-score').textContent = score;
+      document.getElementById('stat-streak').textContent = streak;
+      document.getElementById('stat-total').textContent = totalQ;
+    }
+
+    function checkAnswer() {
+      if (!currentQ || answeredCurrent) return;
+      const fb = document.getElementById('pq-feedback');
+      const pts = practiceDiff === 'basic' ? 10 : practiceDiff === 'advanced' ? 15 : 20;
+
+      if (currentQ.kind === 'mc') {
+        if (selectedChoice === null) { fb.className = 'feedback-box show warn'; fb.innerHTML = 'בחרו אפשרות לפני הבדיקה.'; return; }
+        answeredCurrent = true; totalQ++;
+        const btns = document.querySelectorAll('#pq-input-area .choice-btn');
+        if (selectedChoice === currentQ.correctIdx) {
+          score += pts; streak++; btns[selectedChoice].classList.add('correct');
+          fb.className = 'feedback-box show ok'; fb.innerHTML = `<strong>כל הכבוד!</strong> +${pts} נקודות.`;
+        } else {
+          streak = 0; btns[selectedChoice].classList.add('wrong'); btns[currentQ.correctIdx].classList.add('correct');
+          fb.className = 'feedback-box show err'; fb.innerHTML = `<strong>לא בדיוק הפעם.</strong> ראו את הפתרון המלא.`;
+        }
+        updateStats();
+        const svg = document.getElementById('pq-svg'); clearEl(svg); currentQ.draw(svg, true);
+        return;
+      }
+
+      if (currentQ.kind === 'dragdot') {
+        totalQ++;
+        if (quizDotPos === currentQ.correctSlot) {
+          answeredCurrent = true; score += pts; streak++;
+          fb.className = 'feedback-box show ok';
+          fb.innerHTML = `<strong>פגיעה מדויקת במיקום הנקודה!</strong> התשובה היא <span class="math-ltr"><strong>${currentQ.ansStr}</strong></span>.`;
+          const svg = document.getElementById('pq-svg'); clearEl(svg); currentQ.draw(svg, true);
+          renderDotTrack(document.getElementById('qz-dot-track'), currentQ.digits, quizDotPos, true, () => {});
+        } else {
+          streak = 0;
+          fb.className = 'feedback-box show err';
+          fb.innerHTML = `הנקודה עדיין לא במקום הנכון (${valueFromDotSlot(currentQ.digits, quizDotPos)}). נסו להיעזר ברמז האומדן!`;
+        }
+        updateStats();
+        return;
+      }
+
+      const raw = document.getElementById('dec-ans').value.trim();
+      if (!raw) { fb.className = 'feedback-box show warn'; fb.innerHTML = 'הקלידו תשובה עשרונית לפני הבדיקה.'; return; }
+      const userClean = parseDecStr(raw).str;
+      const targetClean = parseDecStr(currentQ.ansStr).str;
+      totalQ++;
+      if (userClean === targetClean) {
+        answeredCurrent = true; score += pts; streak++;
+        fb.className = 'feedback-box show ok';
+        fb.innerHTML = `<strong>מצוין! תשובה נכונה!</strong> <span class="math-ltr"><strong>${targetClean}</strong></span>.`;
+        const svg = document.getElementById('pq-svg'); clearEl(svg); currentQ.draw(svg, true);
+      } else {
+        streak = 0;
+        fb.className = 'feedback-box show err';
+        fb.innerHTML = `<strong>עדיין לא מדויק.</strong> היעזרו ברמז או בפתרון המלא ונסו שוב.`;
+      }
+      updateStats();
+    }
+
+    document.getElementById('pq-check-btn').addEventListener('click', checkAnswer);
+    document.getElementById('pq-hint-btn').addEventListener('click', () => {
+      if (!currentQ) return;
+      const box = document.getElementById('pq-hint-box');
+      box.classList.remove('hidden');
+      box.innerHTML = `<strong>רמז:</strong> ${currentQ.hint}`;
+    });
+    document.getElementById('pq-sol-btn').addEventListener('click', () => {
+      if (!currentQ) return;
+      const box = document.getElementById('pq-solution');
+      box.classList.add('show');
+      box.innerHTML = `<strong>פתרון מלא:</strong><br>${currentQ.solution}`;
+      const svg = document.getElementById('pq-svg'); clearEl(svg); currentQ.draw(svg, true);
+    });
+    document.getElementById('pq-next-btn').addEventListener('click', loadNewQuestion);
+
+    /* =====================================================================
+       BOOT
+       ===================================================================== */
+    buildMulPresets();
+    bindMulControls();
+    resetMulDot();
+    syncMulInputs();
+    renderMul();
+    initP10();
+    initExp();
+    initLD();
+    buildGuidePills();
+    renderGuide();
+    loadNewQuestion();
+  </script>
+</body>
+</html>

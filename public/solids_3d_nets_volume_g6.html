@@ -1,0 +1,2665 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>הנדסת המרחב 3D – קובייה, תיבה, פריסות ונפח — כיתה ו׳ | VisionLearn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="/vl-embed.js"></script>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --card: #ffffff;
+      --tint: #efece4;
+      --text: #16191d;
+      --text-secondary: #434a54;
+      --muted: #666e78;
+      --border: rgba(22, 25, 29, 0.1);
+      --border-strong: rgba(22, 25, 29, 0.18);
+      --primary: #175676;
+      --primary-hover: #12445e;
+      --primary-soft: #eaf1f5;
+      --accent-exam: #b84d24;
+      --success: #236647;
+      --success-soft: #e8f3ed;
+      --danger: #b84d24;
+      --danger-soft: #f9ede7;
+      --warning: #b45309;
+      --warning-soft: #fdf6e7;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(22, 25, 29, 0.04), 0 4px 14px rgba(22, 25, 29, 0.035);
+    }
+
+    html.large-text { font-size: 18px; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Rubik', 'Heebo', sans-serif;
+      margin: 0;
+    }
+
+    button, input, select { font-family: inherit; }
+
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Rubik', sans-serif;
+    }
+
+    .app-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 16px 36px;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 243, 236, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      margin: 0 -16px 16px;
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .standalone-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title { font-size: 1.18rem; font-weight: 800; line-height: 1.2; color: var(--text); }
+    .brand-sub { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+
+    /* Embedded mode */
+    html.vl-embedded .standalone-brand { display: none !important; }
+    html.vl-embedded .app-header {
+      position: static;
+      background: transparent;
+      border-bottom: none;
+      backdrop-filter: none;
+      padding: 6px 0 12px;
+      margin: 0;
+    }
+    html.vl-embedded .header-inner { justify-content: center; }
+    html.vl-embedded .app-shell { padding-top: 4px; padding-bottom: 20px; }
+
+    /* Top 3 Mode Tabs */
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 14px;
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      min-height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .mode-tab:hover { color: var(--text); background: rgba(255,255,255,0.65); }
+    .mode-tab.active { background: var(--card); color: var(--primary); box-shadow: var(--shadow); }
+
+    .mode-panel { display: none; }
+    .mode-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Sub-tabs */
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .sub-tab {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 15px;
+      min-height: 42px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sub-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .sub-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    /* Grid Layout */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .lab-grid { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; align-items: stretch; }
+      .mode-tabs { justify-content: center; }
+      .mode-tab { flex: 1; text-align: center; padding: 8px 10px; font-size: 0.84rem; }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .card + .card { margin-top: 12px; }
+    .stage-card { padding: 12px; }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* 3D Canvas Viewport */
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 300px;
+      max-height: 490px;
+      background: radial-gradient(circle at 50% 34%, #ffffff 0%, #f1ede4 100%);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .canvas-wrap:active { cursor: grabbing; }
+    .canvas-wrap canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+    .canvas-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .canvas-status-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .canvas-status-top.ok { background: rgba(232, 243, 237, 0.96); color: var(--success); border-color: rgba(35,102,71,0.3); }
+    .canvas-status-top.bad { background: rgba(249, 237, 231, 0.96); color: var(--danger); border-color: rgba(184,77,36,0.35); }
+
+    .canvas-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(22, 25, 29, 0.74);
+      color: #fff;
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .cam-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cam-presets { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); color: #fff; }
+    .btn-soft { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
+    .btn-sm { min-height: 36px; padding: 5px 10px; font-size: 0.8rem; border-radius: 8px; }
+    .btn.active-cam { background: #16191d; border-color: #16191d; color: #fff; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+    /* Pills */
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--tint);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .pill-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .pill-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .pill-btn.decoy-pill.active { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    /* Net gallery grid */
+    .net-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 480px) {
+      .net-grid { grid-template-columns: 1fr; }
+    }
+    .net-btn {
+      min-height: 44px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: right;
+    }
+    .net-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .net-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .net-btn.decoy { border-style: dashed; }
+    .net-btn.decoy.active { background: var(--accent-exam); border-color: var(--accent-exam); border-style: solid; color: #fff; }
+    .net-mini-tag {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--tint);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .net-btn.active .net-mini-tag { background: rgba(255,255,255,0.22); color: #fff; }
+
+    /* Face chips for Surface Area */
+    .face-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 10px 0;
+    }
+    @media (max-width: 480px) {
+      .face-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .face-chip {
+      min-height: 48px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.14s ease;
+    }
+    .face-chip .fc-dim { font-size: 0.74rem; color: var(--muted); font-family: 'Rubik', sans-serif; direction: ltr; }
+    .face-chip.painted { color: #fff; border-color: transparent; }
+    .face-chip.painted .fc-dim { color: rgba(255,255,255,0.88); }
+
+    /* Sliders */
+    .control-group { margin-bottom: 12px; }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+    .control-value {
+      font-family: 'Rubik', sans-serif;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--tint);
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #fff;
+      box-shadow: 0 2px 6px rgba(22, 25, 29, 0.28);
+      cursor: grab;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #fff;
+      box-shadow: 0 2px 6px rgba(22, 25, 29, 0.28);
+      cursor: grab;
+    }
+
+    .dim-sliders-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 520px) {
+      .dim-sliders-3 { grid-template-columns: 1fr; }
+    }
+
+    /* Toggle label */
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--tint);
+    }
+    .toggle-label input { width: 17px; height: 17px; accent-color: var(--primary); cursor: pointer; }
+
+    /* Stat & Formula boxes */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .stat-grid-2 { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 480px) {
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-box {
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px;
+      text-align: center;
+    }
+    .stat-box.highlight { background: var(--primary-soft); border-color: rgba(23, 86, 118, 0.25); }
+    .stat-box.highlight-exam { background: var(--danger-soft); border-color: rgba(184, 77, 36, 0.28); }
+    .stat-box.highlight-ok { background: var(--success-soft); border-color: rgba(35, 102, 71, 0.28); }
+    .stat-label { font-size: 0.75rem; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+    .stat-val { font-family: 'Rubik', sans-serif; font-size: 1.05rem; font-weight: 800; color: var(--text); }
+    .stat-box.highlight .stat-val { color: var(--primary); }
+    .stat-box.highlight-exam .stat-val { color: var(--accent-exam); }
+    .stat-box.highlight-ok .stat-val { color: var(--success); }
+
+    .formula-box {
+      background: #fcfaf5;
+      border: 1px solid var(--border-strong);
+      border-right: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 10px 13px;
+      margin: 10px 0;
+      font-size: 0.91rem;
+      line-height: 1.65;
+    }
+    .formula-box.exam-accent { border-right-color: var(--accent-exam); background: #fff9f6; }
+    .formula-box.success-accent { border-right-color: var(--success); background: #f4faf6; }
+
+    .callout {
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--text);
+      margin-top: 10px;
+    }
+    .callout-warn { background: var(--warning-soft); border-color: rgba(180, 83, 9, 0.25); }
+    .callout-ok { background: var(--success-soft); border-color: rgba(35, 102, 71, 0.25); }
+    .callout-danger { background: var(--danger-soft); border-color: rgba(184, 77, 36, 0.28); }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-swatch { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.15); }
+
+    /* Station subpanel visibility */
+    .station-panel { display: none; }
+    .station-panel.active { display: block; animation: fadeIn 0.18s ease; }
+
+    /* Guide */
+    .guide-steps { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .guide-step-btn {
+      min-height: 40px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .guide-step-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .step-num {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--tint); color: var(--text);
+      display: inline-grid; place-items: center;
+      font-size: 0.78rem; font-family: 'Rubik', sans-serif;
+    }
+    .guide-step-btn.active .step-num { background: rgba(255,255,255,0.22); color: #fff; }
+    .svg-stage {
+      width: 100%; height: auto; display: block;
+      background: #fcfaf5; border: 1px solid var(--border); border-radius: 12px;
+    }
+    .worked-step {
+      padding: 9px 12px; border-radius: 10px; background: var(--tint);
+      border-right: 3px solid var(--primary); margin-bottom: 8px; font-size: 0.9rem;
+    }
+    .worked-step.final { background: var(--success-soft); border-right-color: var(--success); font-weight: 700; }
+
+    /* Practice */
+    .score-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 10px 14px; margin-bottom: 14px; box-shadow: var(--shadow);
+    }
+    .score-metrics { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .metric { display: flex; align-items: center; gap: 5px; font-size: 0.88rem; font-weight: 700; color: var(--text-secondary); }
+    .metric b { font-family: 'Rubik', sans-serif; font-size: 1rem; color: var(--primary); }
+    .metric.streak b { color: var(--accent-exam); }
+
+    .answer-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+    .answer-input {
+      width: 140px; min-height: 44px; padding: 8px 12px; border-radius: 10px;
+      border: 2px solid var(--border-strong); background: #fff;
+      font-family: 'Rubik', sans-serif; font-size: 1.08rem; font-weight: 700;
+      text-align: center; direction: ltr; color: var(--text); outline: none;
+    }
+    .answer-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+    .mcq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; }
+    @media (max-width: 520px) { .mcq-grid { grid-template-columns: 1fr; } }
+    .mcq-btn {
+      min-height: 46px; padding: 10px 12px; border-radius: 12px;
+      border: 1.5px solid var(--border-strong); background: var(--card); color: var(--text);
+      font-size: 0.9rem; font-weight: 700; cursor: pointer; text-align: center; transition: all 0.14s ease;
+    }
+    .mcq-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .mcq-btn.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); box-shadow: 0 0 0 2px var(--primary); }
+    .mcq-btn.correct { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+    .mcq-btn.wrong { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+
+    .feedback-box {
+      padding: 12px 14px; border-radius: 12px; font-size: 0.91rem; line-height: 1.55; margin-top: 12px; display: none;
+    }
+    .feedback-box.show { display: block; animation: fadeIn 0.18s ease; }
+    .feedback-box.ok { background: var(--success-soft); border: 1px solid rgba(35,102,71,0.3); color: #16442f; }
+    .feedback-box.err { background: var(--danger-soft); border: 1px solid rgba(184,77,36,0.3); color: #7c2d12; }
+    .feedback-box.hint { background: var(--warning-soft); border: 1px solid rgba(180,83,9,0.3); color: #78350f; }
+
+    .solution-box {
+      margin-top: 10px; padding: 12px 14px; border-radius: 12px;
+      background: #fcfaf5; border: 1px solid var(--border-strong);
+      border-right: 4px solid var(--primary); display: none;
+    }
+    .solution-box.show { display: block; animation: fadeIn 0.2s ease; }
+    .q-title { font-size: 1.02rem; font-weight: 700; line-height: 1.55; color: var(--text); margin: 6px 0 10px; }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="standalone-brand">
+        <div class="brand-badge">3D</div>
+        <div>
+          <h1 class="brand-title">הנדסת המרחב 3D – קובייה, תיבה, פריסות ונפח</h1>
+          <div class="brand-sub">מעבדת תלת-ממד אינטראקטיבית לכיתה ו׳ • סיבוב 360°, קיפול פריסות, נפח ושטח פנים</div>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="מצבי למידה">
+        <button class="mode-tab active" data-mode="lab" role="tab" aria-selected="true">מעבדה ויזואלית</button>
+        <button class="mode-tab" data-mode="guide" role="tab" aria-selected="false">מדריך שלב-אחר-שלב</button>
+        <button class="mode-tab" data-mode="practice" role="tab" aria-selected="false">תרגול ואתגר</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MODE 1: 3D VISUAL LAB ==================== -->
+  <main id="mode-lab" class="mode-panel active">
+    <div class="sub-tabs" role="tablist">
+      <button class="sub-tab active" data-station="nets">1. פריסות 3D (קיפול ופתיחה)</button>
+      <button class="sub-tab" data-station="volume">2. נפח בשכבות קוביות יחידה</button>
+      <button class="sub-tab" data-station="surface">3. שטח פנים (צביעת פאות)</button>
+    </div>
+
+    <div class="lab-grid">
+      <!-- Right Column (visually first in RTL): LIVE 3D CANVAS -->
+      <section class="card stage-card">
+        <div class="card-title">
+          <span id="labStageTitle">במת תלת-ממד חיה — פריסה לקופסה</span>
+          <label class="toggle-label">
+            <input type="checkbox" id="perspToggle" checked>
+            <span>פרספקטיבה</span>
+          </label>
+        </div>
+
+        <div class="canvas-wrap" id="labCanvasWrap">
+          <canvas id="labCanvas"></canvas>
+          <div class="canvas-badge" id="labCamBadge">מבט: איזומטרי</div>
+          <div class="canvas-status-top ok" id="labStatusTop">פריסה תקינה ✓</div>
+          <div class="canvas-hint" id="labCanvasHint">גררו לסיבוב 360° • גלגלת לזום</div>
+        </div>
+
+        <div class="cam-bar">
+          <div class="cam-presets" id="labCamPresets">
+            <button class="btn btn-sm active-cam" data-cam="iso">איזומטרי</button>
+            <button class="btn btn-sm" data-cam="front">מלפנים</button>
+            <button class="btn btn-sm" data-cam="right">מימין</button>
+            <button class="btn btn-sm" data-cam="top">מלמעלה</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm" id="zoomOutBtn" title="הרחק">−</button>
+            <button class="btn btn-sm" id="zoomInBtn" title="קרב">+</button>
+          </div>
+        </div>
+
+        <div class="legend-row" id="stageLegend">
+          <span class="legend-item"><span class="legend-swatch" style="background:#175676;"></span>תחתונה + עליונה</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#b84d24;"></span>קדמית + אחורית</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#236647;"></span>ימנית + שמאלית</span>
+        </div>
+      </section>
+
+      <!-- Left Column (visually second in RTL): STATION CONTROLS -->
+      <section>
+        <!-- Station A: 3D Net Folding -->
+        <div id="station-nets" class="station-panel active card">
+          <div class="card-title">
+            <span>קיפול ופתיחה של פריסות</span>
+            <span class="badge" id="netFoldBadge">0% פתוח</span>
+          </div>
+
+          <div class="net-grid" id="netGallery"></div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>זווית קיפול (<span class="math-ltr">0% → 100%</span>)</span>
+              <span class="control-value"><span class="math-ltr" id="foldValLabel">0% (0°)</span></span>
+            </div>
+            <input type="range" id="foldSlider" min="0" max="1" step="0.005" value="0">
+            <div class="btn-row" style="margin-top:8px;">
+              <button class="btn btn-primary" id="foldPlayBtn">▶ קפל / פתח</button>
+              <button class="btn btn-sm" id="fold0Btn">פרוס (0%)</button>
+              <button class="btn btn-sm" id="fold50Btn">חצי (50%)</button>
+              <button class="btn btn-sm" id="fold100Btn">סגור (100%)</button>
+            </div>
+          </div>
+
+          <div id="boxNetDims" style="display:none;background:var(--tint);padding:10px 12px;border-radius:12px;margin-bottom:10px;">
+            <div style="font-size:0.84rem;font-weight:700;margin-bottom:6px;">מידות התיבה (<span class="math-ltr">a × b × c</span>):</div>
+            <div class="dim-sliders-3">
+              <div>
+                <div class="control-label"><span>אורך <span class="math-ltr">a</span></span><span class="math-ltr" id="bnAVal">4</span></div>
+                <input type="range" id="bnASlider" min="2" max="6" step="1" value="4">
+              </div>
+              <div>
+                <div class="control-label"><span>עומק <span class="math-ltr">b</span></span><span class="math-ltr" id="bnBVal">3</span></div>
+                <input type="range" id="bnBSlider" min="2" max="6" step="1" value="3">
+              </div>
+              <div>
+                <div class="control-label"><span>גובה <span class="math-ltr">c</span></span><span class="math-ltr" id="bnCVal">2</span></div>
+                <input type="range" id="bnCSlider" min="2" max="5" step="1" value="2">
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:8px;">
+            <label class="toggle-label">
+              <input type="checkbox" id="netColorPairs" checked>
+              <span>צבע פאות נגדיות</span>
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="netShowLabels" checked>
+              <span>הצג שמות פאות</span>
+            </label>
+          </div>
+
+          <div id="netVerdictBox" class="callout callout-ok"></div>
+        </div>
+
+        <!-- Station B: Volume in Layers -->
+        <div id="station-volume" class="station-panel card">
+          <div class="card-title">
+            <span>נפח בשכבות קוביות יחידה</span>
+            <span class="badge badge-success" id="volTotalBadge">V = 24 סמ״ק</span>
+          </div>
+
+          <div class="dim-sliders-3">
+            <div>
+              <div class="control-label"><span>אורך <span class="math-ltr">a</span></span><span class="control-value"><span class="math-ltr" id="volAVal">4</span></span></div>
+              <input type="range" id="volASlider" min="1" max="6" step="1" value="4">
+            </div>
+            <div>
+              <div class="control-label"><span>עומק <span class="math-ltr">b</span></span><span class="control-value"><span class="math-ltr" id="volBVal">3</span></span></div>
+              <input type="range" id="volBSlider" min="1" max="6" step="1" value="3">
+            </div>
+            <div>
+              <div class="control-label"><span>גובה <span class="math-ltr">c</span></span><span class="control-value"><span class="math-ltr" id="volCVal">3</span></span></div>
+              <input type="range" id="volCSlider" min="1" max="6" step="1" value="3">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>מילוי שכבות (<span class="math-ltr">1..c</span>)</span>
+              <span class="control-value"><span class="math-ltr" id="volLayerVal">3 / 3 שכבות</span></span>
+            </div>
+            <input type="range" id="volLayerSlider" min="0" max="3" step="1" value="3">
+            <div class="btn-row" style="margin-top:8px;">
+              <button class="btn btn-primary" id="volPlayBtn">▶ בנה שכבה-אחר-שכבה</button>
+              <button class="btn btn-sm" id="volAddLayerBtn">+ הוסף שכבה</button>
+              <button class="btn btn-sm" id="volClearBtn">רוקן</button>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:8px;">
+            <label class="toggle-label">
+              <input type="checkbox" id="volExplode">
+              <span>הפרד בין השכבות</span>
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="volWireframe" checked>
+              <span>מסגרת תיבה שקופה</span>
+            </label>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-box highlight">
+              <div class="stat-label">בשכבה אחת (<span class="math-ltr">a × b</span>)</div>
+              <div class="stat-val"><span class="math-ltr" id="volBaseStat">12</span></div>
+            </div>
+            <div class="stat-box highlight-exam">
+              <div class="stat-label">ממולא כרגע (<span class="math-ltr">k</span> שכבות)</div>
+              <div class="stat-val"><span class="math-ltr" id="volCurStat">36</span></div>
+            </div>
+            <div class="stat-box highlight-ok">
+              <div class="stat-label">נפח מלא (<span class="math-ltr">a × b × c</span>)</div>
+              <div class="stat-val"><span class="math-ltr" id="volFullStat">36</span></div>
+            </div>
+          </div>
+
+          <div class="formula-box success-accent" id="volFormulaBox"></div>
+
+          <div class="card" style="padding:12px;margin-top:10px;background:#fcfaf5;box-shadow:none;">
+            <div class="card-title" style="font-size:0.9rem;margin-bottom:6px;">
+              <span>המרת יחידות נפח: סמ״ק ↔ ליטר ↔ מ״ק</span>
+              <span class="badge"><span class="math-ltr">1000 סמ״ק = 1 ליטר</span></span>
+            </div>
+            <div style="font-size:0.84rem;margin-bottom:8px;">
+              נניח שכל קובייה קטנה כאן שווה:
+              <div class="pill-row" style="margin-top:6px;">
+                <button class="pill-btn active" data-vunit="cm3">1 סמ״ק</button>
+                <button class="pill-btn" data-vunit="dm3">100 סמ״ק</button>
+                <button class="pill-btn" data-vunit="liter">1 ליטר (1000 סמ״ק)</button>
+                <button class="pill-btn" data-vunit="m3">1 מ״ק (1000 ליטר)</button>
+              </div>
+            </div>
+            <div id="volConvertBox" style="font-size:0.87rem;font-weight:700;color:var(--primary);"></div>
+          </div>
+        </div>
+
+        <!-- Station C: Surface Area Painter -->
+        <div id="station-surface" class="station-panel card">
+          <div class="card-title">
+            <span>שטח פנים — צביעת פאות נגדיות</span>
+            <span class="badge badge-success" id="saTotalBadge">S = 66 סמ״ר</span>
+          </div>
+
+          <div class="dim-sliders-3">
+            <div>
+              <div class="control-label"><span>אורך <span class="math-ltr">a</span></span><span class="control-value"><span class="math-ltr" id="saAVal">4</span></span></div>
+              <input type="range" id="saASlider" min="1" max="6" step="1" value="4">
+            </div>
+            <div>
+              <div class="control-label"><span>עומק <span class="math-ltr">b</span></span><span class="control-value"><span class="math-ltr" id="saBVal">3</span></span></div>
+              <input type="range" id="saBSlider" min="1" max="6" step="1" value="3">
+            </div>
+            <div>
+              <div class="control-label"><span>גובה <span class="math-ltr">c</span></span><span class="control-value"><span class="math-ltr" id="saCVal">2</span></span></div>
+              <input type="range" id="saCSlider" min="1" max="6" step="1" value="2">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>פירוק / הפרדת פאות לראות את כולן</span>
+              <span class="control-value"><span class="math-ltr" id="saExpVal">0%</span></span>
+            </div>
+            <input type="range" id="saExplodeSlider" min="0" max="1" step="0.01" value="0">
+          </div>
+
+          <div style="font-size:0.83rem;font-weight:700;color:var(--text-secondary);">לחצו על הפאות בתלת-ממד או כאן למטה כדי לצבוע/להסתיר:</div>
+          <div class="face-grid" id="faceToggleGrid"></div>
+
+          <div class="btn-row" style="margin-bottom:10px;">
+            <button class="btn btn-sm btn-soft" id="saPairTopBtn">זוג עליונה+תחתונה</button>
+            <button class="btn btn-sm btn-soft" id="saPairFrontBtn">זוג קדמית+אחורית</button>
+            <button class="btn btn-sm btn-soft" id="saPairSideBtn">זוג ימנית+שמאלית</button>
+            <button class="btn btn-sm" id="saAllBtn">צבע הכל</button>
+            <button class="btn btn-sm" id="saNoneBtn">נקה</button>
+          </div>
+
+          <div class="stat-grid stat-grid-2">
+            <div class="stat-box highlight-exam">
+              <div class="stat-label">שטח פאות צבועות</div>
+              <div class="stat-val"><span class="math-ltr" id="saPaintedStat">0</span></div>
+            </div>
+            <div class="stat-box highlight-ok">
+              <div class="stat-label">שטח פנים מלא (<span class="math-ltr">S</span>)</div>
+              <div class="stat-val"><span class="math-ltr" id="saFullStat">52 סמ״ר</span></div>
+            </div>
+          </div>
+
+          <div class="formula-box" id="saFormulaBox"></div>
+
+          <div class="callout callout-warn">
+            <strong>שטח פנים מול נפח — לא להתבלבל!</strong><br>
+            • <strong>שטח פנים</strong> (<span class="math-ltr">סמ״ר</span>) = כמה נייר עטיפה / צבע צריך כדי לכסות את <strong>החוץ</strong>.<br>
+            • <strong>נפח</strong> (<span class="math-ltr">סמ״ק</span>) = כמה קוביות יחידה / מים נכנסים <strong>בפנים</strong>.
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODE 2: STEP-BY-STEP GUIDE ==================== -->
+  <section id="mode-guide" class="mode-panel">
+    <div class="guide-steps" id="guideStepBtns"></div>
+    <div class="lab-grid">
+      <div class="card stage-card">
+        <div class="card-title">
+          <span id="guideVisualTitle">איור ממחיש</span>
+          <span class="badge" id="guideStepBadge">שלב 1 מתוך 5</span>
+        </div>
+        <svg id="guideSvg" class="svg-stage" viewBox="0 0 560 320" aria-label="איור להדרכה"></svg>
+      </div>
+      <div class="card">
+        <h2 id="guideHeading" style="font-size:1.2rem;color:var(--primary);margin-bottom:8px;"></h2>
+        <div id="guideBody"></div>
+        <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong style="font-size:0.95rem;">דוגמה פתורה שלב-אחר-שלב</strong>
+            <button class="btn btn-sm btn-soft" id="guideRevealBtn">חשוף שלב הבא</button>
+          </div>
+          <div id="guideWorkedArea"></div>
+        </div>
+        <div class="btn-row" style="justify-content:space-between;margin-top:16px;">
+          <button class="btn" id="guidePrevBtn">→ הקודם</button>
+          <button class="btn btn-primary" id="guideNextBtn">הבא ←</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODE 3: PRACTICE & CHALLENGE (LIVE 3D!) ==================== -->
+  <section id="mode-practice" class="mode-panel">
+    <div class="score-bar">
+      <div class="pill-row">
+        <button class="pill-btn active" data-diff="basic">בסיסי</button>
+        <button class="pill-btn" data-diff="advanced">מתקדם</button>
+        <button class="pill-btn" data-diff="challenge">אתגר</button>
+      </div>
+      <div class="score-metrics">
+        <div class="metric">נכונות: <b id="scCorrect">0</b>/<span id="scTotal">0</span></div>
+        <div class="metric streak">רצף: <b id="scStreak">0</b> 🔥</div>
+        <div class="metric">שיא: <b id="scBest">0</b></div>
+      </div>
+    </div>
+
+    <div class="lab-grid">
+      <div class="card stage-card">
+        <div class="card-title">
+          <span>תצוגת 3D חיה לשאלה — סובבו חופשית!</span>
+          <span class="badge" id="pqTopicBadge">נושא</span>
+        </div>
+        <div class="canvas-wrap" id="pqCanvasWrap">
+          <canvas id="pqCanvas"></canvas>
+          <div class="canvas-badge" id="pqCamBadge">גררו לסיבוב 360°</div>
+          <div class="canvas-hint">נסו להביט מלפנים, מהצד ומלמעלה</div>
+        </div>
+        <div class="cam-bar">
+          <div class="cam-presets">
+            <button class="btn btn-sm" data-pqcam="iso">איזומטרי</button>
+            <button class="btn btn-sm" data-pqcam="front">מלפנים</button>
+            <button class="btn btn-sm" data-pqcam="right">מימין</button>
+            <button class="btn btn-sm" data-pqcam="top">מלמעלה</button>
+          </div>
+          <button class="btn btn-sm btn-soft" id="pqAnimateFoldBtn" style="display:none;">▶ קפל ובדוק!</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="pill-row" style="margin-bottom:10px;">
+          <button class="pill-btn active" data-topic="all">הכל</button>
+          <button class="pill-btn" data-topic="nets">פריסות</button>
+          <button class="pill-btn" data-topic="volume">נפח</button>
+          <button class="pill-btn" data-topic="surface">שטח פנים</button>
+          <button class="pill-btn" data-topic="liters">ליטרים והמרות</button>
+        </div>
+
+        <div class="q-title" id="pqPrompt"></div>
+        <div id="pqInputArea"></div>
+
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn btn-primary" id="pqCheckBtn">בדוק תשובה</button>
+          <button class="btn" id="pqHintBtn">💡 רמז</button>
+          <button class="btn btn-soft" id="pqSolveBtn">פתרון מלא</button>
+          <button class="btn" id="pqNextBtn">שאלה חדשה ←</button>
+        </div>
+
+        <div id="pqFeedback" class="feedback-box"></div>
+        <div id="pqSolution" class="solution-box"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================================
+   * 1. HELPERS & PALETTE
+   * ========================================================================= */
+  const $ = (id) => document.getElementById(id);
+  const ltr = (s) => `<span class="math-ltr">${s}</span>`;
+  const randPick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const fmt = (n, d = 2) => {
+    const r = Math.round(n * Math.pow(10, d)) / Math.pow(10, d);
+    return Number.isInteger(r) ? String(r) : r.toFixed(d).replace(/\.?0+$/, '');
+  };
+  const DEG = Math.PI / 180;
+
+  const PAIR_COLORS = {
+    y: { hex: '#175676', soft: '#84b0c7', name: 'תחתונה / עליונה', rgb: [23, 86, 118], softRgb: [132, 176, 199] },
+    z: { hex: '#b84d24', soft: '#e0a087', name: 'קדמית / אחורית', rgb: [184, 77, 36], softRgb: [224, 160, 135] },
+    x: { hex: '#236647', soft: '#8dc2a8', name: 'ימנית / שמאלית', rgb: [35, 102, 71], softRgb: [141, 194, 168] }
+  };
+
+  const FACE_META = [
+    { key: 'bottom', label: 'תחתונה', pair: 'y', color: '#175676', rgb: [23, 86, 118] },
+    { key: 'top',    label: 'עליונה', pair: 'y', color: '#216e96', rgb: [33, 110, 150] },
+    { key: 'front',  label: 'קדמית',  pair: 'z', color: '#b84d24', rgb: [184, 77, 36] },
+    { key: 'back',   label: 'אחורית', pair: 'z', color: '#cf6439', rgb: [207, 100, 57] },
+    { key: 'right',  label: 'ימנית',  pair: 'x', color: '#236647', rgb: [35, 102, 71] },
+    { key: 'left',   label: 'שמאלית', pair: 'x', color: '#31805b', rgb: [49, 128, 91] }
+  ];
+
+  const LAYER_COLORS = [
+    [23, 86, 118],   // teal
+    [42, 116, 151],  // sky teal
+    [35, 102, 71],   // forest green
+    [180, 114, 18],  // ochre gold
+    [184, 77, 36],   // terracotta
+    [107, 70, 148]   // plum
+  ];
+
+  const CAM_PRESETS = {
+    iso:   { yaw: 36 * DEG,  pitch: 28 * DEG, label: 'מבט: איזומטרי' },
+    front: { yaw: 0,         pitch: 4 * DEG,  label: 'מבט: מלפנים' },
+    right: { yaw: 90 * DEG,  pitch: 4 * DEG,  label: 'מבט: מימין' },
+    top:   { yaw: 0,         pitch: 84 * DEG, label: 'מבט: מלמעלה' }
+  };
+
+  /* =========================================================================
+   * 2. TINY ZERO-DEPENDENCY 4x4 MATRIX & VECTOR 3D MATH
+   * ========================================================================= */
+  function matId() {
+    return [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1];
+  }
+  function matMul(a, b) {
+    const out = new Array(16);
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 4; c++) {
+        out[r*4+c] = a[r*4]*b[c] + a[r*4+1]*b[4+c] + a[r*4+2]*b[8+c] + a[r*4+3]*b[12+c];
+      }
+    }
+    return out;
+  }
+  function matTranslate(tx, ty, tz) {
+    return [1,0,0,tx, 0,1,0,ty, 0,0,1,tz, 0,0,0,1];
+  }
+  function matRotX(rad) {
+    const c = Math.cos(rad), s = Math.sin(rad);
+    return [1,0,0,0, 0,c,-s,0, 0,s,c,0, 0,0,0,1];
+  }
+  function matRotZ(rad) {
+    const c = Math.cos(rad), s = Math.sin(rad);
+    return [c,-s,0,0, s,c,0,0, 0,0,1,0, 0,0,0,1];
+  }
+  function matApplyPt(m, p) {
+    return [
+      m[0]*p[0] + m[1]*p[1] + m[2]*p[2] + m[3],
+      m[4]*p[0] + m[5]*p[1] + m[6]*p[2] + m[7],
+      m[8]*p[0] + m[9]*p[1] + m[10]*p[2] + m[11]
+    ];
+  }
+  function vSub(a, b) { return [a[0]-b[0], a[1]-b[1], a[2]-b[2]]; }
+  function vAdd(a, b) { return [a[0]+b[0], a[1]+b[1], a[2]+b[2]]; }
+  function vCross(a, b) {
+    return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  }
+  function vDot(a, b) { return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; }
+  function vNorm(a) {
+    const l = Math.hypot(a[0], a[1], a[2]) || 1;
+    return [a[0]/l, a[1]/l, a[2]/l];
+  }
+  const LIGHT_DIR = vNorm([0.46, 0.78, 0.52]);
+
+  function shadeRgb(rgb, factor, alpha = 1) {
+    const r = Math.min(255, Math.max(0, Math.round(rgb[0] * factor)));
+    const g = Math.min(255, Math.max(0, Math.round(rgb[1] * factor)));
+    const b = Math.min(255, Math.max(0, Math.round(rgb[2] * factor)));
+    return alpha >= 0.999 ? `rgb(${r},${g},${b})` : `rgba(${r},${g},${b},${alpha.toFixed(3)})`;
+  }
+
+  function pointInPoly2D(px, py, pts) {
+    let inside = false;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      const xi = pts[i][0], yi = pts[i][1];
+      const xj = pts[j][0], yj = pts[j][1];
+      const intersect = ((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / ((yj - yi) || 1e-6) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  /* =========================================================================
+   * 3. REUSABLE 3D VIEWPORT ENGINE (Perspective / Ortho + Painter's Algorithm)
+   * ========================================================================= */
+  class Viewport3D {
+    constructor(canvas, wrap, badgeEl, opts = {}) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext('2d');
+      this.wrap = wrap;
+      this.badgeEl = badgeEl;
+      this.yaw = CAM_PRESETS.iso.yaw;
+      this.pitch = CAM_PRESETS.iso.pitch;
+      this.targetYaw = this.yaw;
+      this.targetPitch = this.pitch;
+      this.zoom = opts.zoom || 1.0;
+      this.perspective = opts.perspective !== false;
+      this.animCam = false;
+      this.lastRenderedQuads = [];
+      this.onFaceClick = opts.onFaceClick || null;
+      this.onCameraMove = opts.onCameraMove || null;
+      this.renderFn = null;
+
+      this.isDragging = false;
+      this.dragMoved = false;
+      this.lastX = 0;
+      this.lastY = 0;
+      this.downX = 0;
+      this.downY = 0;
+
+      this.bindEvents();
+      this.resize();
+      if (typeof ResizeObserver !== 'undefined') {
+        this.ro = new ResizeObserver(() => { this.resize(); this.requestDraw(); });
+        this.ro.observe(wrap);
+      }
+    }
+
+    resize() {
+      const rect = this.wrap.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(260, Math.floor(rect.width));
+      const h = Math.max(240, Math.floor(rect.height));
+      if (this.canvas.width !== w * dpr || this.canvas.height !== h * dpr) {
+        this.canvas.width = w * dpr;
+        this.canvas.height = h * dpr;
+      }
+      this.w = w;
+      this.h = h;
+      this.dpr = dpr;
+    }
+
+    bindEvents() {
+      this.canvas.addEventListener('pointerdown', (e) => {
+        this.isDragging = true;
+        this.dragMoved = false;
+        this.animCam = false;
+        this.lastX = e.clientX;
+        this.lastY = e.clientY;
+        this.downX = e.clientX;
+        this.downY = e.clientY;
+        this.canvas.setPointerCapture(e.pointerId);
+      });
+      this.canvas.addEventListener('pointermove', (e) => {
+        if (!this.isDragging) return;
+        const dx = e.clientX - this.lastX;
+        const dy = e.clientY - this.lastY;
+        if (Math.hypot(e.clientX - this.downX, e.clientY - this.downY) > 5) {
+          this.dragMoved = true;
+        }
+        this.lastX = e.clientX;
+        this.lastY = e.clientY;
+        this.yaw -= dx * 0.011;
+        this.pitch = Math.max(-86 * DEG, Math.min(86 * DEG, this.pitch + dy * 0.011));
+        this.targetYaw = this.yaw;
+        this.targetPitch = this.pitch;
+        if (this.badgeEl) this.badgeEl.textContent = 'מבט: חופשי (360°)';
+        if (this.onCameraMove) this.onCameraMove();
+        this.requestDraw();
+      });
+      const endDrag = (e) => {
+        if (!this.isDragging) return;
+        this.isDragging = false;
+        if (!this.dragMoved && this.onFaceClick) {
+          const rect = this.canvas.getBoundingClientRect();
+          const px = e.clientX - rect.left;
+          const py = e.clientY - rect.top;
+          for (let i = this.lastRenderedQuads.length - 1; i >= 0; i--) {
+            const q = this.lastRenderedQuads[i];
+            if (q.faceKey && pointInPoly2D(px, py, q.screenPts)) {
+              this.onFaceClick(q.faceKey);
+              break;
+            }
+          }
+        }
+      };
+      this.canvas.addEventListener('pointerup', endDrag);
+      this.canvas.addEventListener('pointercancel', endDrag);
+      this.canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        this.zoom = Math.max(0.6, Math.min(1.65, this.zoom * (e.deltaY < 0 ? 1.08 : 0.92)));
+        this.requestDraw();
+      }, { passive: false });
+    }
+
+    snap(key) {
+      const p = CAM_PRESETS[key];
+      if (!p) return;
+      this.targetYaw = p.yaw;
+      this.targetPitch = p.pitch;
+      this.animCam = true;
+      if (this.badgeEl) this.badgeEl.textContent = p.label;
+      this.tickCam();
+    }
+
+    tickCam() {
+      if (!this.animCam) return;
+      let dy = this.targetYaw - this.yaw;
+      while (dy > Math.PI) dy -= 2 * Math.PI;
+      while (dy < -Math.PI) dy += 2 * Math.PI;
+      const dp = this.targetPitch - this.pitch;
+      if (Math.abs(dy) < 0.008 && Math.abs(dp) < 0.008) {
+        this.yaw = this.targetYaw;
+        this.pitch = this.targetPitch;
+        this.animCam = false;
+        this.requestDraw();
+        return;
+      }
+      this.yaw += dy * 0.22;
+      this.pitch += dp * 0.22;
+      this.requestDraw();
+      requestAnimationFrame(() => this.tickCam());
+    }
+
+    requestDraw() {
+      if (this._raf) return;
+      this._raf = requestAnimationFrame(() => {
+        this._raf = null;
+        this.draw();
+      });
+    }
+
+    project(p, center, baseScale) {
+      const x = p[0] - center[0];
+      const y = p[1] - center[1];
+      const z = p[2] - center[2];
+      const cy = Math.cos(-this.yaw), sy = Math.sin(-this.yaw);
+      const cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
+
+      const x1 = x * cy + z * sy;
+      const z1 = -x * sy + z * cy;
+      const y2 = y * cp - z1 * sp;
+      const z2 = y * sp + z1 * cp;
+
+      let s = baseScale;
+      if (this.perspective) {
+        const focal = 13.5;
+        const denom = Math.max(2.5, focal - z2 * 0.72);
+        s = (baseScale * focal) / denom;
+      }
+      return [this.w / 2 + x1 * s, this.h / 2 - y2 * s, z2];
+    }
+
+    draw() {
+      this.resize();
+      const ctx = this.ctx;
+      ctx.save();
+      ctx.scale(this.dpr, this.dpr);
+      ctx.clearRect(0, 0, this.w, this.h);
+
+      // Build scene geometry from callback
+      const scene = this.renderFn ? this.renderFn(this) : { quads: [], lines: [], labels: [], center: [0, 0, 0], radius: 3 };
+      const center = scene.center || [0, 0, 0];
+      const radius = Math.max(1.8, scene.radius || 3.2);
+      const baseScale = (Math.min(this.w, this.h) * 0.42 * this.zoom) / (radius * 0.92);
+
+      // Optional subtle ground grid
+      if (scene.groundGrid !== false) {
+        const gy = scene.groundY ?? 0;
+        const gSize = scene.gridHalf || 4;
+        ctx.strokeStyle = 'rgba(22, 25, 29, 0.065)';
+        ctx.lineWidth = 1;
+        for (let i = -gSize; i <= gSize; i++) {
+          const a = this.project([i, gy, -gSize], center, baseScale);
+          const b = this.project([i, gy, gSize], center, baseScale);
+          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+          const c = this.project([-gSize, gy, i], center, baseScale);
+          const d = this.project([gSize, gy, i], center, baseScale);
+          ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.stroke();
+        }
+      }
+
+      // Project & depth-sort quads
+      const projected = [];
+      for (const q of (scene.quads || [])) {
+        const sPts = q.verts.map(v => this.project(v, center, baseScale));
+        const avgZ = sPts.reduce((s, p) => s + p[2], 0) / sPts.length;
+        // 2D signed area tells whether front-facing in screen space!
+        const ax = sPts[1][0] - sPts[0][0], ay = sPts[1][1] - sPts[0][1];
+        const bx = sPts[2][0] - sPts[0][0], by = sPts[2][1] - sPts[0][1];
+        const cross2 = ax * by - ay * bx; // in screen coords (Y down), CCW math normal pointing out -> check!
+        const e1 = vSub(q.verts[1], q.verts[0]);
+        const e2 = vSub(q.verts[2], q.verts[0]);
+        const worldN = vNorm(vCross(e1, e2));
+
+        // Camera view-space normal Z check
+        const cy = Math.cos(-this.yaw), sy = Math.sin(-this.yaw);
+        const cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
+        const nx1 = worldN[0] * cy + worldN[2] * sy;
+        const nz1 = -worldN[0] * sy + worldN[2] * cy;
+        const nz2 = worldN[1] * sp + nz1 * cp;
+
+        if (q.cullBack && nz2 < -0.02) continue;
+        const isBack = nz2 < 0;
+        const nDot = vDot(isBack ? [-worldN[0], -worldN[1], -worldN[2]] : worldN, LIGHT_DIR);
+        const light = q.flatShade ? 1 : (0.58 + 0.42 * Math.max(0, Math.min(1, nDot * 0.85 + 0.25)));
+
+        projected.push({
+          ...q,
+          screenPts: sPts,
+          avgZ: avgZ + (q.zBias || 0),
+          light,
+          isBack,
+          cross2
+        });
+      }
+      projected.sort((a, b) => a.avgZ - b.avgZ);
+      this.lastRenderedQuads = projected;
+
+      // Render quads
+      for (const q of projected) {
+        const pts = q.screenPts;
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+        ctx.closePath();
+
+        const useRgb = (q.doubleSided && q.isBack && q.backRgb) ? q.backRgb : q.rgb;
+        ctx.fillStyle = shadeRgb(useRgb, q.light, q.alpha ?? 1);
+        ctx.fill();
+
+        // Optional grid subdivisions inside face (for surface area unit squares!)
+        if (q.gridDiv && (q.gridDiv[0] > 1 || q.gridDiv[1] > 1)) {
+          const [nu, nv] = q.gridDiv;
+          ctx.strokeStyle = q.gridColor || 'rgba(255,255,255,0.45)';
+          ctx.lineWidth = 1;
+          const lerp3 = (p, t2, u) => [p[0]+(t2[0]-p[0])*u, p[1]+(t2[1]-p[1])*u, p[2]+(t2[2]-p[2])*u];
+          for (let i = 1; i < nu; i++) {
+            const u = i / nu;
+            const pA = this.project(lerp3(q.verts[0], q.verts[1], u), center, baseScale);
+            const pB = this.project(lerp3(q.verts[3], q.verts[2], u), center, baseScale);
+            ctx.beginPath(); ctx.moveTo(pA[0], pA[1]); ctx.lineTo(pB[0], pB[1]); ctx.stroke();
+          }
+          for (let j = 1; j < nv; j++) {
+            const v = j / nv;
+            const pA = this.project(lerp3(q.verts[0], q.verts[3], v), center, baseScale);
+            const pB = this.project(lerp3(q.verts[1], q.verts[2], v), center, baseScale);
+            ctx.beginPath(); ctx.moveTo(pA[0], pA[1]); ctx.lineTo(pB[0], pB[1]); ctx.stroke();
+          }
+        }
+
+        // Crisp edges
+        ctx.strokeStyle = q.stroke || 'rgba(22, 25, 29, 0.34)';
+        ctx.lineWidth = q.lineWidth || 1.25;
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+
+        // Optional centered face label
+        if (q.label) {
+          const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length;
+          const cy = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+          const span = Math.min(Math.hypot(pts[1][0]-pts[0][0], pts[1][1]-pts[0][1]),
+                                Math.hypot(pts[3][0]-pts[0][0], pts[3][1]-pts[0][1]));
+          if (span > 22) {
+            ctx.font = `700 ${Math.min(13, Math.max(9.5, span * 0.22))}px "Heebo", "Rubik", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const tw = ctx.measureText(q.label).width;
+            ctx.fillStyle = q.labelBg || 'rgba(255,255,255,0.88)';
+            const ph = 18, pw = tw + 10;
+            ctx.beginPath();
+            ctx.roundRect(cx - pw/2, cy - ph/2, pw, ph, 9);
+            ctx.fill();
+            ctx.fillStyle = q.labelColor || '#16191d';
+            ctx.fillText(q.label, cx, cy + 0.5);
+          }
+        }
+      }
+
+      // Render overlay 3D lines (wireframes / dimension edges)
+      for (const ln of (scene.lines || [])) {
+        const a = this.project(ln.a, center, baseScale);
+        const b = this.project(ln.b, center, baseScale);
+        ctx.save();
+        ctx.beginPath();
+        if (ln.dash) ctx.setLineDash(ln.dash);
+        ctx.moveTo(a[0], a[1]);
+        ctx.lineTo(b[0], b[1]);
+        ctx.strokeStyle = ln.color || 'rgba(23, 86, 118, 0.55)';
+        ctx.lineWidth = ln.width || 1.8;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Render crisp 3D callout pills
+      for (const lb of (scene.labels || [])) {
+        const p = this.project(lb.pos, center, baseScale);
+        ctx.font = `800 ${lb.size || 12}px "Rubik", "Heebo", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const tw = ctx.measureText(lb.text).width;
+        const pw = tw + 12, ph = (lb.size || 12) + 8;
+        ctx.fillStyle = lb.bg || '#ffffff';
+        ctx.strokeStyle = lb.border || lb.color || '#175676';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(p[0] - pw/2, p[1] - ph/2, pw, ph, ph/2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = lb.color || '#175676';
+        ctx.fillText(lb.text, p[0], p[1] + 0.5);
+      }
+
+      ctx.restore();
+    }
+  }
+
+  /* =========================================================================
+   * 4. NET TREE DEFINITIONS & EXACT HIERARCHICAL FOLDING SOLVER
+   * ========================================================================= */
+  // Every node: { id, label, pair, w, d, children: [{ edge: '+z'|'-z'|'+x'|'-x', node }] }
+  function mkCubeNode(id, label, pair, children = []) {
+    return { id, label, pair, w: 1, d: 1, children };
+  }
+
+  function makeBoxNetTree(a, b, c) {
+    // Bottom a x b, front/back a x c, left/right c x b, top a x b
+    return {
+      id: 'bottom', label: 'תחתונה', pair: 'y', w: a, d: b,
+      children: [
+        { edge: '+z', node: { id: 'front', label: 'קדמית', pair: 'z', w: a, d: c,
+            children: [
+              { edge: '+z', node: { id: 'top', label: 'עליונה', pair: 'y', w: a, d: b, children: [] } }
+            ]
+        }},
+        { edge: '-z', node: { id: 'back', label: 'אחורית', pair: 'z', w: a, d: c, children: [] } },
+        { edge: '+x', node: { id: 'right', label: 'ימנית', pair: 'x', w: c, d: b, children: [] } },
+        { edge: '-x', node: { id: 'left', label: 'שמאלית', pair: 'x', w: c, d: b, children: [] } }
+      ]
+    };
+  }
+
+  const NET_CATALOG = [
+    {
+      id: 'cross', name: 'קובייה — צלב (1-4-1)', tag: 'תקין ✓', valid: true,
+      desc: 'הפריסה המוכרת ביותר: 4 פאות בטור ושתי כנפיים משני הצדדים. כל זוג פאות נגדיות מופיע באותו צבע!',
+      build: () => mkCubeNode('bottom', 'תחתונה', 'y', [
+        { edge: '+z', node: mkCubeNode('front', 'קדמית', 'z', [
+          { edge: '+z', node: mkCubeNode('top', 'עליונה', 'y') }
+        ])},
+        { edge: '-z', node: mkCubeNode('back', 'אחורית', 'z') },
+        { edge: '+x', node: mkCubeNode('right', 'ימנית', 'x') },
+        { edge: '-x', node: mkCubeNode('left', 'שמאלית', 'x') }
+      ])
+    },
+    {
+      id: 'tshape', name: 'קובייה — צורת T', tag: 'תקין ✓', valid: true,
+      desc: 'שתי הכנפיים יושבות על הפאה האחורית ויוצרות אות T. בקיפול הן נסגרות מושלם על הצדדים!',
+      build: () => mkCubeNode('bottom', 'תחתונה', 'y', [
+        { edge: '-z', node: mkCubeNode('back', 'אחורית', 'z', [
+          { edge: '+x', node: mkCubeNode('right', 'ימנית', 'x') },
+          { edge: '-x', node: mkCubeNode('left', 'שמאלית', 'x') }
+        ])},
+        { edge: '+z', node: mkCubeNode('front', 'קדמית', 'z', [
+          { edge: '+z', node: mkCubeNode('top', 'עליונה', 'y') }
+        ])}
+      ])
+    },
+    {
+      id: 'lshape', name: 'קובייה — צורת L (1-3-2)', tag: 'תקין ✓', valid: true,
+      desc: 'פריסה א-סימטרית מפתיעה! למרות שהיא לא נראית כמו צלב, כל 6 הפאות נסגרות בדיוק ללא חפיפות.',
+      build: () => mkCubeNode('bottom', 'תחתונה', 'y', [
+        { edge: '-z', node: mkCubeNode('back', 'אחורית', 'z', [
+          { edge: '-x', node: mkCubeNode('left', 'שמאלית', 'x') }
+        ])},
+        { edge: '+z', node: mkCubeNode('front', 'קדמית', 'z', [
+          { edge: '+x', node: mkCubeNode('right', 'ימנית', 'x', [
+            { edge: '+z', node: mkCubeNode('top', 'עליונה', 'y') }
+          ])}
+        ])}
+      ])
+    },
+    {
+      id: 'zigzag', name: 'קובייה — זיגזג / מדרגות', tag: 'תקין ✓', valid: true,
+      desc: 'פריסת המדרגות (2-2-2): נראית מסורבלת על הדף, אבל צפו בה מתקפלת במרחב לקובייה מושלמת!',
+      build: () => mkCubeNode('bottom', 'תחתונה', 'y', [
+        { edge: '-z', node: mkCubeNode('back', 'אחורית', 'z', [
+          { edge: '-x', node: mkCubeNode('left', 'שמאלית', 'x') }
+        ])},
+        { edge: '+x', node: mkCubeNode('right', 'ימנית', 'x', [
+          { edge: '+z', node: mkCubeNode('front', 'קדמית', 'z', [
+            { edge: '+x', node: mkCubeNode('top', 'עליונה', 'y') }
+          ])}
+        ])}
+      ])
+    },
+    {
+      id: 'box', name: 'תיבה מלאה (a×b×c)', tag: 'מתכוונן', valid: true, isBox: true,
+      desc: 'שנו את האורך, העומק והגובה וראו שכל פאה נגדית בפריסה זהה בגודלה ובצבעה לבת הזוג שלה!',
+      build: (a = 4, b = 3, c = 2) => makeBoxNetTree(a, b, c)
+    },
+    {
+      id: 'decoy_wings', name: 'מלכודת: 2 כנפיים באותו צד', tag: 'לא תקין ✗', valid: false,
+      desc: 'למרות שיש 6 ריבועים, שני הריבועים הצדדיים מתקפלים אל <strong>אותה פאה שמאלית</strong> (חפיפה!) והצד הימני נשאר פתוח!',
+      build: () => mkCubeNode('bottom', 'תחתונה', 'y', [
+        { edge: '+z', node: mkCubeNode('front', 'קדמית', 'z', [
+          { edge: '+z', node: mkCubeNode('top', 'עליונה', 'y') },
+          { edge: '-x', node: mkCubeNode('dup', 'חופפת!', 'x') }
+        ])},
+        { edge: '-z', node: mkCubeNode('back', 'אחורית', 'z') },
+        { edge: '-x', node: mkCubeNode('left', 'שמאלית', 'x') }
+      ])
+    },
+    {
+      id: 'decoy_row5', name: 'מלכודת: שורה של 5 + 1', tag: 'לא תקין ✗', valid: false,
+      desc: 'ארבע פאות מספיקות כדי להקיף ריבוע! הפאה החמישית חוזרת ודורסת את <strong>התחתונה</strong> והצד השני נשאר פתוח.',
+      build: () => mkCubeNode('bottom', 'תחתונה', 'y', [
+        { edge: '+z', node: mkCubeNode('front', 'קדמית', 'z', [
+          { edge: '+z', node: mkCubeNode('top', 'עליונה', 'y', [
+            { edge: '+z', node: mkCubeNode('back', 'אחורית', 'z', [
+              { edge: '+z', node: mkCubeNode('dup', 'חופפת!', 'y') }
+            ])}
+          ])}
+        ])},
+        { edge: '+x', node: mkCubeNode('right', 'ימנית', 'x') }
+      ])
+    },
+    {
+      id: 'decoy_u', name: 'מלכודת: בלוק צפוף 2×3', tag: 'לא תקין ✗', valid: false,
+      desc: 'אי אפשר לסגור קובייה ממלבן 2×3! פאות העמודה הימנית מתנגשות בקדמית ובאחורית — ונשארים שני חורים פתוחים.',
+      build: () => mkCubeNode('bottom', 'תחתונה', 'y', [
+        { edge: '+z', node: mkCubeNode('front', 'קדמית', 'z') },
+        { edge: '-z', node: mkCubeNode('back', 'אחורית', 'z') },
+        { edge: '+x', node: mkCubeNode('right', 'ימנית', 'x', [
+          { edge: '+z', node: mkCubeNode('dup1', 'חופפת!', 'z') },
+          { edge: '-z', node: mkCubeNode('dup2', 'חופפת!', 'z') }
+        ])}
+      ])
+    }
+  ];
+
+  // Computes exact world-space 3D quads for a net tree at fold factor t ∈ [0, 1]
+  function evalNetQuads(root, t, opts = {}) {
+    const angle = t * (Math.PI / 2);
+    const faces = [];
+
+    function walk(node, parentMat) {
+      const hw = node.w / 2, hd = node.d / 2;
+      const localVerts = [
+        [-hw, 0, -hd],
+        [ hw, 0, -hd],
+        [ hw, 0,  hd],
+        [-hw, 0,  hd]
+      ];
+      const worldVerts = localVerts.map(v => matApplyPt(parentMat, v));
+      const center = matApplyPt(parentMat, [0, 0, 0]);
+      faces.push({ node, verts: worldVerts, center });
+
+      for (const ch of (node.children || [])) {
+        const cn = ch.node;
+        let m = parentMat;
+        if (ch.edge === '+z') {
+          m = matMul(m, matTranslate(0, 0, hd));
+          m = matMul(m, matRotX(-angle));
+          m = matMul(m, matTranslate(0, 0, cn.d / 2));
+        } else if (ch.edge === '-z') {
+          m = matMul(m, matTranslate(0, 0, -hd));
+          m = matMul(m, matRotX(+angle));
+          m = matMul(m, matTranslate(0, 0, -cn.d / 2));
+        } else if (ch.edge === '+x') {
+          m = matMul(m, matTranslate(hw, 0, 0));
+          m = matMul(m, matRotZ(+angle));
+          m = matMul(m, matTranslate(cn.w / 2, 0, 0));
+        } else if (ch.edge === '-x') {
+          m = matMul(m, matTranslate(-hw, 0, 0));
+          m = matMul(m, matRotZ(-angle));
+          m = matMul(m, matTranslate(-cn.w / 2, 0, 0));
+        }
+        walk(cn, m);
+      }
+    }
+    walk(root, matId());
+
+    // Detect overlapping faces (collisions in decoy nets!)
+    const collided = new Set();
+    if (t > 0.72) {
+      for (let i = 0; i < faces.length; i++) {
+        for (let j = i + 1; j < faces.length; j++) {
+          const d = Math.hypot(
+            faces[i].center[0] - faces[j].center[0],
+            faces[i].center[1] - faces[j].center[1],
+            faces[i].center[2] - faces[j].center[2]
+          );
+          if (d < 0.25) {
+            collided.add(i);
+            collided.add(j);
+          }
+        }
+      }
+    }
+
+    // Compute bounding box center so object stays nicely framed during folding!
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    for (const f of faces) {
+      for (const v of f.verts) {
+        if (v[0] < minX) minX = v[0]; if (v[0] > maxX) maxX = v[0];
+        if (v[1] < minY) minY = v[1]; if (v[1] > maxY) maxY = v[1];
+        if (v[2] < minZ) minZ = v[2]; if (v[2] > maxZ) maxZ = v[2];
+      }
+    }
+    const center = [(minX + maxX) / 2, (minY + maxY) / 2, (minZ + maxZ) / 2];
+    const radius = Math.max(2.2, Math.hypot(maxX - minX, maxY - minY, maxZ - minZ) * 0.56);
+
+    const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.008);
+    const quads = faces.map((f, idx) => {
+      const pair = PAIR_COLORS[f.node.pair] || PAIR_COLORS.y;
+      const isHit = collided.has(idx);
+      const baseRgb = opts.colorPairs === false ? [116, 130, 146] : pair.rgb;
+      const innerRgb = opts.colorPairs === false ? [184, 194, 204] : pair.softRgb;
+      const verts = isHit
+        ? f.verts.map(v => [v[0], v[1] + (idx % 2 === 0 ? 0.025 : -0.025), v[2] + (idx % 2 === 0 ? 0.02 : -0.02)])
+        : f.verts;
+
+      // Cross normal convention: local (v1-v0) = +X, (v2-v0) = +X+Z -> cross points -Y (outward!).
+      // So invert winding or pass backRgb carefully!
+      return {
+        verts,
+        rgb: isHit ? [210, 46, 38] : baseRgb,
+        backRgb: isHit ? [224, 70, 58] : innerRgb,
+        doubleSided: true,
+        alpha: isHit ? (0.78 + 0.16 * pulse) : 0.96,
+        stroke: isHit ? '#991b1b' : 'rgba(22, 25, 29, 0.52)',
+        lineWidth: isHit ? 2.6 : 1.5,
+        label: opts.showLabels === false ? '' : f.node.label,
+        labelColor: isHit ? '#991b1b' : '#16191d',
+        zBias: isHit ? 0.05 : 0
+      };
+    });
+
+    return {
+      quads, center, radius,
+      collidedCount: collided.size,
+      groundY: minY - 0.02,
+      gridHalf: Math.ceil(Math.max(maxX - minX, maxZ - minZ) * 0.65) + 1
+    };
+  }
+
+  /* =========================================================================
+   * 5. BOX / UNIT CUBES / SURFACE AREA SCENE BUILDERS
+   * ========================================================================= */
+  function buildUnitCubesScene(a, b, c, filledLayers, opts = {}) {
+    const quads = [];
+    const lines = [];
+    const labels = [];
+    const gap = opts.explode ? 0.34 : 0;
+    const ox = -a / 2, oz = -b / 2;
+
+    const fullH = c + Math.max(0, c - 1) * gap;
+    const isSolid = (x, y, z) => y < filledLayers && x >= 0 && x < a && z >= 0 && z < b;
+
+    // Emit only exposed faces of each unit cube (super fast & artifact-free!)
+    for (let y = 0; y < filledLayers; y++) {
+      const y0 = y * (1 + gap);
+      const y1 = y0 + 1;
+      const baseRgb = LAYER_COLORS[y % LAYER_COLORS.length];
+      for (let x = 0; x < a; x++) {
+        const x0 = ox + x, x1 = x0 + 1;
+        for (let z = 0; z < b; z++) {
+          const z0 = oz + z, z1 = z0 + 1;
+          const pad = 0.015;
+          // Top (+Y)
+          if (opts.explode || !isSolid(x, y + 1, z)) {
+            quads.push({ verts: [[x0+pad, y1, z1-pad], [x1-pad, y1, z1-pad], [x1-pad, y1, z0+pad], [x0+pad, y1, z0+pad]], rgb: baseRgb, stroke: 'rgba(22,25,29,0.28)', lineWidth: 1.05, cullBack: true });
+          }
+          // Bottom (-Y)
+          if (opts.explode || !isSolid(x, y - 1, z)) {
+            quads.push({ verts: [[x0+pad, y0, z0+pad], [x1-pad, y0, z0+pad], [x1-pad, y0, z1-pad], [x0+pad, y0, z1-pad]], rgb: baseRgb, stroke: 'rgba(22,25,29,0.25)', lineWidth: 1.0, cullBack: true });
+          }
+          // Front (+Z)
+          if (!isSolid(x, y, z + 1)) {
+            quads.push({ verts: [[x0+pad, y0+pad, z1], [x1-pad, y0+pad, z1], [x1-pad, y1-pad, z1], [x0+pad, y1-pad, z1]], rgb: baseRgb, stroke: 'rgba(22,25,29,0.28)', lineWidth: 1.05, cullBack: true });
+          }
+          // Back (-Z)
+          if (!isSolid(x, y, z - 1)) {
+            quads.push({ verts: [[x1-pad, y0+pad, z0], [x0+pad, y0+pad, z0], [x0+pad, y1-pad, z0], [x1-pad, y1-pad, z0]], rgb: baseRgb, stroke: 'rgba(22,25,29,0.28)', lineWidth: 1.05, cullBack: true });
+          }
+          // Right (+X)
+          if (!isSolid(x + 1, y, z)) {
+            quads.push({ verts: [[x1, y0+pad, z1-pad], [x1, y0+pad, z0+pad], [x1, y1-pad, z0+pad], [x1, y1-pad, z1-pad]], rgb: baseRgb, stroke: 'rgba(22,25,29,0.28)', lineWidth: 1.05, cullBack: true });
+          }
+          // Left (-X)
+          if (!isSolid(x - 1, y, z)) {
+            quads.push({ verts: [[x0, y0+pad, z0+pad], [x0, y0+pad, z1-pad], [x0, y1-pad, z1-pad], [x0, y1-pad, z0+pad]], rgb: baseRgb, stroke: 'rgba(22,25,29,0.28)', lineWidth: 1.05, cullBack: true });
+          }
+        }
+      }
+    }
+
+    // Transparent wireframe box outline showing total container a x b x c
+    if (opts.wireframe !== false) {
+      const H = opts.explode ? fullH : c;
+      const corners = [
+        [ox, 0, oz], [ox+a, 0, oz], [ox+a, 0, oz+b], [ox, 0, oz+b],
+        [ox, H, oz], [ox+a, H, oz], [ox+a, H, oz+b], [ox, H, oz+b]
+      ];
+      const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+      for (const [i, j] of edges) {
+        lines.push({ a: corners[i], b: corners[j], color: 'rgba(23,86,118,0.52)', width: 1.6, dash: [4, 4] });
+      }
+    }
+
+    const H = opts.explode ? fullH : c;
+    // Water-fill visual for liter/aquarium questions
+    if (opts.waterRatio && opts.waterRatio > 0) {
+      const wy = H * Math.min(1, opts.waterRatio);
+      const x0 = ox + 0.04, x1 = ox + a - 0.04, z0 = oz + 0.04, z1 = oz + b - 0.04;
+      const wRgb = [42, 148, 196];
+      quads.push(
+        { verts: [[x0,wy,z1],[x1,wy,z1],[x1,wy,z0],[x0,wy,z0]], rgb: [72, 178, 224], alpha: 0.62, stroke: '#175676', lineWidth: 1.4 },
+        { verts: [[x0,0.04,z1],[x1,0.04,z1],[x1,wy,z1],[x0,wy,z1]], rgb: wRgb, alpha: 0.45, stroke: '#175676', lineWidth: 1.1 },
+        { verts: [[x1,0.04,z0],[x0,0.04,z0],[x0,wy,z0],[x1,wy,z0]], rgb: wRgb, alpha: 0.35, stroke: '#175676', lineWidth: 1 },
+        { verts: [[x1,0.04,z1],[x1,0.04,z0],[x1,wy,z0],[x1,wy,z1]], rgb: wRgb, alpha: 0.45, stroke: '#175676', lineWidth: 1.1 },
+        { verts: [[x0,0.04,z0],[x0,0.04,z1],[x0,wy,z1],[x0,wy,z0]], rgb: wRgb, alpha: 0.35, stroke: '#175676', lineWidth: 1 }
+      );
+    }
+
+    // Crisp dimension labels
+    const unitSuffix = opts.dimUnit || '';
+    labels.push({ pos: [0, -0.35, oz + b + 0.35], text: `a = ${opts.labelA ?? a}${unitSuffix}`, color: '#175676', border: '#175676', bg: '#eaf1f5' });
+    labels.push({ pos: [ox + a + 0.45, -0.35, 0], text: `b = ${opts.labelB ?? b}${unitSuffix}`, color: '#236647', border: '#236647', bg: '#e8f3ed' });
+    labels.push({ pos: [ox + a + 0.45, H / 2, oz + b + 0.25], text: `c = ${opts.labelC ?? c}${unitSuffix}`, color: '#b84d24', border: '#b84d24', bg: '#f9ede7' });
+
+    const radius = Math.max(2.4, Math.hypot(a, H, b) * 0.54);
+    return { quads, lines, labels, center: [0, H / 2, 0], radius, groundY: 0, gridHalf: Math.ceil(Math.max(a, b) / 2) + 2 };
+  }
+
+  function buildSurfaceAreaScene(a, b, c, paintedSet, explode = 0, opts = {}) {
+    const hw = a / 2, hd = b / 2, hh = c / 2;
+    const exp = explode * 1.15;
+    const neutral = [226, 221, 211];
+    const quads = [];
+    const labels = [];
+
+    const defs = [
+      { key: 'bottom', label: `${a}×${b}`, div: [a, b], rgb: [23, 86, 118], verts: [[-hw, -exp, -hd], [hw, -exp, -hd], [hw, -exp, hd], [-hw, -exp, hd]] },
+      { key: 'top',    label: `${a}×${b}`, div: [a, b], rgb: [33, 110, 150], verts: [[-hw, c+exp, hd], [hw, c+exp, hd], [hw, c+exp, -hd], [-hw, c+exp, -hd]] },
+      { key: 'front',  label: `${a}×${c}`, div: [a, c], rgb: [184, 77, 36], verts: [[-hw, 0, hd+exp], [hw, 0, hd+exp], [hw, c, hd+exp], [-hw, c, hd+exp]] },
+      { key: 'back',   label: `${a}×${c}`, div: [a, c], rgb: [207, 100, 57], verts: [[hw, 0, -hd-exp], [-hw, 0, -hd-exp], [-hw, c, -hd-exp], [hw, c, -hd-exp]] },
+      { key: 'right',  label: `${b}×${c}`, div: [b, c], rgb: [35, 102, 71], verts: [[hw+exp, 0, hd], [hw+exp, 0, -hd], [hw+exp, c, -hd], [hw+exp, c, hd]] },
+      { key: 'left',   label: `${b}×${c}`, div: [b, c], rgb: [49, 128, 91], verts: [[-hw-exp, 0, -hd], [-hw-exp, 0, hd], [-hw-exp, c, hd], [-hw-exp, c, -hd]] }
+    ];
+
+    for (const f of defs) {
+      const isPainted = paintedSet.has(f.key);
+      quads.push({
+        faceKey: f.key,
+        verts: f.verts,
+        rgb: isPainted ? f.rgb : neutral,
+        backRgb: isPainted ? f.rgb : [208, 202, 192],
+        doubleSided: explode > 0.03,
+        cullBack: explode <= 0.03,
+        alpha: isPainted ? 0.96 : 0.88,
+        gridDiv: opts.hideGrid ? null : f.div,
+        gridColor: isPainted ? 'rgba(255,255,255,0.48)' : 'rgba(22,25,29,0.16)',
+        stroke: isPainted ? '#ffffff' : 'rgba(22,25,29,0.45)',
+        lineWidth: isPainted ? 2 : 1.4,
+        label: opts.hideFaceArea ? '' : f.label,
+        labelColor: isPainted ? '#16191d' : '#434a54'
+      });
+    }
+
+    if (!opts.hideDims) {
+      const u = opts.dimUnit || '';
+      labels.push({ pos: [0, -0.35 - exp, hd + 0.35 + exp], text: `a = ${opts.labelA ?? a}${u}`, color: '#175676', border: '#175676', bg: '#eaf1f5' });
+      labels.push({ pos: [hw + 0.45 + exp, -0.35 - exp, 0], text: `b = ${opts.labelB ?? b}${u}`, color: '#236647', border: '#236647', bg: '#e8f3ed' });
+      labels.push({ pos: [hw + 0.45 + exp, hh, hd + 0.25 + exp], text: `c = ${opts.labelC ?? c}${u}`, color: '#b84d24', border: '#b84d24', bg: '#f9ede7' });
+    }
+
+    const radius = Math.max(2.4, Math.hypot(a + 2*exp, c + 2*exp, b + 2*exp) * 0.56);
+    return { quads, labels, center: [0, hh, 0], radius, groundY: -exp, gridHalf: Math.ceil(Math.max(a, b) / 2) + 2 };
+  }
+
+  /* =========================================================================
+   * 6. LAB STATE & INTERACTIONS
+   * ========================================================================= */
+  let activeStation = 'nets'; // 'nets' | 'volume' | 'surface'
+
+  // Station A: Nets
+  let activeNetId = 'cross';
+  let foldT = 0;
+  let foldAnim = null;
+  let bnA = 4, bnB = 3, bnC = 2;
+  let netColorPairs = true;
+  let netShowLabels = true;
+
+  // Station B: Volume
+  let volA = 4, volB = 3, volC = 3, volLayers = 3;
+  let volExplode = false, volWireframe = true;
+  let volUnit = 'cm3';
+  let volAnim = null;
+
+  // Station C: Surface Area
+  let saA = 4, saB = 3, saC = 2, saExplode = 0;
+  const saPainted = new Set(['top', 'bottom', 'front', 'back']);
+
+  const labVP = new Viewport3D($('labCanvas'), $('labCanvasWrap'), $('labCamBadge'), {
+    onFaceClick: (faceKey) => {
+      if (activeStation !== 'surface') return;
+      if (saPainted.has(faceKey)) saPainted.delete(faceKey);
+      else saPainted.add(faceKey);
+      updateSurfaceUI();
+      labVP.requestDraw();
+    }
+  });
+
+  labVP.renderFn = () => {
+    if (activeStation === 'nets') {
+      const def = NET_CATALOG.find(n => n.id === activeNetId);
+      const tree = def.isBox ? def.build(bnA, bnB, bnC) : def.build();
+      return evalNetQuads(tree, foldT, { colorPairs: netColorPairs, showLabels: netShowLabels });
+    }
+    if (activeStation === 'volume') {
+      return buildUnitCubesScene(volA, volB, volC, volLayers, { explode: volExplode, wireframe: volWireframe });
+    }
+    return buildSurfaceAreaScene(saA, saB, saC, saPainted, saExplode);
+  };
+
+  // Top mode tabs
+  document.querySelectorAll('.mode-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mode-tab').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      const mode = btn.dataset.mode;
+      document.querySelectorAll('.mode-panel').forEach(p => p.classList.remove('active'));
+      $(`mode-${mode}`).classList.add('active');
+      if (mode === 'lab') labVP.requestDraw();
+      if (mode === 'guide') renderGuide();
+      if (mode === 'practice') {
+        if (!currentPQ) generatePQ();
+        else pqVP.requestDraw();
+      }
+    });
+  });
+
+  // Sub-tabs (3D Stations)
+  document.querySelectorAll('.sub-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeStation = btn.dataset.station;
+      document.querySelectorAll('.station-panel').forEach(p => p.classList.remove('active'));
+      $(`station-${activeStation}`).classList.add('active');
+
+      if (activeStation === 'nets') {
+        $('labStageTitle').textContent = 'במת תלת-ממד חיה — פריסה לקופסה';
+        $('labCanvasHint').textContent = 'גררו לסיבוב 360° • גלגלת לזום';
+        $('stageLegend').style.display = 'flex';
+        updateNetUI();
+      } else if (activeStation === 'volume') {
+        $('labStageTitle').textContent = 'במת תלת-ממד חיה — שכבות קוביות יחידה';
+        $('labCanvasHint').textContent = 'גררו לסיבוב 360° • גלגלת לזום';
+        $('stageLegend').style.display = 'none';
+        updateVolumeUI();
+      } else {
+        $('labStageTitle').textContent = 'במת תלת-ממד חיה — לחצו על פאה לצביעה!';
+        $('labCanvasHint').textContent = 'לחצו על פאה בתלת-ממד לצביעה • גררו לסיבוב';
+        $('stageLegend').style.display = 'flex';
+        updateSurfaceUI();
+      }
+      labVP.requestDraw();
+    });
+  });
+
+  // Camera buttons & perspective toggle
+  document.querySelectorAll('#labCamPresets [data-cam]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#labCamPresets [data-cam]').forEach(b => b.classList.remove('active-cam'));
+      btn.classList.add('active-cam');
+      labVP.snap(btn.dataset.cam);
+    });
+  });
+  $('perspToggle').addEventListener('change', (e) => { labVP.perspective = e.target.checked; labVP.requestDraw(); });
+  $('zoomInBtn').addEventListener('click', () => { labVP.zoom = Math.min(1.65, labVP.zoom * 1.12); labVP.requestDraw(); });
+  $('zoomOutBtn').addEventListener('click', () => { labVP.zoom = Math.max(0.6, labVP.zoom * 0.89); labVP.requestDraw(); });
+
+  // Station A: Nets
+  function buildNetGallery() {
+    const wrap = $('netGallery');
+    wrap.innerHTML = '';
+    NET_CATALOG.forEach(n => {
+      const b = document.createElement('button');
+      b.className = 'net-btn' + (n.valid ? '' : ' decoy') + (n.id === activeNetId ? ' active' : '');
+      b.innerHTML = `<span>${n.name}</span><span class="net-mini-tag">${n.tag}</span>`;
+      b.addEventListener('click', () => {
+        stopFoldAnim();
+        activeNetId = n.id;
+        document.querySelectorAll('.net-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        $('boxNetDims').style.display = n.isBox ? 'block' : 'none';
+        updateNetUI();
+        labVP.requestDraw();
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  function updateNetUI() {
+    const def = NET_CATALOG.find(n => n.id === activeNetId);
+    const pct = Math.round(foldT * 100);
+    const deg = Math.round(foldT * 90);
+    $('netFoldBadge').textContent = pct === 0 ? 'פרוס (0%)' : pct === 100 ? 'מקופל (100%)' : `מקפל ${pct}%`;
+    $('foldValLabel').textContent = `${pct}% (${deg}°)`;
+    $('foldSlider').value = foldT;
+
+    const topStatus = $('labStatusTop');
+    if (activeStation === 'nets') {
+      topStatus.style.display = 'inline-block';
+      if (def.valid) {
+        topStatus.className = 'canvas-status-top ok';
+        topStatus.textContent = pct >= 95 ? 'קופסה סגורה ללא חורים ✓' : 'פריסה תקינה ✓';
+      } else {
+        topStatus.className = 'canvas-status-top bad';
+        topStatus.textContent = pct >= 72 ? 'התנגשות! פאות חופפות ✗' : 'פריסת מלכודת — קפלו לבדיקה!';
+      }
+    }
+
+    const vBox = $('netVerdictBox');
+    if (def.valid) {
+      vBox.className = 'callout callout-ok';
+      vBox.innerHTML = `<strong>${def.name} ✓</strong><br>${def.desc}` +
+        (def.isBox ? `<br><span style="font-size:0.82rem;">פאות נגדיות: ${ltr(`2×(${bnA}×${bnB}) + 2×(${bnA}×${bnC}) + 2×(${bnB}×${bnC})`)}</span>` : '');
+    } else {
+      vBox.className = 'callout callout-danger';
+      vBox.innerHTML = `<strong>${def.name} — לא תקינה! ✗</strong><br>${def.desc}`;
+    }
+  }
+
+  function stopFoldAnim() {
+    if (foldAnim) { cancelAnimationFrame(foldAnim); foldAnim = null; }
+    $('foldPlayBtn').textContent = foldT > 0.8 ? '↺ פתח פריסה' : '▶ קפל פריסה';
+  }
+  function animateFoldTo(target) {
+    stopFoldAnim();
+    const startT = foldT;
+    const dur = Math.max(400, 1600 * Math.abs(target - startT));
+    const t0 = performance.now();
+    $('foldPlayBtn').textContent = '⏸ עצור';
+    const step = (now) => {
+      const u = Math.min(1, (now - t0) / dur);
+      const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      foldT = startT + (target - startT) * ease;
+      updateNetUI();
+      labVP.requestDraw();
+      if (u < 1) foldAnim = requestAnimationFrame(step);
+      else stopFoldAnim();
+    };
+    foldAnim = requestAnimationFrame(step);
+  }
+
+  $('foldSlider').addEventListener('input', (e) => { stopFoldAnim(); foldT = parseFloat(e.target.value); updateNetUI(); labVP.requestDraw(); });
+  $('foldPlayBtn').addEventListener('click', () => { if (foldAnim) stopFoldAnim(); else animateFoldTo(foldT > 0.5 ? 0 : 1); });
+  $('fold0Btn').addEventListener('click', () => animateFoldTo(0));
+  $('fold50Btn').addEventListener('click', () => animateFoldTo(0.5));
+  $('fold100Btn').addEventListener('click', () => animateFoldTo(1));
+  $('netColorPairs').addEventListener('change', (e) => { netColorPairs = e.target.checked; labVP.requestDraw(); });
+  $('netShowLabels').addEventListener('change', (e) => { netShowLabels = e.target.checked; labVP.requestDraw(); });
+
+  ['bnASlider', 'bnBSlider', 'bnCSlider'].forEach(id => {
+    $(id).addEventListener('input', () => {
+      bnA = parseInt($('bnASlider').value, 10);
+      bnB = parseInt($('bnBSlider').value, 10);
+      bnC = parseInt($('bnCSlider').value, 10);
+      $('bnAVal').textContent = bnA;
+      $('bnBVal').textContent = bnB;
+      $('bnCVal').textContent = bnC;
+      updateNetUI();
+      labVP.requestDraw();
+    });
+  });
+
+  // Station B: Volume
+  function updateVolumeUI() {
+    $('labStatusTop').style.display = activeStation === 'volume' ? 'inline-block' : 'none';
+    if (activeStation === 'volume') {
+      $('labStatusTop').className = 'canvas-status-top ok';
+      $('labStatusTop').textContent = `${volLayers * volA * volB} מתוך ${volA * volB * volC} קוביות`;
+    }
+    const base = volA * volB;
+    const full = volA * volB * volC;
+    const cur = base * volLayers;
+    $('volAVal').textContent = volA;
+    $('volBVal').textContent = volB;
+    $('volCVal').textContent = volC;
+    $('volLayerSlider').max = volC;
+    if (volLayers > volC) volLayers = volC;
+    $('volLayerSlider').value = volLayers;
+    $('volLayerVal').textContent = `${volLayers} / ${volC} שכבות`;
+    $('volTotalBadge').textContent = volA === volB && volB === volC ? `קובייה! V = ${full}` : `V = ${full} קוביות`;
+    $('volBaseStat').textContent = `${base}`;
+    $('volCurStat').textContent = `${cur}`;
+    $('volFullStat').textContent = `${full}`;
+    $('volFormulaBox').innerHTML =
+      `<strong>בניית הנפח בשכבות:</strong><br>` +
+      `שכבה אחת: ${ltr(`${volA} × ${volB} = ${base}`)} קוביות<br>` +
+      `כפול גובה (${volC} שכבות): ${ltr(`V = ${volA} × ${volB} × ${volC} = ${full}`)}` +
+      (volA === volB && volB === volC ? `<br><strong>זוהי קובייה!</strong> ${ltr(`V = ${volA}³ = ${full}`)}` : '');
+
+    // Conversions
+    const cBox = $('volConvertBox');
+    if (volUnit === 'cm3') {
+      cBox.innerHTML = `נפח התיבה: ${ltr(`${full} סמ״ק = ${fmt(full / 1000, 3)} ליטר`)}`;
+    } else if (volUnit === 'dm3') {
+      const cm3 = full * 100;
+      cBox.innerHTML = `נפח התיבה: ${ltr(`${cm3.toLocaleString('en')} סמ״ק = ${fmt(cm3 / 1000, 2)} ליטר`)}`;
+    } else if (volUnit === 'liter') {
+      const cm3 = full * 1000;
+      cBox.innerHTML = `נפח התיבה: ${ltr(`${full} ליטר = ${cm3.toLocaleString('en')} סמ״ק = ${fmt(full / 1000, 3)} מ״ק`)}`;
+    } else {
+      cBox.innerHTML = `נפח התיבה: ${ltr(`${full} מ״ק = ${(full * 1000).toLocaleString('en')} ליטר`)}`;
+    }
+  }
+
+  function stopVolAnim() {
+    if (volAnim) { clearInterval(volAnim); volAnim = null; }
+    $('volPlayBtn').textContent = '▶ בנה שכבה-אחר-שכבה';
+  }
+  ['volASlider', 'volBSlider', 'volCSlider'].forEach(id => {
+    $(id).addEventListener('input', () => {
+      stopVolAnim();
+      volA = parseInt($('volASlider').value, 10);
+      volB = parseInt($('volBSlider').value, 10);
+      volC = parseInt($('volCSlider').value, 10);
+      volLayers = volC;
+      updateVolumeUI();
+      labVP.requestDraw();
+    });
+  });
+  $('volLayerSlider').addEventListener('input', (e) => { stopVolAnim(); volLayers = parseInt(e.target.value, 10); updateVolumeUI(); labVP.requestDraw(); });
+  $('volExplode').addEventListener('change', (e) => { volExplode = e.target.checked; labVP.requestDraw(); });
+  $('volWireframe').addEventListener('change', (e) => { volWireframe = e.target.checked; labVP.requestDraw(); });
+  $('volAddLayerBtn').addEventListener('click', () => {
+    stopVolAnim();
+    volLayers = volLayers < volC ? volLayers + 1 : 0;
+    updateVolumeUI(); labVP.requestDraw();
+  });
+  $('volClearBtn').addEventListener('click', () => { stopVolAnim(); volLayers = 0; updateVolumeUI(); labVP.requestDraw(); });
+  $('volPlayBtn').addEventListener('click', () => {
+    if (volAnim) { stopVolAnim(); return; }
+    volLayers = 0; updateVolumeUI(); labVP.requestDraw();
+    $('volPlayBtn').textContent = '⏸ עצור';
+    volAnim = setInterval(() => {
+      if (volLayers < volC) { volLayers++; updateVolumeUI(); labVP.requestDraw(); }
+      else stopVolAnim();
+    }, 650);
+  });
+  document.querySelectorAll('[data-vunit]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-vunit]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      volUnit = btn.dataset.vunit;
+      updateVolumeUI();
+    });
+  });
+
+  // Station C: Surface Area
+  function faceArea(key) {
+    if (key === 'top' || key === 'bottom') return saA * saB;
+    if (key === 'front' || key === 'back') return saA * saC;
+    return saB * saC;
+  }
+  function faceDimStr(key) {
+    if (key === 'top' || key === 'bottom') return `${saA}×${saB}=${saA*saB}`;
+    if (key === 'front' || key === 'back') return `${saA}×${saC}=${saA*saC}`;
+    return `${saB}×${saC}=${saB*saC}`;
+  }
+  function updateSurfaceUI() {
+    if (activeStation === 'surface') {
+      $('labStatusTop').style.display = 'inline-block';
+      $('labStatusTop').className = 'canvas-status-top ok';
+      $('labStatusTop').textContent = `צבועות: ${saPainted.size} / 6 פאות`;
+    }
+    $('saAVal').textContent = saA;
+    $('saBVal').textContent = saB;
+    $('saCVal').textContent = saC;
+    $('saExpVal').textContent = `${Math.round(saExplode * 100)}%`;
+
+    const grid = $('faceToggleGrid');
+    grid.innerHTML = FACE_META.map(f => {
+      const p = saPainted.has(f.key);
+      return `<button class="face-chip ${p ? 'painted' : ''}" data-fkey="${f.key}" style="${p ? `background:${f.color};` : ''}">
+        <span>${f.label} ${p ? '✓' : ''}</span>
+        <span class="fc-dim">${faceDimStr(f.key)}</span>
+      </button>`;
+    }).join('');
+    grid.querySelectorAll('[data-fkey]').forEach(b => {
+      b.addEventListener('click', () => {
+        const k = b.dataset.fkey;
+        if (saPainted.has(k)) saPainted.delete(k); else saPainted.add(k);
+        updateSurfaceUI(); labVP.requestDraw();
+      });
+    });
+
+    const ab = saA * saB, ac = saA * saC, bc = saB * saC;
+    const totalSA = 2 * (ab + ac + bc);
+    let paintedSum = 0;
+    for (const k of saPainted) paintedSum += faceArea(k);
+
+    $('saTotalBadge').textContent = saA === saB && saB === saC ? `קובייה! S = ${totalSA}` : `S = ${totalSA} סמ״ר`;
+    $('saPaintedStat').textContent = `${paintedSum} סמ״ר`;
+    $('saFullStat').textContent = `${totalSA} סמ״ר`;
+    $('saFormulaBox').innerHTML =
+      `<strong>3 זוגות של פאות נגדיות זהות:</strong><br>` +
+      `${ltr(`2(ab + ac + bc) = 2(${ab} + ${ac} + ${bc}) = 2 × ${ab + ac + bc} = ${totalSA} סמ״ר`)}` +
+      (saA === saB && saB === saC ? `<br><strong>בגלל שזו קובייה:</strong> ${ltr(`S = 6 × a² = 6 × ${saA*saA} = ${totalSA} סמ״ר`)}` : '');
+  }
+
+  ['saASlider', 'saBSlider', 'saCSlider'].forEach(id => {
+    $(id).addEventListener('input', () => {
+      saA = parseInt($('saASlider').value, 10);
+      saB = parseInt($('saBSlider').value, 10);
+      saC = parseInt($('saCSlider').value, 10);
+      updateSurfaceUI(); labVP.requestDraw();
+    });
+  });
+  $('saExplodeSlider').addEventListener('input', (e) => { saExplode = parseFloat(e.target.value); updateSurfaceUI(); labVP.requestDraw(); });
+  $('saPairTopBtn').addEventListener('click', () => { saPainted.clear(); saPainted.add('top'); saPainted.add('bottom'); updateSurfaceUI(); labVP.requestDraw(); });
+  $('saPairFrontBtn').addEventListener('click', () => { saPainted.clear(); saPainted.add('front'); saPainted.add('back'); updateSurfaceUI(); labVP.requestDraw(); });
+  $('saPairSideBtn').addEventListener('click', () => { saPainted.clear(); saPainted.add('right'); saPainted.add('left'); updateSurfaceUI(); labVP.requestDraw(); });
+  $('saAllBtn').addEventListener('click', () => { FACE_META.forEach(f => saPainted.add(f.key)); updateSurfaceUI(); labVP.requestDraw(); });
+  $('saNoneBtn').addEventListener('click', () => { saPainted.clear(); updateSurfaceUI(); labVP.requestDraw(); });
+
+  /* =========================================================================
+   * 7. MODE 2: STEP-BY-STEP GUIDE
+   * ========================================================================= */
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, attrs, parent) {
+    const n = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function svgTxt(parent, x, y, txt, fill = '#16191d', size = 14, w = 700, dir = 'rtl') {
+    const t = svgEl('text', { x, y, fill, 'font-size': size, 'font-weight': w, 'text-anchor': 'middle', 'dominant-baseline': 'middle', direction: dir }, parent);
+    t.textContent = txt;
+    return t;
+  }
+
+  const GUIDE_STEPS = [
+    {
+      btn: 'פאות, מקצועות וקודקודים',
+      heading: '1. הכרת הקובייה והתיבה (חלקי הגוף)',
+      visualTitle: '6 פאות • 12 מקצועות • 8 קודקודים',
+      body: `<ul style="margin:0;padding-right:20px;line-height:1.75;">
+          <li><strong>פאה</strong> — אחד המלבנים (או הריבועים) שמרכיבים את המעטפת. בתיבה ובקובייה יש <strong>6 פאות</strong> (3 זוגות זהים).</li>
+          <li><strong>מקצוע (צלע)</strong> — קו המפגש בין שתי פאות. יש <strong>12 מקצועות</strong>.</li>
+          <li><strong>קודקוד</strong> — פינה שבה נפגשים 3 מקצועות. יש <strong>8 קודקודים</strong>.</li>
+          <li><strong>קובייה</strong> היא תיבה מיוחדת שבה כל 12 המקצועות שווים (${ltr('a = b = c')}).</li>
+        </ul>`,
+      worked: [
+        `כמה ס״מ של חוט ברזל צריך כדי לבנות שלד של תיבה במידות ${ltr('5 × 3 × 2 ס״מ')}?`,
+        `בכל תיבה יש 4 מקצועות מכל אורך: ${ltr('4×5 + 4×3 + 4×2')}.`,
+        `נחשב: ${ltr('20 + 12 + 8 = 40 ס״מ')}. ✓`
+      ],
+      draw(svg) {
+        // Simple clean isometric box
+        const p = (x, y) => `${x},${y}`;
+        svgEl('polygon', { points: `${p(180,120)} ${p(330,120)} ${p(390,78)} ${p(240,78)}`, fill: '#eaf1f5', stroke: '#175676', 'stroke-width': 2.5 }, svg);
+        svgEl('polygon', { points: `${p(180,120)} ${p(330,120)} ${p(330,230)} ${p(180,230)}`, fill: '#f9ede7', stroke: '#b84d24', 'stroke-width': 2.5 }, svg);
+        svgEl('polygon', { points: `${p(330,120)} ${p(390,78)} ${p(390,188)} ${p(330,230)}`, fill: '#e8f3ed', stroke: '#236647', 'stroke-width': 2.5 }, svg);
+        [[180,120],[330,120],[390,78],[240,78],[330,230],[180,230],[390,188]].forEach(([x,y]) => {
+          svgEl('circle', { cx: x, cy: y, r: 5.5, fill: '#16191d', stroke: '#fff', 'stroke-width': 1.5 }, svg);
+        });
+        svgTxt(svg, 285, 99, 'פאה עליונה', '#175676', 12, 800);
+        svgTxt(svg, 255, 176, 'פאה קדמית', '#b84d24', 12, 800);
+        svgTxt(svg, 360, 152, 'ימנית', '#236647', 11.5, 800);
+        svgTxt(svg, 280, 278, '6 פאות  •  12 מקצועות  •  8 קודקודים', '#16191d', 15, 800);
+      }
+    },
+    {
+      btn: 'זיהוי פריסות תקינות',
+      heading: '2. איך מזהים פריסה תקינה בלי לנחש?',
+      visualTitle: 'כלל 3 הזוגות ואי-חפיפה',
+      body: `<ul style="margin:0;padding-right:20px;line-height:1.75;">
+          <li>חייבות להיות בדיוק <strong>6 פאות</strong> (3 זוגות זהים בתיבה, 6 ריבועים זהים בקובייה).</li>
+          <li>כשמקפלים בראש — אסור ששתי פאות ייפלו על <strong>אותו מקום</strong> (חפיפה).</li>
+          <li>פאות <strong>נגדיות</strong> בפריסת צלב נמצאות זו מול זו בדילוג של פאה אחת!</li>
+        </ul>`,
+      worked: [
+        `נתונה פריסת צלב לקובייה. מה נמצא מול הפאה התחתונה?`,
+        `מדלגים פאה אחת קדימה: תחתונה ← (קדמית) ← <strong>עליונה</strong>.`,
+        `בכל פריסה תקינה כל 3 זוגות הפאות הנגדיות נפגשים במקביל. ✓`
+      ],
+      draw(svg) {
+        const s = 54, ox = 165, oy = 46;
+        const cells = [[1,0,'#b84d24','אחור'],[0,1,'#236647','שמאל'],[1,1,'#175676','תחתית'],[2,1,'#236647','ימין'],[1,2,'#b84d24','קדימה'],[1,3,'#175676','עליון']];
+        cells.forEach(([c,r,col,lbl]) => {
+          svgEl('rect', { x: ox + c*s, y: oy + r*s, width: s, height: s, fill: col, stroke: '#fff', 'stroke-width': 2.5, rx: 4 }, svg);
+          svgTxt(svg, ox + c*s + s/2, oy + r*s + s/2, lbl, '#fff', 11.5, 800);
+        });
+        svgTxt(svg, 420, 145, 'אותו צבע = פאות נגדיות!', '#16191d', 13, 800);
+        svgTxt(svg, 420, 175, 'עברו לטאב 1 וקפלו ב-3D', '#175676', 12.5, 700);
+      }
+    },
+    {
+      btn: 'נפח V = a×b×c',
+      heading: '3. נפח התיבה והקובייה בשכבות',
+      visualTitle: 'שכבה אחת (a×b) כפול מספר השכבות (c)',
+      body: `<p style="margin:0 0 8px;">הנפח מודד כמה <strong>קוביות יחידה</strong> ממלאות את הגוף מבפנים:</p>
+        <div class="formula-box success-accent">
+          <strong>נפח תיבה:</strong> ${ltr('V = a × b × c')} (שטח בסיס × גובה)<br>
+          <strong>נפח קובייה:</strong> ${ltr('V = a × a × a = a³')}
+        </div>`,
+      worked: [
+        `מהו נפחה של תיבה שאורכה ${ltr('5 ס״מ')}, עומקה ${ltr('4 ס״מ')} וגובהה ${ltr('3 ס״מ')}?`,
+        `שלב 1 (שכבה אחת): ${ltr('5 × 4 = 20 סמ״ק')}.`,
+        `שלב 2 (3 שכבות): ${ltr('20 × 3 = 60 סמ״ק')}. ✓`
+      ],
+      draw(svg) {
+        const layers = ['#175676', '#216e96', '#236647'];
+        for (let i = 0; i < 3; i++) {
+          const y = 210 - i * 50;
+          svgEl('polygon', { points: `150,${y} 310,${y} 360,${y-30} 200,${y-30}`, fill: layers[i], opacity: 0.9, stroke: '#fff', 'stroke-width': 2 }, svg);
+          svgEl('polygon', { points: `150,${y} 310,${y} 310,${y+28} 150,${y+28}`, fill: layers[i], opacity: 0.78, stroke: '#fff', 'stroke-width': 2 }, svg);
+          svgEl('polygon', { points: `310,${y} 360,${y-30} 360,${y-2} 310,${y+28}`, fill: layers[i], opacity: 0.65, stroke: '#fff', 'stroke-width': 2 }, svg);
+          svgTxt(svg, 435, y, `שכבה ${i+1}: a×b`, layers[i], 13, 800);
+        }
+        svgTxt(svg, 280, 282, 'V = (a × b) × c', '#236647', 17, 800, 'ltr');
+      }
+    },
+    {
+      btn: 'סמ״ק, ליטר ומ״ק',
+      heading: '4. המרות נפח: סמ״ק ↔ ליטר ↔ מ״ק',
+      visualTitle: 'קובייה של 10×10×10 ס״מ = בדיוק 1 ליטר!',
+      body: `<div class="formula-box">
+          <strong>קשרי חובה לכיתה ו׳:</strong><br>
+          • ${ltr('1 ליטר = 1,000 סמ״ק')}<br>
+          • ${ltr('1 מ״ק = 1,000 ליטר = 1,000,000 סמ״ק')}
+        </div>`,
+      worked: [
+        `אקווריום הוא תיבה במידות ${ltr('40 × 25 × 20 ס״מ')}. כמה ליטר מים נכנסים בו?`,
+        `שלב 1 (בסמ״ק): ${ltr('40 × 25 × 20 = 20,000 סמ״ק')}.`,
+        `שלב 2 (חלקו ב-1,000): ${ltr('20,000 ÷ 1,000 = 20 ליטר')}. ✓`
+      ],
+      draw(svg) {
+        svgEl('rect', { x: 80, y: 110, width: 130, height: 130, rx: 12, fill: '#eaf1f5', stroke: '#175676', 'stroke-width': 3 }, svg);
+        svgTxt(svg, 145, 165, '10×10×10', '#175676', 15, 800, 'ltr');
+        svgTxt(svg, 145, 192, '1,000 סמ״ק', '#434a54', 13, 700);
+        svgTxt(svg, 265, 175, '=', '#16191d', 28, 800, 'ltr');
+        svgEl('rect', { x: 320, y: 95, width: 125, height: 150, rx: 14, fill: '#e8f3ed', stroke: '#236647', 'stroke-width': 3 }, svg);
+        svgEl('rect', { x: 326, y: 145, width: 113, height: 94, rx: 9, fill: 'rgba(23,86,118,0.28)' }, svg);
+        svgTxt(svg, 382, 185, '1 ליטר', '#175676', 19, 800);
+      }
+    },
+    {
+      btn: 'שטח פנים',
+      heading: '5. שטח פנים: 3 זוגות של פאות נגדיות',
+      visualTitle: 'עטיפת כל 6 הפאות ביחד',
+      body: `<div class="formula-box exam-accent">
+          <strong>תיבה:</strong> ${ltr('S = 2 × (a×b + a×c + b×c)')}<br>
+          <strong>קובייה:</strong> ${ltr('S = 6 × a²')}
+        </div>
+        <p style="margin:6px 0 0;font-size:0.9rem;">זכרו: <strong>קופסה פתוחה מלמעלה</strong> כוללת רק 5 פאות (בלי העליונה!).</p>`,
+      worked: [
+        `חשבו שטח פנים של קובייה שצלעה ${ltr('a = 4 ס״מ')}.`,
+        `שטח פאה אחת: ${ltr('4 × 4 = 16 סמ״ר')}.`,
+        `לקובייה 6 פאות זהות: ${ltr('6 × 16 = 96 סמ״ר')}. ✓`
+      ],
+      draw(svg) {
+        svgEl('rect', { x: 60, y: 95, width: 110, height: 80, rx: 8, fill: '#175676', opacity: 0.9 }, svg);
+        svgTxt(svg, 115, 135, '2 × (a×b)', '#fff', 14, 800, 'ltr');
+        svgTxt(svg, 195, 135, '+', '#16191d', 22, 800, 'ltr');
+        svgEl('rect', { x: 220, y: 95, width: 110, height: 80, rx: 8, fill: '#b84d24', opacity: 0.9 }, svg);
+        svgTxt(svg, 275, 135, '2 × (a×c)', '#fff', 14, 800, 'ltr');
+        svgTxt(svg, 355, 135, '+', '#16191d', 22, 800, 'ltr');
+        svgEl('rect', { x: 380, y: 95, width: 110, height: 80, rx: 8, fill: '#236647', opacity: 0.9 }, svg);
+        svgTxt(svg, 435, 135, '2 × (b×c)', '#fff', 14, 800, 'ltr');
+        svgTxt(svg, 280, 232, 'S = 2(ab + ac + bc)', '#16191d', 18, 800, 'ltr');
+      }
+    }
+  ];
+
+  let guideIdx = 0, guideReveal = 1;
+  function renderGuide() {
+    const wrap = $('guideStepBtns');
+    wrap.innerHTML = '';
+    GUIDE_STEPS.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.className = 'guide-step-btn' + (i === guideIdx ? ' active' : '');
+      b.innerHTML = `<span class="step-num">${i + 1}</span><span>${s.btn}</span>`;
+      b.addEventListener('click', () => { guideIdx = i; guideReveal = 1; renderGuide(); });
+      wrap.appendChild(b);
+    });
+    const s = GUIDE_STEPS[guideIdx];
+    $('guideVisualTitle').textContent = s.visualTitle;
+    $('guideStepBadge').textContent = `שלב ${guideIdx + 1} מתוך ${GUIDE_STEPS.length}`;
+    $('guideHeading').textContent = s.heading;
+    $('guideBody').innerHTML = s.body;
+    const svg = $('guideSvg');
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    s.draw(svg);
+    $('guideWorkedArea').innerHTML = s.worked.slice(0, guideReveal).map((line, idx) =>
+      `<div class="worked-step ${idx === s.worked.length - 1 ? 'final' : ''}">${line}</div>`
+    ).join('');
+    $('guideRevealBtn').disabled = guideReveal >= s.worked.length;
+    $('guideRevealBtn').textContent = guideReveal >= s.worked.length ? 'כל השלבים מוצגים ✓' : `חשוף שלב ${guideReveal + 1}/${s.worked.length}`;
+    $('guidePrevBtn').disabled = guideIdx === 0;
+    $('guideNextBtn').textContent = guideIdx === GUIDE_STEPS.length - 1 ? 'לתרגול ואתגר ←' : 'הבא ←';
+  }
+  $('guideRevealBtn').addEventListener('click', () => { guideReveal = Math.min(GUIDE_STEPS[guideIdx].worked.length, guideReveal + 1); renderGuide(); });
+  $('guidePrevBtn').addEventListener('click', () => { if (guideIdx > 0) { guideIdx--; guideReveal = 1; renderGuide(); } });
+  $('guideNextBtn').addEventListener('click', () => {
+    if (guideIdx < GUIDE_STEPS.length - 1) { guideIdx++; guideReveal = 1; renderGuide(); }
+    else document.querySelector('[data-mode="practice"]').click();
+  });
+
+  /* =========================================================================
+   * 8. MODE 3: PRACTICE & CHALLENGE (WITH LIVE INTERACTIVE 3D CANVAS!)
+   * ========================================================================= */
+  let pqDiff = 'basic', pqTopic = 'all';
+  let currentPQ = null, pqSelected = null, pqAnswered = false;
+  let pqFoldT = 0, pqFoldAnim = null;
+  let score = { correct: 0, total: 0, streak: 0, best: 0 };
+
+  const pqVP = new Viewport3D($('pqCanvas'), $('pqCanvasWrap'), $('pqCamBadge'));
+  pqVP.renderFn = () => {
+    if (!currentPQ) return { quads: [], center: [0,0,0], radius: 3 };
+    return currentPQ.render3D(pqFoldT);
+  };
+
+  document.querySelectorAll('[data-pqcam]').forEach(btn => {
+    btn.addEventListener('click', () => pqVP.snap(btn.dataset.pqcam));
+  });
+
+  function animatePQFold() {
+    if (pqFoldAnim) cancelAnimationFrame(pqFoldAnim);
+    const startT = pqFoldT, target = pqFoldT > 0.6 ? 0 : 1;
+    const t0 = performance.now();
+    const step = (now) => {
+      const u = Math.min(1, (now - t0) / 1400);
+      const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      pqFoldT = startT + (target - startT) * ease;
+      pqVP.requestDraw();
+      if (u < 1) pqFoldAnim = requestAnimationFrame(step);
+      else pqFoldAnim = null;
+    };
+    pqFoldAnim = requestAnimationFrame(step);
+  }
+  $('pqAnimateFoldBtn').addEventListener('click', animatePQFold);
+
+  function makePQ() {
+    const pool = [];
+    const add = (topic, diffs, fn) => {
+      if ((pqTopic === 'all' || pqTopic === topic) && diffs.includes(pqDiff)) pool.push(fn);
+    };
+
+    // NETS (live folding 3D!)
+    add('nets', ['basic', 'advanced'], () => {
+      const net = randPick(NET_CATALOG.filter(n => !n.isBox));
+      return {
+        topicName: 'פריסות 3D', type: 'mcq', isNet: true,
+        prompt: `התבוננו בפריסה שבתלת-ממד. האם היא מתקפלת ל<strong>קובייה שלמה ותקינה</strong>?`,
+        options: ['כן — פריסה תקינה ✓', 'לא — יש חפיפה וחסרה פאה ✗'],
+        answer: net.valid ? 0 : 1,
+        hint: `נסו לקפל את 4 הפאות שמסביב לתחתית בראש ובדקו אם שתי פאות נופלות לאותו צד!`,
+        solution: [net.valid ? `כן! זו פריסת <strong>${net.name}</strong> — כל 6 הפאות נסגרות בדיוק.` : `לא! <strong>${net.desc}</strong>`, `לחצו על <strong>קפל ובדוק!</strong> כדי לראות את זה קורה במרחב.`],
+        render3D: (t) => evalNetQuads(net.build(), t, { colorPairs: false, showLabels: false })
+      };
+    });
+
+    add('nets', ['advanced', 'challenge'], () => {
+      const pairs = [
+        { q: 'מהי הפאה <strong>הנגדית</strong> לפאה הכחולה (תחתונה)?', ans: 0, opts: ['עליונה', 'קדמית', 'אחורית', 'ימנית'] },
+        { q: 'מהי הפאה <strong>הנגדית</strong> לפאה הירוקה (ימנית)?', ans: 3, opts: ['עליונה', 'קדמית', 'אחורית', 'שמאלית'] }
+      ];
+      const p = randPick(pairs);
+      const net = NET_CATALOG[0]; // cross
+      return {
+        topicName: 'פריסות — פאות נגדיות', type: 'mcq', isNet: true,
+        prompt: `בפריסת הקובייה שלפניכם: ${p.q}`,
+        options: p.opts, answer: p.ans,
+        hint: `בפריסת צלב, פאות נגדיות מרוחקות זו מזו בדיוק פאה אחת.`,
+        solution: [`התשובה היא <strong>${p.opts[p.ans]}</strong>. לחצו על ״קפל ובדוק״ כדי לראות שהן מקבילות!`],
+        render3D: (t) => evalNetQuads(net.build(), t, { colorPairs: true, showLabels: true })
+      };
+    });
+
+    // VOLUME
+    add('volume', ['basic'], () => {
+      const a = randPick([2, 3, 4]), b = randPick([2, 3, 4]), c = randPick([2, 3, 4]);
+      const V = a * b * c;
+      return {
+        topicName: 'נפח בקוביות יחידה', type: 'num', unit: 'סמ״ק', answer: V, tol: 0.01,
+        prompt: `חשבו את <strong>נפח התיבה</strong> שבנוי מקוביות של ${ltr('1 סמ״ק')} (${ltr(`${a} × ${b} × ${c}`)}).`,
+        hint: `ספרו כמה קוביות יש בשכבה התחתונה (${ltr(`${a} × ${b}`)}), וכפלו במספר השכבות (${c}).`,
+        solution: [ltr(`שכבה אחת: ${a} × ${b} = ${a*b}`), ltr(`נפח: ${a*b} × ${c} = ${V} סמ״ק`)],
+        render3D: () => buildUnitCubesScene(a, b, c, c, { wireframe: true })
+      };
+    });
+
+    add('volume', ['advanced'], () => {
+      const a = randPick([3, 4, 5]), b = randPick([2, 3, 4]), c = randPick([3, 4, 5]);
+      const filled = Math.max(1, c - randPick([1, 2]));
+      const remain = (c - filled) * a * b;
+      return {
+        topicName: 'כמה קוביות חסרות?', type: 'num', unit: 'קוביות', answer: remain, tol: 0.01,
+        prompt: `בתיבה שלפניכם מידות ${ltr(`${a} × ${b} × ${c}`)}. כמה קוביות יחידה <strong>עוד חסרות</strong> כדי למלא אותה עד הסוף?`,
+        hint: `בדקו כמה שכבות עדיין ריקות (${ltr(`${c} − ${filled}`)}), וכפלו במספר הקוביות בשכבה (${ltr(`${a} × ${b}`)}).`,
+        solution: [ltr(`נפח מלא: ${a} × ${b} × ${c} = ${a*b*c}`), ltr(`קיימות כרגע: ${a} × ${b} × ${filled} = ${a*b*filled}`), ltr(`חסרות: ${a*b*c} − ${a*b*filled} = ${remain} קוביות`)],
+        render3D: () => buildUnitCubesScene(a, b, c, filled, { wireframe: true })
+      };
+    });
+
+    add('volume', ['challenge'], () => {
+      const a = randPick([4, 5, 6]), b = randPick([3, 4, 5]), c = randPick([2, 3, 4]);
+      const V = a * b * c;
+      return {
+        topicName: 'מציאת גובה מתוך נפח', type: 'num', unit: 'ס״מ', answer: c, tol: 0.01,
+        prompt: `נפחה של תיבה הוא ${ltr(`V = ${V} סמ״ק`)}. שטח הבסיס שלה הוא ${ltr(`${a} × ${b} = ${a*b} סמ״ר`)}. מהו <strong>גובה התיבה (${ltr('c')})</strong>?`,
+        hint: `גובה = נפח חלקי שטח הבסיס (${ltr(`c = ${V} ÷ ${a*b}`)}).`,
+        solution: [ltr(`c = V ÷ (a × b) = ${V} ÷ ${a*b} = ${c} ס״מ`)],
+        render3D: () => buildSurfaceAreaScene(a, b, c, new Set(['bottom']), 0, { hideFaceArea: true, labelC: '?', dimUnit: ' ס״מ' })
+      };
+    });
+
+    // SURFACE AREA
+    add('surface', ['basic'], () => {
+      const a = randPick([2, 3, 4, 5]);
+      const S = 6 * a * a;
+      return {
+        topicName: 'שטח פנים — קובייה', type: 'num', unit: 'סמ״ר', answer: S, tol: 0.01,
+        prompt: `חשבו את <strong>שטח הפנים</strong> של הקובייה שצלעה ${ltr(`${a} ס״מ`)}.`,
+        hint: `לקובייה 6 פאות ריבועיות זהות: ${ltr(`S = 6 × a²`)}.`,
+        solution: [ltr(`פאה אחת: ${a} × ${a} = ${a*a} סמ״ר`), ltr(`6 פאות: 6 × ${a*a} = ${S} סמ״ר`)],
+        render3D: () => buildSurfaceAreaScene(a, a, a, new Set(pqAnswered ? FACE_META.map(f=>f.key) : ['top','front','right']), 0)
+      };
+    });
+
+    add('surface', ['advanced'], () => {
+      const a = randPick([2, 3, 4, 5]), b = randPick([2, 3, 4]), c = randPick([2, 3]);
+      const S = 2 * (a*b + a*c + b*c);
+      return {
+        topicName: 'שטח פנים — תיבה', type: 'num', unit: 'סמ״ר', answer: S, tol: 0.01,
+        prompt: `חשבו את <strong>שטח הפנים הכולל</strong> של תיבה במידות ${ltr(`${a} × ${b} × ${c} ס״מ`)}.`,
+        hint: `השתמשו בנוסחה ${ltr('S = 2(ab + ac + bc)')}.`,
+        solution: [ltr(`ab=${a*b}, ac=${a*c}, bc=${b*c}`), ltr(`S = 2 × (${a*b} + ${a*c} + ${b*c}) = 2 × ${a*b+a*c+b*c} = ${S} סמ״ר`)],
+        render3D: () => buildSurfaceAreaScene(a, b, c, new Set(pqAnswered ? FACE_META.map(f=>f.key) : []), 0, { hideFaceArea: !pqAnswered })
+      };
+    });
+
+    add('surface', ['challenge'], () => {
+      const a = randPick([3, 4, 5]), b = randPick([2, 3, 4]), c = randPick([2, 3, 4]);
+      const Sopen = a*b + 2*a*c + 2*b*c; // open top!
+      return {
+        topicName: 'קופסה פתוחה מלמעלה!', type: 'num', unit: 'סמ״ר', answer: Sopen, tol: 0.01,
+        prompt: `רוצים לצפות מבחוץ <strong>קופסה פתוחה מלמעלה</strong> (ללא מכסה!) במידות ${ltr(`${a} × ${b} × ${c} ס״מ`)}. מהו שטח הציפוי הנדרש?`,
+        hint: `זהירות: סופרים רק <strong>5 פאות</strong> — משמיטים את הפאה העליונה (${ltr(`${a} × ${b}`)})!`,
+        solution: [ltr(`תחתונה (1): ${a}×${b} = ${a*b}`), ltr(`קדמית+אחורית (2): 2×${a}×${c} = ${2*a*c}`), ltr(`ימנית+שמאלית (2): 2×${b}×${c} = ${2*b*c}`), ltr(`סה״כ: ${a*b} + ${2*a*c} + ${2*b*c} = ${Sopen} סמ״ר`)],
+        render3D: () => buildSurfaceAreaScene(a, b, c, new Set(['bottom','front','back','right','left']), 0.08, { hideFaceArea: !pqAnswered })
+      };
+    });
+
+    // LITERS & CONVERSIONS
+    add('liters', ['basic', 'advanced'], () => {
+      const [a, b, c] = randPick([[20, 10, 10], [30, 20, 10], [25, 20, 10], [40, 25, 10], [20, 20, 15], [50, 20, 20]]);
+      const cm3 = a * b * c;
+      const liters = cm3 / 1000;
+      return {
+        topicName: 'אקווריום וליטרים', type: 'num', unit: 'ליטר', answer: liters, tol: 0.05,
+        prompt: `אקווריום הוא תיבה במידות ${ltr(`${a} × ${b} × ${c} ס״מ`)}. כמה <strong>ליטר מים</strong> הוא מכיל כשהוא מלא?`,
+        hint: `חשבו נפח בסמ״ק וחלקו ב-<strong>1,000</strong> (${ltr('1 ליטר = 1,000 סמ״ק')}).`,
+        solution: [ltr(`V = ${a} × ${b} × ${c} = ${cm3.toLocaleString('en')} סמ״ק`), ltr(`${cm3.toLocaleString('en')} ÷ 1,000 = ${liters} ליטר`)],
+        render3D: () => buildUnitCubesScene(4, 3, 2, 0, { wireframe: true, waterRatio: 0.92, labelA: a, labelB: b, labelC: c, dimUnit: ' ס״מ' })
+      };
+    });
+
+    add('liters', ['challenge'], () => {
+      const [a, b, c, pct] = randPick([[40, 25, 20, 50], [50, 20, 20, 75], [40, 20, 25, 60], [30, 20, 30, 50]]);
+      const fullL = (a * b * c) / 1000;
+      const ans = fullL * (pct / 100);
+      return {
+        topicName: 'מילוי חלקי בליטרים', type: 'num', unit: 'ליטר', answer: ans, tol: 0.1,
+        prompt: `אקווריום במידות ${ltr(`${a} × ${b} × ${c} ס״מ`)} ממולא עד <strong>${pct}% מגובהו</strong>. כמה ליטר מים יש בו כרגע?`,
+        hint: `מצאו את הנפח המלא בליטרים, ואז קחו ${pct}% ממנו (או כפלו את הגובה ב-${pct/100}).`,
+        solution: [ltr(`נפח מלא: (${a}×${b}×${c}) ÷ 1,000 = ${fullL} ליטר`), ltr(`${pct}% מהאקווריום: ${fullL} × ${pct/100} = ${ans} ליטר`)],
+        render3D: () => buildUnitCubesScene(4, 3, 2, 0, { wireframe: true, waterRatio: pct / 100, labelA: a, labelB: b, labelC: c, dimUnit: ' ס״מ' })
+      };
+    });
+
+    if (pool.length === 0) {
+      return {
+        topicName: 'נפח קובייה', type: 'num', unit: 'סמ״ק', answer: 27, tol: 0.01,
+        prompt: `חשבו נפח של קובייה שצלעה ${ltr('3 ס״מ')}.`,
+        hint: ltr('V = 3 × 3 × 3'),
+        solution: [ltr('V = 27 סמ״ק')],
+        render3D: () => buildUnitCubesScene(3, 3, 3, 3, { wireframe: true })
+      };
+    }
+    return randPick(pool)();
+  }
+
+  function generatePQ() {
+    if (pqFoldAnim) { cancelAnimationFrame(pqFoldAnim); pqFoldAnim = null; }
+    pqFoldT = 0;
+    pqAnswered = false;
+    pqSelected = null;
+    currentPQ = makePQ();
+
+    $('pqTopicBadge').textContent = currentPQ.topicName;
+    $('pqPrompt').innerHTML = currentPQ.prompt;
+    $('pqFeedback').className = 'feedback-box';
+    $('pqSolution').className = 'solution-box';
+    $('pqCheckBtn').disabled = false;
+    $('pqAnimateFoldBtn').style.display = currentPQ.isNet ? 'inline-flex' : 'none';
+
+    const area = $('pqInputArea');
+    if (currentPQ.type === 'num') {
+      area.innerHTML = `<div class="answer-row">
+        <label for="pqNumInput" style="font-weight:700;">התשובה שלך:</label>
+        <input id="pqNumInput" class="answer-input" type="text" inputmode="decimal" placeholder="?" autocomplete="off">
+        <span style="font-weight:700;color:var(--text-secondary);">${currentPQ.unit}</span>
+      </div>`;
+      $('pqNumInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') checkPQ(); });
+    } else {
+      area.innerHTML = `<div class="mcq-grid">${currentPQ.options.map((o, i) =>
+        `<button class="mcq-btn" data-opt="${i}">${o}</button>`
+      ).join('')}</div>`;
+      area.querySelectorAll('.mcq-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (pqAnswered) return;
+          pqSelected = parseInt(btn.dataset.opt, 10);
+          area.querySelectorAll('.mcq-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+        });
+      });
+    }
+    pqVP.snap('iso');
+    pqVP.requestDraw();
+  }
+
+  function checkPQ() {
+    if (!currentPQ || pqAnswered) return;
+    const fb = $('pqFeedback');
+    let ok = false;
+    if (currentPQ.type === 'num') {
+      const val = parseFloat($('pqNumInput').value.trim().replace(',', '.'));
+      if (isNaN(val)) {
+        fb.className = 'feedback-box show hint';
+        fb.textContent = 'הקלידו מספר תקין.';
+        return;
+      }
+      ok = Math.abs(val - currentPQ.answer) <= currentPQ.tol;
+    } else {
+      if (pqSelected === null) {
+        fb.className = 'feedback-box show hint';
+        fb.textContent = 'בחרו אחת מהאפשרויות.';
+        return;
+      }
+      ok = pqSelected === currentPQ.answer;
+      document.querySelectorAll('#pqInputArea .mcq-btn').forEach((b, i) => {
+        b.disabled = true;
+        if (i === currentPQ.answer) b.classList.add('correct');
+        else if (i === pqSelected) b.classList.add('wrong');
+      });
+    }
+
+    pqAnswered = true;
+    $('pqCheckBtn').disabled = true;
+    score.total++;
+    if (ok) {
+      score.correct++; score.streak++; score.best = Math.max(score.best, score.streak);
+      fb.className = 'feedback-box show ok';
+      fb.innerHTML = `<strong>מעולה! תשובה נכונה! ✓</strong>`;
+    } else {
+      score.streak = 0;
+      fb.className = 'feedback-box show err';
+      fb.innerHTML = `<strong>לא מדויק — בואו נבדוק ב-3D!</strong> התשובה הנכונה: ` +
+        (currentPQ.type === 'num' ? ltr(`${currentPQ.answer} ${currentPQ.unit}`) : currentPQ.options[currentPQ.answer]);
+    }
+    $('scCorrect').textContent = score.correct;
+    $('scTotal').textContent = score.total;
+    $('scStreak').textContent = score.streak;
+    $('scBest').textContent = score.best;
+    showPQSolution();
+    if (currentPQ.isNet) animatePQFold();
+    else pqVP.requestDraw();
+  }
+
+  function showPQSolution() {
+    if (!currentPQ) return;
+    const box = $('pqSolution');
+    box.innerHTML = `<strong>פתרון מלא:</strong><br>` + currentPQ.solution.map((s, i) =>
+      `<div style="margin-top:4px;">${i + 1}. ${s}</div>`
+    ).join('');
+    box.className = 'solution-box show';
+  }
+
+  document.querySelectorAll('[data-diff]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-diff]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      pqDiff = btn.dataset.diff;
+      generatePQ();
+    });
+  });
+  document.querySelectorAll('[data-topic]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-topic]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      pqTopic = btn.dataset.topic;
+      generatePQ();
+    });
+  });
+  $('pqCheckBtn').addEventListener('click', checkPQ);
+  $('pqHintBtn').addEventListener('click', () => {
+    if (!currentPQ) return;
+    const fb = $('pqFeedback');
+    fb.className = 'feedback-box show hint';
+    fb.innerHTML = `<strong>רמז:</strong> ${currentPQ.hint}`;
+  });
+  $('pqSolveBtn').addEventListener('click', () => {
+    showPQSolution();
+    if (currentPQ && currentPQ.isNet) animatePQFold();
+  });
+  $('pqNextBtn').addEventListener('click', generatePQ);
+
+  /* =========================================================================
+   * 9. INIT
+   * ========================================================================= */
+  buildNetGallery();
+  updateNetUI();
+  updateVolumeUI();
+  updateSurfaceUI();
+  labVP.requestDraw();
+})();
+</script>
+</body>
+</html>

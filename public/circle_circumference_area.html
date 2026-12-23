@@ -1,0 +1,2837 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>המעגל והעיגול – פאי, היקף ושטח — כיתה ו׳ | VisionLearn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="/vl-embed.js"></script>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --card: #ffffff;
+      --tint: #efece4;
+      --text: #16191d;
+      --text-secondary: #434a54;
+      --muted: #666e78;
+      --border: rgba(22, 25, 29, 0.1);
+      --border-strong: rgba(22, 25, 29, 0.18);
+      --primary: #175676;
+      --primary-hover: #12445e;
+      --primary-soft: #eaf1f5;
+      --accent-exam: #b84d24;
+      --success: #236647;
+      --success-soft: #e8f3ed;
+      --danger: #b84d24;
+      --danger-soft: #f9ede7;
+      --warning: #b45309;
+      --warning-soft: #fdf6e7;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(22, 25, 29, 0.04), 0 4px 14px rgba(22, 25, 29, 0.035);
+    }
+
+    html.large-text { font-size: 18px; }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Rubik', 'Heebo', sans-serif;
+      margin: 0;
+    }
+
+    button, input, select { font-family: inherit; }
+
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Rubik', sans-serif;
+    }
+
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px 36px;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 243, 236, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      margin: 0 -16px 16px;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .standalone-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 800;
+      font-size: 1.45rem;
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 1.2rem; font-weight: 800; line-height: 1.2; color: var(--text); }
+    .brand-sub { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+
+    /* Embedded mode */
+    html.vl-embedded .standalone-brand { display: none !important; }
+    html.vl-embedded .app-header {
+      position: static;
+      background: transparent;
+      border-bottom: none;
+      backdrop-filter: none;
+      padding: 6px 0 12px;
+      margin: 0;
+    }
+    html.vl-embedded .header-inner { justify-content: center; }
+    html.vl-embedded .app-shell { padding-top: 4px; padding-bottom: 20px; }
+
+    /* Top 3 Mode Tabs */
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 14px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      min-height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .mode-tab:hover { color: var(--text); background: rgba(255,255,255,0.65); }
+    .mode-tab.active { background: var(--card); color: var(--primary); box-shadow: var(--shadow); }
+
+    .mode-panel { display: none; }
+    .mode-panel.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Sub-tabs */
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .sub-tab {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 15px;
+      min-height: 42px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sub-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .sub-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; animation: fadeIn 0.18s ease; }
+
+    /* Responsive 2-column layout */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .lab-grid { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; align-items: stretch; }
+      .mode-tabs { justify-content: center; }
+      .mode-tab { flex: 1; text-align: center; padding: 8px 10px; font-size: 0.84rem; }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .card + .card { margin-top: 12px; }
+    .stage-card { padding: 12px; }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .svg-stage {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #fcfaf5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .svg-stage text {
+      pointer-events: none;
+      font-family: 'Heebo', 'Rubik', sans-serif;
+    }
+    .drag-handle { cursor: grab; touch-action: none; }
+    .drag-handle:active { cursor: grabbing; }
+
+    .stage-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Badges & Chips */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); color: #fff; }
+    .btn-success { background: var(--success); border-color: var(--success); color: #fff; }
+    .btn-success:hover:not(:disabled) { opacity: 0.92; color: #fff; }
+    .btn-accent { background: var(--accent-exam); border-color: var(--accent-exam); color: #fff; }
+    .btn-accent:hover:not(:disabled) { opacity: 0.92; color: #fff; }
+    .btn-soft { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
+    .btn-sm { min-height: 36px; padding: 6px 11px; font-size: 0.82rem; border-radius: 8px; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* Pills */
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--tint);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .pill-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .pill-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .pill-btn.active-exam { background: var(--accent-exam); border-color: var(--accent-exam); color: #fff; }
+
+    /* Sliders */
+    .control-group { margin-bottom: 12px; }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .control-value {
+      font-family: 'Rubik', sans-serif;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--tint);
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #fff;
+      box-shadow: 0 2px 6px rgba(22, 25, 29, 0.28);
+      cursor: grab;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #fff;
+      box-shadow: 0 2px 6px rgba(22, 25, 29, 0.28);
+      cursor: grab;
+    }
+
+    /* Info / Formula / Stat Boxes */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .stat-grid-2 { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 500px) {
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-box {
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-box.highlight { background: var(--primary-soft); border-color: rgba(23, 86, 118, 0.25); }
+    .stat-box.highlight-exam { background: var(--danger-soft); border-color: rgba(184, 77, 36, 0.28); }
+    .stat-box.highlight-ok { background: var(--success-soft); border-color: rgba(35, 102, 71, 0.28); }
+    .stat-label { font-size: 0.76rem; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+    .stat-val { font-family: 'Rubik', sans-serif; font-size: 1.08rem; font-weight: 800; color: var(--text); }
+    .stat-box.highlight .stat-val { color: var(--primary); }
+    .stat-box.highlight-exam .stat-val { color: var(--accent-exam); }
+    .stat-box.highlight-ok .stat-val { color: var(--success); }
+
+    .formula-box {
+      background: #fcfaf5;
+      border: 1px solid var(--border-strong);
+      border-right: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+    .formula-box.exam-accent { border-right-color: var(--accent-exam); background: #fff9f6; }
+    .formula-box.success-accent { border-right-color: var(--success); background: #f4faf6; }
+    .formula-box.warning-accent { border-right-color: var(--warning); background: var(--warning-soft); }
+
+    .callout {
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 0.87rem;
+      line-height: 1.55;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+      color: var(--text);
+      margin-top: 10px;
+    }
+    .callout-warn { background: var(--warning-soft); border-color: rgba(180, 83, 9, 0.25); }
+    .callout-ok { background: var(--success-soft); border-color: rgba(35, 102, 71, 0.25); }
+    .callout-danger { background: var(--danger-soft); border-color: rgba(184, 77, 36, 0.25); }
+
+    /* Diameter comparison bars */
+    .ratio-bars { margin-top: 10px; }
+    .ratio-bar-track {
+      height: 28px;
+      border-radius: 8px;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      display: flex;
+      overflow: hidden;
+      position: relative;
+      font-family: 'Rubik', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .ratio-seg {
+      display: grid;
+      place-items: center;
+      border-left: 1.5px solid rgba(255,255,255,0.6);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    /* Data table */
+    .data-table-wrap { overflow-x: auto; margin-top: 10px; }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 280px;
+    }
+    table.data-table th, table.data-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    table.data-table th {
+      background: var(--tint);
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+    table.data-table tr.live-row td {
+      background: var(--primary-soft);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Toggle label */
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--tint);
+    }
+    .toggle-label input { width: 17px; height: 17px; accent-color: var(--primary); cursor: pointer; }
+
+    /* Part selector grid */
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 480px) {
+      .parts-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .part-chip {
+      min-height: 42px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 8px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .part-chip:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .part-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .part-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.12); }
+
+    /* Guide */
+    .guide-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .guide-step-btn {
+      min-height: 40px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .guide-step-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .step-num {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--tint); color: var(--text);
+      display: inline-grid; place-items: center;
+      font-size: 0.78rem; font-family: 'Rubik', sans-serif;
+    }
+    .guide-step-btn.active .step-num { background: rgba(255,255,255,0.22); color: #fff; }
+
+    .worked-step {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--tint);
+      border-right: 3px solid var(--primary);
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .worked-step.final { background: var(--success-soft); border-right-color: var(--success); font-weight: 700; }
+
+    /* Practice */
+    .score-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .score-metrics { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .metric { display: flex; align-items: center; gap: 5px; font-size: 0.88rem; font-weight: 700; color: var(--text-secondary); }
+    .metric b { font-family: 'Rubik', sans-serif; font-size: 1rem; color: var(--primary); }
+    .metric.streak b { color: var(--accent-exam); }
+
+    .answer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 12px 0;
+    }
+    .answer-input {
+      width: 140px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--border-strong);
+      background: #fff;
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      text-align: center;
+      direction: ltr;
+      color: var(--text);
+      outline: none;
+    }
+    .answer-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+    .mcq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    @media (max-width: 520px) {
+      .mcq-grid { grid-template-columns: 1fr; }
+    }
+    .mcq-btn {
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+    .mcq-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .mcq-btn.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); box-shadow: 0 0 0 2px var(--primary); }
+    .mcq-btn.correct { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+    .mcq-btn.wrong { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+
+    .feedback-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin-top: 12px;
+      display: none;
+    }
+    .feedback-box.show { display: block; animation: fadeIn 0.18s ease; }
+    .feedback-box.ok { background: var(--success-soft); border: 1px solid rgba(35,102,71,0.3); color: #16442f; }
+    .feedback-box.err { background: var(--danger-soft); border: 1px solid rgba(184,77,36,0.3); color: #7c2d12; }
+    .feedback-box.hint { background: var(--warning-soft); border: 1px solid rgba(180,83,9,0.3); color: #78350f; }
+
+    .solution-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #fcfaf5;
+      border: 1px solid var(--border-strong);
+      border-right: 4px solid var(--primary);
+      display: none;
+    }
+    .solution-box.show { display: block; animation: fadeIn 0.2s ease; }
+
+    .q-title { font-size: 1.04rem; font-weight: 700; line-height: 1.55; color: var(--text); margin: 6px 0 10px; }
+    .unit-tag { font-size: 0.9rem; font-weight: 700; color: var(--text-secondary); }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="standalone-brand">
+        <div class="brand-badge">π</div>
+        <div>
+          <h1 class="brand-title">המעגל והעיגול – פאי, היקף ושטח</h1>
+          <div class="brand-sub">מעבדה אינטראקטיבית לכיתה ו׳ • פאי, היקף, שטח וצורות מורכבות</div>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="מצבי למידה">
+        <button class="mode-tab active" data-mode="lab" role="tab" aria-selected="true">מעבדה ויזואלית</button>
+        <button class="mode-tab" data-mode="guide" role="tab" aria-selected="false">מדריך שלב-אחר-שלב</button>
+        <button class="mode-tab" data-mode="practice" role="tab" aria-selected="false">תרגול ואתגר</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MODE 1: VISUAL LAB ==================== -->
+  <main id="mode-lab" class="mode-panel active">
+    <div class="sub-tabs" role="tablist">
+      <button class="sub-tab active" data-sub="roll">1. גלגול מעגל ופאי (<span class="math-ltr">π</span>)</button>
+      <button class="sub-tab" data-sub="sectors">2. פירוק לגזרות (<span class="math-ltr">S = πr²</span>)</button>
+      <button class="sub-tab" data-sub="parts">3. חלקי המעגל והעיגול</button>
+      <button class="sub-tab" data-sub="composite">4. חצי, רבע וטבעת</button>
+    </div>
+
+    <!-- Station 1: Wheel Unrolling -->
+    <section id="sub-roll" class="sub-panel active">
+      <div class="lab-grid">
+        <div class="card stage-card">
+          <div class="card-title">
+            <span>גלגול הגלגל ופרישת ההיקף על סרגל</span>
+            <span class="badge" id="rollRatioBadge">יחס: <span class="math-ltr">C ÷ d ≈ 3.14</span></span>
+          </div>
+          <svg id="rollSvg" class="svg-stage" viewBox="0 0 640 315" aria-label="אנימציית גלגול מעגל להמחשת פאי"></svg>
+          <div class="stage-hint">
+            <span>הקו האדום שנפרש על הסרגל שווה בדיוק להיקף המעגל (<span class="math-ltr">C</span>).</span>
+            <span id="rollTurnsLabel" class="badge badge-warning">התקדמות: <span class="math-ltr">0%</span></span>
+          </div>
+
+          <div class="ratio-bars">
+            <div class="control-label" style="margin-bottom:4px;">
+              <span>כמה קטרים (<span class="math-ltr">d</span>) נכנסים בהיקף אחד?</span>
+              <span class="math-ltr" style="font-size:0.82rem;color:var(--primary);font-weight:700;">3.14159... × d</span>
+            </div>
+            <div class="ratio-bar-track" dir="ltr" id="ratioBarTrack"></div>
+            <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--muted);margin-top:3px;" dir="ltr">
+              <span>0</span><span>1d</span><span>2d</span><span>3d</span><span>πd ≈ 3.14d</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-title">שליטה בגלגול ובגודל המעגל</div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>קוטר המעגל (<span class="math-ltr">d</span>)</span>
+                <span class="control-value"><span class="math-ltr" id="rollDVal">d = 4 ס״מ (r = 2 ס״מ)</span></span>
+              </div>
+              <input type="range" id="rollDSlider" min="2" max="10" step="0.5" value="4">
+              <div class="btn-row" style="margin-top:8px;">
+                <button class="btn btn-sm" data-set-d="2"><span class="math-ltr">d=2</span></button>
+                <button class="btn btn-sm" data-set-d="4"><span class="math-ltr">d=4</span></button>
+                <button class="btn btn-sm" data-set-d="5"><span class="math-ltr">d=5</span></button>
+                <button class="btn btn-sm" data-set-d="7"><span class="math-ltr">d=7</span></button>
+                <button class="btn btn-sm" data-set-d="10"><span class="math-ltr">d=10</span></button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>סיבוב ופרישת ההיקף</span>
+                <span class="control-value"><span class="math-ltr" id="rollProgVal">0%</span></span>
+              </div>
+              <input type="range" id="rollProgSlider" min="0" max="1" step="0.005" value="0">
+              <div class="btn-row" style="margin-top:8px;">
+                <button class="btn btn-primary" id="rollPlayBtn">▶ גלגל סיבוב מלא</button>
+                <button class="btn" id="rollResetBtn">↺ איפוס</button>
+                <button class="btn btn-soft" id="rollLogBtn">+ הוסף ליומן</button>
+              </div>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat-box">
+                <div class="stat-label">רדיוס (<span class="math-ltr">r</span>)</div>
+                <div class="stat-val"><span class="math-ltr" id="rollStatR">2</span></div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">קוטר (<span class="math-ltr">d = 2r</span>)</div>
+                <div class="stat-val"><span class="math-ltr" id="rollStatD">4</span></div>
+              </div>
+              <div class="stat-box highlight-exam">
+                <div class="stat-label">היקף (<span class="math-ltr">C = πd</span>)</div>
+                <div class="stat-val"><span class="math-ltr" id="rollStatC">12.56</span></div>
+              </div>
+            </div>
+
+            <div class="formula-box">
+              <strong>החישוב החי:</strong><br>
+              <span class="math-ltr" id="rollLiveCalc">C = 3.14 × 4 = 12.56 ס״מ &nbsp;|&nbsp; C ÷ d = 12.56 ÷ 4 = 3.14</span>
+            </div>
+
+            <label class="toggle-label">
+              <input type="checkbox" id="rollExactPi">
+              <span>השווה לערך מדויק של <span class="math-ltr">π ≈ 3.14159</span></span>
+            </label>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>יומן מדידות — היחס תמיד קבוע!</span>
+              <span class="badge badge-success"><span class="math-ltr">C ÷ d = π</span></span>
+            </div>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>קוטר <span class="math-ltr">d</span></th>
+                    <th>רדיוס <span class="math-ltr">r</span></th>
+                    <th>היקף <span class="math-ltr">C</span></th>
+                    <th>יחס <span class="math-ltr">C ÷ d</span></th>
+                  </tr>
+                </thead>
+                <tbody id="rollLogBody"></tbody>
+              </table>
+            </div>
+            <div class="callout callout-ok" style="margin-top:8px;">
+              <strong>התגלית הגדולה:</strong> לא משנה אם זה מטבע קטן או גלגל ענק — אם מחלקים את ההיקף בקוטר מקבלים תמיד בערך <span class="math-ltr">3.14</span> (המספר <strong>פאי</strong>, המסומן <span class="math-ltr">π</span>).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Station 2: Sector Rearrangement -->
+    <section id="sub-sectors" class="sub-panel">
+      <div class="lab-grid">
+        <div class="card stage-card">
+          <div class="card-title">
+            <span>פירוק העיגול לגזרות והפיכתו למלבן</span>
+            <span class="badge" id="secBadge">גזרות: <span class="math-ltr">n = 12</span></span>
+          </div>
+          <svg id="sectorSvg" class="svg-stage" viewBox="0 0 640 360" aria-label="הוכחת שטח העיגול בעזרת פירוק לגזרות"></svg>
+          <div class="stage-hint">
+            <span>שימו לב: <strong>חצי מההיקף</strong> (כחול) למעלה וחצי (כתום) למטה!</span>
+            <span id="secMorphLabel" class="badge badge-warning">מצב: עיגול שלם</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-title">שליטה בפירוק ובמספר הגזרות</div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>מספר הגזרות (<span class="math-ltr">n</span>)</span>
+                <span class="control-value"><span class="math-ltr" id="secNVal">12 גזרות</span></span>
+              </div>
+              <input type="range" id="secNSlider" min="4" max="48" step="2" value="12">
+              <div class="btn-row" style="margin-top:8px;">
+                <button class="btn btn-sm" data-set-n="4"><span class="math-ltr">n=4</span></button>
+                <button class="btn btn-sm" data-set-n="8"><span class="math-ltr">n=8</span></button>
+                <button class="btn btn-sm" data-set-n="12"><span class="math-ltr">n=12</span></button>
+                <button class="btn btn-sm" data-set-n="24"><span class="math-ltr">n=24</span></button>
+                <button class="btn btn-sm" data-set-n="48"><span class="math-ltr">n=48</span></button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>סידור מחדש (עיגול ← מלבן)</span>
+                <span class="control-value"><span class="math-ltr" id="secTVal">0%</span></span>
+              </div>
+              <input type="range" id="secTSlider" min="0" max="1" step="0.005" value="0">
+              <div class="btn-row" style="margin-top:8px;">
+                <button class="btn btn-primary" id="secPlayBtn">▶ הפוך למלבן</button>
+                <button class="btn" id="secResetBtn">↺ חזור לעיגול</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>רדיוס העיגול (<span class="math-ltr">r</span>)</span>
+                <span class="control-value"><span class="math-ltr" id="secRVal">r = 5 ס״מ</span></span>
+              </div>
+              <input type="range" id="secRSlider" min="2" max="8" step="0.5" value="5">
+            </div>
+
+            <div class="btn-row" style="margin-bottom:8px;">
+              <label class="toggle-label">
+                <input type="checkbox" id="secShowRect" checked>
+                <span>הצג מסגרת מלבן (<span class="math-ltr">πr × r</span>)</span>
+              </label>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat-box highlight">
+                <div class="stat-label">רוחב המלבן (<span class="math-ltr">½C = πr</span>)</div>
+                <div class="stat-val"><span class="math-ltr" id="secStatW">15.70</span></div>
+              </div>
+              <div class="stat-box highlight-exam">
+                <div class="stat-label">גובה המלבן (<span class="math-ltr">r</span>)</div>
+                <div class="stat-val"><span class="math-ltr" id="secStatH">5</span></div>
+              </div>
+              <div class="stat-box highlight-ok">
+                <div class="stat-label">שטח (<span class="math-ltr">S = πr²</span>)</div>
+                <div class="stat-val"><span class="math-ltr" id="secStatS">78.50</span></div>
+              </div>
+            </div>
+
+            <div class="formula-box success-accent" id="secFormulaBox"></div>
+
+            <div class="callout">
+              <strong>נסו להגדיל ל-<span class="math-ltr">n = 48</span>!</strong> ככל שהגזרות דקות יותר, הקשתות למעלה ולמטה נהיות שטוחות יותר והצורה הופכת ממש למלבן שאורכו <span class="math-ltr">πr</span> (חצי היקף) ורוחבו <span class="math-ltr">r</span> (רדיוס).<br>
+              מכאן: <span class="math-ltr">S = πr × r = πr²</span>!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Station 3: Parts of a Circle -->
+    <section id="sub-parts" class="sub-panel">
+      <div class="lab-grid">
+        <div class="card stage-card">
+          <div class="card-title">
+            <span>חלקי המעגל והעיגול — גררו את הנקודות!</span>
+            <span class="badge" id="partsChordBadge">מיתר רגיל</span>
+          </div>
+          <svg id="partsSvg" class="svg-stage" viewBox="0 0 560 400" aria-label="תרשים אינטראקטיבי של חלקי המעגל והעיגול"></svg>
+          <div class="stage-hint">
+            <span>גררו את הנקודות <span class="math-ltr">A</span>, <span class="math-ltr">P</span>, <span class="math-ltr">Q</span> שעל ההיקף. נסו להעביר את <span class="math-ltr">PQ</span> דרך המרכז <span class="math-ltr">O</span>!</span>
+            <label class="toggle-label">
+              <input type="checkbox" id="partsSnapDia">
+              <span>הפוך מיתר לקוטר</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-title">לחצו על חלק כדי להאיר ולהבין</div>
+            <div class="parts-grid" id="partsButtons"></div>
+
+            <div class="formula-box" id="partsExplainBox"></div>
+
+            <div class="stat-grid stat-grid-2">
+              <div class="stat-box highlight">
+                <div class="stat-label">רדיוס (<span class="math-ltr">r</span>)</div>
+                <div class="stat-val"><span class="math-ltr" id="partsStatR">5.0 ס״מ</span></div>
+              </div>
+              <div class="stat-box highlight-exam">
+                <div class="stat-label">קוטר (<span class="math-ltr">d = 2r</span>)</div>
+                <div class="stat-val"><span class="math-ltr" id="partsStatD">10.0 ס״מ</span></div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">אורך המיתר <span class="math-ltr">PQ</span></div>
+                <div class="stat-val"><span class="math-ltr" id="partsStatChord">8.2 ס״מ</span></div>
+              </div>
+              <div class="stat-box highlight-ok">
+                <div class="stat-label">היקף (<span class="math-ltr">C</span>) / שטח (<span class="math-ltr">S</span>)</div>
+                <div class="stat-val" style="font-size:0.9rem;"><span class="math-ltr" id="partsStatCS">31.4 / 78.5</span></div>
+              </div>
+            </div>
+
+            <div class="control-group" style="margin-top:10px;">
+              <div class="control-label">
+                <span>שינוי רדיוס העיגול</span>
+                <span class="control-value"><span class="math-ltr" id="partsRSliderVal">r = 5 ס״מ</span></span>
+              </div>
+              <input type="range" id="partsRSlider" min="3" max="8" step="0.5" value="5">
+            </div>
+
+            <div class="callout callout-warn">
+              <strong>ההבדל שחשוב לזכור:</strong><br>
+              • <strong>מעגל</strong> = רק קו המסגרת החיצוני (נמדד באורך: ס״מ, מ׳ — <strong>היקף</strong>).<br>
+              • <strong>עיגול</strong> = גם כל הפנים וגם המסגרת (נמדד בשטח: סמ״ר, מ״ר — <strong>שטח</strong>).<br>
+              • <strong>קוטר</strong> הוא המיתר הארוך ביותר במעגל — והוא עובר דרך המרכז <span class="math-ltr">O</span>!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Station 4: Semicircle, Quarter, Ring & Composite -->
+    <section id="sub-composite" class="sub-panel">
+      <div class="lab-grid">
+        <div class="card stage-card">
+          <div class="card-title">
+            <span id="compTitle">חצי עיגול</span>
+            <span class="badge badge-warning" id="compTrapBadge">שימו לב לקו הישר בהיקף!</span>
+          </div>
+          <svg id="compSvg" class="svg-stage" viewBox="0 0 580 370" aria-label="צורות מעגליות מורכבות: חצי עיגול, רבע עיגול וטבעת"></svg>
+          <div class="stage-hint">
+            <label class="toggle-label">
+              <input type="checkbox" id="compHighlightPerim" checked>
+              <span>הדגש כל מקטע בהיקף החיצוני</span>
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="compShowFormula" checked>
+              <span>הראה פירוק שטח</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-title">בחרו צורה מורכבת</div>
+            <div class="pill-row" style="margin-bottom:12px;">
+              <button class="pill-btn active" data-comp="semi">חצי עיגול</button>
+              <button class="pill-btn" data-comp="quarter">רבע עיגול</button>
+              <button class="pill-btn" data-comp="ring">טבעת</button>
+              <button class="pill-btn" data-comp="stadium">מלבן + חצי עיגול</button>
+            </div>
+
+            <div id="compControls"></div>
+
+            <div class="stat-grid stat-grid-2" style="margin-top:12px;">
+              <div class="stat-box highlight-exam">
+                <div class="stat-label">היקף חיצוני (<span class="math-ltr">P</span>)</div>
+                <div class="stat-val"><span class="math-ltr" id="compStatP">—</span></div>
+              </div>
+              <div class="stat-box highlight-ok">
+                <div class="stat-label">שטח הצורה (<span class="math-ltr">S</span>)</div>
+                <div class="stat-val"><span class="math-ltr" id="compStatS">—</span></div>
+              </div>
+            </div>
+
+            <div class="formula-box" id="compFormulaP"></div>
+            <div class="formula-box success-accent" id="compFormulaS"></div>
+            <div class="callout callout-warn" id="compTipBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODE 2: STEP-BY-STEP GUIDE ==================== -->
+  <section id="mode-guide" class="mode-panel">
+    <div class="guide-steps" id="guideStepBtns"></div>
+    <div class="lab-grid">
+      <div class="card stage-card">
+        <div class="card-title">
+          <span id="guideVisualTitle">איור ממחיש</span>
+          <span class="badge" id="guideStepBadge">שלב 1 מתוך 5</span>
+        </div>
+        <svg id="guideSvg" class="svg-stage" viewBox="0 0 560 320" aria-label="איור להדרכה"></svg>
+      </div>
+      <div class="card">
+        <h2 id="guideHeading" style="font-size:1.22rem;color:var(--primary);margin-bottom:8px;"></h2>
+        <div id="guideBody"></div>
+        <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong style="font-size:0.95rem;">דוגמה פתורה שלב-אחר-שלב</strong>
+            <button class="btn btn-sm btn-soft" id="guideRevealBtn">חשוף שלב הבא</button>
+          </div>
+          <div id="guideWorkedArea"></div>
+        </div>
+        <div class="btn-row" style="justify-content:space-between;margin-top:16px;">
+          <button class="btn" id="guidePrevBtn">→ הקודם</button>
+          <button class="btn btn-primary" id="guideNextBtn">הבא ←</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODE 3: PRACTICE & CHALLENGE ==================== -->
+  <section id="mode-practice" class="mode-panel">
+    <div class="score-bar">
+      <div class="pill-row">
+        <button class="pill-btn active" data-diff="basic">בסיסי</button>
+        <button class="pill-btn" data-diff="advanced">מתקדם</button>
+        <button class="pill-btn" data-diff="challenge">אתגר</button>
+      </div>
+      <div class="score-metrics">
+        <div class="metric">נכונות: <b id="scCorrect">0</b>/<span id="scTotal">0</span></div>
+        <div class="metric streak">רצף: <b id="scStreak">0</b> 🔥</div>
+        <div class="metric">שיא: <b id="scBest">0</b></div>
+      </div>
+    </div>
+
+    <div class="lab-grid">
+      <div class="card stage-card">
+        <div class="card-title">
+          <span>תרשים השאלה</span>
+          <span class="badge" id="pqTopicBadge">נושא</span>
+        </div>
+        <svg id="pqSvg" class="svg-stage" viewBox="0 0 560 320" aria-label="תרשים השאלה"></svg>
+        <div class="stage-hint">
+          <span>בכל החישובים השתמשו בקירוב <span class="math-ltr">π ≈ 3.14</span>.</span>
+          <span id="pqDiffBadge" class="badge">בסיסי</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="pill-row" style="margin-bottom:10px;">
+          <button class="pill-btn active" data-topic="all">הכל</button>
+          <button class="pill-btn" data-topic="parts">חלקי מעגל</button>
+          <button class="pill-btn" data-topic="circ">היקף</button>
+          <button class="pill-btn" data-topic="area">שטח</button>
+          <button class="pill-btn" data-topic="comp">חצי/רבע/טבעת</button>
+          <button class="pill-btn" data-topic="word">מילוליות</button>
+        </div>
+
+        <div class="q-title" id="pqPrompt"></div>
+
+        <div id="pqInputArea"></div>
+
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn btn-primary" id="pqCheckBtn">בדוק תשובה</button>
+          <button class="btn" id="pqHintBtn">💡 רמז</button>
+          <button class="btn btn-soft" id="pqSolveBtn">פתרון מלא</button>
+          <button class="btn" id="pqNextBtn">שאלה חדשה ←</button>
+        </div>
+
+        <div id="pqFeedback" class="feedback-box"></div>
+        <div id="pqSolution" class="solution-box"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================================
+   * HELPERS & CONSTANTS
+   * ========================================================================= */
+  const PI_APP = 3.14;
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n, d = 2) => {
+    const r = Math.round(n * Math.pow(10, d)) / Math.pow(10, d);
+    return Number.isInteger(r) ? String(r) : r.toFixed(d).replace(/\.?0+$/, '');
+  };
+  const fmt2 = (n) => (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, '');
+  const ltr = (s) => `<span class="math-ltr">${s}</span>`;
+  const randPick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+  function el(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      node.setAttribute(k, String(v));
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function svgText(parent, x, y, text, opts = {}) {
+    const t = el('text', {
+      x, y,
+      fill: opts.fill || '#16191d',
+      'font-size': opts.size || 14,
+      'font-weight': opts.weight || 700,
+      'text-anchor': opts.anchor || 'middle',
+      'dominant-baseline': opts.baseline || 'middle',
+      direction: opts.dir || 'ltr',
+      ...(opts.attrs || {})
+    }, parent);
+    t.textContent = text;
+    return t;
+  }
+
+  function svgPillLabel(parent, x, y, text, bg = '#ffffff', color = '#175676', border = '#175676', fontSize = 13) {
+    const g = el('g', {}, parent);
+    const estW = Math.max(36, text.length * fontSize * 0.62 + 16);
+    const h = fontSize + 10;
+    el('rect', {
+      x: x - estW / 2, y: y - h / 2,
+      width: estW, height: h,
+      rx: h / 2, fill: bg,
+      stroke: border, 'stroke-width': 1.5
+    }, g);
+    svgText(g, x, y + 0.5, text, { fill: color, size: fontSize, weight: 800, dir: 'ltr' });
+    return g;
+  }
+
+  function clearSvg(svg) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+  }
+
+  function polar(cx, cy, r, rad) {
+    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  }
+
+  function sectorPath(cx, cy, r, a0, a1) {
+    const p0 = polar(cx, cy, r, a0);
+    const p1 = polar(cx, cy, r, a1);
+    const large = Math.abs(a1 - a0) > Math.PI ? 1 : 0;
+    return `M ${cx.toFixed(2)} ${cy.toFixed(2)} L ${p0.x.toFixed(2)} ${p0.y.toFixed(2)} A ${r.toFixed(2)} ${r.toFixed(2)} 0 ${large} 1 ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} Z`;
+  }
+
+  function arcPath(cx, cy, r, a0, a1, sweep = 1) {
+    const p0 = polar(cx, cy, r, a0);
+    const p1 = polar(cx, cy, r, a1);
+    const large = Math.abs(a1 - a0) > Math.PI ? 1 : 0;
+    return `M ${p0.x.toFixed(2)} ${p0.y.toFixed(2)} A ${r.toFixed(2)} ${r.toFixed(2)} 0 ${large} ${sweep} ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`;
+  }
+
+  /* =========================================================================
+   * TOP MODE TABS & SUB TABS
+   * ========================================================================= */
+  document.querySelectorAll('.mode-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mode-tab').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      const mode = btn.dataset.mode;
+      document.querySelectorAll('.mode-panel').forEach(p => p.classList.remove('active'));
+      $(`mode-${mode}`).classList.add('active');
+      if (mode === 'guide') renderGuide();
+      if (mode === 'practice' && !currentQ) generateQuestion();
+    });
+  });
+
+  document.querySelectorAll('.sub-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const sub = btn.dataset.sub;
+      document.querySelectorAll('.sub-panel').forEach(p => p.classList.remove('active'));
+      $(`sub-${sub}`).classList.add('active');
+      if (sub === 'roll') renderRoll();
+      if (sub === 'sectors') renderSectors();
+      if (sub === 'parts') renderParts();
+      if (sub === 'composite') renderComposite();
+    });
+  });
+
+  /* =========================================================================
+   * STATION 1: WHEEL UNROLLING & PI
+   * ========================================================================= */
+  let rollD = 4;
+  let rollProg = 0;
+  let rollExact = false;
+  let rollAnim = null;
+  const rollLogs = [
+    { d: 2, r: 1, c: 6.28 },
+    { d: 6, r: 3, c: 18.84 }
+  ];
+
+  function getPi() {
+    return rollExact ? Math.PI : PI_APP;
+  }
+
+  function renderRatioBar() {
+    const track = $('ratioBarTrack');
+    const pi = getPi();
+    const dPct = 100 / pi;
+    const remPct = 100 - 3 * dPct;
+    track.innerHTML =
+      `<div class="ratio-seg" style="width:${dPct}%;background:#175676;">1d</div>` +
+      `<div class="ratio-seg" style="width:${dPct}%;background:#216b91;">1d</div>` +
+      `<div class="ratio-seg" style="width:${dPct}%;background:#2b80aa;">1d</div>` +
+      `<div class="ratio-seg" style="width:${remPct}%;background:#b84d24;border-left:none;" title="0.14d"></div>`;
+  }
+
+  function renderRoll() {
+    const svg = $('rollSvg');
+    clearSvg(svg);
+    const pi = getPi();
+    const r = rollD / 2;
+    const circ = pi * rollD;
+
+    // Fit wheel + full unrolled distance cleanly on 640x315
+    const startX = 66;
+    const rulerY = 232;
+    const maxPx = 530;
+    const pxPerCm = Math.min(26, maxPx / (Math.max(circ, 10) + rollD * 0.45));
+    const R = Math.max(20, r * pxPerCm);
+    const fullDist = circ * pxPerCm;
+    const curDist = rollProg * fullDist;
+    const cx = startX + curDist;
+    const cy = rulerY - R;
+    const theta = rollProg * 2 * Math.PI; // clockwise angle in rad
+
+    // Subtle paper grid
+    for (let x = 0; x <= 640; x += 32) {
+      el('line', { x1: x, y1: 0, x2: x, y2: 315, stroke: 'rgba(22,25,29,0.035)', 'stroke-width': 1 }, svg);
+    }
+    for (let y = 0; y <= 315; y += 32) {
+      el('line', { x1: 0, y1: y, x2: 640, y2: y, stroke: 'rgba(22,25,29,0.035)', 'stroke-width': 1 }, svg);
+    }
+
+    // Ground & Ruler base
+    el('rect', { x: 24, y: rulerY, width: 592, height: 32, rx: 6, fill: '#efece4', stroke: 'rgba(22,25,29,0.16)', 'stroke-width': 1.2 }, svg);
+
+    // Tick marks in cm
+    const maxCm = Math.ceil((616 - startX) / pxPerCm);
+    const stepCm = maxCm > 24 ? 5 : maxCm > 12 ? 2 : 1;
+    for (let cm = 0; cm <= maxCm; cm++) {
+      const tx = startX + cm * pxPerCm;
+      if (tx > 610) break;
+      const major = cm % stepCm === 0;
+      el('line', {
+        x1: tx, y1: rulerY, x2: tx, y2: rulerY + (major ? 12 : 6),
+        stroke: major ? '#434a54' : 'rgba(22,25,29,0.28)', 'stroke-width': major ? 1.5 : 1
+      }, svg);
+      if (major) {
+        svgText(svg, tx, rulerY + 23, String(cm), { fill: '#434a54', size: 11, weight: 700 });
+      }
+    }
+    svgText(svg, 608, rulerY + 46, 'ס״מ', { fill: '#666e78', size: 11, weight: 600, anchor: 'end', dir: 'rtl' });
+
+    // Diameter marker brackets underneath ruler (1d, 2d, 3d, +0.14d)
+    const segColors = ['#175676', '#216b91', '#2b80aa', '#b84d24'];
+    const segLabels = ['1d', '2d', '3d'];
+    for (let i = 0; i < 3; i++) {
+      const sx = startX + i * rollD * pxPerCm;
+      const ex = startX + (i + 1) * rollD * pxPerCm;
+      if (ex <= 622) {
+        const yOff = rulerY + 46;
+        const shown = curDist >= (i + 0.05) * rollD * pxPerCm;
+        el('line', {
+          x1: sx, y1: yOff, x2: ex, y2: yOff,
+          stroke: shown ? segColors[i] : 'rgba(22,25,29,0.16)', 'stroke-width': shown ? 4 : 2,
+          'stroke-linecap': 'round'
+        }, svg);
+        el('line', { x1: sx, y1: yOff - 5, x2: sx, y2: yOff + 5, stroke: shown ? segColors[i] : 'rgba(22,25,29,0.2)', 'stroke-width': 1.5 }, svg);
+        if (i === 2) el('line', { x1: ex, y1: yOff - 5, x2: ex, y2: yOff + 5, stroke: shown ? segColors[i] : 'rgba(22,25,29,0.2)', 'stroke-width': 1.5 }, svg);
+        if (ex - sx > 28) {
+          svgText(svg, (sx + ex) / 2, yOff + 15, segLabels[i], {
+            fill: shown ? segColors[i] : '#666e78', size: 11, weight: 800
+          });
+        }
+      }
+    }
+    // Small leftover piece (0.14d)
+    const remStart = startX + 3 * rollD * pxPerCm;
+    const remEnd = startX + fullDist;
+    if (remEnd <= 625) {
+      const yOff = rulerY + 46;
+      const shown = rollProg > 0.96;
+      el('line', {
+        x1: remStart, y1: yOff, x2: remEnd, y2: yOff,
+        stroke: shown ? '#b84d24' : 'rgba(184,77,36,0.35)', 'stroke-width': shown ? 5 : 2.5
+      }, svg);
+      if (shown) {
+        svgText(svg, Math.min(585, remEnd + 2), yOff + 15, '+0.14d', { fill: '#b84d24', size: 10, weight: 800, anchor: 'start' });
+      }
+    }
+
+    // Start marker line
+    el('line', { x1: startX, y1: rulerY - 12, x2: startX, y2: rulerY + 4, stroke: '#b84d24', 'stroke-width': 2.5, 'stroke-dasharray': '4 3' }, svg);
+    svgText(svg, startX, rulerY - 22, '0', { fill: '#b84d24', size: 11, weight: 800 });
+
+    // Unrolled red/terracotta circumference trail on the ruler!
+    if (curDist > 1) {
+      el('line', {
+        x1: startX, y1: rulerY - 2, x2: cx, y2: rulerY - 2,
+        stroke: '#b84d24', 'stroke-width': 6, 'stroke-linecap': 'round'
+      }, svg);
+      svgPillLabel(svg, Math.max(startX + 42, Math.min(570, startX + curDist / 2)), rulerY - 24,
+        `${fmt(rollProg * circ)} ס״מ`, '#fff5f1', '#b84d24', '#b84d24', 11.5);
+    }
+
+    // Ghost outline at start position when rolled
+    if (rollProg > 0.04) {
+      el('circle', {
+        cx: startX, cy: cy, r: R,
+        fill: 'none', stroke: 'rgba(23,86,118,0.2)', 'stroke-width': 1.5, 'stroke-dasharray': '5 5'
+      }, svg);
+    }
+
+    // Rolling Wheel Body
+    el('circle', { cx, cy, r: R, fill: 'rgba(23,86,118,0.1)', stroke: 'none' }, svg);
+
+    // Spokes rotating accurately
+    for (let s = 0; s < 6; s++) {
+      const a = Math.PI / 2 + theta + (s * Math.PI) / 3;
+      const sp = polar(cx, cy, R - 2, a);
+      el('line', { x1: cx, y1: cy, x2: sp.x, y2: sp.y, stroke: 'rgba(23,86,118,0.22)', 'stroke-width': 1.4 }, svg);
+    }
+
+    // Remaining circumference still wrapped on the wheel (terracotta)
+    const contactA = Math.PI / 2;
+    const peeledA = contactA + theta;
+    if (rollProg < 0.998) {
+      // Draw from contact point clockwise? Actually wait:
+      // Bottom contact touches ground. As wheel rolls RIGHT, the bottom-right side peels off on the ground.
+      // Let's track the original contact dot P0 starting at bottom (angle PI/2) going CLOCKWISE by +theta:
+      // At t=0: P0 at bottom (PI/2). At t=0.25: P0 at left (PI). At t=0.5: P0 at top (3PI/2). At t=1: P0 back at bottom (5PI/2).
+      // The arc that has NOT yet touched the ground runs from P0 (PI/2 + theta) clockwise to the bottom contact point (5PI/2).
+      const startArc = Math.PI / 2 + theta;
+      const endArc = Math.PI / 2 + 2 * Math.PI;
+      const remSpan = endArc - startArc;
+      if (remSpan > 0.02) {
+        if (remSpan >= Math.PI * 1.999) {
+          el('circle', { cx, cy, r: R, fill: 'none', stroke: '#b84d24', 'stroke-width': 5.5 }, svg);
+        } else {
+          el('path', {
+            d: arcPath(cx, cy, R, startArc, endArc, 1),
+            fill: 'none', stroke: '#b84d24', 'stroke-width': 5.5, 'stroke-linecap': 'round'
+          }, svg);
+        }
+      }
+    }
+    // Already-unrolled part of wheel rim (subtle teal)
+    if (rollProg > 0.005) {
+      const startA = Math.PI / 2;
+      const endA = Math.PI / 2 + theta;
+      if (rollProg >= 0.995) {
+        el('circle', { cx, cy, r: R, fill: 'none', stroke: '#175676', 'stroke-width': 3, 'stroke-dasharray': '5 4' }, svg);
+      } else {
+        el('path', {
+          d: arcPath(cx, cy, R, startA, endA, 1),
+          fill: 'none', stroke: '#175676', 'stroke-width': 2.5, 'stroke-dasharray': '4 4'
+        }, svg);
+      }
+    }
+
+    // Highlighted diameter through the wheel
+    const d1 = polar(cx, cy, R, theta);
+    const d2 = polar(cx, cy, R, theta + Math.PI);
+    el('line', { x1: d1.x, y1: d1.y, x2: d2.x, y2: d2.y, stroke: '#175676', 'stroke-width': 2.4 }, svg);
+
+    // Center dot
+    el('circle', { cx, cy, r: 4, fill: '#175676' }, svg);
+
+    // Paint dot P0 on the wheel rim (starts at ground!)
+    const p0 = polar(cx, cy, R, peeledA);
+    el('circle', { cx: p0.x, cy: p0.y, r: 7, fill: '#b84d24', stroke: '#fff', 'stroke-width': 2.2 }, svg);
+    // Ground contact point dot
+    el('circle', { cx, cy: rulerY, r: 4.5, fill: '#175676', stroke: '#fff', 'stroke-width': 1.5 }, svg);
+
+    // Top annotation badge showing d & C
+    const labelY = Math.max(24, cy - R - 20);
+    svgPillLabel(svg, Math.min(545, Math.max(85, cx)), labelY, `d = ${fmt(rollD)} ס״מ`, '#eaf1f5', '#175676', '#175676', 12);
+
+    // End marker when complete
+    if (rollProg > 0.99) {
+      el('line', { x1: startX + fullDist, y1: rulerY - 12, x2: startX + fullDist, y2: rulerY + 6, stroke: '#236647', 'stroke-width': 2.5 }, svg);
+      svgPillLabel(svg, Math.min(570, startX + fullDist), rulerY - 26, `C = ${fmt(circ)}`, '#e8f3ed', '#236647', '#236647', 12);
+    }
+
+    // Update UI stats
+    $('rollDVal').textContent = `d = ${fmt(rollD)} ס״מ (r = ${fmt(r)} ס״מ)`;
+    $('rollProgVal').textContent = `${Math.round(rollProg * 100)}%`;
+    $('rollTurnsLabel').innerHTML = `התקדמות: ${ltr(Math.round(rollProg * 100) + '%')}`;
+    $('rollStatR').textContent = fmt(r);
+    $('rollStatD').textContent = fmt(rollD);
+    $('rollStatC').textContent = fmt(circ, rollExact ? 3 : 2);
+    const ratio = circ / rollD;
+    $('rollRatioBadge').innerHTML = `יחס: ${ltr(`C ÷ d = ${rollExact ? pi.toFixed(4) : '3.14'}`)}`;
+    $('rollLiveCalc').textContent =
+      `C = ${rollExact ? pi.toFixed(4) : '3.14'} × ${fmt(rollD)} = ${fmt(circ, rollExact ? 3 : 2)}  |  C ÷ d = ${fmt(ratio, rollExact ? 4 : 2)}`;
+
+    renderRatioBar();
+    renderRollLog();
+  }
+
+  function renderRollLog() {
+    const pi = getPi();
+    const body = $('rollLogBody');
+    const circ = pi * rollD;
+    let html = `<tr class="live-row"><td>${fmt(rollD)}</td><td>${fmt(rollD / 2)}</td><td>${fmt(circ, rollExact ? 3 : 2)}</td><td>${rollExact ? pi.toFixed(4) : '3.14'}</td></tr>`;
+    for (const item of rollLogs) {
+      const cVal = rollExact ? Math.PI * item.d : PI_APP * item.d;
+      html += `<tr><td>${fmt(item.d)}</td><td>${fmt(item.r)}</td><td>${fmt(cVal, rollExact ? 3 : 2)}</td><td>${rollExact ? Math.PI.toFixed(4) : '3.14'}</td></tr>`;
+    }
+    body.innerHTML = html;
+  }
+
+  function stopRollAnim() {
+    if (rollAnim) { cancelAnimationFrame(rollAnim); rollAnim = null; }
+    $('rollPlayBtn').textContent = '▶ גלגל סיבוב מלא';
+  }
+
+  $('rollDSlider').addEventListener('input', (e) => {
+    rollD = parseFloat(e.target.value);
+    renderRoll();
+  });
+  $('rollProgSlider').addEventListener('input', (e) => {
+    stopRollAnim();
+    rollProg = parseFloat(e.target.value);
+    renderRoll();
+  });
+  $('rollExactPi').addEventListener('change', (e) => {
+    rollExact = e.target.checked;
+    renderRoll();
+  });
+  document.querySelectorAll('[data-set-d]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      rollD = parseFloat(btn.dataset.setD);
+      $('rollDSlider').value = rollD;
+      renderRoll();
+    });
+  });
+  $('rollPlayBtn').addEventListener('click', () => {
+    if (rollAnim) { stopRollAnim(); return; }
+    if (rollProg >= 0.99) rollProg = 0;
+    const startP = rollProg;
+    const duration = 2600 * (1 - startP);
+    const t0 = performance.now();
+    $('rollPlayBtn').textContent = '⏸ עצור';
+    const step = (now) => {
+      const u = Math.min(1, (now - t0) / Math.max(200, duration));
+      // Smooth ease-in-out
+      const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      rollProg = startP + (1 - startP) * ease;
+      $('rollProgSlider').value = rollProg;
+      renderRoll();
+      if (u < 1) {
+        rollAnim = requestAnimationFrame(step);
+      } else {
+        stopRollAnim();
+      }
+    };
+    rollAnim = requestAnimationFrame(step);
+  });
+  $('rollResetBtn').addEventListener('click', () => {
+    stopRollAnim();
+    rollProg = 0;
+    $('rollProgSlider').value = 0;
+    renderRoll();
+  });
+  $('rollLogBtn').addEventListener('click', () => {
+    if (rollLogs.some(x => x.d === rollD)) return;
+    rollLogs.unshift({ d: rollD, r: rollD / 2, c: PI_APP * rollD });
+    if (rollLogs.length > 6) rollLogs.pop();
+    renderRollLog();
+  });
+
+  /* =========================================================================
+   * STATION 2: SECTOR REARRANGEMENT (S = πr²)
+   * ========================================================================= */
+  let secN = 12;
+  let secT = 0; // 0 = circle, 1 = rearranged near-rectangle
+  let secR = 5;
+  let secShowRect = true;
+  let secAnim = null;
+
+  function renderSectors() {
+    const svg = $('sectorSvg');
+    clearSvg(svg);
+
+    const n = secN;
+    const t = secT;
+    const dTheta = (2 * Math.PI) / n;
+    const half = n / 2;
+    const R = 108; // visual radius in SVG px
+
+    // Circle center
+    const circCx = 320;
+    const circCy = 178;
+
+    // Rectangle layout dimensions
+    const chordHalf = R * Math.sin(dTheta / 2);
+    const totalRectW = n * chordHalf + chordHalf; // approx pi*R + tiny overlap shift
+    const rectStartX = 320 - (totalRectW - 2 * chordHalf) / 2;
+    const scaleFit = Math.min(1, 520 / (n * chordHalf + 2 * chordHalf));
+    const effR = R * (1 - t + t * scaleFit);
+    const effHalfChord = effR * Math.sin(dTheta / 2);
+    const effCos = effR * Math.cos(dTheta / 2);
+    const startX = 320 - ((n - 1) * effHalfChord) / 2;
+    const rectTopY = 178 - effCos / 2;
+    const rectBotY = 178 + effCos / 2;
+
+    // Subtle paper grid
+    for (let x = 0; x <= 640; x += 32) {
+      el('line', { x1: x, y1: 0, x2: x, y2: 360, stroke: 'rgba(22,25,29,0.03)', 'stroke-width': 1 }, svg);
+    }
+    for (let y = 0; y <= 360; y += 32) {
+      el('line', { x1: 0, y1: y, x2: 640, y2: y, stroke: 'rgba(22,25,29,0.03)', 'stroke-width': 1 }, svg);
+    }
+
+    // Draw every sector by interpolating tip (x,y) and center-angle!
+    // In circle (t=0): tip is (circCx, circCy), wedge i covers [i*dTheta - PI, (i+1)*dTheta - PI]
+    // Top half (i = 0..half-1, teal) points DOWN in the rectangle (tip at rectBotY, mid-angle = -PI/2 i.e. straight UP).
+    // Bottom half (i = half..n-1, terracotta) points UP in the rectangle (tip at rectTopY, mid-angle = +PI/2 i.e. straight DOWN).
+    const lerp = (a, b, u) => a + (b - a) * u;
+    const ease = t * t * (3 - 2 * t);
+
+    // Subtle reference circle ghost during morph
+    if (ease > 0.05 && ease < 0.95) {
+      el('circle', {
+        cx: circCx, cy: circCy, r: effR,
+        fill: 'none', stroke: 'rgba(22,25,29,0.1)', 'stroke-width': 1.2, 'stroke-dasharray': '4 4'
+      }, svg);
+    }
+
+    // Subtle bounding rectangle behind sectors when near-rectangle
+    const rectW = half * 2 * effHalfChord;
+    const rectH = effR;
+    const rectX = startX - effHalfChord;
+    const rectY = 178 - effR / 2;
+
+    if (secShowRect && ease > 0.65) {
+      const alpha = Math.min(1, (ease - 0.65) / 0.3);
+      el('rect', {
+        x: rectX, y: rectY, width: rectW, height: rectH,
+        fill: `rgba(35,102,71,${(0.06 * alpha).toFixed(3)})`,
+        stroke: `rgba(35,102,71,${alpha.toFixed(3)})`,
+        'stroke-width': 2.2, 'stroke-dasharray': '6 4'
+      }, svg);
+    }
+
+    // Render wedges
+    for (let i = 0; i < n; i++) {
+      const isTop = i < half;
+      const fill = isTop
+        ? (i % 2 === 0 ? '#175676' : '#246f95')
+        : (i % 2 === 0 ? '#b84d24' : '#d26237');
+
+      // Circle orientation: top half goes from -PI to 0; bottom half goes from 0 to +PI
+      const startCircMid = -Math.PI + (i + 0.5) * dTheta;
+
+      // Target rectangle orientation & tip position:
+      // Interleave top (even slots 0, 2, 4...) and bottom (odd slots 1, 3, 5...)
+      const k = isTop ? i : (n - 1 - i);
+      const slot = isTop ? 2 * k : 2 * k + 1;
+      const targetTipX = startX + slot * effHalfChord;
+      const targetTipY = isTop ? rectBotY : rectTopY;
+      const targetMid = isTop ? -Math.PI / 2 : Math.PI / 2;
+
+      // Choose shortest angular rotation
+      let diff = targetMid - startCircMid;
+      while (diff > Math.PI) diff -= 2 * Math.PI;
+      while (diff < -Math.PI) diff += 2 * Math.PI;
+
+      // Slight lift/fan stagger during mid-morph
+      const tipX = lerp(circCx, targetTipX, ease);
+      const tipY = lerp(circCy, targetTipY, ease) + (isTop ? -1 : 1) * Math.sin(ease * Math.PI) * 14;
+      const midA = startCircMid + diff * ease;
+
+      const a0 = midA - dTheta / 2;
+      const a1 = midA + dTheta / 2;
+      const p0 = polar(tipX, tipY, effR, a0);
+      const p1 = polar(tipX, tipY, effR, a1);
+
+      el('path', {
+        d: `M ${tipX.toFixed(2)} ${tipY.toFixed(2)} L ${p0.x.toFixed(2)} ${p0.y.toFixed(2)} A ${effR.toFixed(2)} ${effR.toFixed(2)} 0 0 1 ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} Z`,
+        fill, stroke: '#ffffff', 'stroke-width': n >= 32 ? 0.8 : 1.4
+      }, svg);
+
+      // Highlight outer arc strongly so student tracks the circumference!
+      el('path', {
+        d: `M ${p0.x.toFixed(2)} ${p0.y.toFixed(2)} A ${effR.toFixed(2)} ${effR.toFixed(2)} 0 0 1 ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`,
+        fill: 'none',
+        stroke: isTop ? '#0b354b' : '#7f2f12',
+        'stroke-width': n >= 32 ? 2.6 : 3.2
+      }, svg);
+    }
+
+    // Labels for circle state
+    if (ease < 0.25) {
+      const a = 1 - ease / 0.25;
+      const g = el('g', { opacity: a.toFixed(2) }, svg);
+      // Highlight radius
+      el('line', { x1: circCx, y1: circCy, x2: circCx + effR, y2: circCy, stroke: '#fef08a', 'stroke-width': 3.5 }, g);
+      el('circle', { cx: circCx, cy: circCy, r: 4.5, fill: '#fff', stroke: '#16191d', 'stroke-width': 1.5 }, g);
+      svgPillLabel(g, circCx + effR / 2, circCy - 18, `r = ${fmt(secR)}`, '#fff', '#16191d', '#16191d', 12);
+      svgPillLabel(g, circCx, circCy - effR - 22, `חצי היקף: πr = ${fmt(PI_APP * secR)}`, '#eaf1f5', '#175676', '#175676', 12);
+      svgPillLabel(g, circCx, circCy + effR + 22, `חצי היקף: πr = ${fmt(PI_APP * secR)}`, '#f9ede7', '#b84d24', '#b84d24', 12);
+    }
+
+    // Labels for rectangle state
+    if (ease > 0.72) {
+      const a = Math.min(1, (ease - 0.72) / 0.25);
+      const g = el('g', { opacity: a.toFixed(2) }, svg);
+
+      // Top width arrow (πr)
+      const topY = Math.min(rectY, rectTopY) - 24;
+      el('line', { x1: rectX, y1: topY, x2: rectX + rectW, y2: topY, stroke: '#175676', 'stroke-width': 2.2 }, g);
+      el('line', { x1: rectX, y1: topY - 6, x2: rectX, y2: topY + 6, stroke: '#175676', 'stroke-width': 2.2 }, g);
+      el('line', { x1: rectX + rectW, y1: topY - 6, x2: rectX + rectW, y2: topY + 6, stroke: '#175676', 'stroke-width': 2.2 }, g);
+      svgPillLabel(g, 320, topY - 2, `רוחב ≈ πr = ${fmt(PI_APP * secR)} ס״מ`, '#eaf1f5', '#175676', '#175676', 12);
+
+      // Bottom half-circumference label
+      svgPillLabel(g, 320, Math.max(rectY + rectH, rectBotY) + 28, `חצי היקף (כתום): πr = ${fmt(PI_APP * secR)}`, '#f9ede7', '#b84d24', '#b84d24', 11.5);
+
+      // Height arrow on the left side (r)
+      const sideX = Math.max(28, rectX - 24);
+      el('line', { x1: sideX, y1: rectY, x2: sideX, y2: rectY + rectH, stroke: '#236647', 'stroke-width': 2.4 }, g);
+      el('line', { x1: sideX - 6, y1: rectY, x2: sideX + 6, y2: rectY, stroke: '#236647', 'stroke-width': 2.2 }, g);
+      el('line', { x1: sideX - 6, y1: rectY + rectH, x2: sideX + 6, y2: rectY + rectH, stroke: '#236647', 'stroke-width': 2.2 }, g);
+      svgPillLabel(g, sideX + 2, rectY + rectH / 2, `r=${fmt(secR)}`, '#e8f3ed', '#236647', '#236647', 11.5);
+
+      // Live formula banner at very bottom
+      const trueArea = PI_APP * secR * secR;
+      const flatScore = Math.round((1 - (1 - Math.cos(dTheta / 2))) * 1000) / 10;
+      svgPillLabel(g, 320, 336, `שטח ≈ (πr) × r = πr² = ${fmt(trueArea)} סמ״ר  (דיוק יישור: ${flatScore}%)`, '#e8f3ed', '#236647', '#236647', 11.5);
+    }
+
+    // Update UI
+    const area = PI_APP * secR * secR;
+    const halfC = PI_APP * secR;
+    $('secBadge').innerHTML = `גזרות: ${ltr('n = ' + n)}`;
+    $('secNVal').textContent = `${n} גזרות`;
+    $('secTVal').textContent = `${Math.round(t * 100)}%`;
+    $('secRVal').textContent = `r = ${fmt(secR)} ס״מ`;
+    $('secStatW').textContent = fmt(halfC);
+    $('secStatH').textContent = fmt(secR);
+    $('secStatS').textContent = fmt(area);
+    $('secMorphLabel').textContent = t < 0.2 ? 'מצב: עיגול שלם' : t > 0.8 ? 'מצב: כמעט מלבן!' : 'מצב: מעבר בין צורות';
+    $('secFormulaBox').innerHTML =
+      `<strong>שטח המלבן = רוחב × גובה:</strong><br>` +
+      `${ltr(`S = (π × r) × r = π × r²`)}<br>` +
+      `${ltr(`S = 3.14 × ${fmt(secR)}² = 3.14 × ${fmt(secR * secR)} = ${fmt(area)} סמ״ר`)}`;
+  }
+
+  function stopSecAnim() {
+    if (secAnim) { cancelAnimationFrame(secAnim); secAnim = null; }
+    $('secPlayBtn').textContent = secT > 0.9 ? '↺ חזור לעיגול' : '▶ הפוך למלבן';
+  }
+
+  $('secNSlider').addEventListener('input', (e) => { secN = parseInt(e.target.value, 10); renderSectors(); });
+  $('secTSlider').addEventListener('input', (e) => { stopSecAnim(); secT = parseFloat(e.target.value); renderSectors(); });
+  $('secRSlider').addEventListener('input', (e) => { secR = parseFloat(e.target.value); renderSectors(); });
+  $('secShowRect').addEventListener('change', (e) => { secShowRect = e.target.checked; renderSectors(); });
+  document.querySelectorAll('[data-set-n]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      secN = parseInt(btn.dataset.setN, 10);
+      $('secNSlider').value = secN;
+      renderSectors();
+    });
+  });
+  $('secPlayBtn').addEventListener('click', () => {
+    if (secAnim) { stopSecAnim(); return; }
+    const target = secT > 0.5 ? 0 : 1;
+    const startT = secT;
+    const t0 = performance.now();
+    $('secPlayBtn').textContent = '⏸ עצור';
+    const step = (now) => {
+      const u = Math.min(1, (now - t0) / 1400);
+      secT = startT + (target - startT) * u;
+      $('secTSlider').value = secT;
+      renderSectors();
+      if (u < 1) secAnim = requestAnimationFrame(step);
+      else stopSecAnim();
+    };
+    secAnim = requestAnimationFrame(step);
+  });
+  $('secResetBtn').addEventListener('click', () => {
+    stopSecAnim();
+    secT = 0;
+    $('secTSlider').value = 0;
+    renderSectors();
+  });
+
+  /* =========================================================================
+   * STATION 3: PARTS OF A CIRCLE (Interactive Draggable)
+   * ========================================================================= */
+  const PARTS_INFO = [
+    { key: 'center', label: 'מרכז (O)', color: '#16191d', title: 'מרכז המעגל (O)', desc: 'הנקודה שנמצאת במרחק שווה בדיוק מכל נקודה ונקודה על המעגל.' },
+    { key: 'radius', label: 'רדיוס (r)', color: '#175676', title: 'רדיוס (מחוג) — r', desc: 'קטע שמחבר את המרכז O לכל נקודה על המעגל. כל הרדיוסים במעגל שווים זה לזה!', formula: 'r = d ÷ 2' },
+    { key: 'diameter', label: 'קוטר (d)', color: '#b84d24', title: 'קוטר — d', desc: 'קטע שמחבר שתי נקודות על המעגל ועובר דרך המרכז O. הקוטר הוא המיתר הארוך ביותר במעגל!', formula: 'd = 2 × r' },
+    { key: 'chord', label: 'מיתר', color: '#7c3aed', title: 'מיתר (PQ)', desc: 'קטע שמחבר שתי נקודות כלשהן על המעגל (לא חייב לעבור דרך המרכז). נסו לגרור את P ו-Q דרך המרכז!' },
+    { key: 'arc', label: 'קשת', color: '#d97706', title: 'קשת', desc: 'חלק רציף מקו המעגל (בין שתי נקודות P ו-Q שעל ההיקף).' },
+    { key: 'circ', label: 'היקף (C)', color: '#0f766e', title: 'מעגל / היקף (C)', desc: 'הקו החיצוני הסגור בלבד! מודדים את אורכו ביחידות אורך (ס״מ, מ׳).', formula: 'C = π × d = 2 × π × r' },
+    { key: 'area', label: 'שטח (S)', color: '#236647', title: 'עיגול / שטח (S)', desc: 'כל המשטח הפנימי בתוך המעגל (כולל המסגרת). מודדים ביחידות שטח (סמ״ר, מ״ר).', formula: 'S = π × r²' },
+    { key: 'sector', label: 'גזרה', color: '#2563eb', title: 'גזרה', desc: '״פרוסת פיצה״ הכלואה בין שני רדיוסים לבין הקשת שביניהם.' },
+    { key: 'all', label: 'הראה הכל', color: '#666e78', title: 'כל חלקי המעגל והעיגול יחד', desc: 'שימו לב לקשרים: d = 2r, כל קוטר הוא מיתר שעובר דרך O, ושטח עיגול שונה מהיקף מעגל.' }
+  ];
+
+  let activePart = 'radius';
+  let partR = 5;
+  let angA = -0.45;
+  let angP = 2.4;
+  let angQ = -1.9;
+  let draggingPt = null;
+
+  function buildPartsButtons() {
+    const wrap = $('partsButtons');
+    wrap.innerHTML = '';
+    PARTS_INFO.forEach(info => {
+      const b = document.createElement('button');
+      b.className = 'part-chip' + (info.key === activePart ? ' active' : '');
+      b.innerHTML = `<span class="part-dot" style="background:${info.color};"></span><span>${info.label}</span>`;
+      b.addEventListener('click', () => {
+        activePart = info.key;
+        document.querySelectorAll('.part-chip').forEach(c => c.classList.remove('active'));
+        b.classList.add('active');
+        renderParts();
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  function pointToLineDist(px, py, x1, y1, x2, y2) {
+    const dx = x2 - x1, dy = y2 - y1;
+    const len = Math.hypot(dx, dy);
+    if (len < 0.001) return Math.hypot(px - x1, py - y1);
+    return Math.abs((px - x1) * dy - (py - y1) * dx) / len;
+  }
+
+  function renderParts() {
+    const svg = $('partsSvg');
+    clearSvg(svg);
+    const cx = 280, cy = 200;
+    const R = 82 + (partR - 3) * 14; // 82..152 px
+
+    const ptA = polar(cx, cy, R, angA);
+    const ptP = polar(cx, cy, R, angP);
+    const ptQ = polar(cx, cy, R, angQ);
+    const ptDia1 = polar(cx, cy, R, Math.PI * 0.12);
+    const ptDia2 = polar(cx, cy, R, Math.PI * 1.12);
+
+    const isHighlighted = (k) => activePart === 'all' || activePart === k;
+    const chordDistToCenter = pointToLineDist(cx, cy, ptP.x, ptP.y, ptQ.x, ptQ.y);
+    const chordIsDia = chordDistToCenter < 9;
+    const chordLenCm = (Math.hypot(ptP.x - ptQ.x, ptP.y - ptQ.y) / R) * partR;
+
+    // Area fill
+    el('circle', {
+      cx, cy, r: R,
+      fill: isHighlighted('area') ? 'rgba(35,102,71,0.22)' : 'rgba(23,86,118,0.05)',
+      stroke: isHighlighted('circ') ? '#0f766e' : 'rgba(22,25,29,0.28)',
+      'stroke-width': isHighlighted('circ') ? 5 : 2
+    }, svg);
+
+    // Sector (slice between O, P, A? Use O, A, and +55°)
+    if (isHighlighted('sector')) {
+      const aStart = angA;
+      const aEnd = angA + 0.95;
+      el('path', {
+        d: sectorPath(cx, cy, R, aStart, aEnd),
+        fill: 'rgba(37,99,235,0.24)', stroke: '#2563eb', 'stroke-width': 2.2
+      }, svg);
+      const midS = polar(cx, cy, R * 0.6, (aStart + aEnd) / 2);
+      svgPillLabel(svg, midS.x, midS.y, 'גזרה', '#eff6ff', '#1d4ed8', '#2563eb', 11.5);
+    }
+
+    // Arc between P and Q (shorter arc)
+    if (isHighlighted('arc') || activePart === 'chord') {
+      let diff = angQ - angP;
+      while (diff > Math.PI) diff -= 2 * Math.PI;
+      while (diff < -Math.PI) diff += 2 * Math.PI;
+      const a0 = diff >= 0 ? angP : angQ;
+      const a1 = diff >= 0 ? angQ : angP;
+      el('path', {
+        d: arcPath(cx, cy, R, a0, a1, 1),
+        fill: 'none', stroke: isHighlighted('arc') ? '#d97706' : 'rgba(217,119,6,0.45)',
+        'stroke-width': isHighlighted('arc') ? 7 : 3, 'stroke-linecap': 'round'
+      }, svg);
+      if (isHighlighted('arc')) {
+        const midA = a0 + Math.abs(diff) / 2;
+        const lp = polar(cx, cy, R + 22, midA);
+        svgPillLabel(svg, lp.x, lp.y, 'קשת', '#fffbeb', '#b45309', '#d97706', 11.5);
+      }
+    }
+
+    // Diameter
+    if (isHighlighted('diameter')) {
+      el('line', {
+        x1: ptDia1.x, y1: ptDia1.y, x2: ptDia2.x, y2: ptDia2.y,
+        stroke: '#b84d24', 'stroke-width': activePart === 'diameter' ? 5 : 3
+      }, svg);
+      const midD = { x: (cx + ptDia2.x) / 2, y: (cy + ptDia2.y) / 2 };
+      svgPillLabel(svg, midD.x, midD.y - 18, `d = ${fmt(partR * 2)}`, '#fff5f1', '#b84d24', '#b84d24', 12);
+    }
+
+    // Radius OA
+    if (isHighlighted('radius') || activePart === 'all') {
+      el('line', {
+        x1: cx, y1: cy, x2: ptA.x, y2: ptA.y,
+        stroke: '#175676', 'stroke-width': activePart === 'radius' ? 5 : 3
+      }, svg);
+      const midR = { x: (cx + ptA.x) / 2, y: (cy + ptA.y) / 2 };
+      svgPillLabel(svg, midR.x, midR.y - 16, `r = ${fmt(partR)}`, '#eaf1f5', '#175676', '#175676', 12);
+    }
+
+    // Chord PQ
+    if (isHighlighted('chord') || chordIsDia) {
+      el('line', {
+        x1: ptP.x, y1: ptP.y, x2: ptQ.x, y2: ptQ.y,
+        stroke: chordIsDia ? '#b84d24' : '#7c3aed',
+        'stroke-width': isHighlighted('chord') ? 4.5 : 2.5,
+        'stroke-dasharray': chordIsDia ? 'none' : 'none'
+      }, svg);
+      const midC = { x: (ptP.x + ptQ.x) / 2, y: (ptP.y + ptQ.y) / 2 };
+      svgPillLabel(svg, midC.x, midC.y + 18,
+        chordIsDia ? `קוטר! ${fmt(chordLenCm)}` : `מיתר ${fmt(chordLenCm, 1)}`,
+        chordIsDia ? '#f9ede7' : '#f5f3ff',
+        chordIsDia ? '#b84d24' : '#6d28d9',
+        chordIsDia ? '#b84d24' : '#7c3aed', 11.5);
+    }
+
+    // Circumference badge
+    if (isHighlighted('circ')) {
+      svgPillLabel(svg, cx, cy - R - 24, `היקף C = ${fmt(PI_APP * 2 * partR)} ס״מ`, '#ecfdf5', '#0f766e', '#0f766e', 12);
+    }
+    if (isHighlighted('area')) {
+      svgPillLabel(svg, cx, cy + R * 0.45, `שטח S = ${fmt(PI_APP * partR * partR)} סמ״ר`, '#e8f3ed', '#236647', '#236647', 12);
+    }
+
+    // Center point O
+    el('circle', {
+      cx, cy, r: isHighlighted('center') ? 8 : 5.5,
+      fill: '#16191d', stroke: '#fff', 'stroke-width': 2
+    }, svg);
+    svgText(svg, cx + 14, cy + 16, 'O', { fill: '#16191d', size: 13, weight: 800 });
+
+    // Draggable handles: A (radius), P & Q (chord)
+    const drawHandle = (pt, label, fill, id) => {
+      const g = el('g', { class: 'drag-handle', 'data-handle': id }, svg);
+      el('circle', { cx: pt.x, cy: pt.y, r: 15, fill: 'transparent' }, g);
+      el('circle', { cx: pt.x, cy: pt.y, r: 8, fill, stroke: '#fff', 'stroke-width': 2.5 }, g);
+      const out = polar(cx, cy, R + 19, Math.atan2(pt.y - cy, pt.x - cx));
+      svgText(g, out.x, out.y, label, { fill, size: 13, weight: 800 });
+    };
+    drawHandle(ptA, 'A', '#175676', 'A');
+    drawHandle(ptP, 'P', chordIsDia ? '#b84d24' : '#7c3aed', 'P');
+    drawHandle(ptQ, 'Q', chordIsDia ? '#b84d24' : '#7c3aed', 'Q');
+
+    // Update badge & info
+    const info = PARTS_INFO.find(x => x.key === activePart);
+    $('partsExplainBox').innerHTML =
+      `<strong style="color:${info.color};">${info.title}</strong><br>${info.desc}` +
+      (info.formula ? `<div style="margin-top:6px;">נוסחה: ${ltr(info.formula)}</div>` : '');
+
+    $('partsChordBadge').textContent = chordIsDia ? 'המיתר PQ הוא קוטר! ✓' : 'מיתר רגיל (לא עובר ב-O)';
+    $('partsChordBadge').className = 'badge ' + (chordIsDia ? 'badge-success' : '');
+    $('partsStatR').textContent = `${fmt(partR)} ס״מ`;
+    $('partsStatD').textContent = `${fmt(partR * 2)} ס״מ`;
+    $('partsStatChord').textContent = `${fmt(chordLenCm, 1)} ס״מ`;
+    $('partsStatCS').textContent = `${fmt(PI_APP * 2 * partR)} / ${fmt(PI_APP * partR * partR)}`;
+    $('partsRSliderVal').textContent = `r = ${fmt(partR)} ס״מ`;
+  }
+
+  function svgPointerCoords(svg, clientX, clientY) {
+    const pt = svg.createSVGPoint();
+    pt.x = clientX; pt.y = clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());
+  }
+
+  const partsSvg = $('partsSvg');
+  partsSvg.addEventListener('pointerdown', (e) => {
+    const h = e.target.closest('[data-handle]');
+    if (!h) return;
+    draggingPt = h.dataset.handle;
+    partsSvg.setPointerCapture(e.pointerId);
+  });
+  partsSvg.addEventListener('pointermove', (e) => {
+    if (!draggingPt) return;
+    const p = svgPointerCoords(partsSvg, e.clientX, e.clientY);
+    const a = Math.atan2(p.y - 200, p.x - 280);
+    if (draggingPt === 'A') angA = a;
+    if (draggingPt === 'P') angP = a;
+    if (draggingPt === 'Q') angQ = a;
+    // Sync snap checkbox
+    $('partsSnapDia').checked = false;
+    renderParts();
+  });
+  ['pointerup', 'pointercancel'].forEach(ev => partsSvg.addEventListener(ev, () => { draggingPt = null; }));
+
+  $('partsSnapDia').addEventListener('change', (e) => {
+    if (e.target.checked) {
+      angQ = angP + Math.PI;
+      activePart = 'chord';
+      document.querySelectorAll('.part-chip').forEach((c, idx) => c.classList.toggle('active', PARTS_INFO[idx].key === 'chord'));
+      renderParts();
+    }
+  });
+  $('partsRSlider').addEventListener('input', (e) => { partR = parseFloat(e.target.value); renderParts(); });
+
+  /* =========================================================================
+   * STATION 4: SEMICIRCLE, QUARTER-CIRCLE, RING & COMPOSITE
+   * ========================================================================= */
+  let compType = 'semi';
+  let compR = 6;
+  let compRingR = 7;
+  let compRingInner = 4;
+  let compRectL = 10;
+  let compRectW = 6;
+  let compShowPerim = true;
+  let compShowArea = true;
+
+  function renderCompControls() {
+    const wrap = $('compControls');
+    if (compType === 'semi' || compType === 'quarter') {
+      wrap.innerHTML = `
+        <div class="control-group">
+          <div class="control-label">
+            <span>רדיוס (${ltr('r')})</span>
+            <span class="control-value">${ltr(`r = ${fmt(compR)} ס״מ (d = ${fmt(compR * 2)} ס״מ)`)}</span>
+          </div>
+          <input type="range" id="cRSl" min="2" max="10" step="0.5" value="${compR}">
+        </div>`;
+      $('cRSl').addEventListener('input', (e) => { compR = parseFloat(e.target.value); renderComposite(); });
+    } else if (compType === 'ring') {
+      wrap.innerHTML = `
+        <div class="control-group">
+          <div class="control-label">
+            <span>רדיוס חיצוני (${ltr('R')})</span>
+            <span class="control-value">${ltr(`R = ${fmt(compRingR)} ס״מ`)}</span>
+          </div>
+          <input type="range" id="cROut" min="4" max="12" step="0.5" value="${compRingR}">
+        </div>
+        <div class="control-group">
+          <div class="control-label">
+            <span>רדיוס פנימי (${ltr('r')})</span>
+            <span class="control-value">${ltr(`r = ${fmt(compRingInner)} ס״מ`)}</span>
+          </div>
+          <input type="range" id="cRIn" min="1" max="${compRingR - 1}" step="0.5" value="${compRingInner}">
+        </div>`;
+      $('cROut').addEventListener('input', (e) => {
+        compRingR = parseFloat(e.target.value);
+        if (compRingInner >= compRingR) compRingInner = Math.max(1, compRingR - 1);
+        renderCompControls();
+        renderComposite();
+      });
+      $('cRIn').addEventListener('input', (e) => { compRingInner = parseFloat(e.target.value); renderComposite(); });
+    } else {
+      wrap.innerHTML = `
+        <div class="control-group">
+          <div class="control-label">
+            <span>אורך המלבן (${ltr('L')})</span>
+            <span class="control-value">${ltr(`L = ${fmt(compRectL)} ס״מ`)}</span>
+          </div>
+          <input type="range" id="cLen" min="4" max="16" step="1" value="${compRectL}">
+        </div>
+        <div class="control-group">
+          <div class="control-label">
+            <span>רוחב המלבן = קוטר חצי העיגול (${ltr('W = d')})</span>
+            <span class="control-value">${ltr(`W = ${fmt(compRectW)} (r = ${fmt(compRectW / 2)})`)}</span>
+          </div>
+          <input type="range" id="cWid" min="2" max="10" step="1" value="${compRectW}">
+        </div>`;
+      $('cLen').addEventListener('input', (e) => { compRectL = parseFloat(e.target.value); renderComposite(); });
+      $('cWid').addEventListener('input', (e) => { compRectW = parseFloat(e.target.value); renderComposite(); });
+    }
+  }
+
+  function renderComposite() {
+    const svg = $('compSvg');
+    clearSvg(svg);
+
+    // Light grid
+    for (let x = 0; x <= 580; x += 29) el('line', { x1: x, y1: 0, x2: x, y2: 370, stroke: 'rgba(22,25,29,0.03)', 'stroke-width': 1 }, svg);
+    for (let y = 0; y <= 370; y += 29) el('line', { x1: 0, y1: y, x2: 580, y2: y, stroke: 'rgba(22,25,29,0.03)', 'stroke-width': 1 }, svg);
+
+    if (compType === 'semi') {
+      const r = compR;
+      const d = 2 * r;
+      const Rpx = 68 + r * 11;
+      const cx = 290, cy = 248;
+      // Full ghost circle
+      el('circle', { cx, cy, r: Rpx, fill: 'none', stroke: 'rgba(22,25,29,0.1)', 'stroke-width': 1.4, 'stroke-dasharray': '5 5' }, svg);
+      // Filled semicircle (top half)
+      el('path', {
+        d: `M ${cx - Rpx} ${cy} A ${Rpx} ${Rpx} 0 0 1 ${cx + Rpx} ${cy} Z`,
+        fill: compShowArea ? 'rgba(23,86,118,0.18)' : 'rgba(23,86,118,0.06)',
+        stroke: 'none'
+      }, svg);
+      // Arc
+      el('path', {
+        d: `M ${cx - Rpx} ${cy} A ${Rpx} ${Rpx} 0 0 1 ${cx + Rpx} ${cy}`,
+        fill: 'none', stroke: '#175676', 'stroke-width': compShowPerim ? 5.5 : 2.5
+      }, svg);
+      // Diameter closing line (the TRAP!)
+      el('line', {
+        x1: cx - Rpx, y1: cy, x2: cx + Rpx, y2: cy,
+        stroke: '#b84d24', 'stroke-width': compShowPerim ? 5.5 : 2.5
+      }, svg);
+      el('circle', { cx, cy, r: 4.5, fill: '#16191d' }, svg);
+      svgPillLabel(svg, cx, cy - Rpx - 22, `חצי היקף: πr = ${fmt(PI_APP * r)}`, '#eaf1f5', '#175676', '#175676', 12);
+      svgPillLabel(svg, cx, cy + 28, `קוטר סוגר: d = 2r = ${fmt(d)}`, '#f9ede7', '#b84d24', '#b84d24', 12);
+      if (compShowArea) {
+        svgPillLabel(svg, cx, cy - Rpx * 0.42, `שטח: ½πr² = ${fmt((PI_APP * r * r) / 2)}`, '#e8f3ed', '#236647', '#236647', 12.5);
+      }
+      const P = PI_APP * r + d;
+      const S = (PI_APP * r * r) / 2;
+      $('compTitle').textContent = 'חצי עיגול';
+      $('compTrapBadge').textContent = 'מלכודת נפוצה: אל תשכחו את הקוטר!';
+      $('compStatP').textContent = `${fmt(P)} ס״מ`;
+      $('compStatS').textContent = `${fmt(S)} סמ״ר`;
+      $('compFormulaP').innerHTML = `<strong>היקף חצי העיגול (קשת + קוטר):</strong><br>${ltr(`P = πr + 2r = ${fmt(PI_APP * r)} + ${fmt(d)} = ${fmt(P)} ס״מ`)}`;
+      $('compFormulaS').innerHTML = `<strong>שטח חצי העיגול:</strong><br>${ltr(`S = (πr²) ÷ 2 = (3.14 × ${fmt(r)}²) ÷ 2 = ${fmt(S)} סמ״ר`)}`;
+      $('compTipBox').innerHTML = `<strong>למה אסור לחלק את ההיקף ב-2 בלבד?</strong> כי כשחותכים עיגול לשניים, נוסף גם הקו הישר של <strong>הקוטר (${ltr('2r')})</strong> שסוגר את הצורה!`;
+    } else if (compType === 'quarter') {
+      const r = compR;
+      const Rpx = 92 + r * 11;
+      const ox = 290 - Rpx * 0.45;
+      const oy = 278;
+      // Ghost full circle
+      el('circle', { cx: ox, cy: oy, r: Rpx, fill: 'none', stroke: 'rgba(22,25,29,0.09)', 'stroke-width': 1.4, 'stroke-dasharray': '5 5' }, svg);
+      // Right angle square
+      el('rect', { x: ox, y: oy - 18, width: 18, height: 18, fill: 'rgba(22,25,29,0.07)', stroke: '#434a54', 'stroke-width': 1.5 }, svg);
+      // Fill quarter
+      el('path', {
+        d: `M ${ox} ${oy} L ${ox} ${oy - Rpx} A ${Rpx} ${Rpx} 0 0 1 ${ox + Rpx} ${oy} Z`,
+        fill: compShowArea ? 'rgba(35,102,71,0.18)' : 'rgba(23,86,118,0.06)'
+      }, svg);
+      // Arc
+      el('path', {
+        d: `M ${ox} ${oy - Rpx} A ${Rpx} ${Rpx} 0 0 1 ${ox + Rpx} ${oy}`,
+        fill: 'none', stroke: '#175676', 'stroke-width': compShowPerim ? 5.5 : 2.5
+      }, svg);
+      // Two radii
+      el('line', { x1: ox, y1: oy, x2: ox, y2: oy - Rpx, stroke: '#b84d24', 'stroke-width': compShowPerim ? 5.5 : 2.5 }, svg);
+      el('line', { x1: ox, y1: oy, x2: ox + Rpx, y2: oy, stroke: '#b84d24', 'stroke-width': compShowPerim ? 5.5 : 2.5 }, svg);
+      el('circle', { cx: ox, cy: oy, r: 4.5, fill: '#16191d' }, svg);
+      const qArc = (PI_APP * 2 * r) / 4;
+      svgPillLabel(svg, ox + Rpx * 0.85, oy - Rpx * 0.85, `רבע היקף: ${fmt(qArc)}`, '#eaf1f5', '#175676', '#175676', 11.5);
+      svgPillLabel(svg, ox - 42, oy - Rpx / 2, `r = ${fmt(r)}`, '#f9ede7', '#b84d24', '#b84d24', 11.5);
+      svgPillLabel(svg, ox + Rpx / 2, oy + 26, `r = ${fmt(r)}`, '#f9ede7', '#b84d24', '#b84d24', 11.5);
+      if (compShowArea) {
+        svgPillLabel(svg, ox + Rpx * 0.42, oy - Rpx * 0.36, `¼πr² = ${fmt((PI_APP * r * r) / 4)}`, '#e8f3ed', '#236647', '#236647', 12);
+      }
+      const P = qArc + 2 * r;
+      const S = (PI_APP * r * r) / 4;
+      $('compTitle').textContent = 'רבע עיגול';
+      $('compTrapBadge').textContent = 'קשת + שני רדיוסים!';
+      $('compStatP').textContent = `${fmt(P)} ס״מ`;
+      $('compStatS').textContent = `${fmt(S)} סמ״ר`;
+      $('compFormulaP').innerHTML = `<strong>היקף רבע העיגול (רבע מעגל + 2 רדיוסים):</strong><br>${ltr(`P = (2πr ÷ 4) + 2r = ${fmt(qArc)} + ${fmt(2 * r)} = ${fmt(P)} ס״מ`)}`;
+      $('compFormulaS').innerHTML = `<strong>שטח רבע העיגול:</strong><br>${ltr(`S = (πr²) ÷ 4 = (3.14 × ${fmt(r)}²) ÷ 4 = ${fmt(S)} סמ״ר`)}`;
+      $('compTipBox').innerHTML = `<strong>שימו לב:</strong> בשביל ההיקף חייבים לכלול את <strong>שני הרדיוסים</strong> (${ltr('r + r = 2r')}) היוצרים את הזווית הישרה (<span class="math-ltr">90°</span>).`;
+    } else if (compType === 'ring') {
+      const R = compRingR, r = compRingInner;
+      const cx = 290, cy = 186;
+      const pxPerCm = 132 / Math.max(R, 6);
+      const Rpx = R * pxPerCm, rpx = r * pxPerCm;
+      // Annulus using evenodd fill rule!
+      el('path', {
+        d: `M ${cx - Rpx} ${cy} A ${Rpx} ${Rpx} 0 1 0 ${cx + Rpx} ${cy} A ${Rpx} ${Rpx} 0 1 0 ${cx - Rpx} ${cy} Z ` +
+           `M ${cx - rpx} ${cy} A ${rpx} ${rpx} 0 1 1 ${cx + rpx} ${cy} A ${rpx} ${rpx} 0 1 1 ${cx - rpx} ${cy} Z`,
+        fill: compShowArea ? 'rgba(23,86,118,0.28)' : 'rgba(23,86,118,0.08)',
+        'fill-rule': 'evenodd',
+        stroke: 'none'
+      }, svg);
+      // Outer & inner boundaries
+      el('circle', { cx, cy, r: Rpx, fill: 'none', stroke: '#175676', 'stroke-width': compShowPerim ? 4.5 : 2.2 }, svg);
+      el('circle', { cx, cy, r: rpx, fill: '#fcfaf5', stroke: '#b84d24', 'stroke-width': compShowPerim ? 4.5 : 2.2 }, svg);
+      // Radii lines
+      el('line', { x1: cx, y1: cy, x2: cx + Rpx, y2: cy, stroke: '#175676', 'stroke-width': 2.6 }, svg);
+      el('line', { x1: cx, y1: cy, x2: cx - rpx, y2: cy, stroke: '#b84d24', 'stroke-width': 2.6 }, svg);
+      el('circle', { cx, cy, r: 4.5, fill: '#16191d' }, svg);
+      svgPillLabel(svg, cx + Rpx * 0.62, cy - 18, `R = ${fmt(R)}`, '#eaf1f5', '#175676', '#175676', 11.5);
+      svgPillLabel(svg, cx - rpx * 0.55, cy + 20, `r = ${fmt(r)}`, '#f9ede7', '#b84d24', '#b84d24', 11.5);
+
+      const sOut = PI_APP * R * R;
+      const sIn = PI_APP * r * r;
+      const S = sOut - sIn;
+      const P = PI_APP * 2 * R + PI_APP * 2 * r;
+      if (compShowArea) {
+        svgPillLabel(svg, cx, cy - Rpx - 22, `שטח הטבעת: ${fmt(sOut)} - ${fmt(sIn)} = ${fmt(S)}`, '#e8f3ed', '#236647', '#236647', 11.5);
+      }
+      $('compTitle').textContent = 'טבעת (עיגול גדול פחות עיגול קטן)';
+      $('compTrapBadge').textContent = 'לא לחשב π(R − r)²!';
+      $('compStatP').textContent = `${fmt(P)} ס״מ`;
+      $('compStatS').textContent = `${fmt(S)} סמ״ר`;
+      $('compFormulaP').innerHTML = `<strong>אורך שפת הטבעת (מעגל חיצוני + מעגל פנימי):</strong><br>${ltr(`P = 2πR + 2πr = ${fmt(2 * PI_APP * R)} + ${fmt(2 * PI_APP * r)} = ${fmt(P)} ס״מ`)}`;
+      $('compFormulaS').innerHTML = `<strong>שטח הטבעת:</strong><br>${ltr(`S = πR² − πr² = ${fmt(sOut)} − ${fmt(sIn)} = ${fmt(S)} סמ״ר`)}`;
+      $('compTipBox').innerHTML = `<strong>מלכודת קלאסית:</strong> שטח הטבעת אינו ${ltr(`π(R − r)²`)}! חייבים לחשב את שטח העיגול הגדול ולחסר ממנו את שטח העיגול הקטן (כלומר ${ltr('πR² − πr²')}).`;
+    } else {
+      const L = compRectL, W = compRectW, r = W / 2;
+      const pxPerCm = Math.min(26, 400 / (L + r));
+      const Lw = L * pxPerCm, Ww = W * pxPerCm, Rpx = r * pxPerCm;
+      const startX = 290 - (Lw + Rpx) / 2;
+      const topY = 186 - Ww / 2;
+      // Fill rect
+      el('rect', {
+        x: startX, y: topY, width: Lw, height: Ww,
+        fill: compShowArea ? 'rgba(23,86,118,0.16)' : 'rgba(23,86,118,0.05)', stroke: 'none'
+      }, svg);
+      // Fill semicircle on right
+      el('path', {
+        d: `M ${startX + Lw} ${topY} A ${Rpx} ${Rpx} 0 0 1 ${startX + Lw} ${topY + Ww} Z`,
+        fill: compShowArea ? 'rgba(35,102,71,0.2)' : 'rgba(35,102,71,0.05)', stroke: 'none'
+      }, svg);
+      // Internal dashed seam (NOT part of outer perimeter!)
+      el('line', {
+        x1: startX + Lw, y1: topY, x2: startX + Lw, y2: topY + Ww,
+        stroke: 'rgba(22,25,29,0.35)', 'stroke-width': 2, 'stroke-dasharray': '5 5'
+      }, svg);
+      // Outer perimeter
+      const pStroke = compShowPerim ? 5 : 2.2;
+      el('path', {
+        d: `M ${startX + Lw} ${topY} L ${startX} ${topY} L ${startX} ${topY + Ww} L ${startX + Lw} ${topY + Ww}`,
+        fill: 'none', stroke: '#b84d24', 'stroke-width': pStroke, 'stroke-linejoin': 'round'
+      }, svg);
+      el('path', {
+        d: `M ${startX + Lw} ${topY} A ${Rpx} ${Rpx} 0 0 1 ${startX + Lw} ${topY + Ww}`,
+        fill: 'none', stroke: '#175676', 'stroke-width': pStroke
+      }, svg);
+      svgPillLabel(svg, startX + Lw / 2, topY - 22, `L = ${fmt(L)}`, '#f9ede7', '#b84d24', '#b84d24', 12);
+      svgPillLabel(svg, startX + Lw / 2, topY + Ww + 22, `L = ${fmt(L)}`, '#f9ede7', '#b84d24', '#b84d24', 12);
+      svgPillLabel(svg, startX - 36, topY + Ww / 2, `W = ${fmt(W)}`, '#f9ede7', '#b84d24', '#b84d24', 11.5);
+      svgPillLabel(svg, startX + Lw + Rpx + 34, topY + Ww / 2, `πr = ${fmt(PI_APP * r)}`, '#eaf1f5', '#175676', '#175676', 11.5);
+      if (compShowArea) {
+        svgText(svg, startX + Lw / 2, topY + Ww / 2, `${fmt(L * W)}`, { fill: '#175676', size: 15, weight: 800 });
+        svgText(svg, startX + Lw + Rpx * 0.48, topY + Ww / 2, `${fmt((PI_APP * r * r) / 2)}`, { fill: '#236647', size: 12.5, weight: 800 });
+      }
+      const sRect = L * W, sSemi = (PI_APP * r * r) / 2, S = sRect + sSemi;
+      const P = 2 * L + W + PI_APP * r;
+      $('compTitle').textContent = 'מלבן + חצי עיגול (חלון / מסלול)';
+      $('compTrapBadge').textContent = 'לא סופרים את הקו המקווקו הפנימי!';
+      $('compStatP').textContent = `${fmt(P)} ס״מ`;
+      $('compStatS').textContent = `${fmt(S)} סמ״ר`;
+      $('compFormulaP').innerHTML = `<strong>היקף חיצוני בלבד (בלי הקו הפנימי!):</strong><br>${ltr(`P = L + L + W + πr = ${fmt(2 * L)} + ${fmt(W)} + ${fmt(PI_APP * r)} = ${fmt(P)} ס״מ`)}`;
+      $('compFormulaS').innerHTML = `<strong>שטח כולל (מלבן + חצי עיגול):</strong><br>${ltr(`S = (${fmt(L)}×${fmt(W)}) + ½π(${fmt(r)})² = ${fmt(sRect)} + ${fmt(sSemi)} = ${fmt(S)} סמ״ר`)}`;
+      $('compTipBox').innerHTML = `<strong>כלל זהב לצורות מורכבות:</strong> בהיקף סופרים <strong>רק את הגבול החיצוני</strong> (אדום + כחול). הקו המקווקו שבתוך הצורה אינו חלק מההיקף!`;
+    }
+  }
+
+  document.querySelectorAll('[data-comp]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-comp]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      compType = btn.dataset.comp;
+      renderCompControls();
+      renderComposite();
+    });
+  });
+  $('compHighlightPerim').addEventListener('change', (e) => { compShowPerim = e.target.checked; renderComposite(); });
+  $('compShowFormula').addEventListener('change', (e) => { compShowArea = e.target.checked; renderComposite(); });
+
+  /* =========================================================================
+   * MODE 2: STEP-BY-STEP GUIDE
+   * ========================================================================= */
+  const GUIDE_STEPS = [
+    {
+      btn: 'מעגל מול עיגול',
+      heading: '1. ההבדל בין מעגל לעיגול וחלקי המעגל',
+      visualTitle: 'קו המסגרת לעומת השטח הפנימי',
+      body: `<p style="margin:0 0 8px;">בגיאומטריה יש הבדל מדויק בין שתי מילים שאנחנו לפעמים מבלבלים ביום-יום:</p>
+        <ul style="margin:0;padding-right:20px;line-height:1.7;">
+          <li><strong>מעגל</strong> — קו המסגרת החיצוני בלבד (כמו חישוק או גומייה). מודדים את <strong>היקפו</strong> בס״מ / מ׳.</li>
+          <li><strong>עיגול</strong> — כל השטח הפנימי כולל המסגרת (כמו פיצה או מטבע). מודדים את <strong>שטחו</strong> בסמ״ר / מ״ר.</li>
+          <li><strong>רדיוס (${ltr('r')})</strong> — קטע מהמרכז ${ltr('O')} אל המעגל.</li>
+          <li><strong>קוטר (${ltr('d')})</strong> — מיתר שעובר דרך המרכז ${ltr('O')}. תמיד ${ltr('d = 2r')}.</li>
+        </ul>`,
+      worked: [
+        `נתון מעגל שרדיוסו ${ltr('r = 7 ס״מ')}. מה אורכו של הקוטר?`,
+        `נשתמש בקשר: הקוטר ארוך פי 2 מהרדיוס (${ltr('d = 2 × r')}).`,
+        `נציב: ${ltr('d = 2 × 7 = 14 ס״מ')}. ✓`
+      ],
+      draw(svg) {
+        el('circle', { cx: 165, cy: 165, r: 90, fill: 'none', stroke: '#175676', 'stroke-width': 7 }, svg);
+        el('circle', { cx: 165, cy: 165, r: 4, fill: '#16191d' }, svg);
+        svgText(svg, 165, 165, 'רק מסגרת', { fill: '#175676', size: 15, weight: 800, dir: 'rtl' });
+        svgText(svg, 165, 282, 'מעגל (היקף C)', { fill: '#175676', size: 14, weight: 800, dir: 'rtl' });
+
+        el('circle', { cx: 395, cy: 165, r: 90, fill: 'rgba(35,102,71,0.25)', stroke: '#236647', 'stroke-width': 4 }, svg);
+        el('line', { x1: 305, y1: 165, x2: 485, y2: 165, stroke: '#b84d24', 'stroke-width': 3 }, svg);
+        el('line', { x1: 395, y1: 165, x2: 395, y2: 75, stroke: '#175676', 'stroke-width': 3 }, svg);
+        el('circle', { cx: 395, cy: 165, r: 4.5, fill: '#16191d' }, svg);
+        svgPillLabel(svg, 418, 120, 'r', '#eaf1f5', '#175676', '#175676', 12);
+        svgPillLabel(svg, 440, 185, 'd = 2r', '#f9ede7', '#b84d24', '#b84d24', 11.5);
+        svgText(svg, 395, 282, 'עיגול (שטח S)', { fill: '#236647', size: 14, weight: 800, dir: 'rtl' });
+      }
+    },
+    {
+      btn: 'פאי והיקף',
+      heading: '2. מהו פאי (π) ואיך מחשבים היקף?',
+      visualTitle: 'כל היקף = 3.14 קטרים',
+      body: `<p style="margin:0 0 8px;">בכל מעגל בעולם, אם פורשים את ההיקף לקו ישר ומודדים כמה קטרים נכנסים בו — מקבלים תמיד <strong>3 קטרים ועוד קצת</strong>:</p>
+        <div class="formula-box">${ltr('C ÷ d = π ≈ 3.14')}<br><strong>נוסחת ההיקף:</strong> ${ltr('C = π × d = 2 × π × r')}</div>`,
+      worked: [
+        `מהו היקף של גלגל שרדיוסו ${ltr('r = 5 ס״מ')}?`,
+        `שלב 1: נמצא את הקוטר: ${ltr('d = 2 × 5 = 10 ס״מ')}.`,
+        `שלב 2: נכפול ב-פאי: ${ltr('C = 3.14 × 10 = 31.4 ס״מ')}. ✓`
+      ],
+      draw(svg) {
+        const y = 175;
+        el('circle', { cx: 95, cy: 105, r: 40, fill: 'rgba(23,86,118,0.1)', stroke: '#b84d24', 'stroke-width': 4.5 }, svg);
+        el('line', { x1: 55, y1: 105, x2: 135, y2: 105, stroke: '#175676', 'stroke-width': 3 }, svg);
+        svgPillLabel(svg, 95, 50, 'd', '#eaf1f5', '#175676', '#175676', 13);
+        const segs = [
+          { w: 120, c: '#175676', l: '1d' },
+          { w: 120, c: '#216b91', l: '2d' },
+          { w: 120, c: '#2b80aa', l: '3d' },
+          { w: 17, c: '#b84d24', l: '' }
+        ];
+        let x = 90;
+        segs.forEach(s => {
+          el('rect', { x, y, width: s.w, height: 34, fill: s.c, rx: 3, stroke: '#fff', 'stroke-width': 1.5 }, svg);
+          if (s.l) svgText(svg, x + s.w / 2, y + 17, s.l, { fill: '#fff', size: 13, weight: 800 });
+          x += s.w;
+        });
+        svgPillLabel(svg, 466, y - 22, '+0.14d', '#f9ede7', '#b84d24', '#b84d24', 11.5);
+        svgText(svg, 280, 245, 'C = 3.14 × d  (פאי ≈ 3.14)', { fill: '#16191d', size: 16, weight: 800 });
+      }
+    },
+    {
+      btn: 'שטח S = πr²',
+      heading: '3. מאיפה מגיעה הנוסחה S = πr²?',
+      visualTitle: 'מעיגול למלבן בעל מידות πr על r',
+      body: `<p style="margin:0 0 8px;">כשחותכים עיגול להרבה גזרות דקות ומסדרים אותן זו בתוך זו, מתקבל כמעט <strong>מלבן</strong>:</p>
+        <ul style="margin:0 0 8px;padding-right:20px;line-height:1.7;">
+          <li>רוחב המלבן = <strong>חצי היקף</strong> = ${ltr('π × r')}</li>
+          <li>גובה המלבן = <strong>הרדיוס</strong> = ${ltr('r')}</li>
+        </ul>
+        <div class="formula-box success-accent">${ltr('S = πr × r = πr²')}<br><strong>זהירות!</strong> ${ltr('r² = r × r')} (לא ${ltr('2 × r')}!).</div>`,
+      worked: [
+        `חשבו שטח עיגול שקוטרו ${ltr('d = 12 ס״מ')}.`,
+        `שלב 1 (קריטי!): נמצא קודם את הרדיוס: ${ltr('r = 12 ÷ 2 = 6 ס״מ')}.`,
+        `שלב 2: נחשב ${ltr('r² = 6 × 6 = 36')}.`,
+        `שלב 3: נכפול ב-פאי: ${ltr('S = 3.14 × 36 = 113.04 סמ״ר')}. ✓`
+      ],
+      draw(svg) {
+        const rx = 120, ry = 100, rw = 320, rh = 110;
+        const n = 16;
+        const dx = rw / n;
+        for (let i = 0; i < n; i++) {
+          const isTop = i % 2 === 0;
+          el('polygon', {
+            points: isTop
+              ? `${rx + i * dx},${ry} ${rx + (i + 1) * dx},${ry} ${rx + (i + 0.5) * dx},${ry + rh}`
+              : `${rx + (i + 0.5) * dx},${ry} ${rx + i * dx},${ry + rh} ${rx + (i + 1) * dx},${ry + rh}`,
+            fill: isTop ? '#175676' : '#b84d24', stroke: '#fff', 'stroke-width': 1
+          }, svg);
+        }
+        el('rect', { x: rx, y: ry, width: rw, height: rh, fill: 'none', stroke: '#236647', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }, svg);
+        svgPillLabel(svg, rx + rw / 2, ry - 22, 'רוחב = חצי היקף (πr)', '#eaf1f5', '#175676', '#175676', 12);
+        svgPillLabel(svg, rx - 34, ry + rh / 2, 'r', '#e8f3ed', '#236647', '#236647', 13);
+        svgText(svg, 280, 265, 'S = (πr) × r = πr²', { fill: '#236647', size: 18, weight: 800 });
+      }
+    },
+    {
+      btn: 'חצי ורבע עיגול',
+      heading: '4. המלכודת של חצי עיגול ורבע עיגול',
+      visualTitle: 'הקו הישר שסוגר את ההיקף',
+      body: `<p style="margin:0 0 8px;">בשטח פשוט מחלקים ב-2 (לחצי עיגול) או ב-4 (לרבע עיגול). <strong>אבל בהיקף זהירות!</strong></p>
+        <div class="formula-box exam-accent">
+          <strong>חצי עיגול:</strong> ${ltr('P = πr + 2r')} &nbsp;|&nbsp; ${ltr('S = πr² ÷ 2')}<br>
+          <strong>רבע עיגול:</strong> ${ltr('P = (πr ÷ 2) + 2r')} &nbsp;|&nbsp; ${ltr('S = πr² ÷ 4')}
+        </div>`,
+      worked: [
+        `חשבו היקף של חצי עיגול שרדיוסו ${ltr('r = 10 ס״מ')}.`,
+        `שלב 1: אורך הקשת המעוגלת: ${ltr('πr = 3.14 × 10 = 31.4 ס״מ')}.`,
+        `שלב 2: נוסיף את הקוטר הישר הסוגר: ${ltr('d = 2 × 10 = 20 ס״מ')}.`,
+        `סך הכל ההיקף: ${ltr('31.4 + 20 = 51.4 ס״מ')}. ✓`
+      ],
+      draw(svg) {
+        // Semicircle
+        el('path', { d: 'M 70 210 A 90 90 0 0 1 250 210 Z', fill: 'rgba(23,86,118,0.16)' }, svg);
+        el('path', { d: 'M 70 210 A 90 90 0 0 1 250 210', fill: 'none', stroke: '#175676', 'stroke-width': 5 }, svg);
+        el('line', { x1: 70, y1: 210, x2: 250, y2: 210, stroke: '#b84d24', 'stroke-width': 5 }, svg);
+        svgPillLabel(svg, 160, 102, 'πr', '#eaf1f5', '#175676', '#175676', 12);
+        svgPillLabel(svg, 160, 236, '+ קוטר 2r', '#f9ede7', '#b84d24', '#b84d24', 11.5);
+        // Quarter
+        el('path', { d: 'M 340 220 L 340 100 A 120 120 0 0 1 460 220 Z', fill: 'rgba(35,102,71,0.16)' }, svg);
+        el('path', { d: 'M 340 100 A 120 120 0 0 1 460 220', fill: 'none', stroke: '#175676', 'stroke-width': 5 }, svg);
+        el('line', { x1: 340, y1: 220, x2: 340, y2: 100, stroke: '#b84d24', 'stroke-width': 5 }, svg);
+        el('line', { x1: 340, y1: 220, x2: 460, y2: 220, stroke: '#b84d24', 'stroke-width': 5 }, svg);
+        svgPillLabel(svg, 442, 118, '½πr', '#eaf1f5', '#175676', '#175676', 12);
+        svgPillLabel(svg, 400, 246, '+ שני רדיוסים', '#f9ede7', '#b84d24', '#b84d24', 11.5);
+      }
+    },
+    {
+      btn: 'טבעת והפוך מהיקף',
+      heading: '5. שטח טבעת ומציאת רדיוס מתוך היקף',
+      visualTitle: 'שטח עיגול חיצוני פחות עיגול פנימי',
+      body: `<ul style="margin:0 0 10px;padding-right:20px;line-height:1.7;">
+          <li><strong>שטח טבעת:</strong> ${ltr('S = πR² − πr²')} (חיסור שטחים, לא רדיוסים!).</li>
+          <li><strong>מציאת קוטר מהיקף:</strong> ${ltr('d = C ÷ 3.14')}</li>
+          <li><strong>מציאת רדיוס מהיקף:</strong> ${ltr('r = C ÷ 6.28')}</li>
+        </ul>`,
+      worked: [
+        `מהו שטח טבעת שבה ${ltr('R = 10 ס״מ')} ו-${ltr('r = 6 ס״מ')}?`,
+        `שלב 1: שטח עיגול גדול: ${ltr('3.14 × 10² = 314 סמ״ר')}.`,
+        `שלב 2: שטח עיגול קטן: ${ltr('3.14 × 6² = 3.14 × 36 = 113.04 סמ״ר')}.`,
+        `שלב 3: נחסר: ${ltr('314 − 113.04 = 200.96 סמ״ר')}. ✓`
+      ],
+      draw(svg) {
+        const cx = 280, cy = 160;
+        el('path', {
+          d: `M ${cx - 108} ${cy} A 108 108 0 1 0 ${cx + 108} ${cy} A 108 108 0 1 0 ${cx - 108} ${cy} Z M ${cx - 60} ${cy} A 60 60 0 1 1 ${cx + 60} ${cy} A 60 60 0 1 1 ${cx - 60} ${cy} Z`,
+          fill: 'rgba(23,86,118,0.28)', 'fill-rule': 'evenodd'
+        }, svg);
+        el('circle', { cx, cy, r: 108, fill: 'none', stroke: '#175676', 'stroke-width': 3.5 }, svg);
+        el('circle', { cx, cy, r: 60, fill: '#fcfaf5', stroke: '#b84d24', 'stroke-width': 3.5 }, svg);
+        el('line', { x1: cx, y1: cy, x2: cx + 108, y2: cy, stroke: '#175676', 'stroke-width': 2.5 }, svg);
+        el('line', { x1: cx, y1: cy, x2: cx - 60, y2: cy, stroke: '#b84d24', 'stroke-width': 2.5 }, svg);
+        svgPillLabel(svg, cx + 65, cy - 18, 'R = 10', '#eaf1f5', '#175676', '#175676', 12);
+        svgPillLabel(svg, cx - 35, cy + 20, 'r = 6', '#f9ede7', '#b84d24', '#b84d24', 12);
+        svgText(svg, 280, 294, 'S = πR² − πr²', { fill: '#236647', size: 17, weight: 800 });
+      }
+    }
+  ];
+
+  let guideIdx = 0;
+  let guideReveal = 1;
+
+  function buildGuideBtns() {
+    const wrap = $('guideStepBtns');
+    wrap.innerHTML = '';
+    GUIDE_STEPS.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.className = 'guide-step-btn' + (i === guideIdx ? ' active' : '');
+      b.innerHTML = `<span class="step-num">${i + 1}</span><span>${s.btn}</span>`;
+      b.addEventListener('click', () => { guideIdx = i; guideReveal = 1; renderGuide(); });
+      wrap.appendChild(b);
+    });
+  }
+
+  function renderGuide() {
+    buildGuideBtns();
+    const s = GUIDE_STEPS[guideIdx];
+    $('guideVisualTitle').textContent = s.visualTitle;
+    $('guideStepBadge').textContent = `שלב ${guideIdx + 1} מתוך ${GUIDE_STEPS.length}`;
+    $('guideHeading').textContent = s.heading;
+    $('guideBody').innerHTML = s.body;
+    const svg = $('guideSvg');
+    clearSvg(svg);
+    s.draw(svg);
+
+    const wArea = $('guideWorkedArea');
+    wArea.innerHTML = s.worked.slice(0, guideReveal).map((line, idx) =>
+      `<div class="worked-step ${idx === s.worked.length - 1 ? 'final' : ''}">${line}</div>`
+    ).join('');
+    $('guideRevealBtn').disabled = guideReveal >= s.worked.length;
+    $('guideRevealBtn').textContent = guideReveal >= s.worked.length ? 'כל השלבים מוצגים ✓' : `חשוף שלב ${guideReveal + 1}/${s.worked.length}`;
+    $('guidePrevBtn').disabled = guideIdx === 0;
+    $('guideNextBtn').textContent = guideIdx === GUIDE_STEPS.length - 1 ? 'לתרגול ואתגר ←' : 'הבא ←';
+  }
+
+  $('guideRevealBtn').addEventListener('click', () => {
+    guideReveal = Math.min(GUIDE_STEPS[guideIdx].worked.length, guideReveal + 1);
+    renderGuide();
+  });
+  $('guidePrevBtn').addEventListener('click', () => {
+    if (guideIdx > 0) { guideIdx--; guideReveal = 1; renderGuide(); }
+  });
+  $('guideNextBtn').addEventListener('click', () => {
+    if (guideIdx < GUIDE_STEPS.length - 1) { guideIdx++; guideReveal = 1; renderGuide(); }
+    else document.querySelector('[data-mode="practice"]').click();
+  });
+
+  /* =========================================================================
+   * MODE 3: PRACTICE & CHALLENGE
+   * ========================================================================= */
+  let pqDiff = 'basic';
+  let pqTopic = 'all';
+  let currentQ = null;
+  let selectedMcq = null;
+  let answeredQ = false;
+  let score = { correct: 0, total: 0, streak: 0, best: 0 };
+
+  function drawCircleQ(svg, rLabel, dLabel, opts = {}) {
+    const cx = 280, cy = 160, R = 95;
+    el('circle', {
+      cx, cy, r: R,
+      fill: opts.fillArea ? 'rgba(35,102,71,0.18)' : 'rgba(23,86,118,0.06)',
+      stroke: opts.strokeCirc || '#175676',
+      'stroke-width': opts.circBold ? 5.5 : 3
+    }, svg);
+    el('circle', { cx, cy, r: 4.5, fill: '#16191d' }, svg);
+    svgText(svg, cx, cy + 16, 'O', { fill: '#16191d', size: 12, weight: 800 });
+    if (rLabel) {
+      el('line', { x1: cx, y1: cy, x2: cx + R, y2: cy, stroke: '#175676', 'stroke-width': 3.5 }, svg);
+      svgPillLabel(svg, cx + R / 2, cy - 18, rLabel, '#eaf1f5', '#175676', '#175676', 12.5);
+    }
+    if (dLabel) {
+      el('line', { x1: cx - R, y1: cy, x2: cx + R, y2: cy, stroke: '#b84d24', 'stroke-width': 3.5 }, svg);
+      svgPillLabel(svg, cx, cy - 20, dLabel, '#f9ede7', '#b84d24', '#b84d24', 12.5);
+    }
+    if (opts.topBadge) {
+      svgPillLabel(svg, cx, cy - R - 24, opts.topBadge, opts.topBg || '#eaf1f5', opts.topColor || '#175676', opts.topColor || '#175676', 12);
+    }
+  }
+
+  function makeQuestion() {
+    const pool = [];
+    const add = (topic, diffs, fn) => {
+      if ((pqTopic === 'all' || pqTopic === topic) && diffs.includes(pqDiff)) pool.push(fn);
+    };
+
+    // PARTS
+    add('parts', ['basic'], () => {
+      const r = randPick([3, 4, 5, 6, 7, 8, 9, 12]);
+      const askD = Math.random() < 0.5;
+      if (askD) {
+        return {
+          topicName: 'חלקי מעגל', type: 'num', unit: 'ס״מ', answer: 2 * r, tol: 0.05,
+          prompt: `רדיוס מעגל הוא ${ltr(`r = ${r} ס״מ`)}. מהו אורך הקוטר (${ltr('d')})?`,
+          hint: `הקוטר עובר דרך המרכז ושווה לפעמיים הרדיוס: ${ltr('d = 2 × r')}.`,
+          solution: [ltr(`d = 2 × r = 2 × ${r} = ${2 * r} ס״מ`)],
+          draw: (svg) => drawCircleQ(svg, `r = ${r} ס״מ`, null)
+        };
+      }
+      return {
+        topicName: 'חלקי מעגל', type: 'num', unit: 'ס״מ', answer: r, tol: 0.05,
+        prompt: `קוטר מעגל הוא ${ltr(`d = ${2 * r} ס״מ`)}. מהו אורך הרדיוס (${ltr('r')})?`,
+        hint: `הרדיוס הוא חצי מהקוטר: ${ltr('r = d ÷ 2')}.`,
+        solution: [ltr(`r = d ÷ 2 = ${2 * r} ÷ 2 = ${r} ס״מ`)],
+        draw: (svg) => drawCircleQ(svg, null, `d = ${2 * r} ס״מ`)
+      };
+    });
+
+    add('parts', ['basic'], () => ({
+      topicName: 'חלקי מעגל', type: 'mcq',
+      prompt: `איזה קטע בתרשים הוא <strong>מיתר</strong> אך <strong>אינו קוטר</strong>?`,
+      options: ['קטע AB (עובר ב-O)', 'קטע PQ (לא עובר ב-O)', 'קטע OA (מהמרכז)', 'אף אחד מהם'],
+      answer: 1,
+      hint: `קוטר חייב לעבור דרך המרכז ${ltr('O')}. מיתר רגיל מחבר שתי נקודות על המעגל בלי לעבור ב-${ltr('O')}.`,
+      solution: [`קטע ${ltr('PQ')} מחבר שתי נקודות על המעגל ואינו עובר במרכז ${ltr('O')}, לכן הוא מיתר שאינו קוטר.`, `קטע ${ltr('AB')} עובר ב-${ltr('O')} (קוטר) ו-${ltr('OA')} הוא רדיוס.`],
+      draw: (svg) => {
+        const cx = 280, cy = 160, R = 95;
+        el('circle', { cx, cy, r: R, fill: 'rgba(23,86,118,0.05)', stroke: '#175676', 'stroke-width': 3 }, svg);
+        // AB diameter
+        const A = polar(cx, cy, R, 0.2), B = polar(cx, cy, R, Math.PI + 0.2);
+        el('line', { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: '#b84d24', 'stroke-width': 3.5 }, svg);
+        svgText(svg, A.x + 16, A.y, 'A', { fill: '#b84d24', size: 13 });
+        svgText(svg, B.x - 16, B.y, 'B', { fill: '#b84d24', size: 13 });
+        // PQ chord
+        const P = polar(cx, cy, R, -2.2), Q = polar(cx, cy, R, -0.75);
+        el('line', { x1: P.x, y1: P.y, x2: Q.x, y2: Q.y, stroke: '#7c3aed', 'stroke-width': 3.5 }, svg);
+        svgText(svg, P.x - 12, P.y - 12, 'P', { fill: '#7c3aed', size: 13 });
+        svgText(svg, Q.x + 14, Q.y - 10, 'Q', { fill: '#7c3aed', size: 13 });
+        el('circle', { cx, cy, r: 4.5, fill: '#16191d' }, svg);
+        svgText(svg, cx, cy + 16, 'O', { fill: '#16191d', size: 12 });
+      }
+    }));
+
+    // CIRCUMFERENCE
+    add('circ', ['basic'], () => {
+      const useD = Math.random() < 0.5;
+      if (useD) {
+        const d = randPick([4, 5, 6, 8, 10, 12, 20]);
+        const ans = +(PI_APP * d).toFixed(2);
+        return {
+          topicName: 'היקף המעגל', type: 'num', unit: 'ס״מ', answer: ans, tol: 0.12,
+          prompt: `חשבו את <strong>היקף המעגל</strong> שקוטרו ${ltr(`d = ${d} ס״מ`)}.`,
+          hint: `השתמשו בנוסחה ${ltr('C = π × d')} עם ${ltr('π ≈ 3.14')}.`,
+          solution: [ltr(`C = 3.14 × ${d} = ${ans} ס״מ`)],
+          draw: (svg) => drawCircleQ(svg, null, `d = ${d} ס״מ`, { circBold: true, strokeCirc: '#0f766e' })
+        };
+      }
+      const r = randPick([2, 3, 4, 5, 6, 10]);
+      const ans = +(PI_APP * 2 * r).toFixed(2);
+      return {
+        topicName: 'היקף המעגל', type: 'num', unit: 'ס״מ', answer: ans, tol: 0.12,
+        prompt: `חשבו את <strong>היקף המעגל</strong> שרדיוסו ${ltr(`r = ${r} ס״מ`)}.`,
+        hint: `קודם מצאו את הקוטר ${ltr(`d = 2 × ${r} = ${2 * r}`)}, ואז כפלו ב-${ltr('3.14')}.`,
+        solution: [ltr(`d = 2 × ${r} = ${2 * r} ס״מ`), ltr(`C = 3.14 × ${2 * r} = ${ans} ס״מ`)],
+        draw: (svg) => drawCircleQ(svg, `r = ${r} ס״מ`, null, { circBold: true, strokeCirc: '#0f766e' })
+      };
+    });
+
+    add('circ', ['advanced'], () => {
+      const r = randPick([3, 4, 5, 6, 7, 8, 10, 15]);
+      const C = +(2 * PI_APP * r).toFixed(2);
+      const askR = Math.random() < 0.6;
+      return {
+        topicName: 'רדיוס מתוך היקף', type: 'num', unit: 'ס״מ', answer: askR ? r : 2 * r, tol: 0.08,
+        prompt: `היקפו של מעגל הוא ${ltr(`C = ${C} ס״מ`)}. מהו אורך <strong>${askR ? 'הרדיוס' : 'הקוטר'}</strong>?`,
+        hint: `חלקו את ההיקף ב-${ltr('3.14')} כדי לקבל את הקוטר ${ltr('d')}` + (askR ? `, ואז חלקו ב-2 כדי לקבל ${ltr('r')}.` : '.'),
+        solution: [ltr(`d = ${C} ÷ 3.14 = ${2 * r} ס״מ`), ...(askR ? [ltr(`r = ${2 * r} ÷ 2 = ${r} ס״מ`)] : [])],
+        draw: (svg) => drawCircleQ(svg, askR ? 'r = ?' : null, askR ? null : 'd = ?', { circBold: true, strokeCirc: '#0f766e', topBadge: `C = ${C} ס״מ`, topColor: '#0f766e', topBg: '#ecfdf5' })
+      };
+    });
+
+    // AREA
+    add('area', ['basic'], () => {
+      const r = randPick([2, 3, 4, 5, 6, 10]);
+      const ans = +(PI_APP * r * r).toFixed(2);
+      return {
+        topicName: 'שטח העיגול', type: 'num', unit: 'סמ״ר', answer: ans, tol: 0.25,
+        prompt: `חשבו את <strong>שטח העיגול</strong> שרדיוסו ${ltr(`r = ${r} ס״מ`)}.`,
+        hint: `השתמשו ב-${ltr('S = π × r² = 3.14 × r × r')}. זכרו: בריבוע = מספר כפול עצמו!`,
+        solution: [ltr(`r² = ${r} × ${r} = ${r * r}`), ltr(`S = 3.14 × ${r * r} = ${ans} סמ״ר`)],
+        draw: (svg) => drawCircleQ(svg, `r = ${r} ס״מ`, null, { fillArea: true })
+      };
+    });
+
+    add('area', ['advanced'], () => {
+      const r = randPick([3, 4, 5, 6, 7, 8, 10]);
+      const d = 2 * r;
+      const ans = +(PI_APP * r * r).toFixed(2);
+      return {
+        topicName: 'שטח מתוך קוטר', type: 'num', unit: 'סמ״ר', answer: ans, tol: 0.3,
+        prompt: `קוטרו של עיגול הוא ${ltr(`d = ${d} ס״מ`)}. מהו <strong>שטח העיגול</strong>?`,
+        hint: `אל תציבו את הקוטר בנוסחת השטח! קודם מצאו ${ltr(`r = ${d} ÷ 2 = ${r}`)}.`,
+        solution: [ltr(`r = ${d} ÷ 2 = ${r} ס״מ`), ltr(`S = 3.14 × ${r}² = 3.14 × ${r * r} = ${ans} סמ״ר`)],
+        draw: (svg) => drawCircleQ(svg, null, `d = ${d} ס״מ`, { fillArea: true })
+      };
+    });
+
+    // COMPOSITE
+    add('comp', ['advanced'], () => {
+      const r = randPick([4, 6, 8, 10]);
+      const askPerim = Math.random() < 0.6;
+      const ans = askPerim ? +(PI_APP * r + 2 * r).toFixed(2) : +((PI_APP * r * r) / 2).toFixed(2);
+      return {
+        topicName: 'חצי עיגול', type: 'num', unit: askPerim ? 'ס״מ' : 'סמ״ר', answer: ans, tol: 0.2,
+        prompt: askPerim
+          ? `חשבו את <strong>ההיקף המלא</strong> של חצי העיגול בתרשים (${ltr(`r = ${r} ס״מ`)}).`
+          : `חשבו את <strong>שטח</strong> חצי העיגול בתרשים (${ltr(`r = ${r} ס״מ`)}).`,
+        hint: askPerim ? `חצי מעגל (${ltr('πr')}) + הקוטר הישר (${ltr('2r')})!` : `חשבו שטח עיגול שלם וחלקו ב-2.`,
+        solution: askPerim
+          ? [ltr(`קשת: πr = 3.14 × ${r} = ${fmt(PI_APP * r)} ס״מ`), ltr(`קוטר: d = 2 × ${r} = ${2 * r} ס״מ`), ltr(`P = ${fmt(PI_APP * r)} + ${2 * r} = ${ans} ס״מ`)]
+          : [ltr(`S_full = 3.14 × ${r}² = ${fmt(PI_APP * r * r)} סמ״ר`), ltr(`S_semi = ${fmt(PI_APP * r * r)} ÷ 2 = ${ans} סמ״ר`)],
+        draw: (svg) => {
+          const cx = 280, cy = 225, Rpx = 115;
+          el('path', { d: `M ${cx - Rpx} ${cy} A ${Rpx} ${Rpx} 0 0 1 ${cx + Rpx} ${cy} Z`, fill: askPerim ? 'rgba(23,86,118,0.08)' : 'rgba(35,102,71,0.2)', stroke: '#175676', 'stroke-width': 4 }, svg);
+          el('line', { x1: cx - Rpx, y1: cy, x2: cx + Rpx, y2: cy, stroke: '#b84d24', 'stroke-width': 4.5 }, svg);
+          svgPillLabel(svg, cx, cy + 28, `d = ${2 * r} (r = ${r})`, '#f9ede7', '#b84d24', '#b84d24', 12);
+        }
+      };
+    });
+
+    add('comp', ['advanced'], () => {
+      const r = randPick([4, 6, 8, 10]);
+      const ans = +((PI_APP * 2 * r) / 4 + 2 * r).toFixed(2);
+      return {
+        topicName: 'רבע עיגול', type: 'num', unit: 'ס״מ', answer: ans, tol: 0.2,
+        prompt: `חשבו את <strong>היקף</strong> רבע העיגול בתרשים (${ltr(`r = ${r} ס״מ`)}).`,
+        hint: `ההיקף הוא רבע היקף המעגל + שני הרדיוסים הישרים (${ltr('2r')}).`,
+        solution: [ltr(`קשת: (2 × 3.14 × ${r}) ÷ 4 = ${fmt(PI_APP * r / 2)} ס״מ`), ltr(`2 רדיוסים: 2 × ${r} = ${2 * r} ס״מ`), ltr(`P = ${fmt(PI_APP * r / 2)} + ${2 * r} = ${ans} ס״מ`)],
+        draw: (svg) => {
+          const ox = 220, oy = 250, Rpx = 140;
+          el('path', { d: `M ${ox} ${oy} L ${ox} ${oy - Rpx} A ${Rpx} ${Rpx} 0 0 1 ${ox + Rpx} ${oy} Z`, fill: 'rgba(23,86,118,0.12)', stroke: '#175676', 'stroke-width': 4 }, svg);
+          el('rect', { x: ox, y: oy - 16, width: 16, height: 16, fill: 'none', stroke: '#434a54', 'stroke-width': 1.5 }, svg);
+          el('line', { x1: ox, y1: oy, x2: ox, y2: oy - Rpx, stroke: '#b84d24', 'stroke-width': 4.5 }, svg);
+          el('line', { x1: ox, y1: oy, x2: ox + Rpx, y2: oy, stroke: '#b84d24', 'stroke-width': 4.5 }, svg);
+          svgPillLabel(svg, ox + Rpx / 2, oy + 26, `r = ${r} ס״מ`, '#f9ede7', '#b84d24', '#b84d24', 12);
+        }
+      };
+    });
+
+    add('comp', ['challenge'], () => {
+      const [R, r] = randPick([[10, 6], [10, 5], [8, 4], [7, 3], [6, 4], [12, 8]]);
+      const ans = +(PI_APP * (R * R - r * r)).toFixed(2);
+      return {
+        topicName: 'שטח טבעת', type: 'num', unit: 'סמ״ר', answer: ans, tol: 0.3,
+        prompt: `חשבו את <strong>שטח הטבעת</strong> הצבועה (רדיוס חיצוני ${ltr(`R = ${R}`)}, רדיוס פנימי ${ltr(`r = ${r}`)} ס״מ).`,
+        hint: `הפחיתו את שטח העיגול הקטן משטח העיגול הגדול: ${ltr('πR² − πr²')}.`,
+        solution: [ltr(`S_big = 3.14 × ${R}² = ${fmt(PI_APP * R * R)} סמ״ר`), ltr(`S_small = 3.14 × ${r}² = ${fmt(PI_APP * r * r)} סמ״ר`), ltr(`S_ring = ${fmt(PI_APP * R * R)} − ${fmt(PI_APP * r * r)} = ${ans} סמ״ר`)],
+        draw: (svg) => {
+          const cx = 280, cy = 160, Rpx = 108, rpx = (r / R) * 108;
+          el('path', {
+            d: `M ${cx - Rpx} ${cy} A ${Rpx} ${Rpx} 0 1 0 ${cx + Rpx} ${cy} A ${Rpx} ${Rpx} 0 1 0 ${cx - Rpx} ${cy} Z M ${cx - rpx} ${cy} A ${rpx} ${rpx} 0 1 1 ${cx + rpx} ${cy} A ${rpx} ${rpx} 0 1 1 ${cx - rpx} ${cy} Z`,
+            fill: 'rgba(23,86,118,0.28)', 'fill-rule': 'evenodd'
+          }, svg);
+          el('circle', { cx, cy, r: Rpx, fill: 'none', stroke: '#175676', 'stroke-width': 3 }, svg);
+          el('circle', { cx, cy, r: rpx, fill: '#fcfaf5', stroke: '#b84d24', 'stroke-width': 3 }, svg);
+          el('line', { x1: cx, y1: cy, x2: cx + Rpx, y2: cy, stroke: '#175676', 'stroke-width': 2.5 }, svg);
+          el('line', { x1: cx, y1: cy, x2: cx - rpx, y2: cy, stroke: '#b84d24', 'stroke-width': 2.5 }, svg);
+          svgPillLabel(svg, cx + Rpx * 0.55, cy - 18, `R = ${R}`, '#eaf1f5', '#175676', '#175676', 11.5);
+          svgPillLabel(svg, cx - rpx * 0.52, cy + 20, `r = ${r}`, '#f9ede7', '#b84d24', '#b84d24', 11.5);
+        }
+      };
+    });
+
+    add('comp', ['challenge'], () => {
+      const r = randPick([4, 5, 6, 8, 10]);
+      const side = 2 * r;
+      const ans = +(side * side - PI_APP * r * r).toFixed(2);
+      return {
+        topicName: 'שטח צבוע (ריבוע − עיגול)', type: 'num', unit: 'סמ״ר', answer: ans, tol: 0.35,
+        prompt: `בתוך ריבוע שצלעו ${ltr(`${side} ס״מ`)} חסום עיגול שנוגע בכל צלעותיו. מהו <strong>השטח הצבוע</strong> (הפינות שמחוץ לעיגול)?`,
+        hint: `רדיוס העיגול הוא חצי מצלע הריבוע (${ltr(`r = ${r}`)}). חשבו: שטח ריבוע פחות שטח עיגול!`,
+        solution: [ltr(`S_square = ${side} × ${side} = ${side * side} סמ״ר`), ltr(`S_circle = 3.14 × ${r}² = ${fmt(PI_APP * r * r)} סמ״ר`), ltr(`S_shaded = ${side * side} − ${fmt(PI_APP * r * r)} = ${ans} סמ״ר`)],
+        draw: (svg) => {
+          const s = 196, x0 = 280 - s / 2, y0 = 160 - s / 2;
+          el('rect', { x: x0, y: y0, width: s, height: s, fill: 'rgba(184,77,36,0.28)', stroke: '#b84d24', 'stroke-width': 3 }, svg);
+          el('circle', { cx: 280, cy: 160, r: s / 2, fill: '#fcfaf5', stroke: '#175676', 'stroke-width': 3 }, svg);
+          el('line', { x1: 280, y1: 160, x2: 280 + s / 2, y2: 160, stroke: '#175676', 'stroke-width': 2.5 }, svg);
+          svgPillLabel(svg, 280, y0 - 18, `צלע = ${side} ס״מ`, '#f9ede7', '#b84d24', '#b84d24', 12);
+          svgPillLabel(svg, 280 + s * 0.25, 142, `r = ${r}`, '#eaf1f5', '#175676', '#175676', 11.5);
+        }
+      };
+    });
+
+    // WORD & CONCEPTUAL
+    add('word', ['challenge'], () => ({
+      topicName: 'שאלת הבנה — פי כמה?', type: 'mcq',
+      prompt: `אם <strong>מכפילים פי 2</strong> את הרדיוס של עיגול, פי כמה גדל <strong>שטחו</strong>?`,
+      options: ['פי 2', 'פי 4', 'פי 6.28', 'השטח לא משתנה'],
+      answer: 1,
+      hint: `בנוסחת השטח הרדיוס מופיע בריבוע: ${ltr('(2r)² = 4r²')}! נסו עם ${ltr('r = 1')} מול ${ltr('r = 2')}.`,
+      solution: [`עבור ${ltr('r = 1')}: ${ltr('S = π × 1² = 3.14')}.`, `עבור ${ltr('r = 2')}: ${ltr('S = π × 2² = 4 × 3.14 = 12.56')}.`, `כלומר השטח גדל <strong>פי 4</strong>! (וההיקף גדל רק פי 2).`],
+      draw: (svg) => {
+        el('circle', { cx: 165, cy: 160, r: 44, fill: 'rgba(23,86,118,0.2)', stroke: '#175676', 'stroke-width': 3 }, svg);
+        svgText(svg, 165, 160, 'r', { fill: '#175676', size: 16, weight: 800 });
+        svgText(svg, 165, 232, 'S = πr²', { fill: '#175676', size: 13 });
+        svgText(svg, 255, 160, '←', { fill: '#666e78', size: 22 });
+        el('circle', { cx: 380, cy: 160, r: 88, fill: 'rgba(184,77,36,0.22)', stroke: '#b84d24', 'stroke-width': 3 }, svg);
+        svgText(svg, 380, 160, '2r', { fill: '#b84d24', size: 18, weight: 800 });
+        svgText(svg, 380, 274, 'S = ?', { fill: '#b84d24', size: 14, weight: 800 });
+      }
+    }));
+
+    add('word', ['challenge'], () => {
+      const turns = randPick([5, 10, 20, 50]);
+      const d = randPick([40, 50, 60, 80]); // cm
+      const circCm = +(PI_APP * d).toFixed(2);
+      const distM = +((circCm * turns) / 100).toFixed(2);
+      return {
+        topicName: 'שאלה מילולית — גלגל אופניים', type: 'num', unit: 'מ׳', answer: distM, tol: 0.25,
+        prompt: `גלגל אופניים שקוטרו ${ltr(`${d} ס״מ`)} הסתובב <strong>${turns} סיבובים שלמים</strong>. איזה מרחק עברו האופניים <strong>במטרים</strong>?`,
+        hint: `חשבו היקף סיבוב אחד (${ltr('C = 3.14 × d')}), כפלו ב-${turns}, וחלקו ב-100 כדי להמיר ס״מ למטרים!`,
+        solution: [ltr(`סיבוב 1: 3.14 × ${d} = ${circCm} ס״מ`), ltr(`${turns} סיבובים: ${circCm} × ${turns} = ${fmt(circCm * turns)} ס״מ`), ltr(`המרה למטרים: ${fmt(circCm * turns)} ÷ 100 = ${distM} מ׳`)],
+        draw: (svg) => {
+          el('line', { x1: 60, y1: 230, x2: 500, y2: 230, stroke: '#434a54', 'stroke-width': 4 }, svg);
+          el('circle', { cx: 140, cy: 165, r: 64, fill: 'rgba(23,86,118,0.1)', stroke: '#175676', 'stroke-width': 5 }, svg);
+          el('line', { x1: 76, y1: 165, x2: 204, y2: 165, stroke: '#b84d24', 'stroke-width': 3 }, svg);
+          svgPillLabel(svg, 140, 142, `d = ${d} ס״מ`, '#f9ede7', '#b84d24', '#b84d24', 12);
+          svgPillLabel(svg, 360, 195, `${turns} סיבובים ← ? מ׳`, '#eaf1f5', '#175676', '#175676', 13);
+        }
+      };
+    });
+
+    add('word', ['advanced'], () => {
+      const r = randPick([2, 3, 5, 10]);
+      const ans = +(PI_APP * 2 * r).toFixed(2);
+      return {
+        topicName: 'שאלה מילולית — גדר לערוגה', type: 'num', unit: 'מ׳', answer: ans, tol: 0.15,
+        prompt: `רוצים לגדר ערוגת פרחים עגולה שרדיוסה ${ltr(`${r} מ׳`)}. מהו <strong>אורך הגדר</strong> הנדרש?`,
+        hint: `גדר סביב ערוגה = <strong>היקף המעגל</strong> (${ltr('C = 2 × π × r')}).`,
+        solution: [ltr(`C = 2 × 3.14 × ${r} = ${ans} מ׳`)],
+        draw: (svg) => drawCircleQ(svg, `r = ${r} מ׳`, null, { fillArea: true, circBold: true, strokeCirc: '#b84d24', topBadge: 'גדר = היקף', topColor: '#b84d24', topBg: '#f9ede7' })
+      };
+    });
+
+    add('word', ['basic'], () => {
+      const r = randPick([2, 3, 4, 5]);
+      const ans = +(PI_APP * r * r).toFixed(2);
+      return {
+        topicName: 'שאלה מילולית — דשא עגול', type: 'num', unit: 'מ״ר', answer: ans, tol: 0.25,
+        prompt: `רוצים לשתול דשא בתוך גינה עגולה שרדיוסה ${ltr(`${r} מ׳`)}. מהו <strong>שטח הדשא</strong>?`,
+        hint: `כיסוי פנימי בדשא = <strong>שטח העיגול</strong> (${ltr('S = π × r²')}).`,
+        solution: [ltr(`S = 3.14 × ${r}² = 3.14 × ${r * r} = ${ans} מ״ר`)],
+        draw: (svg) => drawCircleQ(svg, `r = ${r} מ׳`, null, { fillArea: true, topBadge: 'דשא = שטח', topColor: '#236647', topBg: '#e8f3ed' })
+      };
+    });
+
+    if (pool.length === 0) {
+      // Fallback: temporarily pick any question of the chosen topic or difficulty
+      const r = randPick([3, 4, 5, 6]);
+      return {
+        topicName: 'שטח והיקף', type: 'num', unit: 'ס״מ', answer: +(2 * PI_APP * r).toFixed(2), tol: 0.15,
+        prompt: `חשבו היקף של מעגל שרדיוסו ${ltr(`r = ${r} ס״מ`)}.`,
+        hint: ltr('C = 2 × 3.14 × r'),
+        solution: [ltr(`C = 2 × 3.14 × ${r} = ${fmt(2 * PI_APP * r)} ס״מ`)],
+        draw: (svg) => drawCircleQ(svg, `r = ${r} ס״מ`, null, { circBold: true })
+      };
+    }
+    return randPick(pool)();
+  }
+
+  function generateQuestion() {
+    currentQ = makeQuestion();
+    selectedMcq = null;
+    answeredQ = false;
+    $('pqTopicBadge').textContent = currentQ.topicName;
+    $('pqDiffBadge').textContent = pqDiff === 'basic' ? 'בסיסי' : pqDiff === 'advanced' ? 'מתקדם' : 'אתגר';
+    $('pqPrompt').innerHTML = currentQ.prompt;
+    $('pqFeedback').className = 'feedback-box';
+    $('pqSolution').className = 'solution-box';
+    $('pqCheckBtn').disabled = false;
+
+    const svg = $('pqSvg');
+    clearSvg(svg);
+    currentQ.draw(svg);
+
+    const area = $('pqInputArea');
+    if (currentQ.type === 'num') {
+      area.innerHTML = `<div class="answer-row">
+        <label for="pqNumInput" style="font-weight:700;">התשובה שלך:</label>
+        <input id="pqNumInput" class="answer-input" type="text" inputmode="decimal" placeholder="?" autocomplete="off">
+        <span class="unit-tag">${currentQ.unit}</span>
+      </div>`;
+      $('pqNumInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') checkAnswer(); });
+    } else {
+      area.innerHTML = `<div class="mcq-grid">${currentQ.options.map((o, i) =>
+        `<button class="mcq-btn" data-opt="${i}">${o}</button>`
+      ).join('')}</div>`;
+      area.querySelectorAll('.mcq-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (answeredQ) return;
+          selectedMcq = parseInt(btn.dataset.opt, 10);
+          area.querySelectorAll('.mcq-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+        });
+      });
+    }
+  }
+
+  function updateScoreUI() {
+    $('scCorrect').textContent = score.correct;
+    $('scTotal').textContent = score.total;
+    $('scStreak').textContent = score.streak;
+    $('scBest').textContent = score.best;
+  }
+
+  function checkAnswer() {
+    if (!currentQ || answeredQ) return;
+    let isRight = false;
+    const fb = $('pqFeedback');
+
+    if (currentQ.type === 'num') {
+      const raw = $('pqNumInput').value.trim().replace(',', '.');
+      const val = parseFloat(raw);
+      if (isNaN(val)) {
+        fb.className = 'feedback-box show hint';
+        fb.textContent = 'הקלידו מספר תקין לפני הבדיקה.';
+        return;
+      }
+      isRight = Math.abs(val - currentQ.answer) <= currentQ.tol;
+    } else {
+      if (selectedMcq === null) {
+        fb.className = 'feedback-box show hint';
+        fb.textContent = 'בחרו אחת מהאפשרויות.';
+        return;
+      }
+      isRight = selectedMcq === currentQ.answer;
+      document.querySelectorAll('.mcq-btn').forEach((b, i) => {
+        b.disabled = true;
+        if (i === currentQ.answer) b.classList.add('correct');
+        else if (i === selectedMcq) b.classList.add('wrong');
+      });
+    }
+
+    answeredQ = true;
+    $('pqCheckBtn').disabled = true;
+    score.total++;
+    if (isRight) {
+      score.correct++;
+      score.streak++;
+      score.best = Math.max(score.best, score.streak);
+      fb.className = 'feedback-box show ok';
+      fb.innerHTML = `<strong>כל הכבוד! תשובה מדויקת! ✓</strong>` +
+        (currentQ.type === 'num' ? ` (${ltr(currentQ.answer + ' ' + currentQ.unit)})` : '');
+    } else {
+      score.streak = 0;
+      fb.className = 'feedback-box show err';
+      fb.innerHTML = `<strong>לא בדיוק, נלמד מהניסיון!</strong> התשובה הנכונה היא: ` +
+        (currentQ.type === 'num' ? ltr(`${currentQ.answer} ${currentQ.unit}`) : currentQ.options[currentQ.answer]);
+      showSolution();
+    }
+    updateScoreUI();
+  }
+
+  function showSolution() {
+    if (!currentQ) return;
+    const box = $('pqSolution');
+    box.innerHTML = `<strong>פתרון מלא:</strong><br>` + currentQ.solution.map((s, i) =>
+      `<div style="margin-top:4px;">${i + 1}. ${s}</div>`
+    ).join('');
+    box.className = 'solution-box show';
+  }
+
+  document.querySelectorAll('[data-diff]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-diff]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      pqDiff = btn.dataset.diff;
+      generateQuestion();
+    });
+  });
+  document.querySelectorAll('[data-topic]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-topic]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      pqTopic = btn.dataset.topic;
+      generateQuestion();
+    });
+  });
+  $('pqCheckBtn').addEventListener('click', checkAnswer);
+  $('pqHintBtn').addEventListener('click', () => {
+    if (!currentQ) return;
+    const fb = $('pqFeedback');
+    fb.className = 'feedback-box show hint';
+    fb.innerHTML = `<strong>רמז:</strong> ${currentQ.hint}`;
+  });
+  $('pqSolveBtn').addEventListener('click', showSolution);
+  $('pqNextBtn').addEventListener('click', generateQuestion);
+
+  /* =========================================================================
+   * INIT
+   * ========================================================================= */
+  buildPartsButtons();
+  renderCompControls();
+  renderRoll();
+  renderSectors();
+  renderParts();
+  renderComposite();
+})();
+</script>
+</body>
+</html>
