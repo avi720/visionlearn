@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אינדוקציה מתמטית – דומינו, סכומים והתחלקות · שאלון 571</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="/vl-embed.js"></script>
+<style>
+:root{--bg:#f6f3ec;--surface:#fffdf9;--ink:#1d2428;--muted:#5a656d;--border:#ded8cc;--primary:#175676;--primary-soft:#e3eef3;--accent:#b84d24;--accent-soft:#f6e6dd;--success:#236647;--success-soft:#e1f0e7;--danger:#a33628;--danger-soft:#f6e0dc;--warn:#a16207;--radius:14px;--fs:16px}
+html.large-text{--fs:19px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,sans-serif;font-size:var(--fs);line-height:1.6}
+.math-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Rubik,Heebo,sans-serif;font-weight:600}
+header{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:12px 20px}
+html.vl-embedded header{position:static;background:transparent;border:none;padding:6px 12px}
+html.vl-embedded .standalone-brand{display:none}
+.standalone-brand{font-family:Rubik;font-weight:800;color:var(--primary);font-size:.85em;letter-spacing:.02em}
+h1{font-family:Rubik;font-size:1.45em;margin:2px 0 8px}
+.sub{color:var(--muted);margin:0 0 10px;font-size:.95em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.card h2,.card h3{font-family:Rubik;margin:0 0 10px;font-size:1.1em}
+svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--border);border-radius:10px}
+svg text{font-family:Rubik,Heebo,sans-serif;font-size:12px}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.row label{min-width:150px;font-weight:600}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--primary);min-height:40px}
+input[type=text],input[type=number]{font:inherit;padding:8px 10px;border:1px solid var(--border);border-radius:10px;min-height:40px;width:150px;direction:ltr;text-align:center}
+.btn{min-height:40px;padding:8px 16px;border-radius:10px;border:1px solid var(--primary);background:var(--primary);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--surface);color:var(--primary)}
+.btn.accent{background:var(--accent);border-color:var(--accent)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:600;cursor:pointer}
+.seg button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.readout{background:var(--primary-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.readout div{margin:3px 0}
+.note{background:var(--accent-soft);border-right:4px solid var(--accent);padding:10px 12px;border-radius:8px;margin-top:10px}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff;opacity:.45;transition:.2s}
+.steps li.on{opacity:1;border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.ok{display:block;background:var(--success-soft);color:var(--success)}
+.fb.bad{display:block;background:var(--danger-soft);color:var(--danger)}
+.fb.info{display:block;background:var(--primary-soft);color:var(--primary)}
+.score{display:flex;gap:16px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.choices button{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:#fff;font:inherit;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin-top:8px}
+td,th{border:1px solid var(--border);padding:6px;text-align:center}
+th{background:var(--primary-soft)}
+</style>
+</head>
+<body>
+<header>
+  <div class="standalone-brand">VisionLearn · מתמטיקה 5 יח"ל</div>
+  <h1>אינדוקציה מתמטית – בסיס, הנחה וצעד n = k + 1</h1>
+  <p class="sub">שאלון 571 — הדמיית שרשרת דומינו ובלוקי שטח להוכחות סכומים (<span class="math-ltr">1+3+...+(2n−1)=n²</span>), התחלקות (<span class="math-ltr">7ⁿ−1</span>) וזיהוי טעויות נפוצות.</p>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="lab">מעבדה ויזואלית</button>
+    <button class="tab" data-tab="guide">מדריך שלב-אחר-שלב</button>
+    <button class="tab" data-tab="practice">תרגול ואתגר</button>
+  </nav>
+</header>
+<main>
+<section class="panel active" id="panel-lab">
+
+  <div class="seg" id="indSel">
+    <button class="active" data-m="odd">סכום אי-זוגיים = n²</button>
+    <button data-m="sum">סכום טבעיים = n(n+1)/2</button>
+    <button data-m="div">התחלקות: 7ⁿ − 1 מתחלק ב-6</button>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2 id="iTitle"></h2>
+      <svg id="labSvg" viewBox="0 0 560 370"></svg>
+    </div>
+    <div class="card">
+      <div class="row"><label>שלב האינדוקציה k</label><input type="range" id="kv" min="1" max="8" step="1" value="4"><span class="math-ltr" id="kvv"></span></div>
+      <div class="row"><button class="btn" id="stepUp">הפעל צעד k → k + 1</button><button class="btn ghost" id="stepReset">אפס לבסיס n = 1</button></div>
+      <div class="readout" id="labOut"></div>
+      <div class="note">שלושת העמודים של הוכחה באינדוקציה: (1) <b>בסיס</b> (<span class="math-ltr">n = 1</span>) — מפיל את אבן הדומינו הראשונה. (2) <b>הנחה</b> (<span class="math-ltr">n = k</span>) — מניחים נכונות. (3) <b>צעד</b> (<span class="math-ltr">n = k + 1</span>) — משתמשים בהנחה כדי להוכיח לאבן הבאה!</div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="panel-guide">
+  <div class="seg" id="guideSel"></div>
+  <div class="grid">
+    <div class="card"><h2 id="gTitle"></h2><svg id="guideSvg" viewBox="0 0 560 360"></svg></div>
+    <div class="card">
+      <p id="gStory"></p>
+      <ol class="steps" id="gSteps"></ol>
+      <div class="row"><button class="btn ghost" id="gPrev">← שלב קודם</button><button class="btn" id="gNext">שלב הבא →</button></div>
+    </div>
+  </div>
+</section>
+<section class="panel" id="panel-practice">
+  <div class="seg" id="levelSel">
+    <button class="active" data-lvl="0">בסיסי</button>
+    <button data-lvl="1">מתקדם</button>
+    <button data-lvl="2">אתגר</button>
+  </div>
+  <div class="grid">
+    <div class="card"><svg id="qSvg" viewBox="0 0 560 360"></svg></div>
+    <div class="card">
+      <div class="score"><span>ניקוד: <span class="math-ltr" id="sc">0</span></span><span>רצף: <span class="math-ltr" id="st">0</span></span></div>
+      <p id="qText"></p>
+      <div class="row" id="qInputRow"><input type="text" id="qAns" placeholder="תשובה" inputmode="decimal"><button class="btn" id="qCheck">בדיקה</button></div>
+      <div class="choices" id="qChoices"></div>
+      <div class="row"><button class="btn ghost" id="qHint">רמז</button><button class="btn ghost" id="qSol">פתרון מלא</button><button class="btn accent" id="qNew">שאלה חדשה</button></div>
+      <div class="fb" id="qFb"></div>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+function $(id){return document.getElementById(id);}
+function el(tag,attrs,parent,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+function clear(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function r2(v){return Math.round(v*100)/100;}
+function fmt(v){var r=r2(v);return (Math.abs(r-Math.round(r))<1e-9?Math.round(r):r).toString();}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function M(t){return '<span class="math-ltr">'+t+'</span>';}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('active',x===b);});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id==='panel-'+b.dataset.tab);});
+});});
+
+/* ---------- generic line chart ---------- */
+function lineChart(svg,opt){
+  clear(svg);
+  var W=560,H=opt.h||380,L=56,R=20,T=20,B=44;
+  var xmax=opt.xmax,ymax=opt.ymax;
+  function X(x){return L+(x/xmax)*(W-L-R);}
+  function Y(y){return H-B-(y/ymax)*(H-T-B);}
+  var xs=niceStep(xmax),ys=niceStep(ymax),v;
+  for(v=0;v<=xmax+1e-9;v+=xs){el('line',{x1:X(v),y1:T,x2:X(v),y2:H-B,stroke:'#eee'},svg);el('text',{x:X(v),y:H-B+16,'text-anchor':'middle',fill:'#5a656d',direction:'ltr'},svg,fmt(v));}
+  for(v=0;v<=ymax+1e-9;v+=ys){el('line',{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:'#eee'},svg);el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end',fill:'#5a656d',direction:'ltr'},svg,fmt(v));}
+  el('line',{x1:L,y1:H-B,x2:W-R,y2:H-B,stroke:'#1d2428','stroke-width':1.5},svg);
+  el('line',{x1:L,y1:T,x2:L,y2:H-B,stroke:'#1d2428','stroke-width':1.5},svg);
+  el('text',{x:W-R,y:H-8,'text-anchor':'end',fill:'#1d2428'},svg,opt.xlabel||'x');
+  el('text',{x:L+4,y:T-6,fill:'#1d2428'},svg,opt.ylabel||'y');
+  return {X:X,Y:Y,W:W,H:H,L:L,R:R,T:T,B:B};
+}
+function niceStep(m){var raw=m/8,p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p;return (n<1.5?1:n<3?2:n<7?5:10)*p;}
+function drawLine(svg,g,m,b,xmax,color,label){
+  el('line',{x1:g.X(0),y1:g.Y(b),x2:g.X(xmax),y2:g.Y(m*xmax+b),stroke:color,'stroke-width':3},svg);
+  if(label)el('text',{x:g.X(xmax)-4,y:g.Y(m*xmax+b)-8,'text-anchor':'end',fill:color,'font-weight':700},svg,label);
+}
+
+
+
+function drawOddSquares(svg,k){
+  clear(svg);
+  var n=k+1,sz=Math.min(34,260/n),ox=40,oy=40;
+  for(var r=0;r<n;r++){
+    for(var c=0;c<n;c++){
+      var isNew=(r===k||c===k);
+      el('rect',{x:ox+c*sz,y:oy+r*sz,width:sz-2,height:sz-2,rx:3,fill:isNew?'#b84d24':'#175676',opacity:isNew?0.85:0.55},svg);
+    }
+  }
+  el('text',{x:ox+n*sz+18,y:90,fill:'#175676','font-weight':700},svg,'הנחת האינדוקציה (כחול):');
+  el('text',{x:ox+n*sz+18,y:114,fill:'#175676','font-weight':700,direction:'ltr'},svg,'S_'+k+' = '+k+'² = '+(k*k));
+  el('text',{x:ox+n*sz+18,y:160,fill:'#b84d24','font-weight':700},svg,'השכבה שנוספת (כתום):');
+  el('text',{x:ox+n*sz+18,y:184,fill:'#b84d24','font-weight':700,direction:'ltr'},svg,'a_{k+1} = 2('+k+')+1 = '+(2*k+1));
+  el('text',{x:ox+n*sz+18,y:230,fill:'#236647','font-weight':700},svg,'יחד נוצר ריבוע חדש:');
+  el('text',{x:ox+n*sz+18,y:254,fill:'#236647','font-weight':700,direction:'ltr'},svg,k+'² + (2·'+k+'+1) = ('+(k+1)+')² = '+((k+1)*(k+1)));
+}
+function drawTriBlocks(svg,k){
+  clear(svg);
+  var n=k+1,sz=Math.min(30,240/n),ox=35,oy=45;
+  for(var col=0;col<n;col++){
+    var isNew=(col===k);
+    for(var row=0;row<=col;row++){
+      el('rect',{x:ox+col*sz,y:oy+(n-1-row)*sz,width:sz-2,height:sz-2,rx:3,fill:isNew?'#b84d24':'#175676',opacity:isNew?0.85:0.6},svg);
+    }
+  }
+  var sk=k*(k+1)/2,sn=n*(n+1)/2;
+  el('text',{x:315,y:100,fill:'#175676','font-weight':700,direction:'ltr'},svg,'S_'+k+' = '+k+'·'+(k+1)+'/2 = '+sk);
+  el('text',{x:315,y:145,fill:'#b84d24','font-weight':700,direction:'ltr'},svg,'+ (k+1) = +'+n);
+  el('text',{x:315,y:190,fill:'#236647','font-weight':700,direction:'ltr'},svg,'S_'+(k+1)+' = '+sk+' + '+n+' = '+sn);
+  el('text',{x:315,y:225,fill:'#236647','font-weight':700,direction:'ltr'},svg,'= '+(k+1)+'·'+(k+2)+'/2 ✓');
+}
+function drawDominoDiv(svg,k){
+  clear(svg);
+  for(var i=1;i<=8;i++){
+    var x=30+(i-1)*64,fallen=(i<=k),next=(i===k+1);
+    var g=el('g',{transform:fallen?'translate('+(x+24)+',230) rotate(55)':'translate('+x+',150)'},svg);
+    el('rect',{x:0,y:0,width:38,height:86,rx:6,fill:fallen?'#175676':(next?'#b84d24':'#fffdf9'),stroke:next?'#b84d24':'#175676','stroke-width':2.2,opacity:fallen?0.8:1},g);
+    el('text',{x:19,y:48,'text-anchor':'middle',fill:fallen||next?'#fff':'#175676','font-weight':700,direction:'ltr'},g,'n='+i);
+  }
+  var val=Math.pow(7,k+1)-1;
+  el('text',{x:280,y:65,'text-anchor':'middle',fill:'#175676','font-weight':700,direction:'ltr'},svg,'7^(k+1) − 1 = 7·(7^k − 1) + 6');
+  el('text',{x:280,y:100,'text-anchor':'middle',fill:'#236647','font-weight':700,direction:'ltr'},svg,'n='+(k+1)+': 7^'+(k+1)+' − 1 = '+val+' = 6 · '+(val/6));
+}
+var mode='odd';
+function labDraw(){
+  var k=+$('kv').value;$('kvv').textContent='k = '+k+' → k+1 = '+(k+1);
+  if(mode==='odd'){
+    $('iTitle').textContent='הוכחה ויזואלית: 1 + 3 + 5 + ... + (2n−1) = n²';
+    drawOddSquares($('labSvg'),k);
+    $('labOut').innerHTML='<div><b>בסיס (n=1):</b> '+M('1 = 1² ✓')+'</div><div><b>הנחה (n='+k+'):</b> '+M('S_'+k+' = '+k+'²')+'</div><div><b>צעד (n='+(k+1)+'):</b> '+M('S_'+k+' + (2·'+k+'+1) = '+k+'² + 2·'+k+' + 1 = ('+(k+1)+')² ✓')+'</div>';
+  }else if(mode==='sum'){
+    $('iTitle').textContent='הוכחה ויזואלית: 1 + 2 + ... + n = n(n+1)/2';
+    drawTriBlocks($('labSvg'),k);
+    $('labOut').innerHTML='<div><b>בסיס (n=1):</b> '+M('1 = 1·2/2 ✓')+'</div><div><b>הנחה (n='+k+'):</b> '+M('S_'+k+' = k(k+1)/2')+'</div><div><b>צעד:</b> '+M('k(k+1)/2 + (k+1) = (k+1)(k/2 + 1) = (k+1)(k+2)/2 ✓')+'</div>';
+  }else{
+    $('iTitle').textContent='שרשרת דומינו להתחלקות: 7ⁿ − 1 מתחלק ב-6';
+    drawDominoDiv($('labSvg'),k);
+    $('labOut').innerHTML='<div><b>בסיס (n=1):</b> '+M('7¹ − 1 = 6')+' מתחלק ב-6 ✓</div><div><b>הנחה:</b> '+M('7ᵏ − 1 = 6m')+'</div><div><b>צעד:</b> '+M('7^{k+1} − 1 = 7·7ᵏ − 1 = 7(7ᵏ − 1) + 6 = 7·6m + 6')+' מתחלק ב-6 ✓</div>';
+  }
+}
+$('kv').addEventListener('input',labDraw);
+$('stepUp').addEventListener('click',function(){var v=+$('kv').value;if(v<8)$('kv').value=v+1;labDraw();});
+$('stepReset').addEventListener('click',function(){$('kv').value=1;labDraw();});
+document.querySelectorAll('#indSel button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#indSel button').forEach(function(x){x.classList.toggle('active',x===b);});mode=b.dataset.m;labDraw();});});
+labDraw();
+
+var GUIDES=[
+ {t:'הוכחת סכום טלסקופי באינדוקציה',s:'הוכיחו לכל '+M('n ≥ 1')+': '+M('1/(1·2) + 1/(2·3) + ... + 1/(n(n+1)) = n/(n+1)')+'.',
+  draw:function(svg,k){drawTriBlocks(svg,Math.min(k+1,5));},
+  steps:['<b>בסיס n=1:</b> אגף שמאל '+M('1/(1·2) = 1/2')+', אגף ימין '+M('1/(1+1) = 1/2')+' ✓','<b>הנחה n=k:</b> הסכום עד '+M('k')+' שווה '+M('k/(k+1)')+'.','<b>צעד n=k+1:</b> מוסיפים את האיבר הבא '+M('1/((k+1)(k+2))')+' להנחה: '+M('k/(k+1) + 1/((k+1)(k+2))')+'.','מכנה משותף: '+M('(k² + 2k + 1) / ((k+1)(k+2)) = (k+1)² / ((k+1)(k+2)) = (k+1)/(k+2)')+' ✓']},
+ {t:'הוכחת התחלקות: 4ⁿ − 1 מתחלק ב-3',s:'הוכיחו כי לכל '+M('n')+' טבעי, '+M('4ⁿ − 1')+' מתחלק ב-3 ללא שארית.',
+  draw:function(svg,k){drawDominoDiv(svg,k+1);},
+  steps:['<b>בסיס n=1:</b> '+M('4¹ − 1 = 3')+' מתחלק ב-3 ✓','<b>הנחה n=k:</b> '+M('4ᵏ − 1')+' מתחלק ב-3 (נסמן '+M('4ᵏ − 1 = 3m')+').','<b>צעד n=k+1:</b> '+M('4^{k+1} − 1 = 4·4ᵏ − 1 = 4(4ᵏ − 1) + 3')+'.','שני המחוברים '+M('4(4ᵏ − 1)')+' (לפי ההנחה) ו-'+M('3')+' מתחלקים ב-3 ⇐ הסכום מתחלק ב-3 ✓']},
+ {t:'הוספת כמה איברים בצעד (מ-n עד 2n)',s:'מה משתנה בסכום '+M('n + (n+1) + ... + 2n')+' כשעוברים מ-'+M('n = k')+' ל-'+M('n = k+1')+'?',
+  draw:function(svg,k){drawOddSquares(svg,k+2);},
+  steps:['עבור '+M('n = k')+': הסכום מתחיל ב-'+M('k')+' ומסתיים ב-'+M('2k')+'.','עבור '+M('n = k+1')+': הסכום מתחיל ב-'+M('k+1')+' ומסתיים ב-'+M('2k+2')+'.','לכן <b>יורד</b> האיבר הראשון '+M('k')+' ו<b>נוספים</b> שני איברים בסוף: '+M('(2k+1) + (2k+2)')+'!','השינוי הכולל: '+M('S_{k+1} = S_k − k + (2k+1) + (2k+2) = S_k + 3k + 3')+'.']},
+ {t:'למה אסור לדלג על בדיקת הבסיס!',s:'נניח ש-"הוכחנו" צעד אינדוקציה לטענה השקרית '+M('1+2+...+n = n(n+1)/2 + 5')+'. מה ישבור את ההוכחה?',
+  draw:function(svg,k){drawDominoDiv(svg,0);},
+  steps:['צעד האינדוקציה באמת עובד! כי '+M('[k(k+1)/2 + 5] + (k+1) = (k+1)(k+2)/2 + 5')+'.','אבל ב<b>בסיס n = 1</b>: אגף שמאל '+M('1')+' ואגף ימין '+M('1 + 5 = 6 ≠ 1')+' ✗','בלי בסיס נכון, אף אבן דומינו ראשונה לא נופלת!','לכן בדיקת בסיס היא חובה מוחלטת בכל הוכחה באינדוקציה.']}
+];
+
+function gNextTerm(){
+  var a=pick([2,3,4]),b=pick([1,-1,2]);
+  var k=ri(3,7),val=a*(k+1)+b;
+  return {kind:'num',ans:val,tol:0,text:'בסכום '+M('∑_{i=1}^n ('+a+'i '+(b>0?'+ '+b:'− '+(-b))+')')+', מהו הערך של האיבר הנוסף בצעד מ-'+M('k = '+k)+' ל-'+M('k+1 = '+(k+1))+'?',
+   hint:'הציבו '+M('i = '+(k+1))+' באיבר הכללי.',sol:M(a+'·'+(k+1)+(b>0?' + '+b:' − '+(-b))+' = '+val),
+   draw:function(svg){drawOddSquares(svg,Math.min(k,6));}};
+}
+function gDivBase(){
+  var a=pick([5,7,9,10]),d=a-1;
+  return {kind:'num',ans:d,tol:0,text:'מוכיחים באינדוקציה ש-'+M(a+'ⁿ − 1')+' מתחלק ב-'+M(d)+'. בפירוק '+M(a+'^{k+1} − 1 = '+a+'('+a+'ᵏ − 1) + C')+', מהו הקבוע '+M('C')+'?',
+   hint:'פתחו סוגריים: '+M(a+'·'+a+'ᵏ − '+a+' + C = '+a+'^{k+1} − 1'),sol:M('−'+a+' + C = −1 ⇒ C = '+d)+' (שמתחלק ב-'+M(d)+' ✓)',
+   draw:function(svg){drawDominoDiv(svg,4);}};
+}
+function gShiftDelta(){
+  var k=ri(3,8),delta=3*k+3;
+  return {kind:'num',ans:delta,tol:0,text:'נתון הסכום '+M('S_n = n + (n+1) + ... + 2n')+'. בכמה גדול '+M('S_'+(k+1))+' מ-'+M('S_'+k)+'?',
+   hint:'יורד '+M(k)+' ונוספים '+M((2*k+1)+' + '+(2*k+2)),sol:M('−'+k+' + '+(2*k+1)+' + '+(2*k+2)+' = '+delta),
+   draw:function(svg){drawTriBlocks(svg,Math.min(k,6));}};
+}
+function gFlaw(){
+  return {kind:'choice',ans:1,choices:['צעד האינדוקציה שגוי אלגברית','בדיקת הבסיס נכשלת (1 ≠ 11)','אי אפשר להוכיח סכומים באינדוקציה'],
+   text:'תלמיד הוכיח נכונות של צעד '+M('k → k+1')+' עבור הטענה '+M('1+2+...+n = n(n+1)/2 + 10')+'. מדוע הטענה עדיין שקרית?',
+   hint:'בדקו מה קורה עבור '+M('n = 1')+'.',sol:'בבסיס '+M('n = 1')+': '+M('1 ≠ 11')+'. צעד בלי בסיס אינו מוכיח דבר!',
+   draw:function(svg){drawDominoDiv(svg,0);}};
+}
+var POOLS=[[gNextTerm,gFlaw],[gDivBase,gNextTerm,gFlaw],[gShiftDelta,gDivBase,gNextTerm]];
+
+/* ---------- shared practice engine (expects POOLS) ---------- */
+var lvl=0,score=0,streak=0,Q=null,tries=0;
+function newQ(){
+  Q=pick(POOLS[lvl])();tries=0;
+  $('qText').innerHTML=Q.text;$('qAns').value='';$('qFb').className='fb';
+  clear($('qSvg'));Q.draw($('qSvg'),false);
+  var ch=$('qChoices');ch.innerHTML='';
+  $('qInputRow').style.display=Q.kind==='num'?'':'none';
+  if(Q.kind==='choice'){Q.choices.forEach(function(c,i){var b=document.createElement('button');b.innerHTML=c;b.addEventListener('click',function(){check(i);});ch.appendChild(b);});}
+}
+function fb(cls,html){var f=$('qFb');f.className='fb '+cls;f.innerHTML=html;}
+function check(v){
+  var ok;
+  if(Q.kind==='num'){var x=parseFloat(String($('qAns').value).replace(',','.'));if(isNaN(x)){fb('info','הקלידו מספר.');return;}var tol=Q.tol!=null?Q.tol:Math.max(0.05,Math.abs(Q.ans)*0.005);ok=Math.abs(x-Q.ans)<=tol;}
+  else ok=(v===Q.ans);
+  tries++;
+  if(ok){score+=tries===1?10:5;streak++;fb('ok','נכון! '+Q.sol);clear($('qSvg'));Q.draw($('qSvg'),true);}
+  else{streak=0;fb('bad','לא מדויק. '+(tries>=2?'רמז: '+Q.hint:'נסו שוב.'));}
+  $('sc').textContent=score;$('st').textContent=streak;
+}
+$('qCheck').addEventListener('click',function(){check();});
+$('qAns').addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+$('qHint').addEventListener('click',function(){fb('info','רמז: '+Q.hint);});
+$('qSol').addEventListener('click',function(){streak=0;$('st').textContent=0;fb('info','<b>פתרון מלא:</b> '+Q.sol);clear($('qSvg'));Q.draw($('qSvg'),true);});
+$('qNew').addEventListener('click',newQ);
+document.querySelectorAll('#levelSel button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#levelSel button').forEach(function(x){x.classList.toggle('active',x===b);});lvl=+b.dataset.lvl;newQ();});});
+
+/* ---------- shared guide engine (expects GUIDES) ---------- */
+var gi=0,gk=0;
+GUIDES.forEach(function(g,i){var b=document.createElement('button');b.textContent=(i+1)+'. '+g.t;b.addEventListener('click',function(){gi=i;gk=0;guideRender();});$('guideSel').appendChild(b);});
+function guideRender(){
+  var g=GUIDES[gi];
+  document.querySelectorAll('#guideSel button').forEach(function(b,i){b.classList.toggle('active',i===gi);});
+  $('gTitle').textContent=g.t;$('gStory').innerHTML=g.s;
+  $('gSteps').innerHTML=g.steps.map(function(s,i){return '<li class="'+(i<=gk?'on':'')+'"><b>שלב '+(i+1)+':</b> '+s+'</li>';}).join('');
+  clear($('guideSvg'));g.draw($('guideSvg'),gk);
+}
+$('gNext').addEventListener('click',function(){if(gk<GUIDES[gi].steps.length-1){gk++;guideRender();}});
+$('gPrev').addEventListener('click',function(){if(gk>0){gk--;guideRender();}});
+guideRender();newQ();
+
+})();
+</script>
+</body>
+</html>

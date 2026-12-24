@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מספרים מרוכבים, מישור גאוס, משפט דה-מואבר ושורשים · שאלון 572</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="/vl-embed.js"></script>
+<style>
+:root{--bg:#f6f3ec;--surface:#fffdf9;--ink:#1d2428;--muted:#5a656d;--border:#ded8cc;--primary:#175676;--primary-soft:#e3eef3;--accent:#b84d24;--accent-soft:#f6e6dd;--success:#236647;--success-soft:#e1f0e7;--danger:#a33628;--danger-soft:#f6e0dc;--warn:#a16207;--radius:14px;--fs:16px}
+html.large-text{--fs:19px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,sans-serif;font-size:var(--fs);line-height:1.6}
+.math-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Rubik,Heebo,sans-serif;font-weight:600}
+header{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:12px 20px}
+html.vl-embedded header{position:static;background:transparent;border:none;padding:6px 12px}
+html.vl-embedded .standalone-brand{display:none}
+.standalone-brand{font-family:Rubik;font-weight:800;color:var(--primary);font-size:.85em;letter-spacing:.02em}
+h1{font-family:Rubik;font-size:1.45em;margin:2px 0 8px}
+.sub{color:var(--muted);margin:0 0 10px;font-size:.95em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.card h2,.card h3{font-family:Rubik;margin:0 0 10px;font-size:1.1em}
+svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--border);border-radius:10px}
+svg text{font-family:Rubik,Heebo,sans-serif;font-size:12px}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.row label{min-width:150px;font-weight:600}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--primary);min-height:40px}
+input[type=text],input[type=number]{font:inherit;padding:8px 10px;border:1px solid var(--border);border-radius:10px;min-height:40px;width:150px;direction:ltr;text-align:center}
+.btn{min-height:40px;padding:8px 16px;border-radius:10px;border:1px solid var(--primary);background:var(--primary);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--surface);color:var(--primary)}
+.btn.accent{background:var(--accent);border-color:var(--accent)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:600;cursor:pointer}
+.seg button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.readout{background:var(--primary-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.readout div{margin:3px 0}
+.note{background:var(--accent-soft);border-right:4px solid var(--accent);padding:10px 12px;border-radius:8px;margin-top:10px}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff;opacity:.45;transition:.2s}
+.steps li.on{opacity:1;border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.ok{display:block;background:var(--success-soft);color:var(--success)}
+.fb.bad{display:block;background:var(--danger-soft);color:var(--danger)}
+.fb.info{display:block;background:var(--primary-soft);color:var(--primary)}
+.score{display:flex;gap:16px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.choices button{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:#fff;font:inherit;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin-top:8px}
+td,th{border:1px solid var(--border);padding:6px;text-align:center}
+th{background:var(--primary-soft)}
+</style>
+</head>
+<body>
+<header>
+  <div class="standalone-brand">VisionLearn · מספרים מרוכבים 5 יח"ל</div>
+  <h1>מספרים מרוכבים – מישור גאוס, דה-מואבר ושורשים</h1>
+  <p class="sub">שאלון 572 — מעבר בין <span class="math-ltr">a + bi</span> ל-<span class="math-ltr">r·cis θ</span>, כפל וצמוד במישור גאוס, חזקות דה-מואבר <span class="math-ltr">zⁿ</span> ומצולע השורשים ה-<span class="math-ltr">n</span>-יים.</p>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="lab">מעבדה ויזואלית</button>
+    <button class="tab" data-tab="guide">מדריך שלב-אחר-שלב</button>
+    <button class="tab" data-tab="practice">תרגול ואתגר</button>
+  </nav>
+</header>
+<main>
+<section class="panel active" id="panel-lab">
+
+  <div class="seg" id="cxMode">
+    <button class="active" data-m="polar">הצגה אלגברית ↔ טריגונומטרית + צמוד</button>
+    <button data-m="roots">שורשים n-יים (מצולע משוכלל) ודה-מואבר</button>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2 id="cxTitle"></h2>
+      <svg id="labSvg" viewBox="0 0 560 390"></svg>
+    </div>
+    <div class="card">
+      <div id="polarCtrl">
+        <div class="row"><label>חלק ממשי a (Re)</label><input type="range" id="ca" min="-4" max="4" step="0.5" value="3"><span class="math-ltr" id="cav"></span></div>
+        <div class="row"><label>חלק מדומה b (Im)</label><input type="range" id="cb" min="-4" max="4" step="0.5" value="4"><span class="math-ltr" id="cbv"></span></div>
+        <div class="row"><label>חזקת דה-מואבר n</label><input type="range" id="pn" min="1" max="5" step="1" value="2"><span class="math-ltr" id="pnv"></span></div>
+      </div>
+      <div id="rootsCtrl" style="display:none">
+        <div class="row"><label>רדיוס r של w</label><input type="range" id="wr" min="1" max="16" step="1" value="8"><span class="math-ltr" id="wrv"></span></div>
+        <div class="row"><label>זווית θ של w</label><input type="range" id="wt" min="0" max="330" step="30" value="60"><span class="math-ltr" id="wtv"></span></div>
+        <div class="row"><label>סדר השורש n (מצולע)</label><input type="range" id="wn" min="2" max="6" step="1" value="3"><span class="math-ltr" id="wnv"></span></div>
+      </div>
+      <div class="readout" id="labOut"></div>
+      <div class="note">משפט דה-מואבר: <span class="math-ltr">(r·cis θ)ⁿ = rⁿ·cis(nθ)</span>. שורשים מדרגה <span class="math-ltr">n</span> של <span class="math-ltr">r·cis θ</span>: <span class="math-ltr">z_k = r^{1/n}·cis((θ + 360°k)/n)</span> (<span class="math-ltr">k = 0..n−1</span>) — קודקודי מצולע משוכלל חסום במעגל!</div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="panel-guide">
+  <div class="seg" id="guideSel"></div>
+  <div class="grid">
+    <div class="card"><h2 id="gTitle"></h2><svg id="guideSvg" viewBox="0 0 560 360"></svg></div>
+    <div class="card">
+      <p id="gStory"></p>
+      <ol class="steps" id="gSteps"></ol>
+      <div class="row"><button class="btn ghost" id="gPrev">← שלב קודם</button><button class="btn" id="gNext">שלב הבא →</button></div>
+    </div>
+  </div>
+</section>
+<section class="panel" id="panel-practice">
+  <div class="seg" id="levelSel">
+    <button class="active" data-lvl="0">בסיסי</button>
+    <button data-lvl="1">מתקדם</button>
+    <button data-lvl="2">אתגר</button>
+  </div>
+  <div class="grid">
+    <div class="card"><svg id="qSvg" viewBox="0 0 560 360"></svg></div>
+    <div class="card">
+      <div class="score"><span>ניקוד: <span class="math-ltr" id="sc">0</span></span><span>רצף: <span class="math-ltr" id="st">0</span></span></div>
+      <p id="qText"></p>
+      <div class="row" id="qInputRow"><input type="text" id="qAns" placeholder="תשובה" inputmode="decimal"><button class="btn" id="qCheck">בדיקה</button></div>
+      <div class="choices" id="qChoices"></div>
+      <div class="row"><button class="btn ghost" id="qHint">רמז</button><button class="btn ghost" id="qSol">פתרון מלא</button><button class="btn accent" id="qNew">שאלה חדשה</button></div>
+      <div class="fb" id="qFb"></div>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+function $(id){return document.getElementById(id);}
+function el(tag,attrs,parent,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+function clear(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function r2(v){return Math.round(v*100)/100;}
+function fmt(v){var r=r2(v);return (Math.abs(r-Math.round(r))<1e-9?Math.round(r):r).toString();}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function M(t){return '<span class="math-ltr">'+t+'</span>';}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('active',x===b);});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id==='panel-'+b.dataset.tab);});
+});});
+
+/* ---------- generic line chart ---------- */
+function lineChart(svg,opt){
+  clear(svg);
+  var W=560,H=opt.h||380,L=56,R=20,T=20,B=44;
+  var xmax=opt.xmax,ymax=opt.ymax;
+  function X(x){return L+(x/xmax)*(W-L-R);}
+  function Y(y){return H-B-(y/ymax)*(H-T-B);}
+  var xs=niceStep(xmax),ys=niceStep(ymax),v;
+  for(v=0;v<=xmax+1e-9;v+=xs){el('line',{x1:X(v),y1:T,x2:X(v),y2:H-B,stroke:'#eee'},svg);el('text',{x:X(v),y:H-B+16,'text-anchor':'middle',fill:'#5a656d',direction:'ltr'},svg,fmt(v));}
+  for(v=0;v<=ymax+1e-9;v+=ys){el('line',{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:'#eee'},svg);el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end',fill:'#5a656d',direction:'ltr'},svg,fmt(v));}
+  el('line',{x1:L,y1:H-B,x2:W-R,y2:H-B,stroke:'#1d2428','stroke-width':1.5},svg);
+  el('line',{x1:L,y1:T,x2:L,y2:H-B,stroke:'#1d2428','stroke-width':1.5},svg);
+  el('text',{x:W-R,y:H-8,'text-anchor':'end',fill:'#1d2428'},svg,opt.xlabel||'x');
+  el('text',{x:L+4,y:T-6,fill:'#1d2428'},svg,opt.ylabel||'y');
+  return {X:X,Y:Y,W:W,H:H,L:L,R:R,T:T,B:B};
+}
+function niceStep(m){var raw=m/8,p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p;return (n<1.5?1:n<3?2:n<7?5:10)*p;}
+function drawLine(svg,g,m,b,xmax,color,label){
+  el('line',{x1:g.X(0),y1:g.Y(b),x2:g.X(xmax),y2:g.Y(m*xmax+b),stroke:color,'stroke-width':3},svg);
+  if(label)el('text',{x:g.X(xmax)-4,y:g.Y(m*xmax+b)-8,'text-anchor':'end',fill:color,'font-weight':700},svg,label);
+}
+
+
+
+var RAD=Math.PI/180;
+function gPlane(svg,lim){
+  clear(svg);lim=lim||6;
+  var W=560,H=390,cx=280,cy=195,s=165/lim;
+  function X(x){return cx+x*s;}function Y(y){return cy-y*s;}
+  for(var v=-lim;v<=lim;v++){
+    if(Math.abs(v)<=lim){
+      el('line',{x1:X(v),y1:Y(lim),x2:X(v),y2:Y(-lim),stroke:v===0?'#1d2428':'#ece7dc','stroke-width':v===0?1.4:1},svg);
+      el('line',{x1:X(-lim),y1:Y(v),x2:X(lim),y2:Y(v),stroke:v===0?'#1d2428':'#ece7dc','stroke-width':v===0?1.4:1},svg);
+    }
+  }
+  el('text',{x:X(lim)-4,y:Y(0)-6,'text-anchor':'end',fill:'#1d2428','font-weight':700,direction:'ltr'},svg,'Re');
+  el('text',{x:X(0)+8,y:Y(lim)+12,fill:'#1d2428','font-weight':700,direction:'ltr'},svg,'Im');
+  return {X:X,Y:Y,s:s};
+}
+function vec(svg,g,x,y,col,lbl,dash){
+  var a={x1:g.X(0),y1:g.Y(0),x2:g.X(x),y2:g.Y(y),stroke:col,'stroke-width':2.8};
+  if(dash)a['stroke-dasharray']=dash;
+  el('line',a,svg);
+  el('circle',{cx:g.X(x),cy:g.Y(y),r:5.5,fill:col,stroke:'#fff','stroke-width':1.5},svg);
+  if(lbl)el('text',{x:g.X(x)+8,y:g.Y(y)-8,fill:col,'font-weight':700,direction:'ltr'},svg,lbl);
+}
+function drawRoots(svg,r,theta,n){
+  var rr=Math.pow(r,1/n),g=gPlane(svg,Math.max(4,Math.ceil(rr+1)));
+  el('circle',{cx:g.X(0),cy:g.Y(0),r:rr*g.s,fill:'#175676','fill-opacity':.06,stroke:'#175676','stroke-width':1.8,'stroke-dasharray':'5 4'},svg);
+  var pts=[];
+  for(var k=0;k<n;k++){
+    var ang=(theta+360*k)/n,px=rr*Math.cos(ang*RAD),py=rr*Math.sin(ang*RAD);
+    pts.push([px,py,ang]);
+  }
+  if(n>=3){
+    el('polygon',{points:pts.map(function(p){return g.X(p[0])+','+g.Y(p[1]);}).join(' '),fill:'#b84d24','fill-opacity':.14,stroke:'#b84d24','stroke-width':2.2},svg);
+  }
+  pts.forEach(function(p,k){vec(svg,g,p[0],p[1],'#175676','z'+k+' ('+fmt(p[2])+'°)');});
+  return {rr:rr,pts:pts};
+}
+
+var mode='polar';
+function labDraw(){
+  if(mode==='polar'){
+    $('cxTitle').textContent='מישור גאוס: z = a + bi, הצמוד z̄ וחזקה zⁿ';
+    var a=+$('ca').value,b=+$('cb').value,n=+$('pn').value;
+    $('cav').textContent=fmt(a);$('cbv').textContent=fmt(b);$('pnv').textContent='n = '+n;
+    var r=Math.hypot(a,b),th=(Math.atan2(b,a)/RAD+360)%360;
+    var rn=Math.pow(r,n),thn=(th*n)%360;
+    var g=gPlane($('labSvg'),6);
+    el('circle',{cx:g.X(0),cy:g.Y(0),r:r*g.s,fill:'none',stroke:'#ece7dc','stroke-width':1.5},$('labSvg'));
+    vec($('labSvg'),g,a,-b,'#5a656d','z̄','4 3');
+    vec($('labSvg'),g,a,b,'#175676','z');
+    if(rn>0&&rn<=6)vec($('labSvg'),g,rn*Math.cos(thn*RAD),rn*Math.sin(thn*RAD),'#b84d24','z^'+n);
+    $('labOut').innerHTML=
+      '<div>הצגה אלגברית: '+M('z = '+fmt(a)+(b>=0?' + ':' − ')+fmt(Math.abs(b))+'i')+' · צמוד: '+M('z̄ = '+fmt(a)+(b>=0?' − ':' + ')+fmt(Math.abs(b))+'i')+'</div>'+
+      '<div><b>הצגה טריגונומטרית:</b> '+M('|z| = r ≈ '+fmt(r)+', θ ≈ '+fmt(th)+'° ⇒ z = '+fmt(r)+'·cis('+fmt(th)+'°)')+'</div>'+
+      '<div><b>דה-מואבר:</b> '+M('z^'+n+' = '+fmt(rn)+'·cis('+fmt(thn)+'°)')+'</div>';
+  }else{
+    $('cxTitle').textContent='שורשים n-יים במישור גאוס — קודקודי מצולע משוכלל';
+    var r=+$('wr').value,th=+$('wt').value,n=+$('wn').value;
+    $('wrv').textContent=r;$('wtv').textContent=th+'°';$('wnv').textContent=n;
+    var res=drawRoots($('labSvg'),r,th,n);
+    var list=res.pts.map(function(p,k){return 'z_'+k+': '+fmt(p[2])+'°';}).join(' , ');
+    $('labOut').innerHTML=
+      '<div>פותרים: '+M('z^'+n+' = '+r+'·cis('+th+'°)')+'</div>'+
+      '<div>רדיוס השורשים: '+M('r^{1/'+n+'} ≈ '+fmt(res.rr))+' · הפרש זוויתי קבוע: '+M('360°/'+n+' = '+fmt(360/n)+'°')+'</div>'+
+      '<div>זוויות השורשים: '+M(list)+'</div>';
+  }
+}
+['ca','cb','pn','wr','wt','wn'].forEach(function(i){$(i).addEventListener('input',labDraw);});
+document.querySelectorAll('#cxMode button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#cxMode button').forEach(function(x){x.classList.toggle('active',x===b);});
+  mode=b.dataset.m;$('polarCtrl').style.display=mode==='polar'?'':'none';$('rootsCtrl').style.display=mode==='roots'?'':'none';labDraw();});});
+labDraw();
+
+var GUIDES=[
+ {t:'מעבר מ-a + bi להצגה טריגונומטרית',s:'העבירו את '+M('z = −1 + √3·i')+' להצגה טריגונומטרית '+M('r·cis θ')+'.',
+  draw:function(svg,k){var g=gPlane(svg,3);vec(svg,g,-1,1.732,'#175676','z');},
+  steps:['מחשבים ערך מוחלט (רדיוס): '+M('r = √((−1)² + (√3)²) = √4 = 2')+'.','מזהים רביע: '+M('a < 0, b > 0')+' ⇐ <b>רביע II</b>!','זווית בסיס: '+M('tan α = √3/1 ⇒ α = 60°')+'. ברביע II: '+M('θ = 180° − 60° = 120°')+'.','לכן '+M('z = 2·cis(120°)')+'.']},
+ {t:'חישוב חזקה גבוהה בעזרת דה-מואבר',s:'חשבו את '+M('(1 + i)⁸')+' באמצעות משפט דה-מואבר.',
+  draw:function(svg,k){var g=gPlane(svg,4);vec(svg,g,1,1,'#175676','1+i');},
+  steps:['ממירים להצגה טריגונומטרית: '+M('1 + i = √2 · cis(45°)')+'.','מפעילים דה-מואבר: '+M('(√2)⁸ · cis(8 · 45°)')+'.','מקבלים '+M('16 · cis(360°) = 16 · (cos 360° + i·sin 360°)')+'.','תוצאה ממשית טהורה: '+M('16')+'!']},
+ {t:'הוצאת שורשים שלישיים של 8i',s:'מצאו את כל הפתרונות של '+M('z³ = 8i')+' במישור גאוס.',
+  draw:function(svg,k){drawRoots(svg,8,90,3);},
+  steps:['כותבים את אגף ימין בהצגה טריגונומטרית: '+M('8i = 8·cis(90°)')+'.','רדיוס כל השורשים: '+M('∛8 = 2')+'.','זוויות: '+M('(90° + 360°k) / 3 = 30° + 120°k')+' עבור '+M('k = 0, 1, 2')+'.','3 שורשים: '+M('2cis(30°), 2cis(150°), 2cis(270°)')+' (קודקודי משולש שווה-צלעות!).']},
+ {t:'מקומות גיאומטריים במישור גאוס',s:'מהו המקום הגיאומטרי של '+M('|z − (2 + i)| = 3')+'?',
+  draw:function(svg,k){var g=gPlane(svg,6);el('circle',{cx:g.X(2),cy:g.Y(1),r:3*g.s,fill:'#175676','fill-opacity':.1,stroke:'#175676','stroke-width':2.5},svg);el('circle',{cx:g.X(2),cy:g.Y(1),r:4.5,fill:'#b84d24'},svg);},
+  steps:[M('|z − z₀|')+' הוא המרחק במישור גאוס בין '+M('z')+' לבין '+M('z₀')+'.','לכן '+M('|z − (2 + i)| = 3')+' הוא אוסף כל הנקודות במרחק '+M('3')+' מהנקודה '+M('(2, 1)')+'.','זהו <b>מעגל</b> שמרכזו '+M('(2, 1)')+' ורדיוסו '+M('R = 3')+'!','באופן דומה, '+M('|z − z₁| = |z − z₂|')+' הוא האנך האמצעי לקטע שבין '+M('z₁')+' ל-'+M('z₂')+'.']}
+];
+
+function gModulus(){
+  var tr=pick([[3,4,5],[6,8,10],[5,12,13]]),a=tr[0]*pick([1,-1]),b=tr[1]*pick([1,-1]);
+  return {kind:'num',ans:tr[2],tol:0.01,text:'מהו הערך המוחלט '+M('|z|')+' של המספר המרוכב '+M('z = '+a+(b>0?' + '+b:' − '+(-b))+'i')+'?',
+   hint:M('|z| = √(a² + b²)'),sol:M('√('+a+'² + '+b+'²) = '+tr[2]),
+   draw:function(svg){var g=gPlane(svg,Math.max(6,tr[2]+1));vec(svg,g,a,b,'#175676','z');}};
+}
+function gDeMoivreAng(){
+  var th=pick([15,20,30,45,60]),n=ri(2,5),ans=(th*n)%360;
+  return {kind:'num',ans:ans,tol:0.1,text:'נתון '+M('z = 2·cis('+th+'°)')+'. מהי הזווית (בין '+M('0°')+' ל-'+M('360°')+') של '+M('z^'+n)+'?',
+   hint:'בדה-מואבר כופלים את הזווית ב-'+M('n')+'.',sol:M(n+'·'+th+'° = '+(n*th)+'° ≡ '+ans+'°'),
+   draw:function(svg){var g=gPlane(svg,4);vec(svg,g,2*Math.cos(th*RAD),2*Math.sin(th*RAD),'#175676','z');}};
+}
+function gRootRadius(){
+  var r=pick([8,27,16,81]),n=(r===8||r===27)?3:4,ans=Math.round(Math.pow(r,1/n));
+  return {kind:'num',ans:ans,tol:0.01,text:'פותרים '+M('z^'+n+' = '+r+'·cis(60°)')+'. מהו רדיוס המעגל החוסם את מצולע השורשים?',
+   hint:M('r_root = r^{1/n}'),sol:M(r+'^{1/'+n+'} = '+ans),
+   draw:function(svg){drawRoots(svg,r,60,n);}};
+}
+function gRootStep(){
+  var n=pick([3,4,5,6,8]),ans=360/n;
+  return {kind:'num',ans:ans,tol:0.1,text:'מהו ההפרש הזוויתי (במעלות) בין שני שורשים סמוכים של המשוואה '+M('z^'+n+' = 16i')+'?',
+   hint:'כל '+M(n)+' השורשים מפוזרים באופן שווה על מעגל שלם ('+M('360°')+').',sol:M('360° / '+n+' = '+ans+'°'),
+   draw:function(svg){drawRoots(svg,8,90,Math.min(n,6));}};
+}
+function gMulReal(){
+  var a=ri(1,4),b=ri(1,4),c=ri(1,4),d=ri(1,4),re=a*c-b*d;
+  return {kind:'num',ans:re,tol:0.01,text:'מהו החלק הממשי של המכפלה '+M('('+a+' + '+b+'i)('+c+' + '+d+'i)')+'?',
+   hint:'זכרו '+M('i² = −1')+' ⇐ חלק ממשי '+M('ac − bd'),sol:M(a+'·'+c+' − '+b+'·'+d+' = '+re),
+   draw:function(svg){var g=gPlane(svg,6);vec(svg,g,a,b,'#175676','z₁');vec(svg,g,c,d,'#b84d24','z₂');}};
+}
+var POOLS=[[gModulus,gMulReal,gRootStep],[gDeMoivreAng,gRootRadius,gRootStep],[gDeMoivreAng,gRootRadius,gMulReal]];
+
+/* ---------- shared practice engine (expects POOLS) ---------- */
+var lvl=0,score=0,streak=0,Q=null,tries=0;
+function newQ(){
+  Q=pick(POOLS[lvl])();tries=0;
+  $('qText').innerHTML=Q.text;$('qAns').value='';$('qFb').className='fb';
+  clear($('qSvg'));Q.draw($('qSvg'),false);
+  var ch=$('qChoices');ch.innerHTML='';
+  $('qInputRow').style.display=Q.kind==='num'?'':'none';
+  if(Q.kind==='choice'){Q.choices.forEach(function(c,i){var b=document.createElement('button');b.innerHTML=c;b.addEventListener('click',function(){check(i);});ch.appendChild(b);});}
+}
+function fb(cls,html){var f=$('qFb');f.className='fb '+cls;f.innerHTML=html;}
+function check(v){
+  var ok;
+  if(Q.kind==='num'){var x=parseFloat(String($('qAns').value).replace(',','.'));if(isNaN(x)){fb('info','הקלידו מספר.');return;}var tol=Q.tol!=null?Q.tol:Math.max(0.05,Math.abs(Q.ans)*0.005);ok=Math.abs(x-Q.ans)<=tol;}
+  else ok=(v===Q.ans);
+  tries++;
+  if(ok){score+=tries===1?10:5;streak++;fb('ok','נכון! '+Q.sol);clear($('qSvg'));Q.draw($('qSvg'),true);}
+  else{streak=0;fb('bad','לא מדויק. '+(tries>=2?'רמז: '+Q.hint:'נסו שוב.'));}
+  $('sc').textContent=score;$('st').textContent=streak;
+}
+$('qCheck').addEventListener('click',function(){check();});
+$('qAns').addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+$('qHint').addEventListener('click',function(){fb('info','רמז: '+Q.hint);});
+$('qSol').addEventListener('click',function(){streak=0;$('st').textContent=0;fb('info','<b>פתרון מלא:</b> '+Q.sol);clear($('qSvg'));Q.draw($('qSvg'),true);});
+$('qNew').addEventListener('click',newQ);
+document.querySelectorAll('#levelSel button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#levelSel button').forEach(function(x){x.classList.toggle('active',x===b);});lvl=+b.dataset.lvl;newQ();});});
+
+/* ---------- shared guide engine (expects GUIDES) ---------- */
+var gi=0,gk=0;
+GUIDES.forEach(function(g,i){var b=document.createElement('button');b.textContent=(i+1)+'. '+g.t;b.addEventListener('click',function(){gi=i;gk=0;guideRender();});$('guideSel').appendChild(b);});
+function guideRender(){
+  var g=GUIDES[gi];
+  document.querySelectorAll('#guideSel button').forEach(function(b,i){b.classList.toggle('active',i===gi);});
+  $('gTitle').textContent=g.t;$('gStory').innerHTML=g.s;
+  $('gSteps').innerHTML=g.steps.map(function(s,i){return '<li class="'+(i<=gk?'on':'')+'"><b>שלב '+(i+1)+':</b> '+s+'</li>';}).join('');
+  clear($('guideSvg'));g.draw($('guideSvg'),gk);
+}
+$('gNext').addEventListener('click',function(){if(gk<GUIDES[gi].steps.length-1){gk++;guideRender();}});
+$('gPrev').addEventListener('click',function(){if(gk>0){gk--;guideRender();}});
+guideRender();newQ();
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>טרנספורמציות גרפים ושאלות הבנה קצרות · שאלון 571 (פרק א׳)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="/vl-embed.js"></script>
+<style>
+:root{--bg:#f6f3ec;--surface:#fffdf9;--ink:#1d2428;--muted:#5a656d;--border:#ded8cc;--primary:#175676;--primary-soft:#e3eef3;--accent:#b84d24;--accent-soft:#f6e6dd;--success:#236647;--success-soft:#e1f0e7;--danger:#a33628;--danger-soft:#f6e0dc;--warn:#a16207;--radius:14px;--fs:16px}
+html.large-text{--fs:19px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,sans-serif;font-size:var(--fs);line-height:1.6}
+.math-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Rubik,Heebo,sans-serif;font-weight:600}
+header{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:12px 20px}
+html.vl-embedded header{position:static;background:transparent;border:none;padding:6px 12px}
+html.vl-embedded .standalone-brand{display:none}
+.standalone-brand{font-family:Rubik;font-weight:800;color:var(--primary);font-size:.85em;letter-spacing:.02em}
+h1{font-family:Rubik;font-size:1.45em;margin:2px 0 8px}
+.sub{color:var(--muted);margin:0 0 10px;font-size:.95em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.card h2,.card h3{font-family:Rubik;margin:0 0 10px;font-size:1.1em}
+svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--border);border-radius:10px}
+svg text{font-family:Rubik,Heebo,sans-serif;font-size:12px}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.row label{min-width:150px;font-weight:600}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--primary);min-height:40px}
+input[type=text],input[type=number]{font:inherit;padding:8px 10px;border:1px solid var(--border);border-radius:10px;min-height:40px;width:150px;direction:ltr;text-align:center}
+.btn{min-height:40px;padding:8px 16px;border-radius:10px;border:1px solid var(--primary);background:var(--primary);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--surface);color:var(--primary)}
+.btn.accent{background:var(--accent);border-color:var(--accent)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:600;cursor:pointer}
+.seg button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.readout{background:var(--primary-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.readout div{margin:3px 0}
+.note{background:var(--accent-soft);border-right:4px solid var(--accent);padding:10px 12px;border-radius:8px;margin-top:10px}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff;opacity:.45;transition:.2s}
+.steps li.on{opacity:1;border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.ok{display:block;background:var(--success-soft);color:var(--success)}
+.fb.bad{display:block;background:var(--danger-soft);color:var(--danger)}
+.fb.info{display:block;background:var(--primary-soft);color:var(--primary)}
+.score{display:flex;gap:16px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.choices button{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:#fff;font:inherit;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin-top:8px}
+td,th{border:1px solid var(--border);padding:6px;text-align:center}
+th{background:var(--primary-soft)}
+</style>
+</head>
+<body>
+<header>
+  <div class="standalone-brand">VisionLearn · מתמטיקה 5 יח"ל</div>
+  <h1>טרנספורמציות גרפים ושאלות הבנה קצרות (571)</h1>
+  <p class="sub">שאלון 571 (פרק ראשון) — השוואה חיה בין <span class="math-ltr">f(x)</span> לבין <span class="math-ltr">|f(x)|, f(|x|), 1/f(x), √f(x), [f(x)]², f'(x)</span> ופונקציה קדומה <span class="math-ltr">F(x)</span>.</p>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="lab">מעבדה ויזואלית</button>
+    <button class="tab" data-tab="guide">מדריך שלב-אחר-שלב</button>
+    <button class="tab" data-tab="practice">תרגול ואתגר</button>
+  </nav>
+</header>
+<main>
+<section class="panel active" id="panel-lab">
+
+  <div class="seg" id="baseSel">
+    <button class="active" data-b="par">f(x) = x² − 2x − 3</button>
+    <button data-b="cub">f(x) = x³ − 3x</button>
+    <button data-b="lin">f(x) = 2x − 2</button>
+  </div>
+  <div class="seg" id="trSel">
+    <button class="active" data-t="absy">|f(x)|</button>
+    <button data-t="absx">f(|x|)</button>
+    <button data-t="inv">1 / f(x)</button>
+    <button data-t="sqrt">√f(x)</button>
+    <button data-t="sq">[f(x)]²</button>
+    <button data-t="der">f'(x)</button>
+    <button data-t="anti">F(x) = ∫₀ˣ f(t)dt</button>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>גרף מקורי <span class="math-ltr" style="color:var(--muted)">f(x)</span> (מקווקו) מול הטרנספורמציה <span class="math-ltr" style="color:var(--accent)">g(x)</span></h2>
+      <svg id="labSvg" viewBox="0 0 560 390"></svg>
+    </div>
+    <div class="card">
+      <div class="readout" id="labOut"></div>
+      <div class="note">כללי בזק לפרק א׳ ב-571: (1) ב-<span class="math-ltr">1/f(x)</span>: אפסים של <span class="math-ltr">f</span> הופכים לאסימפטוטות אנכיות, ומינימום הופך למקסימום! (2) ב-<span class="math-ltr">√f(x)</span>: מוגדר רק היכן ש-<span class="math-ltr">f(x) ≥ 0</span> והקיצון באותם <span class="math-ltr">x</span>-ים. (3) ב-<span class="math-ltr">f(|x|)</span>: מוחקים את צד שמאל ומשקפים את צד ימין ביחס לציר <span class="math-ltr">y</span>!</div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="panel-guide">
+  <div class="seg" id="guideSel"></div>
+  <div class="grid">
+    <div class="card"><h2 id="gTitle"></h2><svg id="guideSvg" viewBox="0 0 560 360"></svg></div>
+    <div class="card">
+      <p id="gStory"></p>
+      <ol class="steps" id="gSteps"></ol>
+      <div class="row"><button class="btn ghost" id="gPrev">← שלב קודם</button><button class="btn" id="gNext">שלב הבא →</button></div>
+    </div>
+  </div>
+</section>
+<section class="panel" id="panel-practice">
+  <div class="seg" id="levelSel">
+    <button class="active" data-lvl="0">בסיסי</button>
+    <button data-lvl="1">מתקדם</button>
+    <button data-lvl="2">אתגר</button>
+  </div>
+  <div class="grid">
+    <div class="card"><svg id="qSvg" viewBox="0 0 560 360"></svg></div>
+    <div class="card">
+      <div class="score"><span>ניקוד: <span class="math-ltr" id="sc">0</span></span><span>רצף: <span class="math-ltr" id="st">0</span></span></div>
+      <p id="qText"></p>
+      <div class="row" id="qInputRow"><input type="text" id="qAns" placeholder="תשובה" inputmode="decimal"><button class="btn" id="qCheck">בדיקה</button></div>
+      <div class="choices" id="qChoices"></div>
+      <div class="row"><button class="btn ghost" id="qHint">רמז</button><button class="btn ghost" id="qSol">פתרון מלא</button><button class="btn accent" id="qNew">שאלה חדשה</button></div>
+      <div class="fb" id="qFb"></div>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+function $(id){return document.getElementById(id);}
+function el(tag,attrs,parent,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+function clear(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function r2(v){return Math.round(v*100)/100;}
+function fmt(v){var r=r2(v);return (Math.abs(r-Math.round(r))<1e-9?Math.round(r):r).toString();}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function M(t){return '<span class="math-ltr">'+t+'</span>';}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('active',x===b);});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id==='panel-'+b.dataset.tab);});
+});});
+
+/* ---------- generic line chart ---------- */
+function lineChart(svg,opt){
+  clear(svg);
+  var W=560,H=opt.h||380,L=56,R=20,T=20,B=44;
+  var xmax=opt.xmax,ymax=opt.ymax;
+  function X(x){return L+(x/xmax)*(W-L-R);}
+  function Y(y){return H-B-(y/ymax)*(H-T-B);}
+  var xs=niceStep(xmax),ys=niceStep(ymax),v;
+  for(v=0;v<=xmax+1e-9;v+=xs){el('line',{x1:X(v),y1:T,x2:X(v),y2:H-B,stroke:'#eee'},svg);el('text',{x:X(v),y:H-B+16,'text-anchor':'middle',fill:'#5a656d',direction:'ltr'},svg,fmt(v));}
+  for(v=0;v<=ymax+1e-9;v+=ys){el('line',{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:'#eee'},svg);el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end',fill:'#5a656d',direction:'ltr'},svg,fmt(v));}
+  el('line',{x1:L,y1:H-B,x2:W-R,y2:H-B,stroke:'#1d2428','stroke-width':1.5},svg);
+  el('line',{x1:L,y1:T,x2:L,y2:H-B,stroke:'#1d2428','stroke-width':1.5},svg);
+  el('text',{x:W-R,y:H-8,'text-anchor':'end',fill:'#1d2428'},svg,opt.xlabel||'x');
+  el('text',{x:L+4,y:T-6,fill:'#1d2428'},svg,opt.ylabel||'y');
+  return {X:X,Y:Y,W:W,H:H,L:L,R:R,T:T,B:B};
+}
+function niceStep(m){var raw=m/8,p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p;return (n<1.5?1:n<3?2:n<7?5:10)*p;}
+function drawLine(svg,g,m,b,xmax,color,label){
+  el('line',{x1:g.X(0),y1:g.Y(b),x2:g.X(xmax),y2:g.Y(m*xmax+b),stroke:color,'stroke-width':3},svg);
+  if(label)el('text',{x:g.X(xmax)-4,y:g.Y(m*xmax+b)-8,'text-anchor':'end',fill:color,'font-weight':700},svg,label);
+}
+
+
+
+var BASES={
+  par:{eq:'x² − 2x − 3',f:function(x){return x*x-2*x-3;},df:function(x){return 2*x-2;},F:function(x){return x*x*x/3-x*x-3*x;},zeros:[-1,3]},
+  cub:{eq:'x³ − 3x',f:function(x){return x*x*x-3*x;},df:function(x){return 3*x*x-3;},F:function(x){return x*x*x*x/4-1.5*x*x;},zeros:[-1.732,0,1.732]},
+  lin:{eq:'2x − 2',f:function(x){return 2*x-2;},df:function(x){return 2;},F:function(x){return x*x-2*x;},zeros:[1]}
+};
+var TRANS={
+  absy:{lbl:'|f(x)|',fn:function(B,x){return Math.abs(B.f(x));},desc:'כל חלק שמתחת לציר x משתקף למעלה. בנקודות האפס נוצרים "שפיצים" (מינימום לא גזיר).'},
+  absx:{lbl:'f(|x|)',fn:function(B,x){return B.f(Math.abs(x));},desc:'פונקציה זוגית! צד ימין (x ≥ 0) נשמר ומשתקף סימטרית לצד שמאל (x < 0).'},
+  inv:{lbl:'1 / f(x)',fn:function(B,x){var v=B.f(x);return Math.abs(v)<0.08?NaN:1/v;},desc:'נקודות האפס של f הופכות לאסימפטוטות אנכיות; תחומי עלייה וירידה מתהפכים; מקסימום ↔ מינימום (באותו סימן).'},
+  sqrt:{lbl:'√f(x)',fn:function(B,x){var v=B.f(x);return v<0?NaN:Math.sqrt(v);},desc:'מוגדר רק כאשר f(x) ≥ 0. נקודות קיצון חיוביות נשארות באותם x-ים, והאפסים הופכים לקצות תחום.'},
+  sq:{lbl:'[f(x)]²',fn:function(B,x){var v=B.f(x);return v*v;},desc:'אי-שלילי תמיד. כל נקודת אפס של f הופכת לנקודת מינימום מוחלט (משיק לציר x!).'},
+  der:{lbl:"f'(x)",fn:function(B,x){return B.df(x);},desc:'חיובית היכן ש-f עולה, שלילית היכן ש-f יורדת, ומתאפסת בנקודות הקיצון של f.'},
+  anti:{lbl:'F(x) = ∫₀ˣ f(t)dt',fn:function(B,x){return B.F(x);},desc:'F\'(x) = f(x)! אפסים של f (עם החלפת סימן) הם נקודות קיצון של F, וקיצון של f הוא נקודת פיתול של F.'}
+};
+function drawTrans(svg,B,tk){
+  clear(svg);
+  var W=560,H=390,L=36,R=16,T=16,Bpad=26,xmin=-4,xmax=5,ymin=-5,ymax=6;
+  function X(x){return L+(x-xmin)/(xmax-xmin)*(W-L-R);}
+  function Y(y){return H-Bpad-(y-ymin)/(ymax-ymin)*(H-T-Bpad);}
+  var defs=el('defs',{},svg),cp=el('clipPath',{id:'cpT'},defs);
+  el('rect',{x:L,y:T,width:W-L-R,height:H-T-Bpad},cp);
+  for(var v=-4;v<=5;v++){el('line',{x1:X(v),y1:T,x2:X(v),y2:H-Bpad,stroke:v===0?'#1d2428':'#ece7dc','stroke-width':v===0?1.4:1},svg);if(v)el('text',{x:X(v),y:Y(0)+13,'text-anchor':'middle',fill:'#5a656d',direction:'ltr'},svg,String(v));}
+  for(var v=-4;v<=5;v++){el('line',{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:v===0?'#1d2428':'#ece7dc','stroke-width':v===0?1.4:1},svg);if(v&&v%2===0)el('text',{x:X(0)-6,y:Y(v)+4,'text-anchor':'end',fill:'#5a656d',direction:'ltr'},svg,String(v));}
+  if(tk==='inv'){B.zeros.forEach(function(z){el('line',{x1:X(z),y1:T,x2:X(z),y2:H-Bpad,stroke:'#236647','stroke-width':1.8,'stroke-dasharray':'5 4'},svg);});}
+  // Original f dashed
+  var d0='',st=false;
+  for(var i=0;i<=260;i++){var x=xmin+i/260*(xmax-xmin),y=B.f(x);if(y>=ymin-2&&y<=ymax+2){d0+=(st?'L':'M')+X(x)+' '+Y(y);st=true;}else st=false;}
+  el('path',{d:d0,fill:'none',stroke:'#8a959d','stroke-width':2.2,'stroke-dasharray':'6 4','clip-path':'url(#cpT)'},svg);
+  // Transformed g
+  var T0=TRANS[tk],d1='',prev=null;st=false;
+  for(var i=0;i<=320;i++){
+    var x=xmin+i/320*(xmax-xmin),y=T0.fn(B,x);
+    if(isNaN(y)||y<ymin-4||y>ymax+4||(prev!=null&&Math.abs(y-prev)>6)){st=false;prev=null;continue;}
+    d1+=(st?'L':'M')+X(x)+' '+Y(y);st=true;prev=y;
+  }
+  el('path',{d:d1,fill:'none',stroke:'#b84d24','stroke-width':2.8,'clip-path':'url(#cpT)'},svg);
+}
+var curB='par',curT='absy';
+function labDraw(){
+  var B=BASES[curB],T0=TRANS[curT];
+  drawTrans($('labSvg'),B,curT);
+  $('labOut').innerHTML='<div>פונקציה מקורית: '+M('f(x) = '+B.eq)+' · טרנספורמציה: '+M('g(x) = '+T0.lbl)+'</div><div><b>מה קורה לגרף:</b> '+T0.desc+'</div>';
+}
+document.querySelectorAll('#baseSel button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#baseSel button').forEach(function(x){x.classList.toggle('active',x===b);});curB=b.dataset.b;labDraw();});});
+document.querySelectorAll('#trSel button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#trSel button').forEach(function(x){x.classList.toggle('active',x===b);});curT=b.dataset.t;labDraw();});});
+labDraw();
+
+var GUIDES=[
+ {t:'קשר בין f(x) ל-1/f(x)',s:'לפונקציה '+M('f(x)')+' יש אפסים ב-'+M('x = −1, 3')+' ומינימום ב-'+M('(1, −4)')+'. מה ניתן לומר על '+M('g(x) = 1/f(x)')+'?',
+  draw:function(svg,k){drawTrans(svg,BASES.par,'inv');},
+  steps:['תחום הגדרה: '+M('f(x) ≠ 0 ⇒ x ≠ −1, 3')+' — אלו הן אסימפטוטות אנכיות של '+M('g')+'.','ב-'+M('x = 1')+': '+M('f(1) = −4 < 0')+' הוא מינימום, ולכן ב-'+M('g')+' מתקבל <b>מקסימום</b> ב-'+M('(1, −0.25)')+'!','תחומי עלייה של '+M('f')+' הופכים לתחומי ירידה של '+M('g')+' (בכל תחום שבו '+M('f ≠ 0')+').','אין ל-'+M('g')+' חיתוך עם ציר '+M('x')+' (המונה 1 לעולם אינו 0).']},
+ {t:'הבדל בין |f(x)| ל-f(|x|)',s:'איך משתנה מספר האפסים של '+M('f(x) = x² − 2x − 3')+' תחת '+M('f(|x|)')+'?',
+  draw:function(svg,k){drawTrans(svg,BASES.par,'absx');},
+  steps:['ל-'+M('f')+' המקורית שני אפסים: '+M('x = −1')+' (שלילי) ו-'+M('x = 3')+' (חיובי).','ב-'+M('f(|x|)')+' מוחקים את הצד השלילי ('+M('x < 0')+') ומשקפים את הצד החיובי ('+M('x ≥ 0')+').','לכן האפס '+M('x = −1')+' נעלם, והאפס '+M('x = 3')+' משתקף ל-'+M('x = −3')+'!','נקודות האפס החדשות הן '+M('x = −3, 3')+' (והגרף סימטרי לציר '+M('y')+').']},
+ {t:'מספר נקודות קיצון של [f(x)]²',s:'ל-'+M('f(x) = x² − 2x − 3')+' יש מינימום אחד ושני אפסים. כמה נקודות קיצון יש ל-'+M('g(x) = [f(x)]²')+'?',
+  draw:function(svg,k){drawTrans(svg,BASES.par,'sq');},
+  steps:['גוזרים: '+M("g'(x) = 2·f(x)·f'(x) = 0")+'.','מתאפס גם כשהנגזרת מתאפסת ('+M("f'(x) = 0 ⇒ x = 1")+') וגם כשהפונקציה מתאפסת ('+M('f(x) = 0 ⇒ x = −1, 3')+')!','האפסים '+M('x = −1, 3')+' הופכים לנקודות מינימום מוחלט '+M('(y = 0)')+'.','המינימום המקורי '+M('(1, −4)')+' עולה למעלה והופך למקסימום '+M('(1, 16)')+' — סה"כ 3 קיצון!']},
+ {t:'זיהוי נקודות קיצון ופיתול של הקדומה F(x)',s:'נתון גרף '+M('f(x) = x³ − 3x')+' שהיא הנגזרת של '+M('F(x)')+'. היכן יש ל-'+M('F')+' נקודות קיצון והיכן פיתול?',
+  draw:function(svg,k){drawTrans(svg,BASES.cub,'anti');},
+  steps:['מכיוון ש-'+M("F'(x) = f(x)")+', נקודות הקיצון של '+M('F')+' הן נקודות האפס של '+M('f')+' (שבהן '+M('f')+' מחליפה סימן): '+M('x = −√3, 0, √3')+'.','ב-'+M('x = 0')+': '+M('f')+' עוברת מחיובי לשלילי ⇐ מקסימום ל-'+M('F')+'.','נקודות הפיתול של '+M('F')+' הן נקודות הקיצון של '+M('f')+' (שבהן '+M("F''(x) = f'(x) = 0")+'): '+M('x = −1, 1')+'.','זהו אחד הכללים הכי שימושיים בשאלות הקצרות של 571!']}
+];
+
+function gInvExt(){
+  var y0=pick([2,4,-2,-4]),isMin=pick([true,false]);
+  return {kind:'choice',ans:isMin?1:0,choices:['מינימום מקומי ב-(3, '+fmt(1/y0)+')','מקסימום מקומי ב-(3, '+fmt(1/y0)+')','אסימפטוטה אנכית ב-x = 3'],
+   text:'לפונקציה '+M('f(x)')+' יש '+(isMin?'מינימום':'מקסימום')+' מקומי בנקודה '+M('(3, '+y0+')')+'. מה יש ל-'+M('g(x) = 1/f(x)')+' ב-'+M('x = 3')+'?',
+   hint:'ב-'+M('1/f(x)')+' כאשר '+M('f ≠ 0')+', מינימום ומקסימום מתחלפים ושיעור ה-'+M('y')+' הופך ל-'+M('1/y')+'.',
+   sol:'מתהפך ל'+(isMin?'מקסימום':'מינימום')+' ב-'+M('(3, '+fmt(1/y0)+')')+'.',draw:function(svg){drawTrans(svg,BASES.par,'inv');}};
+}
+function gSqrtDom(){
+  return {kind:'choice',ans:0,choices:[M('x ≤ −1 או x ≥ 3'),M('−1 ≤ x ≤ 3'),M('x ≠ −1, 3'),M('כל x')],
+   text:'עבור '+M('f(x) = x² − 2x − 3')+' (פרבולה מחייכת עם אפסים '+M('−1, 3')+'), מהו תחום ההגדרה של '+M('g(x) = √f(x)')+'?',
+   hint:'דורשים '+M('f(x) ≥ 0')+'.',sol:'הפרבולה מעל/על ציר '+M('x')+' ב-'+M('x ≤ −1')+' או '+M('x ≥ 3')+'.',
+   draw:function(svg){drawTrans(svg,BASES.par,'sqrt');}};
+}
+function gSqExtCount(){
+  var z=pick([2,3]),e=pick([1,2]);
+  return {kind:'num',ans:z+e,tol:0,text:'לפונקציה '+M('f(x)')+' יש '+M(z)+' אפסים (שבהם הגרף חוצה את ציר '+M('x')+') ו-'+M(e)+' נקודות קיצון (שאינן על ציר '+M('x')+'). כמה נקודות קיצון יש ל-'+M('[f(x)]²')+'?',
+   hint:M("([f(x)]²)' = 2·f(x)·f'(x)")+' מתאפס ומחליף סימן בכל אפס ובכל קיצון של '+M('f')+'.',sol:M(z+' + '+e+' = '+(z+e))+' נקודות קיצון.',
+   draw:function(svg){drawTrans(svg,BASES.par,'sq');}};
+}
+function gAntiInf(){
+  return {kind:'choice',ans:1,choices:['נקודת קיצון של F(x)','נקודת פיתול של F(x)','אסימפטוטה של F(x)'],
+   text:'ידוע ש-'+M("F'(x) = f(x)")+'. אם ל-'+M('f(x)')+' יש נקודת מקסימום ב-'+M('x = 2')+', מה יש לפונקציה הקדומה '+M('F(x)')+' ב-'+M('x = 2')+'?',
+   hint:'קיצון של '+M("f = F'")+' אומר ש-'+M("F''(2) = f'(2) = 0")+' עם החלפת סימן.',sol:'נקודת פיתול של '+M('F(x)')+'!',
+   draw:function(svg){drawTrans(svg,BASES.cub,'anti');}};
+}
+function gAbsXSym(){
+  return {kind:'num',ans:2,tol:0,text:'ל-'+M('f(x) = x² − 2x − 3')+' יש אפסים ב-'+M('−1')+' וב-'+M('3')+'. כמה אפסים יש לפונקציה '+M('g(x) = f(|x|)')+'?',
+   hint:'רק האפס החיובי '+M('x = 3')+' נשמר ומשתקף ל-'+M('x = −3')+'.',sol:'2 אפסים: '+M('x = −3, 3')+'.',
+   draw:function(svg){drawTrans(svg,BASES.par,'absx');}};
+}
+var POOLS=[[gSqrtDom,gInvExt,gAbsXSym],[gInvExt,gSqExtCount,gAntiInf],[gSqExtCount,gAntiInf,gAbsXSym]];
+
+/* ---------- shared practice engine (expects POOLS) ---------- */
+var lvl=0,score=0,streak=0,Q=null,tries=0;
+function newQ(){
+  Q=pick(POOLS[lvl])();tries=0;
+  $('qText').innerHTML=Q.text;$('qAns').value='';$('qFb').className='fb';
+  clear($('qSvg'));Q.draw($('qSvg'),false);
+  var ch=$('qChoices');ch.innerHTML='';
+  $('qInputRow').style.display=Q.kind==='num'?'':'none';
+  if(Q.kind==='choice'){Q.choices.forEach(function(c,i){var b=document.createElement('button');b.innerHTML=c;b.addEventListener('click',function(){check(i);});ch.appendChild(b);});}
+}
+function fb(cls,html){var f=$('qFb');f.className='fb '+cls;f.innerHTML=html;}
+function check(v){
+  var ok;
+  if(Q.kind==='num'){var x=parseFloat(String($('qAns').value).replace(',','.'));if(isNaN(x)){fb('info','הקלידו מספר.');return;}var tol=Q.tol!=null?Q.tol:Math.max(0.05,Math.abs(Q.ans)*0.005);ok=Math.abs(x-Q.ans)<=tol;}
+  else ok=(v===Q.ans);
+  tries++;
+  if(ok){score+=tries===1?10:5;streak++;fb('ok','נכון! '+Q.sol);clear($('qSvg'));Q.draw($('qSvg'),true);}
+  else{streak=0;fb('bad','לא מדויק. '+(tries>=2?'רמז: '+Q.hint:'נסו שוב.'));}
+  $('sc').textContent=score;$('st').textContent=streak;
+}
+$('qCheck').addEventListener('click',function(){check();});
+$('qAns').addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+$('qHint').addEventListener('click',function(){fb('info','רמז: '+Q.hint);});
+$('qSol').addEventListener('click',function(){streak=0;$('st').textContent=0;fb('info','<b>פתרון מלא:</b> '+Q.sol);clear($('qSvg'));Q.draw($('qSvg'),true);});
+$('qNew').addEventListener('click',newQ);
+document.querySelectorAll('#levelSel button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#levelSel button').forEach(function(x){x.classList.toggle('active',x===b);});lvl=+b.dataset.lvl;newQ();});});
+
+/* ---------- shared guide engine (expects GUIDES) ---------- */
+var gi=0,gk=0;
+GUIDES.forEach(function(g,i){var b=document.createElement('button');b.textContent=(i+1)+'. '+g.t;b.addEventListener('click',function(){gi=i;gk=0;guideRender();});$('guideSel').appendChild(b);});
+function guideRender(){
+  var g=GUIDES[gi];
+  document.querySelectorAll('#guideSel button').forEach(function(b,i){b.classList.toggle('active',i===gi);});
+  $('gTitle').textContent=g.t;$('gStory').innerHTML=g.s;
+  $('gSteps').innerHTML=g.steps.map(function(s,i){return '<li class="'+(i<=gk?'on':'')+'"><b>שלב '+(i+1)+':</b> '+s+'</li>';}).join('');
+  clear($('guideSvg'));g.draw($('guideSvg'),gk);
+}
+$('gNext').addEventListener('click',function(){if(gk<GUIDES[gi].steps.length-1){gk++;guideRender();}});
+$('gPrev').addEventListener('click',function(){if(gk>0){gk--;guideRender();}});
+guideRender();newQ();
+
+})();
+</script>
+</body>
+</html>

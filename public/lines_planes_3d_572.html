@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ישרים, מישורים, נורמל והיטל במרחב 3D · שאלון 572</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="/vl-embed.js"></script>
+<style>
+:root{--bg:#f6f3ec;--surface:#fffdf9;--ink:#1d2428;--muted:#5a656d;--border:#ded8cc;--primary:#175676;--primary-soft:#e3eef3;--accent:#b84d24;--accent-soft:#f6e6dd;--success:#236647;--success-soft:#e1f0e7;--danger:#a33628;--danger-soft:#f6e0dc;--warn:#a16207;--radius:14px;--fs:16px}
+html.large-text{--fs:19px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,sans-serif;font-size:var(--fs);line-height:1.6}
+.math-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Rubik,Heebo,sans-serif;font-weight:600}
+header{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:12px 20px}
+html.vl-embedded header{position:static;background:transparent;border:none;padding:6px 12px}
+html.vl-embedded .standalone-brand{display:none}
+.standalone-brand{font-family:Rubik;font-weight:800;color:var(--primary);font-size:.85em}
+h1{font-family:Rubik;font-size:1.45em;margin:2px 0 8px}
+.sub{color:var(--muted);margin:0 0 10px;font-size:.95em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.card h2,.card h3{font-family:Rubik;margin:0 0 10px;font-size:1.1em}
+canvas{width:100%;height:380px;display:block;background:#fff;border:1px solid var(--border);border-radius:10px;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+.row{display:flex;align-items:center;gap:10px;margin:7px 0;flex-wrap:wrap}
+.row label{min-width:130px;font-weight:600}
+input[type=range]{flex:1;min-width:120px;accent-color:var(--primary);min-height:38px}
+input[type=text]{font:inherit;padding:8px 10px;border:1px solid var(--border);border-radius:10px;min-height:40px;width:150px;direction:ltr;text-align:center}
+.btn{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--primary);background:var(--primary);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--surface);color:var(--primary)}
+.btn.accent{background:var(--accent);border-color:var(--accent)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:600;cursor:pointer}
+.seg button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.readout{background:var(--primary-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.readout div{margin:3px 0}
+.note{background:var(--accent-soft);border-right:4px solid var(--accent);padding:10px 12px;border-radius:8px;margin-top:10px}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff;opacity:.45;transition:.2s}
+.steps li.on{opacity:1;border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.ok{display:block;background:var(--success-soft);color:var(--success)}
+.fb.bad{display:block;background:var(--danger-soft);color:var(--danger)}
+.fb.info{display:block;background:var(--primary-soft);color:var(--primary)}
+.score{display:flex;gap:16px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.choices button{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:#fff;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <div class="standalone-brand">VisionLearn · מעבדת תלת-ממד 3D (5 יח"ל)</div>
+  <h1>ישרים, מישורים, נורמל, היטל ומרחקים במרחב 3D</h1>
+  <p class="sub">שאלון 572 — סיבוב חופשי 360°: משוואת מישור ונורמל <span class="math-ltr">n⃗</span>, ישרים מצטלבים, היטל וזווית בין ישר למישור (<span class="math-ltr">sin α</span>), זווית בין מישורים ומרחק נקודה ממישור.</p>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="lab">מעבדה ויזואלית</button>
+    <button class="tab" data-tab="guide">מדריך שלב-אחר-שלב</button>
+    <button class="tab" data-tab="practice">תרגול ואתגר</button>
+  </nav>
+</header>
+<main>
+<section class="panel active" id="panel-lab">
+  <div class="seg" id="sceneSel">
+    <button class="active" data-sc="lp">ישר, מישור והיטל (זווית α)</button>
+    <button data-sc="dist">מרחק נקודה P₀ ממישור</button>
+    <button data-sc="skew">שני ישרים במרחב (מצטלבים/נחתכים)</button>
+    <button data-sc="planes">זווית בין שני מישורים</button>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2 style="margin:0">מרחב 3D אינטראקטיבי (גררו לסיבוב)</h2>
+        <div class="seg" style="margin:0" id="camBtns">
+          <button data-cam="iso">איזומטרי</button>
+          <button data-cam="side">פרופיל</button>
+          <button data-cam="top">מבט על</button>
+        </div>
+      </div>
+      <canvas id="cLab" width="600" height="380"></canvas>
+    </div>
+    <div class="card">
+      <div class="row"><label id="s1l">זווית שיפוע הישר (°)</label><input type="range" id="s1" min="10" max="85" step="5" value="40"><span class="math-ltr" id="s1v"></span></div>
+      <div class="row"><label id="s2l">גובה / היסט z</label><input type="range" id="s2" min="1" max="4" step="0.5" value="3"><span class="math-ltr" id="s2v"></span></div>
+      <div class="readout" id="labOut"></div>
+      <div class="note">זהירות ב-572: לזווית בין <b>ישר למישור</b> משתמשים ב-<b>sin</b>: <span class="math-ltr">sin α = |v⃗·n⃗| / (|v⃗|·|n⃗|)</span> (כי <span class="math-ltr">n⃗</span> מאונך למישור!). לזווית בין <b>שני מישורים</b> משתמשים ב-<b>cos</b>: <span class="math-ltr">cos α = |n₁·n₂| / (|n₁|·|n₂|)</span>.</div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="panel-guide">
+  <div class="seg" id="guideSel"></div>
+  <div class="grid">
+    <div class="card"><h2 id="gTitle"></h2><canvas id="cGuide" width="600" height="360"></canvas></div>
+    <div class="card">
+      <p id="gStory"></p>
+      <ol class="steps" id="gSteps"></ol>
+      <div class="row"><button class="btn ghost" id="gPrev">← שלב קודם</button><button class="btn" id="gNext">שלב הבא →</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="panel-practice">
+  <div class="seg" id="levelSel">
+    <button class="active" data-lvl="0">בסיסי</button>
+    <button data-lvl="1">מתקדם</button>
+    <button data-lvl="2">אתגר</button>
+  </div>
+  <div class="grid">
+    <div class="card"><canvas id="cQ" width="600" height="360"></canvas></div>
+    <div class="card">
+      <div class="score"><span>ניקוד: <span class="math-ltr" id="sc">0</span></span><span>רצף: <span class="math-ltr" id="st">0</span></span></div>
+      <p id="qText"></p>
+      <div class="row" id="qInputRow"><input type="text" id="qAns" placeholder="תשובה" inputmode="decimal"><button class="btn" id="qCheck">בדיקה</button></div>
+      <div class="choices" id="qChoices"></div>
+      <div class="row"><button class="btn ghost" id="qHint">רמז</button><button class="btn ghost" id="qSol">פתרון מלא</button><button class="btn accent" id="qNew">שאלה חדשה</button></div>
+      <div class="fb" id="qFb"></div>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id);}
+function r2(v){return Math.round(v*100)/100;}
+function fmt(v){var r=r2(v);return (Math.abs(r-Math.round(r))<1e-9?Math.round(r):r).toString();}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function M(t){return '<span class="math-ltr">'+t+'</span>';}
+var RAD=Math.PI/180;
+
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('active',x===b);});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id==='panel-'+b.dataset.tab);});
+  renderAll();
+});});
+
+/* ---------- 3D Canvas Engine ---------- */
+function makeViewport(canvas,drawCb){
+  var st={yaw:0.62,pitch:0.38,scale:44,drag:false,lx:0,ly:0};
+  function proj(p){
+    var cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
+    var x1=p[0]*cy-p[1]*sy, y1=p[0]*sy+p[1]*cy, z1=p[2];
+    var y2=y1*cp-z1*sp, z2=y1*sp+z1*cp;
+    var persp=14/(14-y2*0.42);
+    return {x:canvas.width/2+x1*st.scale*persp,y:canvas.height/2+24-z2*st.scale*persp,z:y2};
+  }
+  function api(){
+    var ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);
+    var faces=[],lines=[];
+    return {
+      face:function(pts,fill,stroke){var pr=pts.map(proj),z=0;pr.forEach(function(q){z+=q.z;});faces.push({pr:pr,z:z/pr.length,fill:fill,stroke:stroke});},
+      line:function(a,b,color,w,dash){lines.push({a:proj(a),b:proj(b),c:color,w:w||2.2,dash:dash});},
+      arrow:function(a,b,color,lbl,w){lines.push({a:proj(a),b:proj(b),c:color,w:w||3,arrow:true,lbl:lbl});},
+      dot:function(p,color,lbl){lines.push({dot:proj(p),c:color,lbl:lbl});},
+      flush:function(){
+        faces.sort(function(u,v){return u.z-v.z;});
+        faces.forEach(function(f){
+          ctx.beginPath();f.pr.forEach(function(q,i){if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);});ctx.closePath();
+          if(f.fill){ctx.fillStyle=f.fill;ctx.fill();}
+          if(f.stroke){ctx.strokeStyle=f.stroke;ctx.lineWidth=1.2;ctx.stroke();}
+        });
+        lines.forEach(function(l){
+          if(l.dot){ctx.fillStyle=l.c;ctx.beginPath();ctx.arc(l.dot.x,l.dot.y,5,0,Math.PI*2);ctx.fill();if(l.lbl){ctx.font='700 13px Rubik,sans-serif';ctx.fillText(l.lbl,l.dot.x+7,l.dot.y-6);}return;}
+          ctx.save();ctx.strokeStyle=l.c;ctx.lineWidth=l.w;if(l.dash)ctx.setLineDash(l.dash);
+          ctx.beginPath();ctx.moveTo(l.a.x,l.a.y);ctx.lineTo(l.b.x,l.b.y);ctx.stroke();ctx.restore();
+          if(l.arrow){
+            var ang=Math.atan2(l.b.y-l.a.y,l.b.x-l.a.x),hl=11;
+            ctx.fillStyle=l.c;ctx.beginPath();ctx.moveTo(l.b.x,l.b.y);
+            ctx.lineTo(l.b.x-hl*Math.cos(ang-0.38),l.b.y-hl*Math.sin(ang-0.38));
+            ctx.lineTo(l.b.x-hl*Math.cos(ang+0.38),l.b.y-hl*Math.sin(ang+0.38));ctx.closePath();ctx.fill();
+            if(l.lbl){ctx.fillStyle=l.c;ctx.font='700 13px Rubik,sans-serif';ctx.fillText(l.lbl,(l.a.x+l.b.x)/2+6,(l.a.y+l.b.y)/2-6);}
+          }
+        });
+      }
+    };
+  }
+  function render(){var a=api();drawCb(a);a.flush();}
+  canvas.addEventListener('pointerdown',function(e){st.drag=true;st.lx=e.clientX;st.ly=e.clientY;if(canvas.setPointerCapture)canvas.setPointerCapture(e.pointerId);});
+  canvas.addEventListener('pointermove',function(e){if(!st.drag)return;st.yaw+=(e.clientX-st.lx)*0.01;st.pitch=Math.max(-1.2,Math.min(1.4,st.pitch+(e.clientY-st.ly)*0.01));st.lx=e.clientX;st.ly=e.clientY;render();});
+  canvas.addEventListener('pointerup',function(){st.drag=false;});
+  return {render:render,setCam:function(y,p){st.yaw=y;st.pitch=p;render();}};
+}
+
+function drawBasePlane(a,z){
+  z=z||0;
+  a.face([[-3.8,-3.2,z],[3.8,-3.2,z],[3.8,3.2,z],[-3.8,3.2,z]],'rgba(23,86,118,0.12)','rgba(23,86,118,0.45)');
+  for(var i=-3;i<=3;i++){a.line([i,-3,z],[i,3,z],'rgba(23,86,118,0.12)',1);a.line([-3.5,i,z],[3.5,i,z],'rgba(23,86,118,0.12)',1);}
+}
+function drawSceneLP(a,angDeg){
+  drawBasePlane(a,0);
+  var r=angDeg*RAD,L=3.6,P=[L*Math.cos(r),0,L*Math.sin(r)],H=[L*Math.cos(r),0,0];
+  a.arrow([0,0,0],[0,0,2.8],'#236647','n⃗',3);
+  a.line([-1.2*Math.cos(r),0,-1.2*Math.sin(r)],P,'#b84d24',3.2);
+  a.line([0,0,0],H,'#175676',2.8,[6,4]);
+  a.line(P,H,'#a16207',2,[4,3]);
+  a.face([[0,0,0],P,H],'rgba(184,77,36,0.12)',null);
+  a.dot([0,0,0],'#1d2428','O');a.dot(P,'#b84d24','P');a.dot(H,'#175676','H (היטל)');
+}
+function drawSceneDist(a,h){
+  drawBasePlane(a,0);
+  var P=[1.2,0.8,h],H=[1.2,0.8,0];
+  a.arrow([0,0,0],[0,0,2.4],'#236647','n⃗',2.8);
+  a.line(P,H,'#b84d24',3.2,[5,3]);
+  a.dot(P,'#b84d24','P₀');a.dot(H,'#175676','H (עקב האנך)');
+}
+function drawSceneSkew(a,gap){
+  drawBasePlane(a,0);
+  a.line([-3,-1,0],[3,1.5,0],'#175676',3);
+  a.line([-1.5,2.5,gap],[2,-2.5,gap],'#b84d24',3);
+  if(gap>0.05){
+    a.line([0,0.25,0],[0,0.25,gap],'#236647',2.6,[4,3]);
+    a.dot([0,0.25,0],'#236647','A');a.dot([0,0.25,gap],'#236647','B (מרחק)');
+  }else{
+    a.dot([0,0.25,0],'#236647','חיתוך');
+  }
+}
+function drawScenePlanes(a,angDeg){
+  drawBasePlane(a,0);
+  var r=angDeg*RAD,c=Math.cos(r),s=Math.sin(r);
+  a.face([[-3.2,-3*c,-3*s],[3.2,-3*c,-3*s],[3.2,3*c,3*s],[-3.2,3*c,3*s]],'rgba(184,77,36,0.16)','rgba(184,77,36,0.55)');
+  a.line([-3.5,0,0],[3.5,0,0],'#236647',3);
+  a.arrow([0,0,0],[0,0,2.5],'#175676','n₁',2.8);
+  a.arrow([0,0,0],[0,-2.5*s,2.5*c],'#b84d24','n₂',2.8);
+}
+
+var scene='lp';
+var vpLab=makeViewport($('cLab'),function(a){
+  var v1=+$('s1').value,v2=+$('s2').value;
+  if(scene==='lp')drawSceneLP(a,v1);
+  else if(scene==='dist')drawSceneDist(a,v2);
+  else if(scene==='skew')drawSceneSkew(a,v2);
+  else drawScenePlanes(a,v1);
+});
+function labUpdate(){
+  var v1=+$('s1').value,v2=+$('s2').value;
+  $('s1v').textContent=v1+'°';$('s2v').textContent=fmt(v2);
+  if(scene==='lp'){
+    $('labOut').innerHTML='<div>זווית בין הישר למישור (משולש ישר-זווית '+M('OPH')+'): '+M('α = '+v1+'°')+'</div><div>זווית בין הישר לנורמל '+M('n⃗')+': '+M('θ = 90° − α = '+(90-v1)+'°')+'</div><div>לכן: '+M('sin α = cos θ = |v⃗·n⃗|/(|v⃗|·|n⃗|) ≈ '+fmt(Math.sin(v1*RAD)))+'</div>';
+  }else if(scene==='dist'){
+    $('labOut').innerHTML='<div>מישור '+M('z = 0')+' (נורמל '+M('n⃗ = (0, 0, 1)')+') · נקודה '+M('P₀(1.2, 0.8, '+fmt(v2)+')')+'</div><div><b>מרחק נקודה ממישור:</b> '+M('d = |Ax₀+By₀+Cz₀+D| / √(A²+B²+C²) = '+fmt(v2))+'</div>';
+  }else if(scene==='skew'){
+    $('labOut').innerHTML='<div>המרחק האנכי בין שני הישרים: '+M('d = '+fmt(v2))+'</div><div><b>מצב הדדי:</b> '+(v2>0.05?'ישרים <b>מצטלבים</b> (אינם מקבילים ואינם נחתכים!)':'ישרים <b>נחתכים</b> בנקודה משותפת!')+'</div>';
+  }else{
+    $('labOut').innerHTML='<div>זווית חדה בין שני המישורים: '+M('α = '+v1+'°')+' (שווה לזווית בין הנורמלים '+M('n₁, n₂')+')</div><div>'+M('cos α = |n₁·n₂| / (|n₁|·|n₂|) ≈ '+fmt(Math.cos(v1*RAD)))+'</div>';
+  }
+  vpLab.render();
+}
+['s1','s2'].forEach(function(i){$(i).addEventListener('input',labUpdate);});
+document.querySelectorAll('#sceneSel button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#sceneSel button').forEach(function(x){x.classList.toggle('active',x===b);});
+  scene=b.dataset.sc;
+  $('s2').min=scene==='skew'?0:0.5;
+  labUpdate();});});
+document.querySelectorAll('#camBtns button').forEach(function(b){b.addEventListener('click',function(){
+  if(b.dataset.cam==='iso')vpLab.setCam(0.62,0.38);else if(b.dataset.cam==='side')vpLab.setCam(0,0.06);else vpLab.setCam(0.01,1.35);});});
+
+/* ---------- GUIDES ---------- */
+var gi=0,gk=0;
+var GUIDES=[
+ {t:'מרחק נקודה ממישור',s:'מצאו את המרחק של הנקודה '+M('P(1, −2, 3)')+' מהמישור '+M('2x − 2y + z − 12 = 0')+'.',
+  draw:function(a){drawSceneDist(a,2.5);},
+  steps:['מזהים מקדמי נורמל: '+M('A=2, B=−2, C=1, D=−12')+'.','אורך הנורמל: '+M('√(2² + (−2)² + 1²) = √9 = 3')+'.','מונה (הצבת '+M('P')+'): '+M('|2·1 − 2(−2) + 3 − 12| = |2 + 4 + 3 − 12| = |−3| = 3')+'.','מרחק: '+M('d = 3 / 3 = 1')+'.']},
+ {t:'חיתוך ישר פרמטרי עם מישור',s:'מצאו נקודת חיתוך הישר '+M('x⃗ = (1, 0, 2) + t(1, 2, −1)')+' עם המישור '+M('x + y + z = 6')+'.',
+  draw:function(a){drawSceneLP(a,45);},
+  steps:['כותבים נקודה כללית על הישר: '+M('(1 + t, 2t, 2 − t)')+'.','מציבים במשוואת המישור: '+M('(1 + t) + 2t + (2 − t) = 6')+'.','פותרים ל-'+M('t')+': '+M('2t + 3 = 6 ⇒ t = 1.5')+'.','מציבים חזרה בישר: '+M('(2.5, 3, 0.5)')+'.']},
+ {t:'זווית בין ישר למישור (sin α!)',s:'מצאו את הזווית בין הישר שווקטור כיוונו '+M('v⃗ = (1, 0, 1)')+' לבין המישור '+M('z = 0')+' ('+M('n⃗ = (0, 0, 1)')+').',
+  draw:function(a){drawSceneLP(a,45);},
+  steps:['מחשבים '+M('|v⃗ · n⃗| = |0 + 0 + 1| = 1')+'.','אורכים: '+M('|v⃗| = √2, |n⃗| = 1')+'.','משתמשים ב-<b>sin</b>: '+M('sin α = 1 / √2 ≈ 0.707')+'.','לכן '+M('α = 45°')+'.']},
+ {t:'זווית בין שני מישורים (cos α)',s:'מצאו את הזווית החדה בין המישורים '+M('x + y = 2')+' ו-'+M('y + z = 5')+'.',
+  draw:function(a){drawScenePlanes(a,60);},
+  steps:['נורמלים: '+M('n₁ = (1, 1, 0)')+' ו-'+M('n₂ = (0, 1, 1)')+'.','מכפלה סקלרית: '+M('|n₁ · n₂| = 1')+'. אורכים: '+M('√2')+' ו-'+M('√2')+'.',M('cos α = 1 / (√2·√2) = 0.5')+'.','הזווית החדה בין המישורים: '+M('α = 60°')+'.']}
+];
+var vpGuide=makeViewport($('cGuide'),function(a){GUIDES[gi].draw(a);});
+GUIDES.forEach(function(g,i){var b=document.createElement('button');b.textContent=(i+1)+'. '+g.t;b.addEventListener('click',function(){gi=i;gk=0;guideRender();});$('guideSel').appendChild(b);});
+function guideRender(){
+  var g=GUIDES[gi];
+  document.querySelectorAll('#guideSel button').forEach(function(b,i){b.classList.toggle('active',i===gi);});
+  $('gTitle').textContent=g.t;$('gStory').innerHTML=g.s;
+  $('gSteps').innerHTML=g.steps.map(function(s,i){return '<li class="'+(i<=gk?'on':'')+'"><b>שלב '+(i+1)+':</b> '+s+'</li>';}).join('');
+  vpGuide.render();
+}
+$('gNext').addEventListener('click',function(){if(gk<GUIDES[gi].steps.length-1){gk++;guideRender();}});
+$('gPrev').addEventListener('click',function(){if(gk>0){gk--;guideRender();}});
+
+/* ---------- PRACTICE ---------- */
+var lvl=0,score=0,streak=0,Q=null,tries=0;
+var vpQ=makeViewport($('cQ'),function(a){if(Q)Q.draw(a);});
+function gDistPlane(){
+  var D=pick([6,9,12,15]),ans=D/3;
+  return {kind:'num',ans:ans,tol:0.05,text:'מהו המרחק של ראשית הצירים '+M('(0, 0, 0)')+' מהמישור '+M('2x − 2y + z − '+D+' = 0')+'?',
+   hint:M('d = |D| / √(2² + (−2)² + 1²)'),sol:M('d = '+D+' / 3 = '+ans),
+   draw:function(a){drawSceneDist(a,Math.min(4,ans));}};
+}
+function gLinePlaneInterT(){
+  var t0=ri(1,4),rhs=3+2*t0;
+  return {kind:'num',ans:t0,tol:0.01,text:'הישר '+M('x⃗ = (1, 0, 2) + t(1, 2, −1)')+' חותך את המישור '+M('x + y + z = '+rhs)+'. עבור איזה ערך של הפרמטר '+M('t')+' מתקבלת נקודת החיתוך?',
+   hint:'הציבו '+M('(1+t) + 2t + (2−t) = '+rhs),sol:M('2t + 3 = '+rhs+' ⇒ t = '+t0),
+   draw:function(a){drawSceneLP(a,40);}};
+}
+function gLinePlaneAng(){
+  var c=pick([[[1,0,1],[0,0,1],45],[[1,1,0],[0,0,1],0],[[0,0,3],[0,0,1],90],[[1,0,Math.sqrt(3)],[0,0,1],60]]);
+  var vTxt=c[2]===60?'(1, 0, √3)':'('+c[0].join(', ')+')';
+  return {kind:'num',ans:c[2],tol:0.3,text:'מהי הזווית (במעלות) בין ישר שווקטור כיוונו '+M('v⃗ = '+vTxt)+' לבין מישור שווקטור הנורמל שלו '+M('n⃗ = (0, 0, 1)')+'?',
+   hint:M('sin α = |v⃗·n⃗| / (|v⃗|·|n⃗|)'),sol:M('sin α = '+fmt(Math.sin(c[2]*RAD))+' ⇒ α = '+c[2]+'°'),
+   draw:function(a){drawSceneLP(a,Math.max(5,c[2]));}};
+}
+function gPlanesAng(){
+  var c=pick([['x + y = 0','y + z = 0',60],['x = 3','z = 5',90],['x + y = 1','x + y = 7',0]]);
+  return {kind:'num',ans:c[2],tol:0.3,text:'מהי הזווית החדה (במעלות) בין המישורים '+M(c[0])+' ו-'+M(c[1])+'?',
+   hint:M('cos α = |n₁·n₂| / (|n₁|·|n₂|)'),sol:M('α = '+c[2]+'°'),
+   draw:function(a){drawScenePlanes(a,Math.max(10,c[2]));}};
+}
+function gSkewChoice(){
+  return {kind:'choice',ans:2,choices:['מקבילים','נחתכים בנקודה אחת','מצטלבים (אינם מקבילים ואינם נחתכים)'],
+   text:'שני ישרים במרחב אינם מקבילים, וכאשר משווים את ההצגות הפרמטריות שלהם מתקבלת מערכת ללא פתרון. מהו המצב ההדדי שלהם?',
+   hint:'במרחב 3D (בניגוד למישור!) יש מצב הדדי שלישי.',sol:'ישרים מצטלבים!',
+   draw:function(a){drawSceneSkew(a,2.2);}};
+}
+var POOLS=[[gDistPlane,gSkewChoice],[gLinePlaneInterT,gLinePlaneAng,gDistPlane],[gPlanesAng,gLinePlaneAng,gLinePlaneInterT]];
+function newQ(){
+  Q=pick(POOLS[lvl])();tries=0;
+  $('qText').innerHTML=Q.text;$('qAns').value='';$('qFb').className='fb';
+  vpQ.render();
+  var ch=$('qChoices');ch.innerHTML='';$('qInputRow').style.display=Q.kind==='num'?'':'none';
+  if(Q.kind==='choice'){Q.choices.forEach(function(c,i){var b=document.createElement('button');b.innerHTML=c;b.addEventListener('click',function(){check(i);});ch.appendChild(b);});}
+}
+function fb(cls,html){var f=$('qFb');f.className='fb '+cls;f.innerHTML=html;}
+function check(v){
+  var ok;
+  if(Q.kind==='num'){var x=parseFloat(String($('qAns').value).replace(',','.'));if(isNaN(x)){fb('info','הקלידו מספר.');return;}ok=Math.abs(x-Q.ans)<=(Q.tol!=null?Q.tol:0.05);}
+  else ok=(v===Q.ans);
+  tries++;
+  if(ok){score+=tries===1?10:5;streak++;fb('ok','נכון! '+Q.sol);}
+  else{streak=0;fb('bad','לא מדויק. '+(tries>=2?'רמז: '+Q.hint:'נסו שוב.'));}
+  $('sc').textContent=score;$('st').textContent=streak;
+}
+$('qCheck').addEventListener('click',function(){check();});
+$('qAns').addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+$('qHint').addEventListener('click',function(){fb('info','רמז: '+Q.hint);});
+$('qSol').addEventListener('click',function(){streak=0;$('st').textContent=0;fb('info','<b>פתרון מלא:</b> '+Q.sol);});
+$('qNew').addEventListener('click',newQ);
+document.querySelectorAll('#levelSel button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#levelSel button').forEach(function(x){x.classList.toggle('active',x===b);});lvl=+b.dataset.lvl;newQ();});});
+function renderAll(){vpLab.render();vpGuide.render();vpQ.render();}
+labUpdate();guideRender();newQ();
+})();
+</script>
+</body>
+</html>
