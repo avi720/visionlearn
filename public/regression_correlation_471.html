@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מתאם, מקדם מתאם r וישר הרגרסיה · שאלון 471</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="/vl-embed.js"></script>
+<style>
+:root{--bg:#f6f3ec;--surface:#fffdf9;--ink:#1d2428;--muted:#5a656d;--border:#ded8cc;--primary:#175676;--primary-soft:#e3eef3;--accent:#b84d24;--accent-soft:#f6e6dd;--success:#236647;--success-soft:#e1f0e7;--danger:#a33628;--danger-soft:#f6e0dc;--warn:#a16207;--radius:14px;--fs:16px}
+html.large-text{--fs:19px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,sans-serif;font-size:var(--fs);line-height:1.6}
+.math-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Rubik,Heebo,sans-serif;font-weight:600}
+header{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:12px 20px}
+html.vl-embedded header{position:static;background:transparent;border:none;padding:6px 12px}
+html.vl-embedded .standalone-brand{display:none}
+.standalone-brand{font-family:Rubik;font-weight:800;color:var(--primary);font-size:.85em;letter-spacing:.02em}
+h1{font-family:Rubik;font-size:1.45em;margin:2px 0 8px}
+.sub{color:var(--muted);margin:0 0 10px;font-size:.95em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.card h2,.card h3{font-family:Rubik;margin:0 0 10px;font-size:1.1em}
+svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--border);border-radius:10px}
+svg text{font-family:Rubik,Heebo,sans-serif;font-size:12px}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.row label{min-width:150px;font-weight:600}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--primary);min-height:40px}
+input[type=text],input[type=number]{font:inherit;padding:8px 10px;border:1px solid var(--border);border-radius:10px;min-height:40px;width:150px;direction:ltr;text-align:center}
+.btn{min-height:40px;padding:8px 16px;border-radius:10px;border:1px solid var(--primary);background:var(--primary);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--surface);color:var(--primary)}
+.btn.accent{background:var(--accent);border-color:var(--accent)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:600;cursor:pointer}
+.seg button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.readout{background:var(--primary-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.readout div{margin:3px 0}
+.note{background:var(--accent-soft);border-right:4px solid var(--accent);padding:10px 12px;border-radius:8px;margin-top:10px}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff;opacity:.45;transition:.2s}
+.steps li.on{opacity:1;border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.ok{display:block;background:var(--success-soft);color:var(--success)}
+.fb.bad{display:block;background:var(--danger-soft);color:var(--danger)}
+.fb.info{display:block;background:var(--primary-soft);color:var(--primary)}
+.score{display:flex;gap:16px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.choices button{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:#fff;font:inherit;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin-top:8px}
+td,th{border:1px solid var(--border);padding:6px;text-align:center}
+th{background:var(--primary-soft)}
+</style>
+</head>
+<body>
+<header>
+  <div class="standalone-brand">VisionLearn · מתמטיקה 4 יח"ל</div>
+  <h1>מתאם, מקדם המתאם r וישר הרגרסיה</h1>
+  <p class="sub">סטטיסטיקה דו-משתנית · שאלון 471 — דיאגרמת פיזור, מרכז הכובד <span class="math-ltr">(x̄, ȳ)</span>, מקדם המתאם של פירסון <span class="math-ltr">r</span>, ישר הרגרסיה, שאריות וחיזוי.</p>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="lab">מעבדה ויזואלית</button>
+    <button class="tab" data-tab="guide">מדריך שלב-אחר-שלב</button>
+    <button class="tab" data-tab="practice">תרגול ואתגר</button>
+  </nav>
+</header>
+<main>
+<section class="panel active" id="panel-lab">
+
+  <div class="seg" id="dsSel">
+    <button class="active" data-ds="pos">מתאם חיובי חזק</button>
+    <button data-ds="neg">מתאם שלילי חזק</button>
+    <button data-ds="weak">מתאם חלש</button>
+    <button data-ds="out">השפעת ערך חריג</button>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>דיאגרמת פיזור וישר הרגרסיה</h2>
+      <svg id="labSvg" viewBox="0 0 560 380"></svg>
+      <div class="row" style="margin-top:8px">
+        <label><input type="checkbox" id="shLine" checked> ישר הרגרסיה ŷ = ax + b</label>
+        <label><input type="checkbox" id="shRes" checked> שאריות (מרחקים אנכיים)</label>
+        <label><input type="checkbox" id="shOut"> הוסף/הזז נקודה חריגה</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row"><label>רעש / פיזור נקודות</label><input type="range" id="noise" min="0" max="100" step="5" value="20"><span class="math-ltr" id="noisev"></span></div>
+      <div class="row"><label>גובה הנקודה החריגה y</label><input type="range" id="outY" min="1" max="15" step="0.5" value="2"><span class="math-ltr" id="outYv"></span></div>
+      <div class="row"><label>חיזוי עבור x₀</label><input type="range" id="xPred" min="0" max="14" step="0.5" value="6"><span class="math-ltr" id="xPredv"></span></div>
+      <div class="readout" id="labOut"></div>
+      <div class="note">תכונות חובה לבגרות: (1) ישר הרגרסיה תמיד עובר דרך <span class="math-ltr">(x̄, ȳ)</span>. (2) <span class="math-ltr">−1 ≤ r ≤ 1</span> וסימן השיפוע <span class="math-ltr">a</span> זהה לסימן <span class="math-ltr">r</span>. (3) <span class="math-ltr">a = r · (S_y / S_x)</span>.</div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="panel-guide">
+  <div class="seg" id="guideSel"></div>
+  <div class="grid">
+    <div class="card"><h2 id="gTitle"></h2><svg id="guideSvg" viewBox="0 0 560 360"></svg></div>
+    <div class="card">
+      <p id="gStory"></p>
+      <ol class="steps" id="gSteps"></ol>
+      <div class="row"><button class="btn ghost" id="gPrev">← שלב קודם</button><button class="btn" id="gNext">שלב הבא →</button></div>
+    </div>
+  </div>
+</section>
+<section class="panel" id="panel-practice">
+  <div class="seg" id="levelSel">
+    <button class="active" data-lvl="0">בסיסי</button>
+    <button data-lvl="1">מתקדם</button>
+    <button data-lvl="2">אתגר</button>
+  </div>
+  <div class="grid">
+    <div class="card"><svg id="qSvg" viewBox="0 0 560 360"></svg></div>
+    <div class="card">
+      <div class="score"><span>ניקוד: <span class="math-ltr" id="sc">0</span></span><span>רצף: <span class="math-ltr" id="st">0</span></span></div>
+      <p id="qText"></p>
+      <div class="row" id="qInputRow"><input type="text" id="qAns" placeholder="תשובה" inputmode="decimal"><button class="btn" id="qCheck">בדיקה</button></div>
+      <div class="choices" id="qChoices"></div>
+      <div class="row"><button class="btn ghost" id="qHint">רמז</button><button class="btn ghost" id="qSol">פתרון מלא</button><button class="btn accent" id="qNew">שאלה חדשה</button></div>
+      <div class="fb" id="qFb"></div>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+function $(id){return document.getElementById(id);}
+function el(tag,attrs,parent,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+function clear(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function r2(v){return Math.round(v*100)/100;}
+function fmt(v){var r=r2(v);return (Math.abs(r-Math.round(r))<1e-9?Math.round(r):r).toString();}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function M(t){return '<span class="math-ltr">'+t+'</span>';}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('active',x===b);});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id==='panel-'+b.dataset.tab);});
+});});
+
+/* ---------- generic line chart ---------- */
+function lineChart(svg,opt){
+  clear(svg);
+  var W=560,H=opt.h||380,L=56,R=20,T=20,B=44;
+  var xmax=opt.xmax,ymax=opt.ymax;
+  function X(x){return L+(x/xmax)*(W-L-R);}
+  function Y(y){return H-B-(y/ymax)*(H-T-B);}
+  var xs=niceStep(xmax),ys=niceStep(ymax),v;
+  for(v=0;v<=xmax+1e-9;v+=xs){el('line',{x1:X(v),y1:T,x2:X(v),y2:H-B,stroke:'#eee'},svg);el('text',{x:X(v),y:H-B+16,'text-anchor':'middle',fill:'#5a656d',direction:'ltr'},svg,fmt(v));}
+  for(v=0;v<=ymax+1e-9;v+=ys){el('line',{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:'#eee'},svg);el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end',fill:'#5a656d',direction:'ltr'},svg,fmt(v));}
+  el('line',{x1:L,y1:H-B,x2:W-R,y2:H-B,stroke:'#1d2428','stroke-width':1.5},svg);
+  el('line',{x1:L,y1:T,x2:L,y2:H-B,stroke:'#1d2428','stroke-width':1.5},svg);
+  el('text',{x:W-R,y:H-8,'text-anchor':'end',fill:'#1d2428'},svg,opt.xlabel||'x');
+  el('text',{x:L+4,y:T-6,fill:'#1d2428'},svg,opt.ylabel||'y');
+  return {X:X,Y:Y,W:W,H:H,L:L,R:R,T:T,B:B};
+}
+function niceStep(m){var raw=m/8,p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p;return (n<1.5?1:n<3?2:n<7?5:10)*p;}
+function drawLine(svg,g,m,b,xmax,color,label){
+  el('line',{x1:g.X(0),y1:g.Y(b),x2:g.X(xmax),y2:g.Y(m*xmax+b),stroke:color,'stroke-width':3},svg);
+  if(label)el('text',{x:g.X(xmax)-4,y:g.Y(m*xmax+b)-8,'text-anchor':'end',fill:color,'font-weight':700},svg,label);
+}
+
+
+
+function stats2D(pts){
+  var n=pts.length,sx=0,sy=0;
+  pts.forEach(function(p){sx+=p[0];sy+=p[1];});
+  var mx=sx/n,my=sy/n,vxx=0,vyy=0,vxy=0;
+  pts.forEach(function(p){var dx=p[0]-mx,dy=p[1]-my;vxx+=dx*dx;vyy+=dy*dy;vxy+=dx*dy;});
+  var sdX=Math.sqrt(vxx/n),sdY=Math.sqrt(vyy/n);
+  var r=(sdX>1e-9&&sdY>1e-9)?vxy/(n*sdX*sdY):0;
+  var a=vxx>1e-9?vxy/vxx:0,b=my-a*mx;
+  return {n:n,mx:mx,my:my,sdX:sdX,sdY:sdY,r:r,a:a,b:b};
+}
+function drawScatter(svg,pts,opts){
+  opts=opts||{};
+  var st=stats2D(pts);
+  var xmax=opts.xmax||14,ymax=opts.ymax||16;
+  var g=lineChart(svg,{xmax:xmax,ymax:ymax,h:opts.h||380,xlabel:opts.xl||'x',ylabel:opts.yl||'y'});
+  if(opts.line){
+    var y0=st.b,y1=st.a*xmax+st.b;
+    el('line',{x1:g.X(0),y1:g.Y(Math.max(0,Math.min(ymax,y0))),x2:g.X(xmax),y2:g.Y(Math.max(0,Math.min(ymax,y1))),stroke:'#175676','stroke-width':2.8},svg);
+  }
+  if(opts.res){
+    pts.forEach(function(p){
+      var yh=st.a*p[0]+st.b;
+      el('line',{x1:g.X(p[0]),y1:g.Y(p[1]),x2:g.X(p[0]),y2:g.Y(yh),stroke:'#b84d24','stroke-width':1.5,'stroke-dasharray':'3 3'},svg);
+    });
+  }
+  pts.forEach(function(p,idx){
+    var isOut=opts.outIdx===idx;
+    el('circle',{cx:g.X(p[0]),cy:g.Y(p[1]),r:isOut?7:5,fill:isOut?'#a33628':'#175676',stroke:'#fff','stroke-width':1.5},svg);
+  });
+  if(!opts.hideMean){
+    el('circle',{cx:g.X(st.mx),cy:g.Y(st.my),r:7,fill:'#236647',stroke:'#fff','stroke-width':2},svg);
+    el('text',{x:g.X(st.mx)+8,y:g.Y(st.my)-8,fill:'#236647','font-weight':700,direction:'ltr'},svg,'(x̄,ȳ)');
+  }
+  if(opts.pred!=null){
+    var yp=st.a*opts.pred+st.b;
+    if(yp>=0&&yp<=ymax){
+      el('line',{x1:g.X(opts.pred),y1:g.Y(0),x2:g.X(opts.pred),y2:g.Y(yp),stroke:'#a16207','stroke-dasharray':'4 3'},svg);
+      el('circle',{cx:g.X(opts.pred),cy:g.Y(yp),r:6,fill:'#a16207',stroke:'#fff','stroke-width':2},svg);
+    }
+  }
+  return {g:g,st:st};
+}
+
+var BASE={
+  pos:[[1,2.2],[2,3.5],[3,4.4],[4,5.8],[5,6.5],[6,7.9],[7,8.8],[8,10.1],[9,11.2],[10,12.4]],
+  neg:[[1,13.5],[2,12.1],[3,11.0],[4,9.8],[5,8.6],[6,7.5],[7,6.2],[8,5.1],[9,3.8],[10,2.6]],
+  weak:[[1,6],[2,9],[3,5],[4,10],[5,7],[6,11],[7,6],[8,9],[9,8],[10,10]],
+  out:[[1,2.5],[2,3.8],[3,5.0],[4,6.2],[5,7.4],[6,8.6],[7,9.8],[8,11.0],[9,12.2]]
+};
+var JITTER=[0.9,-1.2,0.7,-0.8,1.1,-0.6,0.8,-1.1,0.5,-0.9];
+var ds='pos';
+function labDraw(){
+  var ns=+$('noise').value/100,oy=+$('outY').value,xp=+$('xPred').value;
+  $('noisev').textContent=Math.round(ns*100)+'%';$('outYv').textContent=fmt(oy);$('xPredv').textContent=fmt(xp);
+  var pts=BASE[ds].map(function(p,i){return [p[0],Math.max(0.5,Math.min(15.5,p[1]+JITTER[i%JITTER.length]*ns*3.2))];});
+  var outIdx=-1;
+  if($('shOut').checked||ds==='out'){outIdx=pts.length;pts.push([10,oy]);}
+  var res=drawScatter($('labSvg'),pts,{line:$('shLine').checked,res:$('shRes').checked,outIdx:outIdx,pred:xp});
+  var st=res.st,yp=st.a*xp+st.b;
+  var strength=Math.abs(st.r)>=0.8?'חזק':(Math.abs(st.r)>=0.5?'בינוני':'חלש');
+  var dirTxt=st.r>0.1?'חיובי':(st.r<-0.1?'שלילי':'כמעט ללא קשר לינארי');
+  var extrap=(xp<1||xp>10)?' <span style="color:var(--danger)">(אקסטרפולציה — מחוץ לתחום הנתונים!)</span>':' (אינטרפולציה בתוך התחום)';
+  $('labOut').innerHTML=
+    '<div><b>מקדם המתאם:</b> '+M('r = '+fmt(st.r))+' ('+dirTxt+', '+strength+') · '+M('r² = '+fmt(st.r*st.r))+'</div>'+
+    '<div><b>ישר הרגרסיה:</b> '+M('ŷ = '+fmt(st.a)+'x '+(st.b>=0?'+ ':'− ')+fmt(Math.abs(st.b)))+'</div>'+
+    '<div>ממוצעים: '+M('x̄ = '+fmt(st.mx)+', ȳ = '+fmt(st.my))+' · סטיות תקן: '+M('S_x = '+fmt(st.sdX)+', S_y = '+fmt(st.sdY))+'</div>'+
+    '<div>חיזוי עבור '+M('x = '+fmt(xp))+': '+M('ŷ = '+fmt(yp))+extrap+'</div>';
+}
+['noise','outY','xPred','shLine','shRes','shOut'].forEach(function(i){$(i).addEventListener('input',labDraw);});
+document.querySelectorAll('#dsSel button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#dsSel button').forEach(function(x){x.classList.toggle('active',x===b);});
+  ds=b.dataset.ds;$('shOut').checked=(ds==='out');labDraw();});});
+labDraw();
+
+var GUIDES=[
+ {t:'מציאת ישר הרגרסיה ממדדים סטטיסטיים',s:'נתונים '+M('x̄ = 10, ȳ = 70, S_x = 4, S_y = 10, r = 0.8')+'. מצאו את משוואת ישר הרגרסיה של '+M('y')+' על '+M('x')+'.',
+  draw:function(svg,k){var pts=[[4,58],[6,61],[8,67],[10,70],[12,73],[14,79],[16,82]];drawScatter(svg,pts,{h:360,xmax:18,ymax:95,line:k>=2,res:k>=3});},
+  steps:['מחשבים את השיפוע: '+M('a = r · (S_y / S_x) = 0.8 · (10 / 4) = 2')+'.','מציבים את מרכז הכובד '+M('(x̄, ȳ) = (10, 70)')+' ב-'+M('y = ax + b')+': '+M('70 = 2·10 + b')+'.','מוצאים חיתוך: '+M('b = 50')+'.','משוואת ישר הרגרסיה: '+M('ŷ = 2x + 50')+'.']},
+ {t:'חיזוי בעזרת ישר הרגרסיה',s:'ישר הרגרסיה של ציון במבחן לפי שעות למידה הוא '+M('ŷ = 6x + 42')+'. מהו הציון החזוי ל-7 שעות למידה?',
+  draw:function(svg,k){var pts=[[2,53],[3,61],[4,65],[5,73],[6,77],[8,91],[9,95]];drawScatter(svg,pts,{h:360,xmax:11,ymax:105,line:true,pred:k>=2?7:null});},
+  steps:['מוודאים ש-'+M('x = 7')+' נמצא בתחום הנתונים (אינטרפולציה תקינה).','מציבים במשוואת הישר: '+M('ŷ = 6 · 7 + 42')+'.','מקבלים '+M('ŷ = 42 + 42 = 84')+'.','משמעות השיפוע '+M('6')+': כל שעת למידה נוספת מעלה את הציון החזוי ב-6 נקודות בממוצע.']},
+ {t:'מציאת מקדם המתאם r מהשיפוע',s:'נתונים '+M('S_x = 5, S_y = 15')+' וישר הרגרסיה '+M('ŷ = −2.4x + 80')+'. מהו מקדם המתאם '+M('r')+'?',
+  draw:function(svg,k){var pts=[[2,74],[4,71],[6,65],[8,62],[10,56],[12,51]];drawScatter(svg,pts,{h:360,xmax:14,ymax:85,line:k>=1});},
+  steps:['מזהים מהמשוואה את השיפוע '+M('a = −2.4')+' (שלילי ⇐ גם '+M('r')+' שלילי!).','מציבים בנוסחה '+M('a = r · (S_y / S_x)')+': '+M('−2.4 = r · (15 / 5) = 3r')+'.','מחלקים ב-3: '+M('r = −2.4 / 3 = −0.8')+'.','בדיקה: '+M('|r| = 0.8 ≤ 1')+' — מתאם שלילי חזק ✓']},
+ {t:'השפעת הוספת קבוע וכפל בקבוע על r',s:'אם מוסיפים '+M('10')+' נקודות לכל ציון '+M('y')+', מה קורה למקדם המתאם '+M('r')+' ולשיפוע '+M('a')+'?',
+  draw:function(svg,k){var pts=[[1,3],[2,5],[3,6],[4,8],[5,9]];drawScatter(svg,k>=2?pts.map(function(p){return [p[0],p[1]+4];}):pts,{h:360,xmax:7,ymax:15,line:true});},
+  steps:['הוספת קבוע לכל '+M('y')+' מזיזה את כל הנקודות מעלה ב-10, אך אינה משנה את פיזורן או את '+M('S_y')+'.','לכן '+M('r')+' נשאר ללא שינוי כלל!','גם השיפוע '+M('a = r·S_y/S_x')+' אינו משתנה, ורק החיתוך '+M('b')+' גדל ב-10.','שימו לב: כפל של '+M('y')+' במספר שלילי הופך את סימן '+M('r')+' (מחיובי לשלילי).']}
+];
+
+function gSlopeFromR(){
+  var r=pick([0.6,0.8,-0.6,-0.8,0.5,-0.5,0.9]),sx=pick([2,4,5]),sy=pick([4,6,8,10,12]),a=r2(r*sy/sx);
+  var pts=[[1,4],[3,4+2*a],[5,4+4*a],[7,4+6*a]].map(function(p){return [p[0],Math.max(1,Math.min(14,p[1]))];});
+  return {kind:'num',ans:a,tol:0.05,text:'נתונים '+M('r = '+r+', S_x = '+sx+', S_y = '+sy)+'. מהו שיפוע ישר הרגרסיה של '+M('y')+' על '+M('x')+'?',
+   hint:M('a = r · (S_y / S_x)'),sol:M('a = '+r+' · ('+sy+'/'+sx+') = '+fmt(a)),draw:function(svg,rev){drawScatter(svg,pts,{h:360,xmax:10,ymax:15,line:rev});}};
+}
+function gFindB(){
+  var a=pick([1.5,2,3,-1.5,-2]),mx=ri(4,12),my=ri(20,60),b=r2(my-a*mx);
+  return {kind:'num',ans:b,tol:0.05,text:'שיפוע ישר הרגרסיה הוא '+M('a = '+a)+', והממוצעים הם '+M('x̄ = '+mx+', ȳ = '+my)+'. מצאו את החיתוך '+M('b')+' של ישר הרגרסיה.',
+   hint:'ישר הרגרסיה עובר דרך '+M('(x̄, ȳ)')+': '+M('ȳ = a·x̄ + b'),sol:M('b = '+my+' − ('+a+')·'+mx+' = '+fmt(b)),
+   draw:function(svg,rev){drawScatter(svg,[[2,6],[5,8],[8,11],[11,13]],{h:360,xmax:14,ymax:16,line:rev});}};
+}
+function gPredict(){
+  var a=pick([1.5,2,2.5,3,-2]),b=ri(10,40),x=ri(3,12),y=r2(a*x+b);
+  return {kind:'num',ans:y,tol:0.05,text:'ישר הרגרסיה הוא '+M('ŷ = '+a+'x + '+b)+'. מהו הערך החזוי '+M('ŷ')+' עבור '+M('x = '+x)+'?',
+   hint:'הציבו '+M('x = '+x)+' במשוואת הישר.',sol:M('ŷ = '+a+'·'+x+' + '+b+' = '+fmt(y)),
+   draw:function(svg,rev){var pts=[[2,4],[4,7],[6,9],[8,11],[10,13]];drawScatter(svg,pts,{h:360,xmax:12,ymax:16,line:true,pred:rev?6:null});}};
+}
+function gFindR(){
+  var r=pick([-0.9,-0.8,-0.6,0.5,0.75,0.8,0.9]),sx=pick([2,4,5]),sy=pick([4,8,10]),a=r2(r*sy/sx);
+  return {kind:'num',ans:r,tol:0.02,text:'נתונים '+M('S_x = '+sx+', S_y = '+sy)+' ושיפוע ישר הרגרסיה '+M('a = '+fmt(a))+'. מהו מקדם המתאם '+M('r')+'?',
+   hint:M('r = a · (S_x / S_y)'),sol:M('r = '+fmt(a)+' · ('+sx+'/'+sy+') = '+fmt(r)),
+   draw:function(svg){var pts=r>0?[[1,2],[3,5],[5,8],[7,11],[9,13]]:[[1,13],[3,11],[5,8],[7,5],[9,2]];drawScatter(svg,pts,{h:360,xmax:11,ymax:15,line:true});}};
+}
+function gIdentifyR(){
+  var c=pick([{pts:[[1,2],[2,3.5],[3,5],[4,6.5],[5,8],[6,9.5],[7,11]],ans:0,ch:['r ≈ +0.98','r ≈ −0.98','r ≈ 0.05','r ≈ +1.4']},{pts:[[1,13],[2,11.5],[3,10],[4,8.5],[5,7],[6,5.5],[7,4]],ans:1,ch:['r ≈ +0.95','r ≈ −0.98','r ≈ 0.1','r ≈ −1.2']},{pts:[[1,8],[2,3],[3,12],[4,5],[5,11],[6,4],[7,9],[8,6]],ans:2,ch:['r ≈ +0.95','r ≈ −0.92','r ≈ 0.0','r ≈ +0.85']}]);
+  return {kind:'choice',ans:c.ans,choices:c.ch,text:'התבוננו בדיאגרמת הפיזור. איזה ערך של '+M('r')+' מתאים לה ביותר?',
+   hint:'בדקו כיוון (עולה/יורד), צפיפות סביב קו ישר וזכרו '+M('−1 ≤ r ≤ 1')+'.',sol:'הערך המתאים הוא '+M(c.ch[c.ans])+'.',
+   draw:function(svg,rev){drawScatter(svg,c.pts,{h:360,xmax:10,ymax:15,line:rev});}};
+}
+function gMeanFromLine(){
+  var a=pick([2,3,-2]),b=ri(10,30),mx=ri(4,12),my=a*mx+b;
+  return {kind:'num',ans:my,tol:0.05,text:'ישר הרגרסיה הוא '+M('ŷ = '+a+'x + '+b)+' והממוצע של '+M('x')+' הוא '+M('x̄ = '+mx)+'. מהו הממוצע '+M('ȳ')+'?',
+   hint:'הנקודה '+M('(x̄, ȳ)')+' נמצאת תמיד על ישר הרגרסיה!',sol:M('ȳ = '+a+'·'+mx+' + '+b+' = '+my),
+   draw:function(svg,rev){drawScatter(svg,[[2,5],[4,8],[6,10],[8,13]],{h:360,xmax:10,ymax:15,line:true,hideMean:!rev});}};
+}
+var POOLS=[[gIdentifyR,gPredict,gMeanFromLine],[gSlopeFromR,gFindB,gMeanFromLine],[gFindR,gSlopeFromR,gFindB]];
+
+/* ---------- shared practice engine (expects POOLS) ---------- */
+var lvl=0,score=0,streak=0,Q=null,tries=0;
+function newQ(){
+  Q=pick(POOLS[lvl])();tries=0;
+  $('qText').innerHTML=Q.text;$('qAns').value='';$('qFb').className='fb';
+  clear($('qSvg'));Q.draw($('qSvg'),false);
+  var ch=$('qChoices');ch.innerHTML='';
+  $('qInputRow').style.display=Q.kind==='num'?'':'none';
+  if(Q.kind==='choice'){Q.choices.forEach(function(c,i){var b=document.createElement('button');b.innerHTML=c;b.addEventListener('click',function(){check(i);});ch.appendChild(b);});}
+}
+function fb(cls,html){var f=$('qFb');f.className='fb '+cls;f.innerHTML=html;}
+function check(v){
+  var ok;
+  if(Q.kind==='num'){var x=parseFloat(String($('qAns').value).replace(',','.'));if(isNaN(x)){fb('info','הקלידו מספר.');return;}var tol=Q.tol!=null?Q.tol:Math.max(0.05,Math.abs(Q.ans)*0.005);ok=Math.abs(x-Q.ans)<=tol;}
+  else ok=(v===Q.ans);
+  tries++;
+  if(ok){score+=tries===1?10:5;streak++;fb('ok','נכון! '+Q.sol);clear($('qSvg'));Q.draw($('qSvg'),true);}
+  else{streak=0;fb('bad','לא מדויק. '+(tries>=2?'רמז: '+Q.hint:'נסו שוב.'));}
+  $('sc').textContent=score;$('st').textContent=streak;
+}
+$('qCheck').addEventListener('click',function(){check();});
+$('qAns').addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+$('qHint').addEventListener('click',function(){fb('info','רמז: '+Q.hint);});
+$('qSol').addEventListener('click',function(){streak=0;$('st').textContent=0;fb('info','<b>פתרון מלא:</b> '+Q.sol);clear($('qSvg'));Q.draw($('qSvg'),true);});
+$('qNew').addEventListener('click',newQ);
+document.querySelectorAll('#levelSel button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#levelSel button').forEach(function(x){x.classList.toggle('active',x===b);});lvl=+b.dataset.lvl;newQ();});});
+
+/* ---------- shared guide engine (expects GUIDES) ---------- */
+var gi=0,gk=0;
+GUIDES.forEach(function(g,i){var b=document.createElement('button');b.textContent=(i+1)+'. '+g.t;b.addEventListener('click',function(){gi=i;gk=0;guideRender();});$('guideSel').appendChild(b);});
+function guideRender(){
+  var g=GUIDES[gi];
+  document.querySelectorAll('#guideSel button').forEach(function(b,i){b.classList.toggle('active',i===gi);});
+  $('gTitle').textContent=g.t;$('gStory').innerHTML=g.s;
+  $('gSteps').innerHTML=g.steps.map(function(s,i){return '<li class="'+(i<=gk?'on':'')+'"><b>שלב '+(i+1)+':</b> '+s+'</li>';}).join('');
+  clear($('guideSvg'));g.draw($('guideSvg'),gk);
+}
+$('gNext').addEventListener('click',function(){if(gk<GUIDES[gi].steps.length-1){gk++;guideRender();}});
+$('gPrev').addEventListener('click',function(){if(gk>0){gk--;guideRender();}});
+guideRender();newQ();
+
+})();
+</script>
+</body>
+</html>

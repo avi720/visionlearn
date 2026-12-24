@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>חדו"א – נגזרות, משיק וחקירת פולינום · י׳, 471 ו-571</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="/vl-embed.js"></script>
+<style>
+:root{--bg:#f6f3ec;--surface:#fffdf9;--ink:#1d2428;--muted:#5a656d;--border:#ded8cc;--primary:#175676;--primary-soft:#e3eef3;--accent:#b84d24;--accent-soft:#f6e6dd;--success:#236647;--success-soft:#e1f0e7;--danger:#a33628;--danger-soft:#f6e0dc;--warn:#a16207;--radius:14px;--fs:16px}
+html.large-text{--fs:19px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,sans-serif;font-size:var(--fs);line-height:1.6}
+.math-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Rubik,Heebo,sans-serif;font-weight:600}
+header{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:12px 20px}
+html.vl-embedded header{position:static;background:transparent;border:none;padding:6px 12px}
+html.vl-embedded .standalone-brand{display:none}
+.standalone-brand{font-family:Rubik;font-weight:800;color:var(--primary);font-size:.85em;letter-spacing:.02em}
+h1{font-family:Rubik;font-size:1.45em;margin:2px 0 8px}
+.sub{color:var(--muted);margin:0 0 10px;font-size:.95em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.card h2,.card h3{font-family:Rubik;margin:0 0 10px;font-size:1.1em}
+svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--border);border-radius:10px}
+svg text{font-family:Rubik,Heebo,sans-serif;font-size:12px}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.row label{min-width:150px;font-weight:600}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--primary);min-height:40px}
+input[type=text],input[type=number]{font:inherit;padding:8px 10px;border:1px solid var(--border);border-radius:10px;min-height:40px;width:150px;direction:ltr;text-align:center}
+.btn{min-height:40px;padding:8px 16px;border-radius:10px;border:1px solid var(--primary);background:var(--primary);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--surface);color:var(--primary)}
+.btn.accent{background:var(--accent);border-color:var(--accent)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:600;cursor:pointer}
+.seg button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.readout{background:var(--primary-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.readout div{margin:3px 0}
+.note{background:var(--accent-soft);border-right:4px solid var(--accent);padding:10px 12px;border-radius:8px;margin-top:10px}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff;opacity:.45;transition:.2s}
+.steps li.on{opacity:1;border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.ok{display:block;background:var(--success-soft);color:var(--success)}
+.fb.bad{display:block;background:var(--danger-soft);color:var(--danger)}
+.fb.info{display:block;background:var(--primary-soft);color:var(--primary)}
+.score{display:flex;gap:16px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.choices button{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:#fff;font:inherit;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin-top:8px}
+td,th{border:1px solid var(--border);padding:6px;text-align:center}
+th{background:var(--primary-soft)}
+</style>
+</head>
+<body>
+<header>
+  <div class="standalone-brand">VisionLearn · חשבון דיפרנציאלי</div>
+  <h1>חדו"א – נגזרות, משיק וחקירת פולינום</h1>
+  <p class="sub">כיתה י׳, שאלון 471 ושאלון 571 — גרפים מסונכרנים של <span class="math-ltr">f(x)</span> ו-<span class="math-ltr">f'(x)</span>, משיק נע, מיתר המתכנס למשיק, קיצון, עלייה/ירידה ומשוואת משיק.</p>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="lab">מעבדה ויזואלית</button>
+    <button class="tab" data-tab="guide">מדריך שלב-אחר-שלב</button>
+    <button class="tab" data-tab="practice">תרגול ואתגר</button>
+  </nav>
+</header>
+<main>
+<section class="panel active" id="panel-lab">
+
+  <div class="seg" id="fnSel">
+    <button class="active" data-fn="cubic">f(x) = x³ − 3x</button>
+    <button data-fn="cubic2">f(x) = −x³ + 3x²</button>
+    <button data-fn="quad">f(x) = x² − 2x − 3</button>
+    <button data-fn="quart">f(x) = ¼x⁴ − 2x² + 2</button>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>גרף <span class="math-ltr" style="color:var(--primary)">f(x)</span> (למעלה) וגרף הנגזרת <span class="math-ltr" style="color:var(--accent)">f'(x)</span> (למטה)</h2>
+      <svg id="labSvg" viewBox="0 0 560 420"></svg>
+      <div class="row" style="margin-top:6px">
+        <label><input type="checkbox" id="shTan" checked> הצג משיק בנקודה x₀</label>
+        <label><input type="checkbox" id="shSec"> הצג מיתר (Δx → 0)</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row"><label>נקודת השקה x₀</label><input type="range" id="x0" min="-3" max="3" step="0.1" value="1"><span class="math-ltr" id="x0v"></span></div>
+      <div class="row"><label>מרווח המיתר Δx</label><input type="range" id="dx" min="0.1" max="2" step="0.1" value="1"><span class="math-ltr" id="dxv"></span></div>
+      <div class="readout" id="labOut"></div>
+      <div class="note">כלל הזהב בקשר בין <span class="math-ltr">f</span> ל-<span class="math-ltr">f'</span>: כאשר <span class="math-ltr">f'(x) > 0</span> הפונקציה עולה; כאשר <span class="math-ltr">f'(x) < 0</span> היא יורדת; ובנקודת קיצון פנימית <span class="math-ltr">f'(x₀) = 0</span> והנגזרת מחליפה סימן!</div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="panel-guide">
+  <div class="seg" id="guideSel"></div>
+  <div class="grid">
+    <div class="card"><h2 id="gTitle"></h2><svg id="guideSvg" viewBox="0 0 560 360"></svg></div>
+    <div class="card">
+      <p id="gStory"></p>
+      <ol class="steps" id="gSteps"></ol>
+      <div class="row"><button class="btn ghost" id="gPrev">← שלב קודם</button><button class="btn" id="gNext">שלב הבא →</button></div>
+    </div>
+  </div>
+</section>
+<section class="panel" id="panel-practice">
+  <div class="seg" id="levelSel">
+    <button class="active" data-lvl="0">בסיסי</button>
+    <button data-lvl="1">מתקדם</button>
+    <button data-lvl="2">אתגר</button>
+  </div>
+  <div class="grid">
+    <div class="card"><svg id="qSvg" viewBox="0 0 560 360"></svg></div>
+    <div class="card">
+      <div class="score"><span>ניקוד: <span class="math-ltr" id="sc">0</span></span><span>רצף: <span class="math-ltr" id="st">0</span></span></div>
+      <p id="qText"></p>
+      <div class="row" id="qInputRow"><input type="text" id="qAns" placeholder="תשובה" inputmode="decimal"><button class="btn" id="qCheck">בדיקה</button></div>
+      <div class="choices" id="qChoices"></div>
+      <div class="row"><button class="btn ghost" id="qHint">רמז</button><button class="btn ghost" id="qSol">פתרון מלא</button><button class="btn accent" id="qNew">שאלה חדשה</button></div>
+      <div class="fb" id="qFb"></div>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+function $(id){return document.getElementById(id);}
+function el(tag,attrs,parent,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+function clear(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function r2(v){return Math.round(v*100)/100;}
+function fmt(v){var r=r2(v);return (Math.abs(r-Math.round(r))<1e-9?Math.round(r):r).toString();}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function M(t){return '<span class="math-ltr">'+t+'</span>';}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('active',x===b);});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id==='panel-'+b.dataset.tab);});
+});});
+
+/* ---------- generic line chart ---------- */
+function lineChart(svg,opt){
+  clear(svg);
+  var W=560,H=opt.h||380,L=56,R=20,T=20,B=44;
+  var xmax=opt.xmax,ymax=opt.ymax;
+  function X(x){return L+(x/xmax)*(W-L-R);}
+  function Y(y){return H-B-(y/ymax)*(H-T-B);}
+  var xs=niceStep(xmax),ys=niceStep(ymax),v;
+  for(v=0;v<=xmax+1e-9;v+=xs){el('line',{x1:X(v),y1:T,x2:X(v),y2:H-B,stroke:'#eee'},svg);el('text',{x:X(v),y:H-B+16,'text-anchor':'middle',fill:'#5a656d',direction:'ltr'},svg,fmt(v));}
+  for(v=0;v<=ymax+1e-9;v+=ys){el('line',{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:'#eee'},svg);el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end',fill:'#5a656d',direction:'ltr'},svg,fmt(v));}
+  el('line',{x1:L,y1:H-B,x2:W-R,y2:H-B,stroke:'#1d2428','stroke-width':1.5},svg);
+  el('line',{x1:L,y1:T,x2:L,y2:H-B,stroke:'#1d2428','stroke-width':1.5},svg);
+  el('text',{x:W-R,y:H-8,'text-anchor':'end',fill:'#1d2428'},svg,opt.xlabel||'x');
+  el('text',{x:L+4,y:T-6,fill:'#1d2428'},svg,opt.ylabel||'y');
+  return {X:X,Y:Y,W:W,H:H,L:L,R:R,T:T,B:B};
+}
+function niceStep(m){var raw=m/8,p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p;return (n<1.5?1:n<3?2:n<7?5:10)*p;}
+function drawLine(svg,g,m,b,xmax,color,label){
+  el('line',{x1:g.X(0),y1:g.Y(b),x2:g.X(xmax),y2:g.Y(m*xmax+b),stroke:color,'stroke-width':3},svg);
+  if(label)el('text',{x:g.X(xmax)-4,y:g.Y(m*xmax+b)-8,'text-anchor':'end',fill:color,'font-weight':700},svg,label);
+}
+
+
+
+var FNS={
+  cubic:{eq:'x³ − 3x',deq:'3x² − 3',f:function(x){return x*x*x-3*x;},df:function(x){return 3*x*x-3;},ext:[[-1,2,'מקסימום'],[1,-2,'מינימום']]},
+  cubic2:{eq:'−x³ + 3x²',deq:'−3x² + 6x',f:function(x){return -x*x*x+3*x*x;},df:function(x){return -3*x*x+6*x;},ext:[[0,0,'מינימום'],[2,4,'מקסימום']]},
+  quad:{eq:'x² − 2x − 3',deq:'2x − 2',f:function(x){return x*x-2*x-3;},df:function(x){return 2*x-2;},ext:[[1,-4,'מינימום']]},
+  quart:{eq:'¼x⁴ − 2x² + 2',deq:'x³ − 4x',f:function(x){return 0.25*Math.pow(x,4)-2*x*x+2;},df:function(x){return x*x*x-4*x;},ext:[[-2,-2,'מינימום'],[0,2,'מקסימום'],[2,-2,'מינימום']]}
+};
+function drawSubPlot(svg,top,h,fn,xmin,xmax,ymin,ymax,color,lbl){
+  var L=42,R=16,T=top+10,B=top+h-16;
+  function X(x){return L+(x-xmin)/(xmax-xmin)*(560-L-R);}
+  function Y(y){return B-(y-ymin)/(ymax-ymin)*(B-T);}
+  var cid='cp'+top;
+  var defs=el('defs',{},svg),cp=el('clipPath',{id:cid},defs);
+  el('rect',{x:L,y:T,width:560-L-R,height:B-T},cp);
+  for(var x=Math.ceil(xmin);x<=xmax;x++){
+    el('line',{x1:X(x),y1:T,x2:X(x),y2:B,stroke:x===0?'#1d2428':'#ece7dc','stroke-width':x===0?1.3:1},svg);
+    if(x!==0)el('text',{x:X(x),y:Y(0)+13,'text-anchor':'middle',fill:'#5a656d',direction:'ltr'},svg,String(x));
+  }
+  el('line',{x1:L,y1:Y(0),x2:560-R,y2:Y(0),stroke:'#1d2428','stroke-width':1.3},svg);
+  var d='',st=false;
+  for(var i=0;i<=180;i++){var xv=xmin+i/180*(xmax-xmin),yv=fn(xv);if(yv>=ymin-2&&yv<=ymax+2){d+=(st?'L':'M')+X(xv)+' '+Y(yv);st=true;}else st=false;}
+  el('path',{d:d,fill:'none',stroke:color,'stroke-width':2.6,'clip-path':'url(#'+cid+')'},svg);
+  el('text',{x:L+6,y:T+14,fill:color,'font-weight':700,direction:'ltr'},svg,lbl);
+  return {X:X,Y:Y,cid:cid,T:T,B:B};
+}
+function drawSingle(svg,fn,x0,opts){
+  clear(svg);opts=opts||{};
+  var p=drawSubPlot(svg,0,360,fn,-4,4,-6,6,'#175676','f(x)');
+  if(x0!=null){
+    var y0=fn(x0);
+    if(opts.df&&opts.tan){
+      var m=opts.df(x0);
+      el('line',{x1:p.X(x0-3),y1:p.Y(y0-3*m),x2:p.X(x0+3),y2:p.Y(y0+3*m),stroke:'#b84d24','stroke-width':2.4,'clip-path':'url(#'+p.cid+')'},svg);
+    }
+    el('circle',{cx:p.X(x0),cy:p.Y(y0),r:5.5,fill:'#b84d24',stroke:'#fff','stroke-width':1.5},svg);
+  }
+}
+
+var curFn='cubic';
+function labDraw(){
+  var F=FNS[curFn],x0=+$('x0').value,dx=+$('dx').value;
+  $('x0v').textContent=fmt(x0);$('dxv').textContent=fmt(dx);
+  var svg=$('labSvg');clear(svg);
+  var p1=drawSubPlot(svg,0,210,F.f,-3.5,3.5,-6,6,'#175676','f(x) = '+F.eq);
+  var p2=drawSubPlot(svg,210,210,F.df,-3.5,3.5,-8,8,'#b84d24',"f'(x) = "+F.deq);
+  var y0=F.f(x0),m=F.df(x0);
+  // Sync vertical guide
+  el('line',{x1:p1.X(x0),y1:p1.T,x2:p1.X(x0),y2:p2.B,stroke:'#a16207','stroke-dasharray':'4 3','stroke-width':1.4},svg);
+  if($('shTan').checked){
+    el('line',{x1:p1.X(x0-2),y1:p1.Y(y0-2*m),x2:p1.X(x0+2),y2:p1.Y(y0+2*m),stroke:'#236647','stroke-width':2.5,'clip-path':'url(#'+p1.cid+')'},svg);
+  }
+  var secTxt='';
+  if($('shSec').checked){
+    var x1=x0+dx,y1=F.f(x1),ms=(y1-y0)/dx;
+    el('line',{x1:p1.X(x0-1),y1:p1.Y(y0-ms),x2:p1.X(x1+1),y2:p1.Y(y1+ms),stroke:'#a16207','stroke-width':2,'stroke-dasharray':'5 3','clip-path':'url(#'+p1.cid+')'},svg);
+    el('circle',{cx:p1.X(x1),cy:p1.Y(y1),r:4.5,fill:'#a16207'},svg);
+    secTxt='<div>שיפוע המיתר ('+M('Δx = '+fmt(dx))+'): '+M('m_sec = '+fmt(ms))+' (מתקרב ל-'+M(fmt(m))+' כש-'+M('Δx → 0')+')</div>';
+  }
+  F.ext.forEach(function(e){
+    el('circle',{cx:p1.X(e[0]),cy:p1.Y(e[1]),r:4.5,fill:'#236647'},svg);
+    el('circle',{cx:p2.X(e[0]),cy:p2.Y(0),r:4.5,fill:'#236647'},svg);
+  });
+  el('circle',{cx:p1.X(x0),cy:p1.Y(y0),r:6,fill:'#175676',stroke:'#fff','stroke-width':1.5},svg);
+  el('circle',{cx:p2.X(x0),cy:p2.Y(m),r:6,fill:'#b84d24',stroke:'#fff','stroke-width':1.5},svg);
+  var n=y0-m*x0,state=Math.abs(m)<0.05?'קיצון / שיפוע אפס (משיק אופקי)':(m>0?'הפונקציה עולה (f\' > 0)':'הפונקציה יורדת (f\' < 0)');
+  $('labOut').innerHTML=
+    '<div>נקודה על '+M('f')+': '+M('('+fmt(x0)+', '+fmt(y0)+')')+' · שיפוע משיק: '+M("f'("+fmt(x0)+') = '+fmt(m))+'</div>'+
+    '<div><b>מצב הפונקציה:</b> '+state+'</div>'+
+    '<div>משוואת המשיק: '+M('y = '+fmt(m)+'x '+(n>=0?'+ ':'− ')+fmt(Math.abs(n)))+'</div>'+secTxt;
+}
+['x0','dx','shTan','shSec'].forEach(function(i){$(i).addEventListener('input',labDraw);});
+document.querySelectorAll('#fnSel button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#fnSel button').forEach(function(x){x.classList.toggle('active',x===b);});curFn=b.dataset.fn;labDraw();});});
+labDraw();
+
+var GUIDES=[
+ {t:'מציאת משוואת משיק לפולינום',s:'מצאו את משוואת המשיק לפונקציה '+M('f(x) = x³ − 3x + 1')+' בנקודה שבה '+M('x = 2')+'.',
+  draw:function(svg,k){drawSingle(svg,function(x){return x*x*x-3*x+1;},2,{df:function(x){return 3*x*x-3;},tan:k>=2});},
+  steps:['מוצאים את שיעור '+M('y')+' של נקודת ההשקה: '+M('f(2) = 8 − 6 + 1 = 3')+' ⇐ נקודה '+M('(2, 3)')+'.','גוזרים: '+M("f'(x) = 3x² − 3")+'.','מציבים '+M('x = 2')+' בנגזרת לשיפוע: '+M("m = f'(2) = 3·4 − 3 = 9")+'.','משוואת המשיק: '+M('y − 3 = 9(x − 2) ⇒ y = 9x − 15')+'.']},
+ {t:'חקירת נקודות קיצון וסיווגן',s:'מצאו וסווגו את נקודות הקיצון של '+M('f(x) = x³ − 3x²')+'.',
+  draw:function(svg,k){drawSingle(svg,function(x){return x*x*x-3*x*x;},k>=2?2:0,{df:function(x){return 3*x*x-6*x;},tan:k>=1});},
+  steps:['גוזרים ומשווים לאפס: '+M("f'(x) = 3x² − 6x = 3x(x − 2) = 0")+' ⇐ חשודים '+M('x = 0, 2')+'.','טבלת סימנים (או נגזרת שנייה '+M("f''(x) = 6x − 6")+'):','עבור '+M('x = 0')+': '+M("f''(0) = −6 < 0")+' ⇐ מקסימום '+M('(0, 0)')+'.','עבור '+M('x = 2')+': '+M("f''(2) = +6 > 0")+' ⇐ מינימום '+M('(2, −4)')+'.']},
+ {t:'קריאת תכונות f מגרף הנגזרת f\'',s:'גרף הנגזרת '+M("f'(x)")+' חותך את ציר '+M('x')+' ב-'+M('x = 1')+' ועובר משלילי לחיובי. מה יש ל-'+M('f')+' ב-'+M('x = 1')+'?',
+  draw:function(svg,k){var p=drawSubPlot(svg,0,360,function(x){return 2*x-2;},-3,4,-5,5,'#b84d24',"f'(x)");el('circle',{cx:p.X(1),cy:p.Y(0),r:6,fill:'#236647'},svg);},
+  steps:['משמאל ל-'+M('x = 1')+' מתקיים '+M("f'(x) < 0")+' ⇐ הפונקציה '+M('f')+' יורדת.','מימין ל-'+M('x = 1')+' מתקיים '+M("f'(x) > 0")+' ⇐ הפונקציה '+M('f')+' עולה.','מעבר מירידה לעלייה הוא נקודת <b>מינימום מקומי</b>!','אם הנגזרת משיקה לציר '+M('x')+' בלי להחליף סימן — זו נקודת פיתול ולא קיצון.']},
+ {t:'מציאת פרמטר לפי נקודת קיצון נתונה',s:'לפונקציה '+M('f(x) = x³ − ax + 5')+' יש נקודת קיצון ב-'+M('x = 2')+'. מצאו את '+M('a')+'.',
+  draw:function(svg,k){drawSingle(svg,function(x){return x*x*x-12*x+5;},2,{df:function(x){return 3*x*x-12;},tan:k>=1});},
+  steps:['גוזרים לפי '+M('x')+' (כאשר '+M('a')+' קבוע): '+M("f'(x) = 3x² − a")+'.','בנקודת קיצון מתקיים '+M("f'(2) = 0")+'.','מציבים: '+M('3·2² − a = 0 ⇒ 12 − a = 0')+'.','לכן '+M('a = 12')+'.']}
+];
+
+function gDerivAt(){
+  var a=ri(1,3),b=ri(-4,4),c=ri(-4,4),x0=ri(-2,3),m=3*a*x0*x0+2*b*x0+c;
+  var eq=(a===1?'':a)+'x³'+(b?(b>0?' + '+b+'x²':' − '+(-b)+'x²'):'')+(c?(c>0?' + '+c+'x':' − '+(-c)+'x'):'');
+  return {kind:'num',ans:m,tol:0.05,text:'נתונה הפונקציה '+M('f(x) = '+eq)+'. מהו שיפוע המשיק בנקודה '+M('x = '+x0)+'?',
+   hint:'גזרו '+M("f'(x) = "+(3*a)+'x² + '+(2*b)+'x + '+c)+' והציבו '+M('x = '+x0),sol:M("f'("+x0+') = '+m),
+   draw:function(svg,rev){drawSingle(svg,function(x){return (a*x*x*x+b*x*x+c*x)/4;},x0,{df:function(x){return (3*a*x*x+2*b*x+c)/4;},tan:rev});}};
+}
+function gExtX(){
+  var r=ri(1,4),s=pick([1,-1]),xExt=s*r,b=-2*xExt,c=ri(-3,3);
+  return {kind:'num',ans:xExt,tol:0.05,text:'מהו שיעור ה-'+M('x')+' של נקודת הקיצון של '+M('f(x) = x² '+(b>=0?'+ ':'− ')+Math.abs(b)+'x '+(c>=0?'+ ':'− ')+Math.abs(c))+'?',
+   hint:'גזרו והשוו ל-0: '+M("f'(x) = 2x "+(b>=0?'+ ':'− ')+Math.abs(b)+' = 0'),sol:M('2x = '+(-b)+' ⇒ x = '+xExt),
+   draw:function(svg,rev){drawSingle(svg,function(x){return x*x+b*x+c;},rev?xExt:null,{df:function(x){return 2*x+b;},tan:rev});}};
+}
+function gParamExt(){
+  var x0=pick([1,2,3]),a=3*x0*x0;
+  return {kind:'num',ans:a,tol:0.05,text:'לפונקציה '+M('f(x) = x³ − ax + 4')+' יש קיצון ב-'+M('x = '+x0)+'. מהו ערך הפרמטר '+M('a')+'?',
+   hint:'הציבו '+M("f'("+x0+') = 0')+' בנגזרת '+M("f'(x) = 3x² − a"),sol:M('3·'+x0+'² − a = 0 ⇒ a = '+a),
+   draw:function(svg){drawSingle(svg,function(x){return (x*x*x-a*x+4)/4;},x0,{df:function(x){return (3*x*x-a)/4;},tan:true});}};
+}
+function gReadDeriv(){
+  var up=pick([true,false]);
+  return {kind:'choice',ans:up?0:1,choices:['מינימום מקומי','מקסימום מקומי','נקודת פיתול (לא קיצון)'],
+   text:'גרף הנגזרת '+M("f'(x)")+' מתאפס ב-'+M('x = 1')+' ועובר מ'+(up?'שלילי לחיובי':'חיובי לשלילי')+'. איזו נקודה יש ל-'+M('f(x)')+' ב-'+M('x = 1')+'?',
+   hint:'שלילי ← ירידה; חיובי ← עלייה.',sol:up?'מעבר מירידה לעלייה = מינימום מקומי.':'מעבר מעלייה לירידה = מקסימום מקומי.',
+   draw:function(svg){var p=drawSubPlot(svg,0,360,function(x){return (up?2:-2)*(x-1);},-3,4,-5,5,'#b84d24',"f'(x)");el('circle',{cx:p.X(1),cy:p.Y(0),r:6,fill:'#236647'},svg);}};
+}
+function gTanInter(){
+  var x0=pick([1,2,-1]),y0=x0*x0-1,m=2*x0,n=y0-m*x0;
+  return {kind:'num',ans:n,tol:0.05,text:'מצאו את חיתוך המשיק לפרבולה '+M('f(x) = x² − 1')+' בנקודה '+M('x = '+x0)+' עם ציר '+M('y')+' (הפרמטר '+M('n')+').',
+   hint:'נקודה '+M('('+x0+', '+y0+')')+', שיפוע '+M("f'("+x0+') = '+m),sol:M('y = '+m+'x '+(n>=0?'+ ':'− ')+Math.abs(n))+' ⇐ '+M('n = '+n),
+   draw:function(svg,rev){drawSingle(svg,function(x){return x*x-1;},x0,{df:function(x){return 2*x;},tan:rev});}};
+}
+var POOLS=[[gDerivAt,gExtX,gReadDeriv],[gTanInter,gParamExt,gReadDeriv],[gParamExt,gTanInter,gDerivAt]];
+
+/* ---------- shared practice engine (expects POOLS) ---------- */
+var lvl=0,score=0,streak=0,Q=null,tries=0;
+function newQ(){
+  Q=pick(POOLS[lvl])();tries=0;
+  $('qText').innerHTML=Q.text;$('qAns').value='';$('qFb').className='fb';
+  clear($('qSvg'));Q.draw($('qSvg'),false);
+  var ch=$('qChoices');ch.innerHTML='';
+  $('qInputRow').style.display=Q.kind==='num'?'':'none';
+  if(Q.kind==='choice'){Q.choices.forEach(function(c,i){var b=document.createElement('button');b.innerHTML=c;b.addEventListener('click',function(){check(i);});ch.appendChild(b);});}
+}
+function fb(cls,html){var f=$('qFb');f.className='fb '+cls;f.innerHTML=html;}
+function check(v){
+  var ok;
+  if(Q.kind==='num'){var x=parseFloat(String($('qAns').value).replace(',','.'));if(isNaN(x)){fb('info','הקלידו מספר.');return;}var tol=Q.tol!=null?Q.tol:Math.max(0.05,Math.abs(Q.ans)*0.005);ok=Math.abs(x-Q.ans)<=tol;}
+  else ok=(v===Q.ans);
+  tries++;
+  if(ok){score+=tries===1?10:5;streak++;fb('ok','נכון! '+Q.sol);clear($('qSvg'));Q.draw($('qSvg'),true);}
+  else{streak=0;fb('bad','לא מדויק. '+(tries>=2?'רמז: '+Q.hint:'נסו שוב.'));}
+  $('sc').textContent=score;$('st').textContent=streak;
+}
+$('qCheck').addEventListener('click',function(){check();});
+$('qAns').addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+$('qHint').addEventListener('click',function(){fb('info','רמז: '+Q.hint);});
+$('qSol').addEventListener('click',function(){streak=0;$('st').textContent=0;fb('info','<b>פתרון מלא:</b> '+Q.sol);clear($('qSvg'));Q.draw($('qSvg'),true);});
+$('qNew').addEventListener('click',newQ);
+document.querySelectorAll('#levelSel button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#levelSel button').forEach(function(x){x.classList.toggle('active',x===b);});lvl=+b.dataset.lvl;newQ();});});
+
+/* ---------- shared guide engine (expects GUIDES) ---------- */
+var gi=0,gk=0;
+GUIDES.forEach(function(g,i){var b=document.createElement('button');b.textContent=(i+1)+'. '+g.t;b.addEventListener('click',function(){gi=i;gk=0;guideRender();});$('guideSel').appendChild(b);});
+function guideRender(){
+  var g=GUIDES[gi];
+  document.querySelectorAll('#guideSel button').forEach(function(b,i){b.classList.toggle('active',i===gi);});
+  $('gTitle').textContent=g.t;$('gStory').innerHTML=g.s;
+  $('gSteps').innerHTML=g.steps.map(function(s,i){return '<li class="'+(i<=gk?'on':'')+'"><b>שלב '+(i+1)+':</b> '+s+'</li>';}).join('');
+  clear($('guideSvg'));g.draw($('guideSvg'),gk);
+}
+$('gNext').addEventListener('click',function(){if(gk<GUIDES[gi].steps.length-1){gk++;guideRender();}});
+$('gPrev').addEventListener('click',function(){if(gk>0){gk--;guideRender();}});
+guideRender();newQ();
+
+})();
+</script>
+</body>
+</html>

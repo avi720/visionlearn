@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>משפטי המעגל בגיאומטריה – זוויות, מיתרים, משיקים ומרובע חסום · י׳, 471 ו-571</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="/vl-embed.js"></script>
+<style>
+:root{--bg:#f6f3ec;--surface:#fffdf9;--ink:#1d2428;--muted:#5a656d;--border:#ded8cc;--primary:#175676;--primary-soft:#e3eef3;--accent:#b84d24;--accent-soft:#f6e6dd;--success:#236647;--success-soft:#e1f0e7;--danger:#a33628;--danger-soft:#f6e0dc;--warn:#a16207;--radius:14px;--fs:16px}
+html.large-text{--fs:19px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,sans-serif;font-size:var(--fs);line-height:1.6}
+.math-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Rubik,Heebo,sans-serif;font-weight:600}
+header{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:12px 20px}
+html.vl-embedded header{position:static;background:transparent;border:none;padding:6px 12px}
+html.vl-embedded .standalone-brand{display:none}
+.standalone-brand{font-family:Rubik;font-weight:800;color:var(--primary);font-size:.85em;letter-spacing:.02em}
+h1{font-family:Rubik;font-size:1.45em;margin:2px 0 8px}
+.sub{color:var(--muted);margin:0 0 10px;font-size:.95em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.card h2,.card h3{font-family:Rubik;margin:0 0 10px;font-size:1.1em}
+svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--border);border-radius:10px}
+svg text{font-family:Rubik,Heebo,sans-serif;font-size:12px}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.row label{min-width:150px;font-weight:600}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--primary);min-height:40px}
+input[type=text],input[type=number]{font:inherit;padding:8px 10px;border:1px solid var(--border);border-radius:10px;min-height:40px;width:150px;direction:ltr;text-align:center}
+.btn{min-height:40px;padding:8px 16px;border-radius:10px;border:1px solid var(--primary);background:var(--primary);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--surface);color:var(--primary)}
+.btn.accent{background:var(--accent);border-color:var(--accent)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:600;cursor:pointer}
+.seg button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.readout{background:var(--primary-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.readout div{margin:3px 0}
+.note{background:var(--accent-soft);border-right:4px solid var(--accent);padding:10px 12px;border-radius:8px;margin-top:10px}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff;opacity:.45;transition:.2s}
+.steps li.on{opacity:1;border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.ok{display:block;background:var(--success-soft);color:var(--success)}
+.fb.bad{display:block;background:var(--danger-soft);color:var(--danger)}
+.fb.info{display:block;background:var(--primary-soft);color:var(--primary)}
+.score{display:flex;gap:16px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.choices button{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:#fff;font:inherit;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin-top:8px}
+td,th{border:1px solid var(--border);padding:6px;text-align:center}
+th{background:var(--primary-soft)}
+</style>
+</head>
+<body>
+<header>
+  <div class="standalone-brand">VisionLearn · הנדסת המישור</div>
+  <h1>משפטי המעגל – זוויות, מיתרים, משיקים ומרובע חסום</h1>
+  <p class="sub">כיתה י׳, שאלון 471 ושאלון 571 — זווית מרכזית והיקפית, זווית הנשענת על קוטר, מיתרים ואנך מהמרכז, משיקים ומרובע חסום במעגל.</p>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="lab">מעבדה ויזואלית</button>
+    <button class="tab" data-tab="guide">מדריך שלב-אחר-שלב</button>
+    <button class="tab" data-tab="practice">תרגול ואתגר</button>
+  </nav>
+</header>
+<main>
+<section class="panel active" id="panel-lab">
+
+  <div class="seg" id="thSel">
+    <button class="active" data-th="inscribed">מרכזית והיקפית (2α)</button>
+    <button data-th="chord">רדיוס מאונך למיתר</button>
+    <button data-th="tangent">משיקים וזווית משיק-מיתר</button>
+    <button data-th="cyclic">מרובע חסום (180°)</button>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2 id="thTitle"></h2>
+      <svg id="labSvg" viewBox="0 0 560 380"></svg>
+    </div>
+    <div class="card">
+      <div class="row"><label id="s1l"></label><input type="range" id="s1" min="20" max="160" step="2" value="100"><span class="math-ltr" id="s1v"></span></div>
+      <div class="row"><label id="s2l"></label><input type="range" id="s2" min="15" max="150" step="2" value="65"><span class="math-ltr" id="s2v"></span></div>
+      <div class="readout" id="labOut"></div>
+      <div class="note" id="thNote"></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="panel-guide">
+  <div class="seg" id="guideSel"></div>
+  <div class="grid">
+    <div class="card"><h2 id="gTitle"></h2><svg id="guideSvg" viewBox="0 0 560 360"></svg></div>
+    <div class="card">
+      <p id="gStory"></p>
+      <ol class="steps" id="gSteps"></ol>
+      <div class="row"><button class="btn ghost" id="gPrev">← שלב קודם</button><button class="btn" id="gNext">שלב הבא →</button></div>
+    </div>
+  </div>
+</section>
+<section class="panel" id="panel-practice">
+  <div class="seg" id="levelSel">
+    <button class="active" data-lvl="0">בסיסי</button>
+    <button data-lvl="1">מתקדם</button>
+    <button data-lvl="2">אתגר</button>
+  </div>
+  <div class="grid">
+    <div class="card"><svg id="qSvg" viewBox="0 0 560 360"></svg></div>
+    <div class="card">
+      <div class="score"><span>ניקוד: <span class="math-ltr" id="sc">0</span></span><span>רצף: <span class="math-ltr" id="st">0</span></span></div>
+      <p id="qText"></p>
+      <div class="row" id="qInputRow"><input type="text" id="qAns" placeholder="תשובה" inputmode="decimal"><button class="btn" id="qCheck">בדיקה</button></div>
+      <div class="choices" id="qChoices"></div>
+      <div class="row"><button class="btn ghost" id="qHint">רמז</button><button class="btn ghost" id="qSol">פתרון מלא</button><button class="btn accent" id="qNew">שאלה חדשה</button></div>
+      <div class="fb" id="qFb"></div>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+function $(id){return document.getElementById(id);}
+function el(tag,attrs,parent,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+function clear(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function r2(v){return Math.round(v*100)/100;}
+function fmt(v){var r=r2(v);return (Math.abs(r-Math.round(r))<1e-9?Math.round(r):r).toString();}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function M(t){return '<span class="math-ltr">'+t+'</span>';}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('active',x===b);});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id==='panel-'+b.dataset.tab);});
+});});
+
+/* ---------- generic line chart ---------- */
+function lineChart(svg,opt){
+  clear(svg);
+  var W=560,H=opt.h||380,L=56,R=20,T=20,B=44;
+  var xmax=opt.xmax,ymax=opt.ymax;
+  function X(x){return L+(x/xmax)*(W-L-R);}
+  function Y(y){return H-B-(y/ymax)*(H-T-B);}
+  var xs=niceStep(xmax),ys=niceStep(ymax),v;
+  for(v=0;v<=xmax+1e-9;v+=xs){el('line',{x1:X(v),y1:T,x2:X(v),y2:H-B,stroke:'#eee'},svg);el('text',{x:X(v),y:H-B+16,'text-anchor':'middle',fill:'#5a656d',direction:'ltr'},svg,fmt(v));}
+  for(v=0;v<=ymax+1e-9;v+=ys){el('line',{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:'#eee'},svg);el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end',fill:'#5a656d',direction:'ltr'},svg,fmt(v));}
+  el('line',{x1:L,y1:H-B,x2:W-R,y2:H-B,stroke:'#1d2428','stroke-width':1.5},svg);
+  el('line',{x1:L,y1:T,x2:L,y2:H-B,stroke:'#1d2428','stroke-width':1.5},svg);
+  el('text',{x:W-R,y:H-8,'text-anchor':'end',fill:'#1d2428'},svg,opt.xlabel||'x');
+  el('text',{x:L+4,y:T-6,fill:'#1d2428'},svg,opt.ylabel||'y');
+  return {X:X,Y:Y,W:W,H:H,L:L,R:R,T:T,B:B};
+}
+function niceStep(m){var raw=m/8,p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p;return (n<1.5?1:n<3?2:n<7?5:10)*p;}
+function drawLine(svg,g,m,b,xmax,color,label){
+  el('line',{x1:g.X(0),y1:g.Y(b),x2:g.X(xmax),y2:g.Y(m*xmax+b),stroke:color,'stroke-width':3},svg);
+  if(label)el('text',{x:g.X(xmax)-4,y:g.Y(m*xmax+b)-8,'text-anchor':'end',fill:color,'font-weight':700},svg,label);
+}
+
+
+
+var RAD=Math.PI/180,CX=280,CY=190,CR=135;
+function pt(deg,r){var a=deg*RAD;return [CX+(r||CR)*Math.cos(a),CY-(r||CR)*Math.sin(a)];}
+function baseCircle(svg){
+  clear(svg);
+  el('circle',{cx:CX,cy:CY,r:CR,fill:'#fffdf9',stroke:'#175676','stroke-width':2.8},svg);
+  el('circle',{cx:CX,cy:CY,r:4.5,fill:'#1d2428'},svg);
+  el('text',{x:CX+8,y:CY+16,fill:'#1d2428','font-weight':700,direction:'ltr'},svg,'O');
+}
+function seg(svg,p,q,c,w,d){var a={x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:c||'#1d2428','stroke-width':w||2.2};if(d)a['stroke-dasharray']=d;el('line',a,svg);}
+function pDot(svg,p,c,lbl,dx,dy){
+  el('circle',{cx:p[0],cy:p[1],r:5,fill:c||'#175676',stroke:'#fff','stroke-width':1.5},svg);
+  if(lbl)el('text',{x:p[0]+(dx||10),y:p[1]+(dy||-6),fill:c||'#175676','font-weight':700,direction:'ltr'},svg,lbl);
+}
+function arcAngle(svg,v,p1,p2,r,color){
+  var a1=Math.atan2(p1[1]-v[1],p1[0]-v[0]),a2=Math.atan2(p2[1]-v[1],p2[0]-v[0]);
+  var diff=a2-a1;while(diff<-Math.PI)diff+=2*Math.PI;while(diff>Math.PI)diff-=2*Math.PI;
+  var sweep=diff>0?1:0;
+  var sx=v[0]+r*Math.cos(a1),sy=v[1]+r*Math.sin(a1),ex=v[0]+r*Math.cos(a2),ey=v[1]+r*Math.sin(a2);
+  el('path',{d:'M'+sx+' '+sy+' A'+r+' '+r+' 0 0 '+sweep+' '+ex+' '+ey,fill:'none',stroke:color,'stroke-width':2.5},svg);
+}
+
+var th='inscribed';
+var TH_META={
+  inscribed:{title:'זווית מרכזית = פעמיים היקפית (על אותה קשת)',s1l:'גודל הקשת / מרכזית (2α)',s2l:'מיקום הקודקוד ההיקפי C',note:'משפטים: (1) זווית היקפית שווה למחצית הזווית המרכזית הנשענת על אותה קשת. (2) כל הזוויות ההיקפיות על אותה קשת שוות זו לזו. (3) זווית היקפית על קוטר (180°) היא 90°!'},
+  chord:{title:'רדיוס מאונך למיתר חוצה את המיתר (פיתגורס)',s1l:'מרחק המיתר מהמרכז d (מתוך R=10)',s2l:'סיבוב המיתר',note:'משפט: אנך מהמרכז למיתר חוצה את המיתר ואת הקשת. משולש OMA ישר-זווית ולכן <span class="math-ltr">(AB/2)² + d² = R²</span>.'},
+  tangent:{title:'משיק מאונך לרדיוס, שני משיקים מנקודה וזווית משיק-מיתר',s1l:'זווית מיתר AB',s2l:'מיקום נקודה C על המעגל',note:'משפטים: (1) משיק מאונך לרדיוס בנקודת ההשקה. (2) שני משיקים מנקודה חיצונית שווים באורכם. (3) זווית בין משיק למיתר שווה לזווית ההיקפית הנשענת על המיתר מצדו השני.'},
+  cyclic:{title:'מרובע חסום במעגל — זוויות נגדיות משלימות ל-180°',s1l:'מיקום קודקוד B',s2l:'מיקום קודקוד D',note:'משפט: במרובע חסום במעגל סכום כל שתי זוויות נגדיות הוא <span class="math-ltr">180°</span> (<span class="math-ltr">∠A + ∠C = 180°</span> ו-<span class="math-ltr">∠B + ∠D = 180°</span>).'}
+};
+function loadTh(t){
+  th=t;var M0=TH_META[th];$('thTitle').textContent=M0.title;$('s1l').textContent=M0.s1l;$('s2l').textContent=M0.s2l;$('thNote').innerHTML=M0.note;
+  if(th==='inscribed'){$('s1').min=40;$('s1').max=180;$('s1').value=110;$('s2').min=40;$('s2').max=140;$('s2').value=85;}
+  else if(th==='chord'){$('s1').min=2;$('s1').max=9;$('s1').value=6;$('s2').min=0;$('s2').max=180;$('s2').value=0;}
+  else if(th==='tangent'){$('s1').min=40;$('s1').max=140;$('s1').value=100;$('s2').min=30;$('s2').max=140;$('s2').value=80;}
+  else{$('s1').min=20;$('s1').max=110;$('s1').value=60;$('s2').min=200;$('s2').max=310;$('s2').value=250;}
+  labDraw();
+}
+function labDraw(){
+  var v1=+$('s1').value,v2=+$('s2').value,svg=$('labSvg');
+  baseCircle(svg);
+  if(th==='inscribed'){
+    $('s1v').textContent=v1+'°';$('s2v').textContent=v2+'°';
+    var aA=270-v1/2,aB=270+v1/2,A=pt(aA),B=pt(aB),C=pt(v2);
+    seg(svg,[CX,CY],A,'#b84d24',2.5);seg(svg,[CX,CY],B,'#b84d24',2.5);
+    seg(svg,C,A,'#175676',2.5);seg(svg,C,B,'#175676',2.5);
+    arcAngle(svg,[CX,CY],A,B,28,'#b84d24');arcAngle(svg,C,A,B,28,'#175676');
+    pDot(svg,A,'#1d2428','A',-18,16);pDot(svg,B,'#1d2428','B',10,16);pDot(svg,C,'#175676','C',8,-10);
+    var ins=v1/2;
+    $('labOut').innerHTML='<div>זווית מרכזית: '+M('∠AOB = '+v1+'°')+'</div><div><b>זווית היקפית:</b> '+M('∠ACB = '+fmt(ins)+'°')+(v1===180?' (קוטר ⇐ זווית ישרה 90°!)':'')+'</div><div>הזזת C לאורך הקשת משאירה את '+M('∠ACB = '+fmt(ins)+'°')+' קבועה!</div>';
+  }else if(th==='chord'){
+    var R=10,d=v1,half=Math.sqrt(R*R-d*d),ang=Math.acos(d/R)/RAD,rot=v2;
+    $('s1v').textContent='d = '+d;$('s2v').textContent=rot+'°';
+    var a1=rot-90-ang,a2=rot-90+ang,A=pt(a1),B=pt(a2),Mpt=[(A[0]+B[0])/2,(A[1]+B[1])/2];
+    seg(svg,A,B,'#175676',3.2);seg(svg,[CX,CY],Mpt,'#b84d24',2.5,'5 3');seg(svg,[CX,CY],A,'#236647',2.2);
+    pDot(svg,A,'#175676','A',-16,14);pDot(svg,B,'#175676','B',10,14);pDot(svg,Mpt,'#b84d24','M',8,14);
+    $('labOut').innerHTML='<div>רדיוס '+M('R = 10')+', מרחק מהמרכז '+M('d = '+d)+'</div><div>חצי המיתר (פיתגורס): '+M('AM = √(10² − '+d+'²) = '+fmt(half))+'</div><div><b>אורך המיתר המלא:</b> '+M('AB = 2·AM = '+fmt(2*half))+'</div>';
+  }else if(th==='tangent'){
+    $('s1v').textContent=v1+'°';$('s2v').textContent=v2+'°';
+    var T=pt(270),B=pt(270+v1),C=pt(v2);
+    seg(svg,[T[0]-130,T[1]],[T[0]+130,T[1]],'#b84d24',2.6);
+    seg(svg,[CX,CY],T,'#5a656d',2,'4 3');
+    seg(svg,T,B,'#175676',3);seg(svg,C,T,'#236647',2.2);seg(svg,C,B,'#236647',2.2);
+    pDot(svg,T,'#b84d24','T',-4,18);pDot(svg,B,'#175676','B',10,0);pDot(svg,C,'#236647','C',-14,-8);
+    var angTB=v1/2;
+    $('labOut').innerHTML='<div>זווית בין רדיוס למשיק: '+M('∠OTK = 90°')+'</div><div><b>זווית בין משיק למיתר:</b> '+M('∠KTB = '+fmt(angTB)+'°')+'</div><div>זווית היקפית נשענת על המיתר TB: '+M('∠TCB = '+fmt(angTB)+'°')+' (שוות תמיד!)</div>';
+  }else{
+    $('s1v').textContent=v1+'°';$('s2v').textContent=v2+'°';
+    var A=pt(150),B=pt(v1),C=pt(340),D=pt(v2);
+    el('polygon',{points:[A,B,C,D].map(function(p){return p[0]+','+p[1];}).join(' '),fill:'#175676',opacity:.1,stroke:'#175676','stroke-width':2.5},svg);
+    pDot(svg,A,'#175676','A',-18,-6);pDot(svg,B,'#b84d24','B',8,-10);pDot(svg,C,'#175676','C',10,12);pDot(svg,D,'#b84d24','D',-10,18);
+    function angAt(P,Q,R){var u=[P[0]-Q[0],P[1]-Q[1]],w=[R[0]-Q[0],R[1]-Q[1]];return Math.acos((u[0]*w[0]+u[1]*w[1])/(Math.hypot(u[0],u[1])*Math.hypot(w[0],w[1])))/RAD;}
+    var aA=angAt(D,A,B),aB=angAt(A,B,C),aC=angAt(B,C,D),aD=angAt(C,D,A);
+    $('labOut').innerHTML='<div>'+M('∠A = '+fmt(aA)+'° , ∠C = '+fmt(aC)+'°')+' ⇐ סכום: '+M('∠A + ∠C = '+fmt(aA+aC)+'°')+'</div><div>'+M('∠B = '+fmt(aB)+'° , ∠D = '+fmt(aD)+'°')+' ⇐ סכום: '+M('∠B + ∠D = '+fmt(aB+aD)+'°')+'</div>';
+  }
+}
+['s1','s2'].forEach(function(i){$(i).addEventListener('input',labDraw);});
+document.querySelectorAll('#thSel button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#thSel button').forEach(function(x){x.classList.toggle('active',x===b);});loadTh(b.dataset.th);});});
+loadTh('inscribed');
+
+var GUIDES=[
+ {t:'זווית מרכזית והיקפית',s:'במעגל שמרכזו '+M('O')+', הזווית המרכזית '+M('∠AOB = 124°')+'. מצאו את '+M('∠ACB')+' ואת '+M('∠OAB')+'.',
+  draw:function(svg,k){baseCircle(svg);var A=pt(208),B=pt(332),C=pt(85);seg(svg,[CX,CY],A,'#b84d24',2.5);seg(svg,[CX,CY],B,'#b84d24',2.5);seg(svg,A,B,'#5a656d',2,'4 3');if(k>=1){seg(svg,C,A,'#175676',2.5);seg(svg,C,B,'#175676',2.5);}pDot(svg,A,'#1d2428','A',-16,12);pDot(svg,B,'#1d2428','B',8,12);pDot(svg,C,'#175676','C',8,-8);},
+  steps:['הזווית ההיקפית '+M('∠ACB')+' נשענת על אותה קשת '+M('AB')+' כמו '+M('∠AOB')+'.',M('∠ACB = 124° / 2 = 62°')+'.','משולש '+M('OAB')+' הוא שווה-שוקיים ('+M('OA = OB = R')+').',M('∠OAB = (180° − 124°) / 2 = 28°')+'.']},
+ {t:'מיתר ואנך מהמרכז (פיתגורס)',s:'רדיוס מעגל הוא '+M('13 ס"מ')+' ומרחק מיתר מהמרכז הוא '+M('5 ס"מ')+'. מצאו את אורך המיתר.',
+  draw:function(svg,k){baseCircle(svg);var A=pt(203),B=pt(337),Mpt=[(A[0]+B[0])/2,(A[1]+B[1])/2];seg(svg,A,B,'#175676',3);if(k>=1)seg(svg,[CX,CY],Mpt,'#b84d24',2.5);if(k>=2)seg(svg,[CX,CY],A,'#236647',2.5);pDot(svg,A,'#175676','A',-16,14);pDot(svg,B,'#175676','B',8,14);pDot(svg,Mpt,'#b84d24','M',6,16);},
+  steps:['מורידים אנך '+M('OM ⊥ AB')+'. האנך חוצה את המיתר ('+M('AM = MB')+').','במשולש ישר-זווית '+M('OMA')+': '+M('OA = 13, OM = 5')+'.','פיתגורס: '+M('AM = √(13² − 5²) = √144 = 12 ס"מ')+'.','לכן אורך המיתר השלם '+M('AB = 2 · 12 = 24 ס"מ')+'.']},
+ {t:'שני משיקים מנקודה חיצונית',s:'מנקודה '+M('P')+' מחוץ למעגל שמרכזו '+M('O')+' יוצאים שני משיקים '+M('PA, PB')+'. נתון '+M('∠APB = 50°')+'. מצאו את '+M('∠AOB')+' ואת '+M('∠PAB')+'.',
+  draw:function(svg,k){baseCircle(svg);var A=pt(65),B=pt(295),P=[CX+CR/Math.cos(65*RAD),CY];seg(svg,P,A,'#b84d24',2.5);seg(svg,P,B,'#b84d24',2.5);if(k>=1){seg(svg,[CX,CY],A,'#175676',2.2);seg(svg,[CX,CY],B,'#175676',2.2);}if(k>=2)seg(svg,A,B,'#236647',2,'4 3');pDot(svg,A,'#175676','A',0,-10);pDot(svg,B,'#175676','B',0,18);pDot(svg,P,'#b84d24','P',8,4);},
+  steps:['משיק מאונך לרדיוס בנקודת ההשקה ⇐ '+M('∠OAP = ∠OBP = 90°')+'.','במרובע '+M('OAPB')+': '+M('∠AOB = 360° − 90° − 90° − 50° = 130°')+'.','שני משיקים מאותה נקודה שווים ('+M('PA = PB')+') ⇐ משולש '+M('PAB')+' שווה-שוקיים.',M('∠PAB = (180° − 50°) / 2 = 65°')+'.']},
+ {t:'מרובע חסום במעגל',s:'המרובע '+M('ABCD')+' חסום במעגל. נתון '+M('∠A = 78°')+' ו-'+M('∠B = 105°')+'. מצאו את '+M('∠C')+' ו-'+M('∠D')+'.',
+  draw:function(svg,k){baseCircle(svg);var A=pt(150),B=pt(55),C=pt(340),D=pt(245);el('polygon',{points:[A,B,C,D].map(function(p){return p[0]+','+p[1];}).join(' '),fill:'#175676',opacity:.1,stroke:'#175676','stroke-width':2.5},svg);pDot(svg,A,'#175676','A',-16,-6);pDot(svg,B,'#b84d24','B',8,-10);pDot(svg,C,'#175676','C',10,12);pDot(svg,D,'#b84d24','D',-10,18);},
+  steps:['במרובע חסום במעגל סכום זוויות נגדיות הוא '+M('180°')+'.',M('∠C = 180° − ∠A = 180° − 78° = 102°')+'.',M('∠D = 180° − ∠B = 180° − 105° = 75°')+'.','בדיקה: '+M('78° + 105° + 102° + 75° = 360°')+' ✓']}
+];
+
+function gInscribed(){
+  var ins=ri(22,78),cen=ins*2,askIns=pick([true,false]);
+  return {kind:'num',ans:askIns?ins:cen,tol:0.1,text:askIns?'הזווית המרכזית '+M('∠AOB = '+cen+'°')+'. מהי הזווית ההיקפית '+M('∠ACB')+' הנשענת על אותה קשת?':'הזווית ההיקפית '+M('∠ACB = '+ins+'°')+'. מהי הזווית המרכזית '+M('∠AOB')+' על אותה קשת?',
+   hint:'זווית מרכזית = פעמיים היקפית על אותה קשת.',sol:M('∠AOB = 2·∠ACB')+' ⇐ '+M((askIns?ins:cen)+'°'),
+   draw:function(svg){baseCircle(svg);var A=pt(270-cen/2),B=pt(270+cen/2),C=pt(80);seg(svg,[CX,CY],A,'#b84d24',2.5);seg(svg,[CX,CY],B,'#b84d24',2.5);seg(svg,C,A,'#175676',2.5);seg(svg,C,B,'#175676',2.5);pDot(svg,A,'#1d2428','A',-16,14);pDot(svg,B,'#1d2428','B',8,14);pDot(svg,C,'#175676','C',8,-8);}};
+}
+function gDiameter(){
+  var a=ri(20,70),b=90-a;
+  return {kind:'num',ans:b,tol:0.1,text:'הקטע '+M('AB')+' הוא קוטר במעגל, ו-'+M('C')+' נקודה על המעגל. נתון '+M('∠CAB = '+a+'°')+'. מהי הזווית '+M('∠CBA')+'?',
+   hint:'זווית היקפית הנשענת על קוטר היא '+M('90°')+'.',sol:M('∠ACB = 90°')+' ⇐ '+M('∠CBA = 90° − '+a+'° = '+b+'°'),
+   draw:function(svg){baseCircle(svg);var A=pt(180),B=pt(0),C=pt(180-2*b);seg(svg,A,B,'#b84d24',2.8);seg(svg,A,C,'#175676',2.5);seg(svg,B,C,'#175676',2.5);pDot(svg,A,'#1d2428','A',-18,4);pDot(svg,B,'#1d2428','B',10,4);pDot(svg,C,'#175676','C',0,-10);}};
+}
+function gChordLen(){
+  var tr=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17]]),d=tr[0],half=tr[1],R=tr[2];
+  return {kind:'num',ans:2*half,tol:0.1,text:'במעגל שרדיוסו '+M('R = '+R)+' מרחק המיתר '+M('AB')+' מהמרכז הוא '+M('d = '+d)+'. מהו אורך המיתר '+M('AB')+'?',
+   hint:'אנך מהמרכז חוצה את המיתר. השתמשו בפיתגורס: '+M('(AB/2)² + d² = R²'),sol:M('AM = √('+R+'² − '+d+'²) = '+half)+' ⇐ '+M('AB = '+(2*half)),
+   draw:function(svg){baseCircle(svg);var A=pt(210),B=pt(330),Mpt=[(A[0]+B[0])/2,(A[1]+B[1])/2];seg(svg,A,B,'#175676',3);seg(svg,[CX,CY],Mpt,'#b84d24',2.2);seg(svg,[CX,CY],A,'#236647',2.2);pDot(svg,A,'#175676','A',-16,14);pDot(svg,B,'#175676','B',8,14);}};
+}
+function gCyclic(){
+  var a=ri(55,135),c=180-a;
+  return {kind:'num',ans:c,tol:0.1,text:'מרובע '+M('ABCD')+' חסום במעגל. נתון '+M('∠A = '+a+'°')+'. מהו גודל הזווית הנגדית '+M('∠C')+'?',
+   hint:'במרובע חסום סכום זוויות נגדיות הוא '+M('180°')+'.',sol:M('∠C = 180° − '+a+'° = '+c+'°'),
+   draw:function(svg){baseCircle(svg);var A=pt(150),B=pt(60),C=pt(340),D=pt(245);el('polygon',{points:[A,B,C,D].map(function(p){return p[0]+','+p[1];}).join(' '),fill:'#175676',opacity:.1,stroke:'#175676','stroke-width':2.5},svg);pDot(svg,A,'#175676','A',-16,-6);pDot(svg,B,'#5a656d','B',8,-10);pDot(svg,C,'#b84d24','C',10,12);pDot(svg,D,'#5a656d','D',-10,18);}};
+}
+function gTangentAngle(){
+  var ang=ri(25,75),cen=ang*2;
+  return {kind:'num',ans:cen,tol:0.1,text:'הישר '+M('TK')+' משיק למעגל בנקודה '+M('T')+'. הזווית בין המשיק למיתר '+M('TB')+' היא '+M(ang+'°')+'. מהי הזווית המרכזית '+M('∠TOB')+'?',
+   hint:'זווית משיק-מיתר שווה לזווית ההיקפית, והמרכזית כפולה ממנה.',sol:M('∠TCB = '+ang+'°')+' ⇐ '+M('∠TOB = 2·'+ang+'° = '+cen+'°'),
+   draw:function(svg){baseCircle(svg);var T=pt(270),B=pt(270+cen);seg(svg,[T[0]-120,T[1]],[T[0]+120,T[1]],'#b84d24',2.5);seg(svg,T,B,'#175676',3);seg(svg,[CX,CY],T,'#5a656d',2,'4 3');seg(svg,[CX,CY],B,'#5a656d',2,'4 3');pDot(svg,T,'#b84d24','T',-4,18);pDot(svg,B,'#175676','B',10,0);}};
+}
+function gTwoTangents(){
+  var p=ri(30,100),aob=180-p;
+  return {kind:'num',ans:aob,tol:0.1,text:'מנקודה '+M('P')+' מחוץ למעגל יוצאים שני משיקים '+M('PA, PB')+'. נתון '+M('∠APB = '+p+'°')+'. מהי הזווית '+M('∠AOB')+'?',
+   hint:'במרובע '+M('OAPB')+' שתי זוויות ההשקה הן '+M('90°')+', לכן '+M('∠APB + ∠AOB = 180°')+'.',sol:M('∠AOB = 180° − '+p+'° = '+aob+'°'),
+   draw:function(svg){baseCircle(svg);var A=pt(60),B=pt(300),P=[CX+CR/Math.cos(60*RAD),CY];seg(svg,P,A,'#b84d24',2.5);seg(svg,P,B,'#b84d24',2.5);seg(svg,[CX,CY],A,'#175676',2.2);seg(svg,[CX,CY],B,'#175676',2.2);pDot(svg,A,'#175676','A',0,-10);pDot(svg,B,'#175676','B',0,18);pDot(svg,P,'#b84d24','P',8,4);}};
+}
+var POOLS=[[gInscribed,gDiameter,gCyclic],[gChordLen,gTangentAngle,gTwoTangents],[gChordLen,gTangentAngle,gTwoTangents,gInscribed]];
+
+/* ---------- shared practice engine (expects POOLS) ---------- */
+var lvl=0,score=0,streak=0,Q=null,tries=0;
+function newQ(){
+  Q=pick(POOLS[lvl])();tries=0;
+  $('qText').innerHTML=Q.text;$('qAns').value='';$('qFb').className='fb';
+  clear($('qSvg'));Q.draw($('qSvg'),false);
+  var ch=$('qChoices');ch.innerHTML='';
+  $('qInputRow').style.display=Q.kind==='num'?'':'none';
+  if(Q.kind==='choice'){Q.choices.forEach(function(c,i){var b=document.createElement('button');b.innerHTML=c;b.addEventListener('click',function(){check(i);});ch.appendChild(b);});}
+}
+function fb(cls,html){var f=$('qFb');f.className='fb '+cls;f.innerHTML=html;}
+function check(v){
+  var ok;
+  if(Q.kind==='num'){var x=parseFloat(String($('qAns').value).replace(',','.'));if(isNaN(x)){fb('info','הקלידו מספר.');return;}var tol=Q.tol!=null?Q.tol:Math.max(0.05,Math.abs(Q.ans)*0.005);ok=Math.abs(x-Q.ans)<=tol;}
+  else ok=(v===Q.ans);
+  tries++;
+  if(ok){score+=tries===1?10:5;streak++;fb('ok','נכון! '+Q.sol);clear($('qSvg'));Q.draw($('qSvg'),true);}
+  else{streak=0;fb('bad','לא מדויק. '+(tries>=2?'רמז: '+Q.hint:'נסו שוב.'));}
+  $('sc').textContent=score;$('st').textContent=streak;
+}
+$('qCheck').addEventListener('click',function(){check();});
+$('qAns').addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+$('qHint').addEventListener('click',function(){fb('info','רמז: '+Q.hint);});
+$('qSol').addEventListener('click',function(){streak=0;$('st').textContent=0;fb('info','<b>פתרון מלא:</b> '+Q.sol);clear($('qSvg'));Q.draw($('qSvg'),true);});
+$('qNew').addEventListener('click',newQ);
+document.querySelectorAll('#levelSel button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#levelSel button').forEach(function(x){x.classList.toggle('active',x===b);});lvl=+b.dataset.lvl;newQ();});});
+
+/* ---------- shared guide engine (expects GUIDES) ---------- */
+var gi=0,gk=0;
+GUIDES.forEach(function(g,i){var b=document.createElement('button');b.textContent=(i+1)+'. '+g.t;b.addEventListener('click',function(){gi=i;gk=0;guideRender();});$('guideSel').appendChild(b);});
+function guideRender(){
+  var g=GUIDES[gi];
+  document.querySelectorAll('#guideSel button').forEach(function(b,i){b.classList.toggle('active',i===gi);});
+  $('gTitle').textContent=g.t;$('gStory').innerHTML=g.s;
+  $('gSteps').innerHTML=g.steps.map(function(s,i){return '<li class="'+(i<=gk?'on':'')+'"><b>שלב '+(i+1)+':</b> '+s+'</li>';}).join('');
+  clear($('guideSvg'));g.draw($('guideSvg'),gk);
+}
+$('gNext').addEventListener('click',function(){if(gk<GUIDES[gi].steps.length-1){gk++;guideRender();}});
+$('gPrev').addEventListener('click',function(){if(gk>0){gk--;guideRender();}});
+guideRender();newQ();
+
+})();
+</script>
+</body>
+</html>

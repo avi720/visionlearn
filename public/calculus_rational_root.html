@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>חדו"א – פונקציה רציונלית ופונקציית שורש · שאלונים 471 ו-571</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="/vl-embed.js"></script>
+<style>
+:root{--bg:#f6f3ec;--surface:#fffdf9;--ink:#1d2428;--muted:#5a656d;--border:#ded8cc;--primary:#175676;--primary-soft:#e3eef3;--accent:#b84d24;--accent-soft:#f6e6dd;--success:#236647;--success-soft:#e1f0e7;--danger:#a33628;--danger-soft:#f6e0dc;--warn:#a16207;--radius:14px;--fs:16px}
+html.large-text{--fs:19px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,sans-serif;font-size:var(--fs);line-height:1.6}
+.math-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Rubik,Heebo,sans-serif;font-weight:600}
+header{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:12px 20px}
+html.vl-embedded header{position:static;background:transparent;border:none;padding:6px 12px}
+html.vl-embedded .standalone-brand{display:none}
+.standalone-brand{font-family:Rubik;font-weight:800;color:var(--primary);font-size:.85em;letter-spacing:.02em}
+h1{font-family:Rubik;font-size:1.45em;margin:2px 0 8px}
+.sub{color:var(--muted);margin:0 0 10px;font-size:.95em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.card h2,.card h3{font-family:Rubik;margin:0 0 10px;font-size:1.1em}
+svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--border);border-radius:10px}
+svg text{font-family:Rubik,Heebo,sans-serif;font-size:12px}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.row label{min-width:150px;font-weight:600}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--primary);min-height:40px}
+input[type=text],input[type=number]{font:inherit;padding:8px 10px;border:1px solid var(--border);border-radius:10px;min-height:40px;width:150px;direction:ltr;text-align:center}
+.btn{min-height:40px;padding:8px 16px;border-radius:10px;border:1px solid var(--primary);background:var(--primary);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--surface);color:var(--primary)}
+.btn.accent{background:var(--accent);border-color:var(--accent)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:600;cursor:pointer}
+.seg button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.readout{background:var(--primary-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.readout div{margin:3px 0}
+.note{background:var(--accent-soft);border-right:4px solid var(--accent);padding:10px 12px;border-radius:8px;margin-top:10px}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff;opacity:.45;transition:.2s}
+.steps li.on{opacity:1;border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.ok{display:block;background:var(--success-soft);color:var(--success)}
+.fb.bad{display:block;background:var(--danger-soft);color:var(--danger)}
+.fb.info{display:block;background:var(--primary-soft);color:var(--primary)}
+.score{display:flex;gap:16px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.choices button{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:#fff;font:inherit;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin-top:8px}
+td,th{border:1px solid var(--border);padding:6px;text-align:center}
+th{background:var(--primary-soft)}
+</style>
+</head>
+<body>
+<header>
+  <div class="standalone-brand">VisionLearn · חשבון דיפרנציאלי</div>
+  <h1>חקירת פונקציה רציונלית ופונקציית שורש</h1>
+  <p class="sub">שאלונים 471 ו-571 — תחום הגדרה, אסימפטוטות אנכיות ואופקיות, חורים (אי-רציפות סליקה), נגזרת מנה/שורש ומספר פתרונות ל-<span class="math-ltr">f(x) = k</span>.</p>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="lab">מעבדה ויזואלית</button>
+    <button class="tab" data-tab="guide">מדריך שלב-אחר-שלב</button>
+    <button class="tab" data-tab="practice">תרגול ואתגר</button>
+  </nav>
+</header>
+<main>
+<section class="panel active" id="panel-lab">
+
+  <div class="seg" id="fnSel">
+    <button class="active" data-fn="rat1">רציונלית: (2x)/(x−1)</button>
+    <button data-fn="hole">חור: (x²−4)/(x−2)</button>
+    <button data-fn="rat2">פעמון: 4/(x²+1)</button>
+    <button data-fn="root1">שורש: √(x+3)</button>
+    <button data-fn="root2">שורש+קיצון: x·√(4−x)</button>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>גרף הפונקציה, תחום הגדרה, אסימפטוטות וישר <span class="math-ltr">y = k</span></h2>
+      <svg id="labSvg" viewBox="0 0 560 390"></svg>
+      <div class="row" style="margin-top:6px"><label><input type="checkbox" id="shK" checked> הצג ישר אופקי y = k (ספירת פתרונות)</label></div>
+    </div>
+    <div class="card">
+      <div class="row"><label>גובה הישר y = k</label><input type="range" id="yk" min="-5" max="5" step="0.25" value="1"><span class="math-ltr" id="ykv"></span></div>
+      <div class="readout" id="labOut"></div>
+      <div class="note">איך מבדילים בין <b>אסימפטוטה אנכית</b> ל<b>חור</b>? כאשר המכנה מתאפס ב-<span class="math-ltr">x₀</span>: אם המונה <b>לא</b> מתאפס — אסימפטוטה אנכית; אם גם המונה מתאפס והגורם מצטמצם — <b>חור</b>!</div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="panel-guide">
+  <div class="seg" id="guideSel"></div>
+  <div class="grid">
+    <div class="card"><h2 id="gTitle"></h2><svg id="guideSvg" viewBox="0 0 560 360"></svg></div>
+    <div class="card">
+      <p id="gStory"></p>
+      <ol class="steps" id="gSteps"></ol>
+      <div class="row"><button class="btn ghost" id="gPrev">← שלב קודם</button><button class="btn" id="gNext">שלב הבא →</button></div>
+    </div>
+  </div>
+</section>
+<section class="panel" id="panel-practice">
+  <div class="seg" id="levelSel">
+    <button class="active" data-lvl="0">בסיסי</button>
+    <button data-lvl="1">מתקדם</button>
+    <button data-lvl="2">אתגר</button>
+  </div>
+  <div class="grid">
+    <div class="card"><svg id="qSvg" viewBox="0 0 560 360"></svg></div>
+    <div class="card">
+      <div class="score"><span>ניקוד: <span class="math-ltr" id="sc">0</span></span><span>רצף: <span class="math-ltr" id="st">0</span></span></div>
+      <p id="qText"></p>
+      <div class="row" id="qInputRow"><input type="text" id="qAns" placeholder="תשובה" inputmode="decimal"><button class="btn" id="qCheck">בדיקה</button></div>
+      <div class="choices" id="qChoices"></div>
+      <div class="row"><button class="btn ghost" id="qHint">רמז</button><button class="btn ghost" id="qSol">פתרון מלא</button><button class="btn accent" id="qNew">שאלה חדשה</button></div>
+      <div class="fb" id="qFb"></div>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+function $(id){return document.getElementById(id);}
+function el(tag,attrs,parent,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+function clear(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function r2(v){return Math.round(v*100)/100;}
+function fmt(v){var r=r2(v);return (Math.abs(r-Math.round(r))<1e-9?Math.round(r):r).toString();}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function M(t){return '<span class="math-ltr">'+t+'</span>';}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('active',x===b);});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id==='panel-'+b.dataset.tab);});
+});});
+
+/* ---------- generic line chart ---------- */
+function lineChart(svg,opt){
+  clear(svg);
+  var W=560,H=opt.h||380,L=56,R=20,T=20,B=44;
+  var xmax=opt.xmax,ymax=opt.ymax;
+  function X(x){return L+(x/xmax)*(W-L-R);}
+  function Y(y){return H-B-(y/ymax)*(H-T-B);}
+  var xs=niceStep(xmax),ys=niceStep(ymax),v;
+  for(v=0;v<=xmax+1e-9;v+=xs){el('line',{x1:X(v),y1:T,x2:X(v),y2:H-B,stroke:'#eee'},svg);el('text',{x:X(v),y:H-B+16,'text-anchor':'middle',fill:'#5a656d',direction:'ltr'},svg,fmt(v));}
+  for(v=0;v<=ymax+1e-9;v+=ys){el('line',{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:'#eee'},svg);el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end',fill:'#5a656d',direction:'ltr'},svg,fmt(v));}
+  el('line',{x1:L,y1:H-B,x2:W-R,y2:H-B,stroke:'#1d2428','stroke-width':1.5},svg);
+  el('line',{x1:L,y1:T,x2:L,y2:H-B,stroke:'#1d2428','stroke-width':1.5},svg);
+  el('text',{x:W-R,y:H-8,'text-anchor':'end',fill:'#1d2428'},svg,opt.xlabel||'x');
+  el('text',{x:L+4,y:T-6,fill:'#1d2428'},svg,opt.ylabel||'y');
+  return {X:X,Y:Y,W:W,H:H,L:L,R:R,T:T,B:B};
+}
+function niceStep(m){var raw=m/8,p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p;return (n<1.5?1:n<3?2:n<7?5:10)*p;}
+function drawLine(svg,g,m,b,xmax,color,label){
+  el('line',{x1:g.X(0),y1:g.Y(b),x2:g.X(xmax),y2:g.Y(m*xmax+b),stroke:color,'stroke-width':3},svg);
+  if(label)el('text',{x:g.X(xmax)-4,y:g.Y(m*xmax+b)-8,'text-anchor':'end',fill:color,'font-weight':700},svg,label);
+}
+
+
+
+var FNS={
+  rat1:{eq:'2x / (x − 1)',dom:'x ≠ 1',va:[1],ha:2,holes:[],ext:'אין קיצון (יורדת תמיד)',f:function(x){return Math.abs(x-1)<0.03?NaN:2*x/(x-1);},xmin:-6,xmax:6,ymin:-6,ymax:6},
+  hole:{eq:'(x² − 4) / (x − 2)',dom:'x ≠ 2',va:[],ha:null,holes:[[2,4]],ext:'ישר y = x + 2 עם חור ב-(2,4)',f:function(x){return Math.abs(x-2)<0.04?NaN:x+2;},xmin:-5,xmax:6,ymin:-4,ymax:7},
+  rat2:{eq:'4 / (x² + 1)',dom:'כל x',va:[],ha:0,holes:[],ext:'מקסימום (0, 4)',f:function(x){return 4/(x*x+1);},xmin:-6,xmax:6,ymin:-2,ymax:6},
+  root1:{eq:'√(x + 3)',dom:'x ≥ −3',va:[],ha:null,holes:[],domMin:-3,ext:'מינימום מוחלט בקצה (−3, 0)',f:function(x){return x<-3?NaN:Math.sqrt(x+3);},xmin:-6,xmax:7,ymin:-2,ymax:5},
+  root2:{eq:'x · √(4 − x)',dom:'x ≤ 4',va:[],ha:null,holes:[],domMax:4,ext:'מקסימום (8/3, ≈3.08), קצה (4,0)',f:function(x){return x>4?NaN:x*Math.sqrt(Math.max(0,4-x));},xmin:-3,xmax:6,ymin:-5,ymax:5}
+};
+function drawRat(svg,F,kVal,showK){
+  clear(svg);
+  var W=560,H=390,L=36,R=16,T=16,B=26,xmin=F.xmin,xmax=F.xmax,ymin=F.ymin,ymax=F.ymax;
+  function X(x){return L+(x-xmin)/(xmax-xmin)*(W-L-R);}
+  function Y(y){return H-B-(y-ymin)/(ymax-ymin)*(H-T-B);}
+  var defs=el('defs',{},svg),cp=el('clipPath',{id:'cpR'},defs);
+  el('rect',{x:L,y:T,width:W-L-R,height:H-T-B},cp);
+  // Shade outside domain for roots
+  if(F.domMin!=null)el('rect',{x:L,y:T,width:Math.max(0,X(F.domMin)-L),height:H-T-B,fill:'#a33628',opacity:.07},svg);
+  if(F.domMax!=null)el('rect',{x:X(F.domMax),y:T,width:Math.max(0,W-R-X(F.domMax)),height:H-T-B,fill:'#a33628',opacity:.07},svg);
+  for(var v=Math.ceil(xmin);v<=xmax;v++){el('line',{x1:X(v),y1:T,x2:X(v),y2:H-B,stroke:v===0?'#1d2428':'#ece7dc','stroke-width':v===0?1.4:1},svg);if(v&&v%2===0)el('text',{x:X(v),y:Y(0)+13,'text-anchor':'middle',fill:'#5a656d',direction:'ltr'},svg,String(v));}
+  for(var v=Math.ceil(ymin);v<=ymax;v++){el('line',{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:v===0?'#1d2428':'#ece7dc','stroke-width':v===0?1.4:1},svg);if(v&&v%2===0)el('text',{x:X(0)-6,y:Y(v)+4,'text-anchor':'end',fill:'#5a656d',direction:'ltr'},svg,String(v));}
+  F.va.forEach(function(a){el('line',{x1:X(a),y1:T,x2:X(a),y2:H-B,stroke:'#b84d24','stroke-width':2,'stroke-dasharray':'6 4'},svg);el('text',{x:X(a)+5,y:T+14,fill:'#b84d24','font-weight':700,direction:'ltr'},svg,'x='+a);});
+  if(F.ha!=null){el('line',{x1:L,y1:Y(F.ha),x2:W-R,y2:Y(F.ha),stroke:'#236647','stroke-width':2,'stroke-dasharray':'6 4'},svg);el('text',{x:W-R-4,y:Y(F.ha)-6,'text-anchor':'end',fill:'#236647','font-weight':700,direction:'ltr'},svg,'y='+F.ha);}
+  var d='',st=false,prevY=null;
+  for(var i=0;i<=400;i++){
+    var x=xmin+i/400*(xmax-xmin),y=F.f(x);
+    if(isNaN(y)||y<ymin-4||y>ymax+4||(prevY!=null&&Math.abs(y-prevY)>8)){st=false;prevY=null;continue;}
+    d+=(st?'L':'M')+X(x)+' '+Y(y);st=true;prevY=y;
+  }
+  el('path',{d:d,fill:'none',stroke:'#175676','stroke-width':2.8,'clip-path':'url(#cpR)'},svg);
+  F.holes.forEach(function(h){el('circle',{cx:X(h[0]),cy:Y(h[1]),r:5.5,fill:'#fff',stroke:'#b84d24','stroke-width':2.5},svg);el('text',{x:X(h[0])+8,y:Y(h[1])-8,fill:'#b84d24','font-weight':700,direction:'ltr'},svg,'חור ('+h[0]+','+h[1]+')');});
+  var count=0;
+  if(showK&&kVal!=null){
+    el('line',{x1:L,y1:Y(kVal),x2:W-R,y2:Y(kVal),stroke:'#a16207','stroke-width':2,'stroke-dasharray':'3 3'},svg);
+    var pY=null;
+    for(var i=0;i<=400;i++){
+      var x=xmin+i/400*(xmax-xmin),y=F.f(x);
+      if(isNaN(y)){pY=null;continue;}
+      if(pY!=null&&((pY-kVal)*(y-kVal)<=0)&&Math.abs(y-pY)<4){
+        count++;el('circle',{cx:X(x),cy:Y(kVal),r:5,fill:'#a16207'},svg);
+      }
+      pY=y;
+    }
+  }
+  return count;
+}
+
+var cur='rat1';
+function labDraw(){
+  var F=FNS[cur],k=+$('yk').value;
+  $('ykv').textContent='y = '+fmt(k);
+  var cnt=drawRat($('labSvg'),F,k,$('shK').checked);
+  $('labOut').innerHTML=
+    '<div>פונקציה: '+M('f(x) = '+F.eq)+'</div>'+
+    '<div><b>תחום הגדרה:</b> '+M(F.dom)+'</div>'+
+    '<div>אסימפטוטה אנכית: '+M(F.va.length?F.va.map(function(v){return 'x = '+v;}).join(', '):'אין')+' · אופקית: '+M(F.ha!=null?'y = '+F.ha:'אין')+'</div>'+
+    '<div>קיצון / מאפיין: '+F.ext+'</div>'+
+    ($('shK').checked?'<div>מספר פתרונות למשוואה '+M('f(x) = '+fmt(k))+' בתחום המוצג: <b>'+M(cnt)+'</b></div>':'');
+}
+['yk','shK'].forEach(function(i){$(i).addEventListener('input',labDraw);});
+document.querySelectorAll('#fnSel button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#fnSel button').forEach(function(x){x.classList.toggle('active',x===b);});cur=b.dataset.fn;labDraw();});});
+labDraw();
+
+var GUIDES=[
+ {t:'אסימפטוטה אופקית ברציונלית (השוואת מעלות)',s:'מצאו את האסימפטוטות של '+M('f(x) = (3x² + 1) / (x² − 4)')+'.',
+  draw:function(svg,k){drawRat(svg,{va:[-2,2],ha:k>=2?3:null,holes:[],f:function(x){return Math.abs(x*x-4)<0.12?NaN:(3*x*x+1)/(x*x-4);},xmin:-6,xmax:6,ymin:-6,ymax:8},null,false);},
+  steps:['תחום הגדרה: '+M('x² − 4 ≠ 0 ⇒ x ≠ ±2')+'. המונה לא מתאפס שם ⇐ אסימפטוטות אנכיות '+M('x = 2, x = −2')+'.','משווים מעלת המונה ('+M('2')+') למעלת המכנה ('+M('2')+') — המעלות שוות!','כשהמעלות שוות, האסימפטוטה האופקית היא יחס המקדמים המובילים: '+M('y = 3 / 1 = 3')+'.','אם מעלת המכנה גדולה יותר ⇐ '+M('y = 0')+'; אם מעלת המונה גדולה יותר ⇐ אין אופקית.']},
+ {t:'חור לעומת אסימפטוטה אנכית',s:'בדקו מה קורה ב-'+M('x = 2')+' עבור '+M('f(x) = (x² − 4) / (x − 2)')+'.',
+  draw:function(svg,k){drawRat(svg,FNS.hole,null,false);},
+  steps:['תחום הגדרה: המכנה מתאפס ב-'+M('x = 2')+', לכן '+M('x ≠ 2')+'.','מפרקים את המונה: '+M('x² − 4 = (x − 2)(x + 2)')+'.','מצמצמים (עבור '+M('x ≠ 2')+'): '+M('f(x) = x + 2')+'.','מציבים '+M('x = 2')+' בביטוי המצומצם: '+M('y = 4')+' ⇐ קיים <b>חור</b> בנקודה '+M('(2, 4)')+'.']},
+ {t:'גזירת פונקציית שורש (כלל השרשרת)',s:'מצאו תחום הגדרה ונגזרת של '+M('f(x) = √(6 − 2x)')+'.',
+  draw:function(svg,k){drawRat(svg,{va:[],ha:null,holes:[],domMax:3,f:function(x){return x>3?NaN:Math.sqrt(6-2*x);},xmin:-6,xmax:5,ymin:-1,ymax:5},null,false);},
+  steps:['תחום הגדרה: הביטוי מתחת לשורש אי-שלילי: '+M('6 − 2x ≥ 0 ⇒ x ≤ 3')+'.','נוסחת נגזרת שורש: '+M("[√u]' = u' / (2√u)")+'.','כאן '+M("u = 6 − 2x ⇒ u' = −2")+'.','לכן '+M("f'(x) = −2 / (2√(6−2x)) = −1 / √(6−2x) < 0")+' (הפונקציה יורדת בכל תחום הגדרתה).']},
+ {t:'קביעת מספר פתרונות למשוואה f(x) = k',s:'עבור '+M('f(x) = 4 / (x² + 1)')+', לאילו ערכי '+M('k')+' יש למשוואה '+M('f(x) = k')+' בדיוק 2 פתרונות?',
+  draw:function(svg,k){drawRat(svg,FNS.rat2,k>=2?2:4.5,true);},
+  steps:['לפונקציה אסימפטוטה אופקית '+M('y = 0')+' ומקסימום מוחלט '+M('(0, 4)')+'.','מעל המקסימום ('+M('k > 4')+') או מתחת לאסימפטוטה ('+M('k ≤ 0')+') — 0 פתרונות.','בדיוק במקסימום ('+M('k = 4')+') — פתרון יחיד ('+M('x = 0')+').','בתחום '+M('0 < k < 4')+' הישר האופקי חותך את העקומה פעמיים ⇐ 2 פתרונות!']}
+];
+
+function gHorizAsym(){
+  var a=ri(2,6),b=ri(1,3),c=ri(1,5),y=r2(a/b);
+  return {kind:'num',ans:y,tol:0.05,text:'מהי האסימפטוטה האופקית '+M('y = ?')+' של הפונקציה '+M('f(x) = ('+a+'x² + '+c+') / ('+b+'x² + 1)')+'?',
+   hint:'מעלת המונה והמכנה שוות — קחו את יחס המקדמים של '+M('x²')+'.',sol:M('y = '+a+' / '+b+' = '+fmt(y)),
+   draw:function(svg,rev){drawRat(svg,{va:[],ha:rev?y:null,holes:[],f:function(x){return (a*x*x+c)/(b*x*x+1);},xmin:-6,xmax:6,ymin:-1,ymax:Math.max(y+3,6)},null,false);}};
+}
+function gRootDom(){
+  var a=ri(1,3),r=ri(-4,5),b=-a*r,neg=pick([true,false]);
+  var expr=neg?((a*r)+' − '+(a===1?'':a)+'x'):((a===1?'':a)+'x '+(b>=0?'+ '+b:'− '+(-b)));
+  return {kind:'choice',ans:neg?1:0,choices:[M('x ≥ '+r),M('x ≤ '+r),M('x > '+r),M('x ≠ '+r)],
+   text:'מהו תחום ההגדרה של הפונקציה '+M('f(x) = √('+expr+')')+'?',
+   hint:'הביטוי שמתחת לשורש חייב להיות גדול או שווה לאפס ('+M('≥ 0')+').',sol:M(expr+' ≥ 0')+' ⇐ '+M(neg?'x ≤ '+r:'x ≥ '+r),
+   draw:function(svg,rev){drawRat(svg,{va:[],ha:null,holes:[],domMin:neg?null:r,domMax:neg?r:null,f:function(x){var v=neg?(a*r-a*x):(a*x+b);return v<0?NaN:Math.sqrt(v);},xmin:-6,xmax:7,ymin:-1,ymax:5},null,false);}};
+}
+function gHoleOrVA(){
+  var isHole=pick([true,false]),a=ri(1,4);
+  var eq=isHole?'(x² − '+(a*a)+') / (x − '+a+')':'(x + '+(a+1)+') / (x − '+a+')';
+  return {kind:'choice',ans:isHole?0:1,choices:['חור (אי-רציפות סליקה)','אסימפטוטה אנכית'],
+   text:'מה יש לפונקציה '+M('f(x) = '+eq)+' בנקודה '+M('x = '+a)+'?',
+   hint:'הציבו '+M('x = '+a)+' במונה: אם מתקבל 0/0 ומצטמצם — חור; אם מספר/0 — אסימפטוטה.',
+   sol:isHole?'המונה מתאפס ומצטמצם ל-'+M('x + '+a)+' ⇐ חור ב-'+M('('+a+', '+(2*a)+')')+'.':'המונה שווה '+M(2*a+1)+' ≠ 0 ⇐ אסימפטוטה אנכית '+M('x = '+a)+'.',
+   draw:function(svg,rev){drawRat(svg,{va:isHole?[]:[a],ha:isHole?null:1,holes:isHole?[[a,2*a]]:[],f:function(x){return Math.abs(x-a)<0.05?NaN:(isHole?x+a:(x+a+1)/(x-a));},xmin:-4,xmax:7,ymin:-4,ymax:9},null,false);}};
+}
+function gHoleY(){
+  var a=ri(1,5);
+  return {kind:'num',ans:2*a,tol:0.05,text:'לפונקציה '+M('f(x) = (x² − '+(a*a)+') / (x − '+a+')')+' יש חור ב-'+M('x = '+a)+'. מהו שיעור ה-'+M('y')+' של החור?',
+   hint:'פרקו '+M('x² − '+(a*a)+' = (x−'+a+')(x+'+a+')')+', צמצמו והציבו '+M('x = '+a)+'.',sol:'לאחר צמצום '+M('x + '+a)+' ⇐ '+M('y = '+a+' + '+a+' = '+(2*a)),
+   draw:function(svg){drawRat(svg,{va:[],ha:null,holes:[[a,2*a]],f:function(x){return Math.abs(x-a)<0.05?NaN:x+a;},xmin:-3,xmax:7,ymin:-2,ymax:12},null,false);}};
+}
+function gBellK(){
+  var Mv=pick([4,6,8]),k=pick([0,2,Mv,Mv+1]);
+  var ans=k<=0||k>Mv?0:(k===Mv?1:2);
+  return {kind:'num',ans:ans,tol:0,text:'עבור '+M('f(x) = '+Mv+' / (x² + 1)')+', כמה פתרונות יש למשוואה '+M('f(x) = '+k)+'?',
+   hint:'הפונקציה תמיד חיובית (אסימפטוטה '+M('y=0')+') עם מקסימום '+M('(0, '+Mv+')')+'.',sol:'עבור '+M('k = '+k)+' יש '+M(ans)+' פתרונות.',
+   draw:function(svg,rev){drawRat(svg,{va:[],ha:0,holes:[],f:function(x){return Mv/(x*x+1);},xmin:-5,xmax:5,ymin:-1,ymax:Mv+2},k,rev);}};
+}
+var POOLS=[[gRootDom,gHorizAsym,gHoleOrVA],[gHoleOrVA,gHoleY,gHorizAsym],[gBellK,gHoleY,gRootDom]];
+
+/* ---------- shared practice engine (expects POOLS) ---------- */
+var lvl=0,score=0,streak=0,Q=null,tries=0;
+function newQ(){
+  Q=pick(POOLS[lvl])();tries=0;
+  $('qText').innerHTML=Q.text;$('qAns').value='';$('qFb').className='fb';
+  clear($('qSvg'));Q.draw($('qSvg'),false);
+  var ch=$('qChoices');ch.innerHTML='';
+  $('qInputRow').style.display=Q.kind==='num'?'':'none';
+  if(Q.kind==='choice'){Q.choices.forEach(function(c,i){var b=document.createElement('button');b.innerHTML=c;b.addEventListener('click',function(){check(i);});ch.appendChild(b);});}
+}
+function fb(cls,html){var f=$('qFb');f.className='fb '+cls;f.innerHTML=html;}
+function check(v){
+  var ok;
+  if(Q.kind==='num'){var x=parseFloat(String($('qAns').value).replace(',','.'));if(isNaN(x)){fb('info','הקלידו מספר.');return;}var tol=Q.tol!=null?Q.tol:Math.max(0.05,Math.abs(Q.ans)*0.005);ok=Math.abs(x-Q.ans)<=tol;}
+  else ok=(v===Q.ans);
+  tries++;
+  if(ok){score+=tries===1?10:5;streak++;fb('ok','נכון! '+Q.sol);clear($('qSvg'));Q.draw($('qSvg'),true);}
+  else{streak=0;fb('bad','לא מדויק. '+(tries>=2?'רמז: '+Q.hint:'נסו שוב.'));}
+  $('sc').textContent=score;$('st').textContent=streak;
+}
+$('qCheck').addEventListener('click',function(){check();});
+$('qAns').addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+$('qHint').addEventListener('click',function(){fb('info','רמז: '+Q.hint);});
+$('qSol').addEventListener('click',function(){streak=0;$('st').textContent=0;fb('info','<b>פתרון מלא:</b> '+Q.sol);clear($('qSvg'));Q.draw($('qSvg'),true);});
+$('qNew').addEventListener('click',newQ);
+document.querySelectorAll('#levelSel button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#levelSel button').forEach(function(x){x.classList.toggle('active',x===b);});lvl=+b.dataset.lvl;newQ();});});
+
+/* ---------- shared guide engine (expects GUIDES) ---------- */
+var gi=0,gk=0;
+GUIDES.forEach(function(g,i){var b=document.createElement('button');b.textContent=(i+1)+'. '+g.t;b.addEventListener('click',function(){gi=i;gk=0;guideRender();});$('guideSel').appendChild(b);});
+function guideRender(){
+  var g=GUIDES[gi];
+  document.querySelectorAll('#guideSel button').forEach(function(b,i){b.classList.toggle('active',i===gi);});
+  $('gTitle').textContent=g.t;$('gStory').innerHTML=g.s;
+  $('gSteps').innerHTML=g.steps.map(function(s,i){return '<li class="'+(i<=gk?'on':'')+'"><b>שלב '+(i+1)+':</b> '+s+'</li>';}).join('');
+  clear($('guideSvg'));g.draw($('guideSvg'),gk);
+}
+$('gNext').addEventListener('click',function(){if(gk<GUIDES[gi].steps.length-1){gk++;guideRender();}});
+$('gPrev').addEventListener('click',function(){if(gk>0){gk--;guideRender();}});
+guideRender();newQ();
+
+})();
+</script>
+</body>
+</html>

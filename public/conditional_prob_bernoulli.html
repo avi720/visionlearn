@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הסתברות מותנית, נוסחת בייס, אי-תלות וברנולי · שאלונים 471 ו-571</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="/vl-embed.js"></script>
+<style>
+:root{--bg:#f6f3ec;--surface:#fffdf9;--ink:#1d2428;--muted:#5a656d;--border:#ded8cc;--primary:#175676;--primary-soft:#e3eef3;--accent:#b84d24;--accent-soft:#f6e6dd;--success:#236647;--success-soft:#e1f0e7;--danger:#a33628;--danger-soft:#f6e0dc;--warn:#a16207;--radius:14px;--fs:16px}
+html.large-text{--fs:19px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,sans-serif;font-size:var(--fs);line-height:1.6}
+.math-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Rubik,Heebo,sans-serif;font-weight:600}
+header{position:sticky;top:0;z-index:5;background:rgba(246,243,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:12px 20px}
+html.vl-embedded header{position:static;background:transparent;border:none;padding:6px 12px}
+html.vl-embedded .standalone-brand{display:none}
+.standalone-brand{font-family:Rubik;font-weight:800;color:var(--primary);font-size:.85em;letter-spacing:.02em}
+h1{font-family:Rubik;font-size:1.45em;margin:2px 0 8px}
+.sub{color:var(--muted);margin:0 0 10px;font-size:.95em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.card h2,.card h3{font-family:Rubik;margin:0 0 10px;font-size:1.1em}
+svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--border);border-radius:10px}
+svg text{font-family:Rubik,Heebo,sans-serif;font-size:12px}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.row label{min-width:150px;font-weight:600}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--primary);min-height:40px}
+input[type=text],input[type=number]{font:inherit;padding:8px 10px;border:1px solid var(--border);border-radius:10px;min-height:40px;width:150px;direction:ltr;text-align:center}
+.btn{min-height:40px;padding:8px 16px;border-radius:10px;border:1px solid var(--primary);background:var(--primary);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--surface);color:var(--primary)}
+.btn.accent{background:var(--accent);border-color:var(--accent)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font:inherit;font-weight:600;cursor:pointer}
+.seg button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.readout{background:var(--primary-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.readout div{margin:3px 0}
+.note{background:var(--accent-soft);border-right:4px solid var(--accent);padding:10px 12px;border-radius:8px;margin-top:10px}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff;opacity:.45;transition:.2s}
+.steps li.on{opacity:1;border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.ok{display:block;background:var(--success-soft);color:var(--success)}
+.fb.bad{display:block;background:var(--danger-soft);color:var(--danger)}
+.fb.info{display:block;background:var(--primary-soft);color:var(--primary)}
+.score{display:flex;gap:16px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.choices button{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:#fff;font:inherit;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin-top:8px}
+td,th{border:1px solid var(--border);padding:6px;text-align:center}
+th{background:var(--primary-soft)}
+</style>
+</head>
+<body>
+<header>
+  <div class="standalone-brand">VisionLearn · הסתברות 4–5 יח"ל</div>
+  <h1>הסתברות מותנית, אי-תלות ונוסחת ברנולי</h1>
+  <p class="sub">שאלונים 471 ו-571 — טבלה דו-ממדית, עץ הסתברות ונוסחת בייס <span class="math-ltr">P(A|B)</span>, בדיקת אי-תלות והתפלגות בינומית (ברנולי).</p>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="lab">מעבדה ויזואלית</button>
+    <button class="tab" data-tab="guide">מדריך שלב-אחר-שלב</button>
+    <button class="tab" data-tab="practice">תרגול ואתגר</button>
+  </nav>
+</header>
+<main>
+<section class="panel active" id="panel-lab">
+
+  <div class="seg" id="labMode">
+    <button class="active" data-m="cond">מותנית, טבלה ועץ (בייס)</button>
+    <button data-m="bern">נוסחת ברנולי (בינומית)</button>
+  </div>
+  <div class="grid" id="condView">
+    <div class="card">
+      <h2>עץ הסתברות וטבלה דו-ממדית מסונכרנת</h2>
+      <svg id="treeSvg" viewBox="0 0 560 320"></svg>
+      <table id="condTbl"></table>
+    </div>
+    <div class="card">
+      <div class="row"><label>הסתברות P(A)</label><input type="range" id="pa" min="10" max="90" step="5" value="40"><span class="math-ltr" id="pav"></span></div>
+      <div class="row"><label>מותנית P(B | A)</label><input type="range" id="pba" min="10" max="90" step="5" value="75"><span class="math-ltr" id="pbav"></span></div>
+      <div class="row"><label>מותנית P(B | Ā)</label><input type="range" id="pbna" min="10" max="90" step="5" value="25"><span class="math-ltr" id="pbnav"></span></div>
+      <div class="readout" id="condOut"></div>
+      <div class="note">אי-תלות: המאורעות <span class="math-ltr">A, B</span> בלתי תלויים אמ"ם <span class="math-ltr">P(B|A) = P(B|Ā)</span> (ושקול ל-<span class="math-ltr">P(A∩B) = P(A)·P(B)</span>).</div>
+    </div>
+  </div>
+  <div class="grid" id="bernView" style="display:none">
+    <div class="card">
+      <h2>התפלגות ברנולי: <span class="math-ltr">P(X = k) = C(n,k)·pᵏ·(1−p)ⁿ⁻ᵏ</span></h2>
+      <svg id="bernSvg" viewBox="0 0 560 360"></svg>
+    </div>
+    <div class="card">
+      <div class="row"><label>מספר ניסויים n</label><input type="range" id="bn" min="2" max="12" step="1" value="6"><span class="math-ltr" id="bnv"></span></div>
+      <div class="row"><label>סיכוי להצלחה p</label><input type="range" id="bp" min="10" max="90" step="5" value="40"><span class="math-ltr" id="bpv"></span></div>
+      <div class="row"><label>מספר הצלחות k</label><input type="range" id="bk" min="0" max="6" step="1" value="2"><span class="math-ltr" id="bkv"></span></div>
+      <div class="seg" id="bOp"><button class="active" data-op="eq">בדיוק k</button><button data-op="le">לכל היותר k</button><button data-op="ge">לפחות k</button></div>
+      <div class="readout" id="bernOut"></div>
+      <div class="note">שימו לב: "לפחות הצלחה אחת" תמיד מחשבים דרך המאורע המשלים: <span class="math-ltr">P(X ≥ 1) = 1 − (1 − p)ⁿ</span>!</div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="panel-guide">
+  <div class="seg" id="guideSel"></div>
+  <div class="grid">
+    <div class="card"><h2 id="gTitle"></h2><svg id="guideSvg" viewBox="0 0 560 360"></svg></div>
+    <div class="card">
+      <p id="gStory"></p>
+      <ol class="steps" id="gSteps"></ol>
+      <div class="row"><button class="btn ghost" id="gPrev">← שלב קודם</button><button class="btn" id="gNext">שלב הבא →</button></div>
+    </div>
+  </div>
+</section>
+<section class="panel" id="panel-practice">
+  <div class="seg" id="levelSel">
+    <button class="active" data-lvl="0">בסיסי</button>
+    <button data-lvl="1">מתקדם</button>
+    <button data-lvl="2">אתגר</button>
+  </div>
+  <div class="grid">
+    <div class="card"><svg id="qSvg" viewBox="0 0 560 360"></svg></div>
+    <div class="card">
+      <div class="score"><span>ניקוד: <span class="math-ltr" id="sc">0</span></span><span>רצף: <span class="math-ltr" id="st">0</span></span></div>
+      <p id="qText"></p>
+      <div class="row" id="qInputRow"><input type="text" id="qAns" placeholder="תשובה" inputmode="decimal"><button class="btn" id="qCheck">בדיקה</button></div>
+      <div class="choices" id="qChoices"></div>
+      <div class="row"><button class="btn ghost" id="qHint">רמז</button><button class="btn ghost" id="qSol">פתרון מלא</button><button class="btn accent" id="qNew">שאלה חדשה</button></div>
+      <div class="fb" id="qFb"></div>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+function $(id){return document.getElementById(id);}
+function el(tag,attrs,parent,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+function clear(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function r2(v){return Math.round(v*100)/100;}
+function fmt(v){var r=r2(v);return (Math.abs(r-Math.round(r))<1e-9?Math.round(r):r).toString();}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function M(t){return '<span class="math-ltr">'+t+'</span>';}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('active',x===b);});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id==='panel-'+b.dataset.tab);});
+});});
+
+/* ---------- generic line chart ---------- */
+function lineChart(svg,opt){
+  clear(svg);
+  var W=560,H=opt.h||380,L=56,R=20,T=20,B=44;
+  var xmax=opt.xmax,ymax=opt.ymax;
+  function X(x){return L+(x/xmax)*(W-L-R);}
+  function Y(y){return H-B-(y/ymax)*(H-T-B);}
+  var xs=niceStep(xmax),ys=niceStep(ymax),v;
+  for(v=0;v<=xmax+1e-9;v+=xs){el('line',{x1:X(v),y1:T,x2:X(v),y2:H-B,stroke:'#eee'},svg);el('text',{x:X(v),y:H-B+16,'text-anchor':'middle',fill:'#5a656d',direction:'ltr'},svg,fmt(v));}
+  for(v=0;v<=ymax+1e-9;v+=ys){el('line',{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:'#eee'},svg);el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end',fill:'#5a656d',direction:'ltr'},svg,fmt(v));}
+  el('line',{x1:L,y1:H-B,x2:W-R,y2:H-B,stroke:'#1d2428','stroke-width':1.5},svg);
+  el('line',{x1:L,y1:T,x2:L,y2:H-B,stroke:'#1d2428','stroke-width':1.5},svg);
+  el('text',{x:W-R,y:H-8,'text-anchor':'end',fill:'#1d2428'},svg,opt.xlabel||'x');
+  el('text',{x:L+4,y:T-6,fill:'#1d2428'},svg,opt.ylabel||'y');
+  return {X:X,Y:Y,W:W,H:H,L:L,R:R,T:T,B:B};
+}
+function niceStep(m){var raw=m/8,p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p;return (n<1.5?1:n<3?2:n<7?5:10)*p;}
+function drawLine(svg,g,m,b,xmax,color,label){
+  el('line',{x1:g.X(0),y1:g.Y(b),x2:g.X(xmax),y2:g.Y(m*xmax+b),stroke:color,'stroke-width':3},svg);
+  if(label)el('text',{x:g.X(xmax)-4,y:g.Y(m*xmax+b)-8,'text-anchor':'end',fill:color,'font-weight':700},svg,label);
+}
+
+
+
+function fact(n){var r=1;for(var i=2;i<=n;i++)r*=i;return r;}
+function Cnk(n,k){if(k<0||k>n)return 0;return fact(n)/(fact(k)*fact(n-k));}
+function binom(n,k,p){return Cnk(n,k)*Math.pow(p,k)*Math.pow(1-p,n-k);}
+function f3(v){return (Math.round(v*1000)/1000).toString();}
+
+function drawTree(svg,pa,pba,pbna,hlB){
+  clear(svg);
+  var pna=1-pa,pab=pa*pba,panb=pa*(1-pba),pnab=pna*pbna,pnanb=pna*(1-pbna);
+  var nodes=[[60,160],[230,80],[230,240],[420,40],[420,120],[420,200],[420,280]];
+  function br(i,j,lbl,c,w){
+    el('line',{x1:nodes[i][0],y1:nodes[i][1],x2:nodes[j][0],y2:nodes[j][1],stroke:c,'stroke-width':w||2.5},svg);
+    el('text',{x:(nodes[i][0]+nodes[j][0])/2,y:(nodes[i][1]+nodes[j][1])/2-7,'text-anchor':'middle',fill:c,'font-weight':700,direction:'ltr'},svg,lbl);
+  }
+  br(0,1,'A: '+f3(pa),'#175676',3);br(0,2,'Ā: '+f3(pna),'#5a656d',2.5);
+  br(1,3,'B|A: '+f3(pba),hlB?'#b84d24':'#175676',hlB?3.5:2.5);br(1,4,'B̄|A: '+f3(1-pba),'#8a959d',2);
+  br(2,5,'B|Ā: '+f3(pbna),hlB?'#b84d24':'#175676',hlB?3.5:2.5);br(2,6,'B̄|Ā: '+f3(1-pbna),'#8a959d',2);
+  [[3,'A∩B = '+f3(pab),hlB?'#b84d24':'#1d2428'],[4,'A∩B̄ = '+f3(panb),'#5a656d'],[5,'Ā∩B = '+f3(pnab),hlB?'#b84d24':'#1d2428'],[6,'Ā∩B̄ = '+f3(pnanb),'#5a656d']].forEach(function(r){
+    el('circle',{cx:nodes[r[0]][0],cy:nodes[r[0]][1],r:5,fill:r[2]},svg);
+    el('text',{x:nodes[r[0]][0]+10,y:nodes[r[0]][1]+4,fill:r[2],'font-weight':700,direction:'ltr'},svg,r[1]);
+  });
+  [0,1,2].forEach(function(i){el('circle',{cx:nodes[i][0],cy:nodes[i][1],r:6,fill:'#175676'},svg);});
+}
+function drawBern(svg,n,p,k,op){
+  clear(svg);
+  var W=560,H=360,L=48,R=16,T=20,B=44,probs=[],maxP=0;
+  for(var i=0;i<=n;i++){var v=binom(n,i,p);probs.push(v);if(v>maxP)maxP=v;}
+  maxP=Math.max(maxP*1.2,0.1);
+  el('line',{x1:L,y1:H-B,x2:W-R,y2:H-B,stroke:'#1d2428'},svg);
+  el('line',{x1:L,y1:T,x2:L,y2:H-B,stroke:'#1d2428'},svg);
+  var bw=(W-L-R)/(n+1);
+  probs.forEach(function(v,i){
+    var sel=(op==='eq'&&i===k)||(op==='le'&&i<=k)||(op==='ge'&&i>=k);
+    var h=(v/maxP)*(H-T-B),x=L+i*bw+4,w=Math.max(8,bw-8);
+    el('rect',{x:x,y:H-B-h,width:w,height:h,rx:4,fill:sel?'#b84d24':'#175676',opacity:sel?0.9:0.35},svg);
+    el('text',{x:x+w/2,y:H-B+16,'text-anchor':'middle',fill:'#1d2428',direction:'ltr'},svg,String(i));
+    if(n<=8||sel)el('text',{x:x+w/2,y:H-B-h-5,'text-anchor':'middle',fill:sel?'#b84d24':'#5a656d',direction:'ltr'},svg,f3(v));
+  });
+  el('text',{x:W-R,y:H-8,'text-anchor':'end',fill:'#5a656d'},svg,'k (מספר הצלחות)');
+}
+
+function condDraw(){
+  var pa=+$('pa').value/100,pba=+$('pba').value/100,pbna=+$('pbna').value/100;
+  $('pav').textContent=f3(pa);$('pbav').textContent=f3(pba);$('pbnav').textContent=f3(pbna);
+  drawTree($('treeSvg'),pa,pba,pbna,true);
+  var pab=pa*pba,panb=pa*(1-pba),pnab=(1-pa)*pbna,pnanb=(1-pa)*(1-pbna);
+  var pb=pab+pnab,pabCond=pb>0?pab/pb:0,ind=Math.abs(pba-pbna)<1e-9;
+  $('condTbl').innerHTML='<tr><th></th><th>B</th><th>B̄</th><th>סה״כ</th></tr>'+
+    '<tr><th>A</th><td class="math-ltr">'+f3(pab)+'</td><td class="math-ltr">'+f3(panb)+'</td><td class="math-ltr">'+f3(pa)+'</td></tr>'+
+    '<tr><th>Ā</th><td class="math-ltr">'+f3(pnab)+'</td><td class="math-ltr">'+f3(pnanb)+'</td><td class="math-ltr">'+f3(1-pa)+'</td></tr>'+
+    '<tr><th>סה״כ</th><td class="math-ltr" style="color:var(--accent)"><b>'+f3(pb)+'</b></td><td class="math-ltr">'+f3(1-pb)+'</td><td class="math-ltr">1</td></tr>';
+  $('condOut').innerHTML=
+    '<div>הסתברות שלמה: '+M('P(B) = '+f3(pab)+' + '+f3(pnab)+' = '+f3(pb))+'</div>'+
+    '<div><b>נוסחת בייס (מותנית הפוכה):</b> '+M('P(A|B) = P(A∩B)/P(B) = '+f3(pab)+'/'+f3(pb)+' = '+f3(pabCond))+'</div>'+
+    '<div>בדיקת אי-תלות: '+M('P(A)·P(B) = '+f3(pa*pb))+' לעומת '+M('P(A∩B) = '+f3(pab))+' ⇐ <b>'+(ind?'בלתי תלויים ✓':'תלויים')+'</b></div>';
+}
+var bOp='eq';
+function bernDraw(){
+  var n=+$('bn').value,p=+$('bp').value/100;
+  $('bk').max=n;if(+$('bk').value>n)$('bk').value=n;
+  var k=+$('bk').value;
+  $('bnv').textContent=n;$('bpv').textContent=f3(p);$('bkv').textContent=k;
+  drawBern($('bernSvg'),n,p,k,bOp);
+  var s=0;for(var i=0;i<=n;i++){if((bOp==='eq'&&i===k)||(bOp==='le'&&i<=k)||(bOp==='ge'&&i>=k))s+=binom(n,i,p);}
+  var opLbl=bOp==='eq'?'X = '+k:(bOp==='le'?'X ≤ '+k:'X ≥ '+k);
+  $('bernOut').innerHTML=
+    '<div><b>תוצאה:</b> '+M('P('+opLbl+') = '+f3(s))+' ('+M(fmt(s*100)+'%')+')</div>'+
+    '<div>מקדם בינומי: '+M('C('+n+','+k+') = '+Cnk(n,k))+' · תוחלת הצלחות: '+M('n·p = '+fmt(n*p))+'</div>'+
+    '<div>לפחות הצלחה אחת: '+M('P(X ≥ 1) = 1 − '+f3(1-p)+'^'+n+' = '+f3(1-Math.pow(1-p,n)))+'</div>';
+}
+['pa','pba','pbna'].forEach(function(i){$(i).addEventListener('input',condDraw);});
+['bn','bp','bk'].forEach(function(i){$(i).addEventListener('input',bernDraw);});
+document.querySelectorAll('#labMode button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#labMode button').forEach(function(x){x.classList.toggle('active',x===b);});
+  $('condView').style.display=b.dataset.m==='cond'?'':'none';
+  $('bernView').style.display=b.dataset.m==='bern'?'':'none';
+});});
+document.querySelectorAll('#bOp button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#bOp button').forEach(function(x){x.classList.toggle('active',x===b);});bOp=b.dataset.op;bernDraw();});});
+condDraw();bernDraw();
+
+var GUIDES=[
+ {t:'הסתברות מותנית ונוסחת בייס בעץ',s:'מפעל מייצר '+M('60%')+' במכונה א׳ (מתוכם '+M('5%')+' פגומים) ו-'+M('40%')+' במכונה ב׳ (מתוכם '+M('10%')+' פגומים). נבחר מוצר ונמצא פגום — מה הסיכוי שיוצר במכונה א׳?',
+  draw:function(svg,k){drawTree(svg,0.6,0.05,0.1,k>=1);},
+  steps:['מחשבים את שתי הדרכים לפגום: '+M('P(א׳∩פגום) = 0.6·0.05 = 0.03')+', '+M('P(ב׳∩פגום) = 0.4·0.10 = 0.04'),'הסתברות שלמה לפגום: '+M('P(פגום) = 0.03 + 0.04 = 0.07'),'נוסחת בייס: '+M('P(א׳|פגום) = 0.03 / 0.07 ≈ 0.429')+'.','שימו לב: למרות שמכונה א׳ מייצרת יותר מוצרים, רוב הפגומים מגיעים ממכונה ב׳!']},
+ {t:'בדיקת אי-תלות בטבלה דו-ממדית',s:'ידוע '+M('P(A) = 0.5, P(B) = 0.4, P(A∩B) = 0.2')+'. האם '+M('A')+' ו-'+M('B')+' בלתי תלויים?',
+  draw:function(svg,k){drawTree(svg,0.5,0.4,0.4,k>=2);},
+  steps:['מחשבים את מכפלת ההסתברויות: '+M('P(A)·P(B) = 0.5 · 0.4 = 0.20')+'.','משווים לחיתוך הנתון: '+M('P(A∩B) = 0.20')+'.','מכיוון ש-'+M('P(A∩B) = P(A)·P(B)')+' — המאורעות בלתי תלויים ✓','מסקנה נוספת: '+M('P(B|A) = 0.2/0.5 = 0.4 = P(B)')+'.']},
+ {t:'נוסחת ברנולי — בדיוק k הצלחות',s:'קולע לסל בהסתברות '+M('0.7')+' בכל זריקה. זורק '+M('5')+' פעמים. מה ההסתברות לקלוע בדיוק '+M('3')+' פעמים?',
+  draw:function(svg,k){drawBern(svg,5,0.7,3,'eq');},
+  steps:['מזהים: '+M('n = 5, k = 3, p = 0.7, 1−p = 0.3')+'.','מספר הסדרים: '+M('C(5,3) = 10')+'.','מציבים בנוסחה: '+M('10 · 0.7³ · 0.3² = 10 · 0.343 · 0.09')+'.','תוצאה: '+M('P(X = 3) ≈ 0.3087')+'.']},
+ {t:'לפחות הצלחה אחת (מאורע משלים)',s:'סיכוי להוציא כדור אדום הוא '+M('0.2')+'. מוציאים '+M('4')+' פעמים עם החזרה. מה ההסתברות ללפחות כדור אדום אחד?',
+  draw:function(svg,k){drawBern(svg,4,0.2,1,'ge');},
+  steps:['המאורע המשלים של "לפחות 1" הוא "0 אדומים" ('+M('X = 0')+').','מחשבים: '+M('P(X = 0) = 0.8⁴ = 0.4096')+'.','מחסרים מ-1: '+M('P(X ≥ 1) = 1 − 0.4096 = 0.5904')+'.','שיטת המשלים חוסכת חישוב של '+M('X=1, 2, 3, 4')+' בנפרד!']}
+];
+
+function gCondDirect(){
+  var pa=pick([0.4,0.5,0.6]),pab=pick([0.12,0.18,0.24,0.3]);if(pab>=pa)pab=pa/2;
+  var ans=r2(pab/pa);
+  return {kind:'num',ans:ans,tol:0.01,text:'נתונים '+M('P(A) = '+pa)+' ו-'+M('P(A∩B) = '+pab)+'. מהי ההסתברות המותנית '+M('P(B|A)')+'?',
+   hint:M('P(B|A) = P(A∩B) / P(A)'),sol:M('P(B|A) = '+pab+' / '+pa+' = '+fmt(ans)),
+   draw:function(svg){drawTree(svg,pa,ans,0.3,false);}};
+}
+function gBayes(){
+  var pa=pick([0.4,0.5,0.6]),pba=pick([0.5,0.6,0.8]),pbna=pick([0.2,0.3,0.4]);
+  var pb=pa*pba+(1-pa)*pbna,ans=Math.round((pa*pba/pb)*1000)/1000;
+  return {kind:'num',ans:ans,tol:0.01,text:'בעץ: '+M('P(A)='+pa+', P(B|A)='+pba+', P(B|Ā)='+pbna)+'. ידוע ש-'+M('B')+' קרה — מה ההסתברות שגם '+M('A')+' קרה? (3 ספרות אחרי הנקודה)',
+   hint:'מצאו '+M('P(B) = P(A∩B)+P(Ā∩B)')+' ואז '+M('P(A|B) = P(A∩B)/P(B)'),
+   sol:M('P(B) = '+f3(pa*pba)+' + '+f3((1-pa)*pbna)+' = '+f3(pb))+' ⇐ '+M('P(A|B) = '+f3(pa*pba)+'/'+f3(pb)+' ≈ '+f3(ans)),
+   draw:function(svg,rev){drawTree(svg,pa,pba,pbna,rev);}};
+}
+function gIndepCheck(){
+  var pa=pick([0.4,0.5,0.6]),pb=pick([0.3,0.5,0.6]),ind=pick([true,false]);
+  var pab=ind?r2(pa*pb):r2(pa*pb+0.05);
+  return {kind:'choice',ans:ind?0:1,choices:['בלתי תלויים','תלויים'],
+   text:'נתונים '+M('P(A) = '+pa+', P(B) = '+pb+', P(A∩B) = '+pab)+'. האם '+M('A')+' ו-'+M('B')+' תלויים או בלתי תלויים?',
+   hint:'בדקו אם '+M('P(A)·P(B) = P(A∩B)'),sol:M('P(A)·P(B) = '+fmt(pa*pb))+(ind?' = ':' ≠ ')+M(pab)+' ⇐ '+(ind?'בלתי תלויים':'תלויים'),
+   draw:function(svg){drawTree(svg,pa,pab/pa,(pb-pab)/(1-pa),false);}};
+}
+function gBernExact(){
+  var n=ri(3,5),k=ri(1,n-1),p=pick([0.2,0.3,0.4,0.5,0.6]),ans=Math.round(binom(n,k,p)*1000)/1000;
+  return {kind:'num',ans:ans,tol:0.01,text:'ניסוי ברנולי עם '+M('n = '+n)+' ניסויים וסיכוי הצלחה '+M('p = '+p)+'. מה ההסתברות לבדיוק '+M(k)+' הצלחות? (דיוק 0.01)',
+   hint:M('C('+n+','+k+') · '+p+'^'+k+' · '+fmt(1-p)+'^'+(n-k)),sol:M(Cnk(n,k)+' · '+f3(Math.pow(p,k))+' · '+f3(Math.pow(1-p,n-k))+' ≈ '+f3(ans)),
+   draw:function(svg,rev){drawBern(svg,n,p,k,rev?'eq':'none');}};
+}
+function gBernAtLeast1(){
+  var n=ri(3,5),p=pick([0.2,0.25,0.3,0.4,0.5]),ans=Math.round((1-Math.pow(1-p,n))*1000)/1000;
+  return {kind:'num',ans:ans,tol:0.01,text:'סיכוי ההצלחה בניסוי הוא '+M('p = '+p)+'. מבצעים '+M(n)+' ניסויים בלתי תלויים. מה ההסתברות ללפחות הצלחה אחת? (דיוק 0.01)',
+   hint:'השתמשו במשלים: '+M('1 − (1 − p)ⁿ'),sol:M('1 − '+fmt(1-p)+'^'+n+' = 1 − '+f3(Math.pow(1-p,n))+' ≈ '+f3(ans)),
+   draw:function(svg,rev){drawBern(svg,n,p,1,rev?'ge':'none');}};
+}
+var POOLS=[[gCondDirect,gIndepCheck,gBernExact],[gBernExact,gBernAtLeast1,gBayes],[gBayes,gBernAtLeast1,gIndepCheck]];
+
+/* ---------- shared practice engine (expects POOLS) ---------- */
+var lvl=0,score=0,streak=0,Q=null,tries=0;
+function newQ(){
+  Q=pick(POOLS[lvl])();tries=0;
+  $('qText').innerHTML=Q.text;$('qAns').value='';$('qFb').className='fb';
+  clear($('qSvg'));Q.draw($('qSvg'),false);
+  var ch=$('qChoices');ch.innerHTML='';
+  $('qInputRow').style.display=Q.kind==='num'?'':'none';
+  if(Q.kind==='choice'){Q.choices.forEach(function(c,i){var b=document.createElement('button');b.innerHTML=c;b.addEventListener('click',function(){check(i);});ch.appendChild(b);});}
+}
+function fb(cls,html){var f=$('qFb');f.className='fb '+cls;f.innerHTML=html;}
+function check(v){
+  var ok;
+  if(Q.kind==='num'){var x=parseFloat(String($('qAns').value).replace(',','.'));if(isNaN(x)){fb('info','הקלידו מספר.');return;}var tol=Q.tol!=null?Q.tol:Math.max(0.05,Math.abs(Q.ans)*0.005);ok=Math.abs(x-Q.ans)<=tol;}
+  else ok=(v===Q.ans);
+  tries++;
+  if(ok){score+=tries===1?10:5;streak++;fb('ok','נכון! '+Q.sol);clear($('qSvg'));Q.draw($('qSvg'),true);}
+  else{streak=0;fb('bad','לא מדויק. '+(tries>=2?'רמז: '+Q.hint:'נסו שוב.'));}
+  $('sc').textContent=score;$('st').textContent=streak;
+}
+$('qCheck').addEventListener('click',function(){check();});
+$('qAns').addEventListener('keydown',function(e){if(e.key==='Enter')check();});
+$('qHint').addEventListener('click',function(){fb('info','רמז: '+Q.hint);});
+$('qSol').addEventListener('click',function(){streak=0;$('st').textContent=0;fb('info','<b>פתרון מלא:</b> '+Q.sol);clear($('qSvg'));Q.draw($('qSvg'),true);});
+$('qNew').addEventListener('click',newQ);
+document.querySelectorAll('#levelSel button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('#levelSel button').forEach(function(x){x.classList.toggle('active',x===b);});lvl=+b.dataset.lvl;newQ();});});
+
+/* ---------- shared guide engine (expects GUIDES) ---------- */
+var gi=0,gk=0;
+GUIDES.forEach(function(g,i){var b=document.createElement('button');b.textContent=(i+1)+'. '+g.t;b.addEventListener('click',function(){gi=i;gk=0;guideRender();});$('guideSel').appendChild(b);});
+function guideRender(){
+  var g=GUIDES[gi];
+  document.querySelectorAll('#guideSel button').forEach(function(b,i){b.classList.toggle('active',i===gi);});
+  $('gTitle').textContent=g.t;$('gStory').innerHTML=g.s;
+  $('gSteps').innerHTML=g.steps.map(function(s,i){return '<li class="'+(i<=gk?'on':'')+'"><b>שלב '+(i+1)+':</b> '+s+'</li>';}).join('');
+  clear($('guideSvg'));g.draw($('guideSvg'),gk);
+}
+$('gNext').addEventListener('click',function(){if(gk<GUIDES[gi].steps.length-1){gk++;guideRender();}});
+$('gPrev').addEventListener('click',function(){if(gk>0){gk--;guideRender();}});
+guideRender();newQ();
+
+})();
+</script>
+</body>
+</html>
